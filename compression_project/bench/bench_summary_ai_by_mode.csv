@@ -1,5 +1,6 @@
-mode,ai_requests,ai_fixed,ai_failed,ai_success_rate
-auto,0,0,0,0.0
-extreme,0,0,0,0.0
-hybrid,0,0,0,0.0
+﻿mode,ai_requests,ai_fixed,ai_failed,ai_success_rate
 standard,0,0,0,0.0
+extreme,0,0,0,0.0
+auto,0,0,0,0.0
+hybrid,0,0,0,0.0
+hybrid_v2,0,0,0,0.0
