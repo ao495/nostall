@@ -1,0 +1,91 @@
+This is a normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is another normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is a third normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is a fourth normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is a fifth normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is a sixth normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is a seventh normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is an eighth normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is a ninth normal English sentence for the test.
+123456789012345678901234567890
+!@#$%^&*()_+!@#$%^&*()_+!@#$%^&*()_+
+ok
+short
+This sentence is perfectly fine and should compress normally.
+98765432109876543210
+Another standard line of text for compression.
+---===+++===---
+A sentence with a few nμmb3rs and strange ch@racters.
+This is a tenth normal English sentence for the test.

@@ -9,13 +9,13 @@ import pandas as pd
 from typing import Dict
 
 
-def summarize_with_clean_flag(df: pd.DataFrame, mode: str) -> Dict:
+def summarize_with_clean_flag(df: pd.DataFrame, mode: str, recovery_stats: Dict) -> Dict:
     """Aggregates results for a given mode from a detailed DataFrame.
 
     Args:
         df: DataFrame with per-record results for a single mode.
-            Expected columns: 'success', 'rate', 'elapsed_ms', 'tags'.
         mode: The name of the compression mode being summarized.
+        recovery_stats: A dict with recovery metrics (attempts, successes).
 
     Returns:
         A dictionary containing the summarized statistics for the mode.
@@ -30,18 +30,20 @@ def summarize_with_clean_flag(df: pd.DataFrame, mode: str) -> Dict:
             "return_rate": 0.0,
             "avg_compression": 0.0,
             "throughput_rps": 0.0,
+            "recovery_attempts": 0,
+            "recovery_successes": 0,
+            "recovery_success_rate": 0.0,
         }
 
-    # Success definition from existing logic
     success_count = df["success"].sum()
-
-    # Return rate is calculated from tags
-    # Assuming 'tags' column contains lists of strings
     return_count = df["tags"].apply(lambda tags: "return" in tags).sum()
-
     avg_compression = df["rate"].mean()
     total_elapsed_s = df["elapsed_ms"].sum() / 1000.0
     throughput = total / total_elapsed_s if total_elapsed_s > 0 else 0.0
+
+    recovery_attempts = recovery_stats.get("attempts", 0)
+    recovery_successes = recovery_stats.get("successes", 0)
+    recovery_success_rate = (recovery_successes / recovery_attempts) if recovery_attempts > 0 else 0.0
 
     return {
         "mode": mode,
@@ -51,6 +53,9 @@ def summarize_with_clean_flag(df: pd.DataFrame, mode: str) -> Dict:
         "return_rate": return_count / total,
         "avg_compression": avg_compression,
         "throughput_rps": throughput,
+        "recovery_attempts": int(recovery_attempts),
+        "recovery_successes": int(recovery_successes),
+        "recovery_success_rate": recovery_success_rate,
     }
 
 def summarize_ai_stats(df: pd.DataFrame, mode: str) -> Dict:
