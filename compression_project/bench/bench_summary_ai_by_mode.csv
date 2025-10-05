@@ -1,0 +1,5 @@
+mode,ai_requests,ai_fixed,ai_failed,ai_success_rate
+auto,0,0,0,0.0
+extreme,0,0,0,0.0
+hybrid,0,0,0,0.0
+standard,0,0,0,0.0

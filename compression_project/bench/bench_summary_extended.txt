@@ -1,0 +1,36 @@
+=== 英語1000件 Balanced カテゴリ別要約 (成功率と圧縮率の傾向) ===
+
+[digits]
+- 合計件数: 1000
+- 平均成功率: 100.00% (最高: auto 100.00%)
+- 平均圧縮率: 1.000 (最小: auto 1.000)
+- スループット: 122505.5 rec/s
+- AI補完集計: needs 0, fixed 0, failed 0, 成功率 0.00%
+
+[long]
+- 合計件数: 1000
+- 平均成功率: 48.40% (最高: hybrid 96.80%)
+- 平均圧縮率: 0.655 (最小: auto 0.428)
+- スループット: 1360.9 rec/s
+- AI補完集計: needs 0, fixed 0, failed 0, 成功率 0.00%
+
+[short]
+- 合計件数: 1000
+- 平均成功率: 95.90% (最高: extreme 100.00%)
+- 平均圧縮率: 0.996 (最小: standard 0.988)
+- スループット: 31945.3 rec/s
+- AI補完集計: needs 0, fixed 0, failed 0, 成功率 0.00%
+
+[symbols]
+- 合計件数: 1000
+- 平均成功率: 100.00% (最高: auto 100.00%)
+- 平均圧縮率: 0.690 (最小: extreme 0.603)
+- スループット: 128647.1 rec/s
+- AI補完集計: needs 0, fixed 0, failed 0, 成功率 0.00%
+
+--- AI補完統計（モード別） ---
+auto: requests=0, fixed=0, failed=0, success_rate=0.0%
+extreme: requests=0, fixed=0, failed=0, success_rate=0.0%
+hybrid: requests=0, fixed=0, failed=0, success_rate=0.0%
+standard: requests=0, fixed=0, failed=0, success_rate=0.0%
+

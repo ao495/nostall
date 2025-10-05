@@ -1,0 +1,14 @@
+{
+  "aggressive": {
+    "mode": "extreme",
+    "description": "Use the most aggressive compression settings (extreme mode)."
+  },
+  "balanced": {
+    "mode": "hybrid",
+    "description": "A balance between compression efficiency and robustness (hybrid mode)."
+  },
+  "safe": {
+    "mode": "standard",
+    "description": "Prioritise stability with minimal transformation (standard mode)."
+  }
+}

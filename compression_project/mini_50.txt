@@ -1,0 +1,50 @@
+
+ご確認のほどよろしくお願いいたします。
+Thank you very much for your cooperation.
+今後ともどうぞよろしくお願いいたします。
+This is a simple test sentence for compression.
+長文の日本語テキストをここに書きます。圧縮テストのために使用します。
+Numbers only: 12345678901234567890
+記号のみ！！！！！？？？？？
+_symbols_symbols_
+短文です。
+Short.
+またお会いしましょう。
+See you soon!
+AlphaNumeric12345Test
+漢字とひらがなとカタカナが混在しています。
+Random punctuation!!! $$$ ### %%%
+数字と記号12345%%%%
+OK
+Yes
+こんにちは！
+Hello!
+ありがとうございます。
+Thank you.
+お疲れ様です。
+Cheers!
+完全に記号だらけ！！！###$$$
+Another English sentence for testing the compression logic.
+これはテスト用の文章です。
+Just testing.
+これは短い。
+Short sentence.
+日本語とEnglishが混ざったテキストです。
+Mixed text with 日本語 and English.
+12345
+!!!
+@#$%^&*
+いい天気ですね。
+Beautiful weather today.
+文字列だけのデータです。
+Just plain text data.
+わかりました。
+Understood.
+確認しました。
+Confirmed.
+宜しくお願い致します。
+Please.
+さようなら。
+Goodbye.
+ランダムな英語の文章をここに置きます。
+Here is a random sentence for the purpose of testing compression.

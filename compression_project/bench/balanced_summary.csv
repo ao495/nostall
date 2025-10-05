@@ -1,0 +1,5 @@
+mode,total,success_rate,failure_rate,return_rate,avg_compression,throughput_rps
+standard,1000,95.80%,4.20%,49.20%,0.9161,6387.72
+auto,1000,74.30%,25.70%,51.40%,0.7705,3839.22
+extreme,1000,75.00%,25.00%,51.20%,0.7578,6322.38
+hybrid,1000,99.20%,0.80%,53.30%,0.8959,3554.81

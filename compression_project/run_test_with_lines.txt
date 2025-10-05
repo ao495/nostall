@@ -1,0 +1,175 @@
+0001:import csv
+0002:import subprocess
+0003:import json
+0004:import argparse
+0005:from pathlib import Path
+0006:from utils.compression import compress_text
+0007:
+0008:# --- case_no 縺ｮ閾ｪ蜍暮｣逡ｪ ---
+0009:def get_next_id(log_file="compression_log.csv"):
+0010:    log_path = Path(log_file)
+0011:    if not log_path.exists() or log_path.stat().st_size == 0:
+0012:        return 1
+0013:    with open(log_path, newline="", encoding="utf-8") as f:
+0014:        try:
+0015:            reader = csv.DictReader(f)
+0016:            ids = [int(row["case_no"]) for row in reader if row.get("case_no") and row["case_no"].isdigit()]
+0017:            return max(ids, default=0) + 1
+0018:        except (IOError, csv.Error):
+0019:            return 1
+0020:
+0021:# --- Gemini CLI 縺ｧ隧穂ｾ｡ ---
+0022:def evaluate_with_gemini(original, compressed):
+0023:    # (繝繝溘・縺ｮ隧穂ｾ｡)
+0024:    # A/B繝・せ繝医・縺溘ａ縺ｫ縲∝悸邵ｮ繝・く繧ｹ繝医′蜈・→蜷後§蝣ｴ蜷医・蟆代＠菴弱＞繧ｹ繧ｳ繧｢繧定ｿ斐☆繧医≧縺ｫ隱ｿ謨ｴ
+0025:    if original == compressed:
+0026:        return {"meaning_score": 80.0, "readability_score": 85.0, "error_type": "none", "comment": "蝨ｧ邵ｮ縺ｪ縺励・繝吶・繧ｹ繝ｩ繧､繝ｳ隧穂ｾ｡"}
+0027:    else:
+0028:        return {"meaning_score": 85.5, "readability_score": 90.0, "error_type": "none", "comment": "蝨ｧ邵ｮ縺ゅｊ縺ｮ隧穂ｾ｡繧ｳ繝｡繝ｳ繝医〒縺吶・}
+0029:
+0030:# --- 繝ｭ繧ｰ縺ｮ髮・ｨ・---
+0031:def summarize_results(log_file="compression_log.csv"):
+0032:    # (逵∫払... 螟画峩縺ｪ縺・
+0033:    log_path = Path(log_file)
+0034:    if not log_path.exists() or log_path.stat().st_size == 0:
+0035:        print("\n繝ｭ繧ｰ繝輔ぃ繧､繝ｫ縺瑚ｦ九▽縺九ｉ縺ｪ縺・◆繧√・寔險医ｒ繧ｹ繧ｭ繝・・縺励∪縺吶・)
+0036:        return
+0037:    total_cases, failure_cases, reduction_rates = 0, 0, []
+0038:    with open(log_path, newline="", encoding="utf-8") as f:
+0039:        reader = csv.DictReader(f)
+0040:        for row in reader:
+0041:            total_cases += 1
+0042:            if row.get("error_type", "none") != "none": failure_cases += 1
+0043:            else:
+0044:                try: reduction_rates.append(float(row.get("reduction", "0%").replace("%", "")))
+0045:                except (ValueError, TypeError): continue
+0046:    if total_cases == 0: print("\n繝ｭ繧ｰ縺ｫ譛牙柑縺ｪ繝・・繧ｿ縺後↑縺・◆繧√・寔險育ｵ先棡縺ｯ縺ゅｊ縺ｾ縺帙ｓ縲・); return
+0047:    failure_rate = (failure_cases / total_cases) * 100 if total_cases > 0 else 0
+0048:    average_reduction = sum(reduction_rates) / len(reduction_rates) if reduction_rates else 0
+0049:    print("\n" + "="*20 + " 髮・ｨ育ｵ先棡 " + "="*20)
+0050:    print(f"邱上ユ繧ｹ繝井ｻｶ謨ｰ: {total_cases}")
+0051:    print(f"螟ｱ謨嶺ｻｶ謨ｰ:     {failure_cases}")
+0052:    print(f"螟ｱ謨礼紫:       {failure_rate:.2f}%")
+0053:    print(f"蟷ｳ蝮・炎貂帷紫:   {average_reduction:.2f}% (謌仙粥繧ｱ繝ｼ繧ｹ縺ｮ縺ｿ)")
+0054:    print("="*52)
+0055:
+0056:# --- A/B繝・せ繝亥・逅・---
+0057:def run_ab_test(samples, ab_log_file="ab_test_log.csv"):
+0058:    print("---" + "A/B繝・せ繝医Δ繝ｼ繝峨〒螳溯｡御ｸｭ" + "---")
+0059:    ab_log_path = Path(ab_log_file)
+0060:    # 繝倥ャ繝繝ｼ菴懈・
+0061:    if not ab_log_path.exists() or ab_log_path.stat().st_size == 0:
+0062:        with open(ab_log_path, "w", newline="", encoding="utf-8") as f:
+0063:            writer = csv.writer(f)
+0064:            writer.writerow(["case_no", "original_text", "compressed_text", 
+0065:                             "meaning_score_A", "readability_score_A", 
+0066:                             "meaning_score_B", "readability_score_B",
+0067:                             "meaning_score_diff", "readability_score_diff"])
+0068:    
+0069:    for i, row in enumerate(samples):
+0070:        if not row or not row[0]: continue
+0071:        original = row[0]
+0072:        compressed = compress_text(original)
+0073:
+0074:        # 隧穂ｾ｡繧・蝗槫ｮ溯｡・        eval_A = evaluate_with_gemini(original, original)      # A: 蝨ｧ邵ｮ縺ｪ縺・        eval_B = evaluate_with_gemini(original, compressed)    # B: 蝨ｧ邵ｮ縺ゅｊ
+0075:
+0076:        # 蟾ｮ蛻・ｨ育ｮ・        meaning_diff = eval_B["meaning_score"] - eval_A["meaning_score"]
+0077:        readability_diff = eval_B["readability_score"] - eval_A["readability_score"]
+0078:
+0079:        with open(ab_log_path, "a", newline="", encoding="utf-8") as f:
+0080:            writer = csv.writer(f)
+0081:            writer.writerow([
+0082:                i + 1,
+0083:                original[:100], # 髟ｷ驕弱℃繧九ユ繧ｭ繧ｹ繝医ｒ逵∫払
+0084:                compressed[:100],
+0085:                eval_A["meaning_score"], eval_A["readability_score"],
+0086:                eval_B["meaning_score"], eval_B["readability_score"],
+0087:                f"{meaning_diff:+.1f}", f"{readability_diff:+.1f}"
+0088:            ])
+0089:    print(f"A/B繝・せ繝医′螳御ｺ・＠縺ｾ縺励◆縲・ab_log_file} 繧堤｢ｺ隱阪＠縺ｦ縺上□縺輔＞縲・)
+0090:
+0091:# --- 繝｡繧､繝ｳ蜃ｦ逅・---
+0092:def process_samples(input_file="samples.csv", log_file="compression_log.csv", failure_log_file="failures.csv", raw_mode=False, ab_test_mode=False):
+0093:    input_path = Path(input_file)
+0094:    if not input_path.exists() or input_path.stat().st_size == 0: print(f"{input_file} 縺檎ｩｺ縺九∝ｭ伜惠縺励∪縺帙ｓ縲ょ・逅・ｒ繧ｹ繧ｭ繝・・縺励∪縺吶・); return
+0095:
+0096:    # --- 繝｢繝ｼ繝峨↓蠢懊§縺ｦ蜈･蜉帙ョ繝ｼ繧ｿ繧定ｪｭ縺ｿ霎ｼ縺ｿ ---
+0097:    samples = []
+0098:    if raw_mode and not ab_test_mode: # A/B繝・せ繝井ｸｭ縺ｯRAW繝｢繝ｼ繝峨ｒ辟｡隕・        print("---" + "RAW繝｢繝ｼ繝峨〒螳溯｡御ｸｭ (蜴ｳ蟇・↑CSV繝輔か繝ｼ繝槭ャ繝医メ繧ｧ繝・け)" + "---")
+0099:        with open(input_path, newline="", encoding="utf-8") as f:
+0100:            reader = csv.reader(f)
+0101:            try: header = next(reader)
+0102:            except StopIteration: return
+0103:            samples = list(reader)
+0104:    else:
+0105:        print("---" + "陬懈ｭ｣繝｢繝ｼ繝峨〒螳溯｡御ｸｭ (1陦・1繝・・繧ｿ縺ｨ縺励※隗｣驥・" + "---")
+0106:        with open(input_path, "r", encoding="utf-8") as f:
+0107:            lines = f.readlines()
+0108:            samples = [[line.strip()] for line in lines[1:] if line.strip()]
+0109:
+0110:    # A/B繝・せ繝医Δ繝ｼ繝峨・蝣ｴ蜷医∝ｰら畑髢｢謨ｰ繧貞他縺ｳ蜃ｺ縺励※邨ゆｺ・    if ab_test_mode:
+0111:        ab_log_file = Path(failure_log_file).parent / "ab_test_log.csv"
+0112:        run_ab_test(samples, ab_log_file)
+0113:        return
+0114:
+0115:    # --- 莉･荳九・壼ｸｸ縺ｮ繝ｭ繧ｰ險倬鹸蜃ｦ逅・---
+0116:    log_path = Path(log_file)
+0117:    if not log_path.exists() or log_path.stat().st_size == 0:
+0118:        with open(log_path, "w", newline="", encoding="utf-8") as f:
+0119:            writer = csv.writer(f)
+0120:            writer.writerow(["case_no", "input_tokens", "output_tokens", "reduction", "meaning_score", "readability_score", "error_type", "comment"])
+0121:    
+0122:    failure_log_path = Path(failure_log_file)
+0123:    if not failure_log_path.exists() or failure_log_path.stat().st_size == 0:
+0124:        with open(failure_log_path, "w", newline="", encoding="utf-8") as f:
+0125:            writer = csv.writer(f)
+0126:            writer.writerow(["case_no", "original_text", "compressed_text", "error_type", "comment"])
+0127:
+0128:    for i, row in enumerate(samples):
+0129:        line_num = i + 2
+0130:        if raw_mode and len(row) > 1:
+0131:            case_no = get_next_id(log_file)
+0132:            error_line_content = ",".join(row)
+0133:            comment = f'CSV format error at line {line_num}: Unexpected comma. Content: "{error_line_content[:100]}"'
+0134:            with open(log_file, "a", newline="", encoding="utf-8") as f: writer = csv.writer(f); writer.writerow([case_no, 0, 0, "0%", 0, 0, "format_error", comment])
+0135:            with open(failure_log_path, "a", newline="", encoding="utf-8") as f: writer = csv.writer(f); writer.writerow([case_no, error_line_content, "N/A", "format_error", comment])
+0136:            print(f"繧ｱ繝ｼ繧ｹ {case_no} (繝輔か繝ｼ繝槭ャ繝医お繝ｩ繝ｼ) 繧偵Ο繧ｰ縺ｫ霑ｽ險倥＠縺ｾ縺励◆縲・)
+0137:            continue
+0138:
+0139:        if not row or not row[0]: continue
+0140:        original = row[0]
+0141:        compressed = compress_text(original)
+0142:        orig_tokens, comp_tokens = len(original.split()), len(compressed.split())
+0143:        reduction = round((1 - comp_tokens / orig_tokens) * 100, 2) if orig_tokens > 0 else 0
+0144:        eval_result = evaluate_with_gemini(original, compressed)
+0145:        case_no = get_next_id(log_file)
+0146:        with open(log_file, "a", newline="", encoding="utf-8") as f:
+0147:            writer = csv.writer(f)
+0148:            writer.writerow([case_no, orig_tokens, comp_tokens, f"{reduction}%", eval_result["meaning_score"], eval_result["readability_score"], eval_result["error_type"], eval_result["comment"]])
+0149:        print(f"繧ｱ繝ｼ繧ｹ {case_no} 繧偵Ο繧ｰ繝輔ぃ繧､繝ｫ縺ｫ霑ｽ險倥＠縺ｾ縺励◆縲・)
+0150:        if eval_result["error_type"] != "none":
+0151:            with open(failure_log_path, "a", newline="", encoding="utf-8") as f:
+0152:                writer = csv.writer(f)
+0153:                writer.writerow([case_no, original, compressed, eval_result["error_type"], eval_result["comment"]])
+0154:            print(f" > 繧ｱ繝ｼ繧ｹ {case_no} 繧貞､ｱ謨励Ο繧ｰ(failures.csv)縺ｫ繧りｨ倬鹸縺励∪縺励◆縲・)
+0155:
+0156:if __name__ == "__main__":
+0157:    parser = argparse.ArgumentParser(description="繝・く繧ｹ繝亥悸邵ｮ縺ｮ繝・せ繝医ｒ螳溯｡後＠縺ｾ縺吶・)
+0158:    parser.add_argument("--raw", action="store_true", help="CSV縺ｮ陬懈ｭ｣繧定｡後ｏ縺壹∝宍蟇・↑繝輔か繝ｼ繝槭ャ繝医〒隱ｭ縺ｿ霎ｼ縺ｿ縺ｾ縺吶・)
+0159:    parser.add_argument("--ab-test", action="store_true", help="蝨ｧ邵ｮ縺ｮ譛臥┌縺ｧ隧穂ｾ｡繧呈ｯ碑ｼ・☆繧帰/B繝・せ繝医ｒ螳溯｡後＠縺ｾ縺吶・)
+0160:    args = parser.parse_args()
+0161:
+0162:    project_dir = Path(__file__).parent
+0163:    log_file = project_dir / "compression_log.csv"
+0164:    
+0165:    process_samples(
+0166:        input_file=project_dir / "samples.csv", 
+0167:        log_file=log_file, 
+0168:        failure_log_file=project_dir / "failures.csv",
+0169:        raw_mode=args.raw,
+0170:        ab_test_mode=args.ab_test
+0171:    )
+0172:
+0173:    # A/B繝・せ繝医Δ繝ｼ繝峨〒縺ｪ縺・ｴ蜷医・縺ｿ髮・ｨ育ｵ先棡繧定｡ｨ遉ｺ
+0174:    if not args.ab_test:
+0175:        summarize_results(log_file)

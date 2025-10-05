@@ -1,0 +1,5 @@
+Balanced dataset benchmark summary
+- standard: total 1000, success 95.80%, failure 4.20%, return 49.20%, avg_compression 0.9161, throughput 6387.72 records/sec
+- auto: total 1000, success 74.30%, failure 25.70%, return 51.40%, avg_compression 0.7705, throughput 3839.22 records/sec
+- extreme: total 1000, success 75.00%, failure 25.00%, return 51.20%, avg_compression 0.7578, throughput 6322.38 records/sec
+- hybrid: total 1000, success 99.20%, failure 0.80%, return 53.30%, avg_compression 0.8959, throughput 3554.81 records/sec

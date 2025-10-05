@@ -1,0 +1,5 @@
+category,total,success_rate,failure_rate,avg_compression,throughput_rps,needs_ai,ai_fixed,ai_failed,ai_success_rate,top_success_mode,top_success_rate,top_compression_mode,top_compression_value
+digits,1000,100.0,0.0,1.0,122505.48212032487,0,0,0,0.0,auto,100.0,auto,1.0
+long,1000,48.4,51.6,0.6548188207416076,1360.8702710948842,0,0,0,0.0,hybrid,96.8,auto,0.42842314305402684
+short,1000,95.89999999999999,4.1000000000000005,0.995915480587175,31945.30962991359,0,0,0,0.0,extreme,100.0,standard,0.9880891110557991
+symbols,1000,100.0,0.0,0.6895398447688809,128647.14660628827,0,0,0,0.0,auto,100.0,extreme,0.6027821253323606
