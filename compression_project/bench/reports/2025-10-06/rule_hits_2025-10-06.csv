@@ -1,0 +1,4 @@
+id,rule,input_fragment
+2,paren_balance,)
+6,paren_balance,)
+10,paren_balance,

@@ -1,0 +1,5 @@
+mode,total,success_rate,failure_rate,return_rate,avg_compression,throughput_rps,recovery_attempts,recovery_successes,recovery_success_rate,min_rule_hits,min_rule_hit_rate
+auto,12,100.0,0.0,91.67,1.0,12034.9,9,12,100.0,3,25.0
+extreme,12,100.0,0.0,91.67,1.0,12151.9,9,12,100.0,3,25.0
+hybrid,12,100.0,0.0,91.67,1.0,11706.17,9,12,100.0,3,25.0
+standard,12,100.0,0.0,91.67,1.0,7120.39,9,12,100.0,3,25.0

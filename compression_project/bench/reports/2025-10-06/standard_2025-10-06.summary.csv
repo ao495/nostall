@@ -1,0 +1,2 @@
+total,success_rate,failure_rate,return_rate,avg_compression,throughput_rps,recovery_attempts,recovery_successes,recovery_success_rate,min_rule_hits,min_rule_hit_rate
+12,100.00%,0.00%,91.67%,1.0000,7120.39,9,12,100.00%,3,25.00%

@@ -1,0 +1,13 @@
+id,input,compressed,ratio,success,recovered,recovery_source,min_rule_applied
+0,# ルールチェック用テストケース,# ルールチェック用テストケース,,True,True,standard,False
+1,,,,True,True,pass_through,False
+2,1. This is an (example text that never closes,1. This is an (example text that never closes),,True,False,,True
+3,2. He tried hard but,2. He tried hard but,,True,True,standard,False
+4,3. Weight: 42kg and height is 180cm,3. Weight: 42kg and height is 180cm,,True,True,standard,False
+5,4. This is the point: important detail should follow,4. This is the point: important detail should follow,,True,True,standard,False
+6,5. Broken (case but numbers like 123 remain,5. Broken (case but numbers like 123 remain),,True,False,,True
+7,6. And cutoff right before that,6. And cutoff right before that,,True,True,standard,False
+8,7. Another test with 99m but cutoff at the same time but,7. Another test with 99m but cutoff at the same time but,,True,True,standard,False
+9,8. Example with dash — critical part should not vanish,8. Example with dash — critical part should not vanish,,True,True,standard,False
+10,9. Closing bracket mismatch (abc)),9. Closing bracket mismatch (abc)),,True,False,,True
+11,10. Partial recovery check: This sentence is broken and will force recovery but,10. Partial recovery check: This sentence is broken and will force recovery but,,True,True,standard,False

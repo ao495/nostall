@@ -1,0 +1,2 @@
+total,success_rate,failure_rate,return_rate,avg_compression,throughput_rps,recovery_attempts,recovery_successes,recovery_success_rate
+1000,24.40%,75.60%,76.20%,0.9004,1421.41,756,756,100.00%
