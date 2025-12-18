@@ -1,0 +1,57 @@
+{
+  "name": "License Guard CLI",
+  "cli_name": "License Guard CLI",
+  "one_liner": "CLI tools to protect trial licenses",
+  "value_proposition": "実行はあなたのツールのまま。判断だけ、NoStallが安定させます。",
+  "problem": "Trial abuse / unauthorized reuse",
+  "problem_context": "CLI開発者が試用版や有料版を配布する際、ライセンス管理が必要です。\n\n既存のワークフローを変更せずに、ローカルでライセンス検証を行うCLIツールです。",
+  "solution": "Local license validation with expiry",
+  "usage": [
+    "# 1. ログを用意",
+    "logrun.py \"your_command\"",
+    "# 2. 判断を取得\npython judge.py logs/logrun_bundled.jsonl\n# 3. 出力された判断を参考に、あなたが決定"
+  ],
+  "target": "CLI developers",
+  "target_users": [
+    "CLIツール開発者",
+    "試用版を配布する開発者",
+    "有料CLIを販売する開発者"
+  ],
+  "price": "¥300",
+  "use_cases": [
+    "PoC distribution",
+    "Internal tools",
+    "Paid CLI"
+  ],
+  "decisions": [],
+  "features": [
+    {
+      "title": "完全ローカル実行",
+      "description": "オフラインで動作"
+    },
+    {
+      "title": "既存ワークフローを変更しない",
+      "description": "追加するだけ"
+    },
+    {
+      "title": "標準ライブラリのみ",
+      "description": "依存なし"
+    }
+  ],
+  "purchase_benefits": [
+    "すぐにCLIに組み込める",
+    "再配布OK（条件付き）",
+    "自分の商品として販売可能"
+  ],
+  "faq": [
+    {
+      "question": "オフラインで使えますか？",
+      "answer": "はい、完全オフラインで動作します。"
+    },
+    {
+      "question": "既存のCLIを変更する必要がありますか？",
+      "answer": "いいえ。追加するだけでOKです。"
+    }
+  ]
+}
+

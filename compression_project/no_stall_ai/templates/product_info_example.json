@@ -1,0 +1,94 @@
+{
+  "cli_name": "NoStall Judge CLI",
+  "one_liner": "実行はあなたのツールのまま。判断だけ、NoStallが安定させます。",
+  "value_proposition": "実行はあなたのツールのまま。判断だけ、NoStallが安定させます。",
+  "problem_context": "既存のCLIやCIを変えずに使える、判断専用のCLIツールです。\n\n実行・修復・生成は一切しません。ログを食わせると「次どうするか」だけを返します。",
+  "usage": [
+    "# 1. ログを用意（logrun.pyで生成）",
+    "logrun.py \"your_command\"",
+    "# 2. 判断を取得\npython judge.py logs/logrun_bundled.jsonl\n# 3. 出力された判断を参考に、あなたが決定"
+  ],
+  "decisions": [
+    {
+      "name": "observe",
+      "description": "安定している。様子見でOK",
+      "user_action": "何もしない、または手動で再実行"
+    },
+    {
+      "name": "retry",
+      "description": "再実行の価値あり",
+      "user_action": "再実行する、または様子を見る"
+    },
+    {
+      "name": "switch_tool",
+      "description": "別ツールへの切替を検討",
+      "user_action": "別ツールに切替、または設定を見直す"
+    },
+    {
+      "name": "stop",
+      "description": "人間判断が必要",
+      "user_action": "詳細を調査、またはサポートに相談"
+    }
+  ],
+  "what_it_does_not_do": [
+    "実行",
+    "修復",
+    "生成",
+    "会話",
+    "暴走"
+  ],
+  "features": [
+    {
+      "title": "既存のワークフローを変更しない",
+      "description": "追加するだけ"
+    },
+    {
+      "title": "完全オフライン対応",
+      "description": "初回のみオンラインでライセンス取得"
+    },
+    {
+      "title": "決定を奪わない",
+      "description": "助言のみ"
+    },
+    {
+      "title": "標準ライブラリのみ",
+      "description": "依存なし"
+    },
+    {
+      "title": "月次使用回数制限あり",
+      "description": "上限5000回/月"
+    }
+  ],
+  "price": "月額 300-500円（個人向け）",
+  "purchase_benefits": [
+    "すぐにCLIに組み込める",
+    "再配布OK（条件付き）",
+    "自分の商品として販売可能",
+    "サンプルコード同梱"
+  ],
+  "target_users": [
+    "CLIツールを日常的に使う開発者",
+    "CI/CDパイプラインでコマンド実行の安定性を高めたい人",
+    "「判断だけ」を自動化したい人",
+    "既存ツールを変更したくない人"
+  ],
+  "faq": [
+    {
+      "question": "オフラインで使えますか？",
+      "answer": "はい、完全オフラインで動作します。"
+    },
+    {
+      "question": "既存のCI/CDを変更する必要がありますか？",
+      "answer": "いいえ。追加するだけでOKです。"
+    },
+    {
+      "question": "判断を無視できますか？",
+      "answer": "はい。すべての判断はユーザーが最終決定します。"
+    }
+  ],
+  "design_philosophy": "決定を奪わない、助言のみ",
+  "technical_specs": "Python標準ライブラリのみ、完全ローカル実行",
+  "github_url": "#",
+  "gumroad_url": "#"
+}
+
