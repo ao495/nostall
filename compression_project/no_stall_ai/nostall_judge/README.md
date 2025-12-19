@@ -1,5 +1,11 @@
 # NoStall Judge CLI
 
+❌ Your automation stopped with an error,
+but you don't know if it's really fatal?
+
+This CLI analyzes your execution logs and decides
+whether your process should stop or safely continue.
+
 **実行はあなたのツールのまま。判断だけ、NoStallが安定させます。**
 
 > **NoStall Judge は、決定を奪わない**
@@ -18,6 +24,13 @@ NoStall Judgeは以下の4つの判断を返します。これらは**助言**�
 - **retry**（再実行推奨）: 成功率50%以上。もう一回やる価値あり。→ **あなたが判断**: 再実行する、または様子を見る
 - **switch_tool**（ツール切替推奨）: 失敗が続いている。別CLIへの切替を検討。→ **あなたが判断**: 別ツールに切替、または設定を見直す
 - **stop**（人間判断が必要）: 異常パターン。確認が必要。→ **あなたが判断**: 詳細を調査、またはサポートに相談
+
+## When should you use this?
+
+- Your batch / CI must not stop
+- You got a scary error message
+- You want to decide before fixing anything
+- You need to automate error judgment without changing your workflow
 
 ## 使い方（3行）
 
