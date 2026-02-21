@@ -1,0 +1,13 @@
+{
+  "thread_id": "cac8c6ec82b9437aba17d67c44984fbf",
+  "messages": [
+    {
+      "role": "user",
+      "text": "v12 strategy feedback test"
+    },
+    {
+      "role": "assistant",
+      "text": "結果が空でした。入力を短くするか、目的を1つに絞って再実行してください。\n"
+    }
+  ]
+}

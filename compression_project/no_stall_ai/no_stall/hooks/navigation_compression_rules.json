@@ -1,0 +1,68 @@
+{
+  "navigation_log_compression": {
+    "description": "Navigationログの圧縮ルール（FluxPro用）",
+    "rules": [
+      {
+        "name": "連続cd圧縮",
+        "pattern": "navigation",
+        "condition": {
+          "same_path_within_seconds": 5,
+          "max_entries_per_compression": 10
+        },
+        "compression": {
+          "type": "deduplicate",
+          "keep": "first",
+          "merge_fields": ["path", "reason", "source"]
+        }
+      },
+      {
+        "name": "日次集約",
+        "pattern": "navigation",
+        "condition": {
+          "time_window": "daily"
+        },
+        "compression": {
+          "type": "aggregate",
+          "group_by": ["path", "reason"],
+          "aggregate_fields": {
+            "count": "sum",
+            "last_seen": "max"
+          }
+        }
+      },
+      {
+        "name": "パス正規化",
+        "pattern": "navigation",
+        "condition": {
+          "always": true
+        },
+        "compression": {
+          "type": "normalize",
+          "normalize_fields": {
+            "path": {
+              "remove_trailing_slash": true,
+              "normalize_separators": true,
+              "resolve_relative": false
+            }
+          }
+        }
+      }
+    ],
+    "output_format": {
+      "directory_structure": "data/logs/navigation/YYYY/MM/DD.jsonl",
+      "compression_level": "gzip",
+      "retention_days": 90
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+

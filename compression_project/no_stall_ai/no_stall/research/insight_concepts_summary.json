@@ -1,0 +1,16 @@
+{
+  "generated_utc": "2026-02-20T23:30:02.996658+00:00",
+  "mode": "parallel",
+  "seed_count": 13,
+  "concept_count": 12,
+  "concept_unit_count": 12,
+  "concept_units_appended": 12,
+  "concept_units_skipped_existing": 0,
+  "out_concepts_jsonl": "no_stall\\research\\insight_concepts.jsonl",
+  "concept_units_jsonl": "no_stall\\research\\concept_units.jsonl",
+  "elapsed_ms": 340,
+  "batch_size": 150,
+  "max_workers": 4,
+  "fallback_reason": "",
+  "benchmark": {}
+}

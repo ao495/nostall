@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-02-21T01:00:03.000027+00:00",
+  "node_count": 30,
+  "edge_count": 35,
+  "tension": 1.0,
+  "entropy": 0.1175,
+  "cohesion": 0.0615,
+  "center_of_mass": {
+    "signal": 0.1925,
+    "constraint": 0.026,
+    "delta": 0.0883
+  },
+  "critical_nodes": [
+    "inslaw_1b5ce0117a53",
+    "inslaw_640fa598acf1",
+    "inslaw_bbbc705318ea",
+    "inslaw_f936f720676c",
+    "inslaw_7bd96fc58aa0",
+    "inslaw_fda7ff2e6e31",
+    "inslaw_77e8094f083a",
+    "inslaw_e787a86b8835",
+    "inslaw_9a55f8a2eda4",
+    "inslaw_f92549363e47",
+    "inslaw_dadc97f54d57",
+    "inslaw_cac0f6cdc6c8",
+    "inslaw_30bfdce22f38",
+    "inslaw_dde5b4ba53e5",
+    "inslaw_c7859a492bf8",
+    "inslaw_0bfaa852f1c5",
+    "inslaw_5ca35955dadc",
+    "inslaw_2e0cdeda9c52"
+  ],
+  "comment": "文明の張力は 1.00、結束は 0.06、混乱度は 0.12。重心(signal 0.19, constraint 0.03, delta 0.09) を維持しています。"
+}

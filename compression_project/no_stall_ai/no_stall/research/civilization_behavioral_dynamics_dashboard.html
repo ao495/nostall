@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Behavioral-Dynamics</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Behavioral-Dynamics</h2>
+      <div>source: <code>no_stall/research/civilization_behavioral_dynamics.json</code> / <code>no_stall/research/civilization_behavioral_dynamics_actions.json</code> / <code>no_stall/research/civilization_behavioral_dynamics_summary.json</code> / <code>no_stall/research/civilization_behavioral_dynamics_history.jsonl</code></div>
+      <div>behavior_phase: <b id="phase"></b> | field_phase: <b id="fphase"></b> | expected_ci_gain: <b id="ci"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="strength_plot"></div></div>
+      <div class="card"><div id="vector_plot"></div></div>
+      <div class="card"><div id="weights_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card">
+        <h3>Actions</h3>
+        <pre id="actions"></pre>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <pre id="summary"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T04:00:02.261969+00:00", "behavior_phase": "Stabilize", "field_phase": "Tension", "weights": {"alpha": 0.6714, "beta": 0.2551, "gamma": 0.0735}, "behavior_vector": {"signal": -1.0, "constraint": -0.8156, "delta": -0.6541}, "behavior_strength": 0.8353, "expected_ci_gain": 0.3519, "actions": [{"action": "damp_tension_oscillation", "strength": 0.6159}, {"action": "increase_repair_bias", "strength": 0.553}, {"action": "limit_delta_spike", "strength": 0.3271}], "top_actions": [{"action": "damp_tension_oscillation", "strength": 0.6159}, {"action": "increase_repair_bias", "strength": 0.553}, {"action": "limit_delta_spike", "strength": 0.3271}], "summary": {"behavior_phase": "Stabilize", "field_phase": "Tension", "behavior_strength": 0.8353, "expected_ci_gain": 0.3519, "top_action": "damp_tension_oscillation"}, "history": [{"timestamp": "2026-02-13T00:18:15.857738+00:00", "behavior_phase": "Stabilize", "behavior_strength": 0.6863, "expected_ci_gain": 0.3322, "top_action": "damp_tension_oscillation"}, {"timestamp": "2026-02-19T04:00:02.181136+00:00", "behavior_phase": "Stabilize", "behavior_strength": 0.7092, "expected_ci_gain": 0.3137, "top_action": "damp_tension_oscillation"}, {"timestamp": "2026-02-20T04:00:04.184624+00:00", "behavior_phase": "Stabilize", "behavior_strength": 0.6886, "expected_ci_gain": 0.33, "top_action": "damp_tension_oscillation"}, {"timestamp": "2026-02-21T04:00:02.261969+00:00", "behavior_phase": "Stabilize", "behavior_strength": 0.8353, "expected_ci_gain": 0.3519, "top_action": "damp_tension_oscillation"}]};
+document.getElementById("phase").textContent = S.behavior_phase || "";
+document.getElementById("fphase").textContent = S.field_phase || "";
+document.getElementById("ci").textContent = Number(S.expected_ci_gain||0).toFixed(4);
+
+Plotly.newPlot("strength_plot", [{
+  type:"indicator",
+  mode:"gauge+number",
+  value:Number(S.behavior_strength||0),
+  gauge:{
+    axis:{range:[0,1]},
+    bar:{color:"#1f5b8f"},
+    steps:[
+      {range:[0,0.35], color:"#fde2e2"},
+      {range:[0.35,0.65], color:"#fff3bf"},
+      {range:[0.65,1], color:"#d3f9d8"}
+    ]
+  }
+}], {title:"Behavior Strength"}, {responsive:true});
+
+const V = S.behavior_vector || {};
+Plotly.newPlot("vector_plot", [{
+  x:["signal","constraint","delta"],
+  y:[Number(V.signal||0), Number(V.constraint||0), Number(V.delta||0)],
+  type:"bar",
+  marker:{color:["#2563eb","#16a34a","#7c3aed"]}
+}], {title:"Behavior Vector", yaxis:{range:[-1,1]}}, {responsive:true});
+
+const W = S.weights || {};
+Plotly.newPlot("weights_plot", [{
+  x:["alpha","beta","gamma"],
+  y:[Number(W.alpha||0), Number(W.beta||0), Number(W.gamma||0)],
+  type:"bar",
+  marker:{color:["#ef4444","#f59e0b","#1f5b8f"]}
+}], {title:"Vector Weights", yaxis:{range:[0,1]}}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.behavior_strength||0)), type:"scatter", mode:"lines+markers", name:"behavior_strength"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.expected_ci_gain||0)), type:"scatter", mode:"lines+markers", name:"expected_ci_gain"}
+], {title:"Behavior Dynamics Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.top_actions || S.actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

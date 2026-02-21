@@ -1,0 +1,1802 @@
+{
+  "window_days": 7,
+  "windows": {
+    "7": {
+      "window_days": 7,
+      "sample_count": 16,
+      "timeline": [
+        {
+          "cycle_id": 1,
+          "timestamp": "2026-02-21T09:12:45.590656+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 0.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 2,
+          "timestamp": "2026-02-21T09:15:56.558656+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 0.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 3,
+          "timestamp": "2026-02-21T09:19:42.521647+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 4,
+          "timestamp": "2026-02-21T09:20:13.556818+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 5,
+          "timestamp": "2026-02-21T09:26:14.450927+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 6,
+          "timestamp": "2026-02-21T09:35:12.756250+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 7,
+          "timestamp": "2026-02-21T09:46:24.351013+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 8,
+          "timestamp": "2026-02-21T10:10:59.748955+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 9,
+          "timestamp": "2026-02-21T10:12:28.497086+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 10,
+          "timestamp": "2026-02-21T10:36:22.167373+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 11,
+          "timestamp": "2026-02-21T11:34:15.908188+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 12,
+          "timestamp": "2026-02-21T11:42:58.677703+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 13,
+          "timestamp": "2026-02-21T11:49:14.993431+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 14,
+          "timestamp": "2026-02-21T11:55:08.986754+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 15,
+          "timestamp": "2026-02-21T12:00:01.715046+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 16,
+          "timestamp": "2026-02-21T21:14:43.921038+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 2,
+            "initial_drift": 0.131909,
+            "final_drift": 0.116619,
+            "drift_delta": 0.01529
+          }
+        }
+      ],
+      "labels": [
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21"
+      ],
+      "plan_score_series": [
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "variance_band_series": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "refine_iterations_series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "refine_final_drift_series": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.116619
+      ],
+      "refine_drift_delta_series": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01529
+      ],
+      "safe_mode_count": 0,
+      "latest_plan_mode": "normal",
+      "latest_refine_iterations": 2,
+      "latest_refine_final_drift": 0.116619,
+      "latest_refine_drift_delta": 0.01529,
+      "avg_plan_score": 1.75
+    },
+    "30": {
+      "window_days": 30,
+      "sample_count": 16,
+      "timeline": [
+        {
+          "cycle_id": 1,
+          "timestamp": "2026-02-21T09:12:45.590656+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 0.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 2,
+          "timestamp": "2026-02-21T09:15:56.558656+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 0.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 3,
+          "timestamp": "2026-02-21T09:19:42.521647+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 4,
+          "timestamp": "2026-02-21T09:20:13.556818+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 5,
+          "timestamp": "2026-02-21T09:26:14.450927+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 6,
+          "timestamp": "2026-02-21T09:35:12.756250+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 7,
+          "timestamp": "2026-02-21T09:46:24.351013+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 8,
+          "timestamp": "2026-02-21T10:10:59.748955+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 9,
+          "timestamp": "2026-02-21T10:12:28.497086+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 10,
+          "timestamp": "2026-02-21T10:36:22.167373+00:00",
+          "plan_mode": "risk_taking",
+          "plan_color": "#2563eb",
+          "plan_value": 5,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 11,
+          "timestamp": "2026-02-21T11:34:15.908188+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 12,
+          "timestamp": "2026-02-21T11:42:58.677703+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 13,
+          "timestamp": "2026-02-21T11:49:14.993431+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 14,
+          "timestamp": "2026-02-21T11:55:08.986754+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 15,
+          "timestamp": "2026-02-21T12:00:01.715046+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 0,
+            "initial_drift": 1.0,
+            "final_drift": 1.0,
+            "drift_delta": 0.0
+          }
+        },
+        {
+          "cycle_id": 16,
+          "timestamp": "2026-02-21T21:14:43.921038+00:00",
+          "plan_mode": "normal",
+          "plan_color": "#64748b",
+          "plan_value": 1,
+          "plan_score": 2.0,
+          "safe_mode": false,
+          "trend": {
+            "c_index": "flat",
+            "fallback": "flat",
+            "dropped": "flat"
+          },
+          "trend_symbols": {
+            "c_index": "→",
+            "fallback": "→",
+            "dropped": "→"
+          },
+          "variance": {
+            "c_index_var": 0.0,
+            "fallback_var": 0.0,
+            "dropped_var": 0.0
+          },
+          "zero_refine": {
+            "iterations": 2,
+            "initial_drift": 0.131909,
+            "final_drift": 0.116619,
+            "drift_delta": 0.01529
+          }
+        }
+      ],
+      "labels": [
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21"
+      ],
+      "plan_score_series": [
+        0.0,
+        0.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "variance_band_series": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "refine_iterations_series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "refine_final_drift_series": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.116619
+      ],
+      "refine_drift_delta_series": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.01529
+      ],
+      "safe_mode_count": 0,
+      "latest_plan_mode": "normal",
+      "latest_refine_iterations": 2,
+      "latest_refine_final_drift": 0.116619,
+      "latest_refine_drift_delta": 0.01529,
+      "avg_plan_score": 1.75
+    }
+  },
+  "sample_count": 16,
+  "timeline": [
+    {
+      "cycle_id": 1,
+      "timestamp": "2026-02-21T09:12:45.590656+00:00",
+      "plan_mode": "normal",
+      "plan_color": "#64748b",
+      "plan_value": 1,
+      "plan_score": 0.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 2,
+      "timestamp": "2026-02-21T09:15:56.558656+00:00",
+      "plan_mode": "normal",
+      "plan_color": "#64748b",
+      "plan_value": 1,
+      "plan_score": 0.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 3,
+      "timestamp": "2026-02-21T09:19:42.521647+00:00",
+      "plan_mode": "risk_taking",
+      "plan_color": "#2563eb",
+      "plan_value": 5,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 4,
+      "timestamp": "2026-02-21T09:20:13.556818+00:00",
+      "plan_mode": "risk_taking",
+      "plan_color": "#2563eb",
+      "plan_value": 5,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 5,
+      "timestamp": "2026-02-21T09:26:14.450927+00:00",
+      "plan_mode": "risk_taking",
+      "plan_color": "#2563eb",
+      "plan_value": 5,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 6,
+      "timestamp": "2026-02-21T09:35:12.756250+00:00",
+      "plan_mode": "risk_taking",
+      "plan_color": "#2563eb",
+      "plan_value": 5,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 7,
+      "timestamp": "2026-02-21T09:46:24.351013+00:00",
+      "plan_mode": "risk_taking",
+      "plan_color": "#2563eb",
+      "plan_value": 5,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 8,
+      "timestamp": "2026-02-21T10:10:59.748955+00:00",
+      "plan_mode": "risk_taking",
+      "plan_color": "#2563eb",
+      "plan_value": 5,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 9,
+      "timestamp": "2026-02-21T10:12:28.497086+00:00",
+      "plan_mode": "risk_taking",
+      "plan_color": "#2563eb",
+      "plan_value": 5,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 10,
+      "timestamp": "2026-02-21T10:36:22.167373+00:00",
+      "plan_mode": "risk_taking",
+      "plan_color": "#2563eb",
+      "plan_value": 5,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 11,
+      "timestamp": "2026-02-21T11:34:15.908188+00:00",
+      "plan_mode": "normal",
+      "plan_color": "#64748b",
+      "plan_value": 1,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 12,
+      "timestamp": "2026-02-21T11:42:58.677703+00:00",
+      "plan_mode": "normal",
+      "plan_color": "#64748b",
+      "plan_value": 1,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 13,
+      "timestamp": "2026-02-21T11:49:14.993431+00:00",
+      "plan_mode": "normal",
+      "plan_color": "#64748b",
+      "plan_value": 1,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 14,
+      "timestamp": "2026-02-21T11:55:08.986754+00:00",
+      "plan_mode": "normal",
+      "plan_color": "#64748b",
+      "plan_value": 1,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 15,
+      "timestamp": "2026-02-21T12:00:01.715046+00:00",
+      "plan_mode": "normal",
+      "plan_color": "#64748b",
+      "plan_value": 1,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 0,
+        "initial_drift": 1.0,
+        "final_drift": 1.0,
+        "drift_delta": 0.0
+      }
+    },
+    {
+      "cycle_id": 16,
+      "timestamp": "2026-02-21T21:14:43.921038+00:00",
+      "plan_mode": "normal",
+      "plan_color": "#64748b",
+      "plan_value": 1,
+      "plan_score": 2.0,
+      "safe_mode": false,
+      "trend": {
+        "c_index": "flat",
+        "fallback": "flat",
+        "dropped": "flat"
+      },
+      "trend_symbols": {
+        "c_index": "→",
+        "fallback": "→",
+        "dropped": "→"
+      },
+      "variance": {
+        "c_index_var": 0.0,
+        "fallback_var": 0.0,
+        "dropped_var": 0.0
+      },
+      "zero_refine": {
+        "iterations": 2,
+        "initial_drift": 0.131909,
+        "final_drift": 0.116619,
+        "drift_delta": 0.01529
+      }
+    }
+  ],
+  "labels": [
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21"
+  ],
+  "plan_score_series": [
+    0.0,
+    0.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "variance_band_series": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "refine_iterations_series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2
+  ],
+  "refine_final_drift_series": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.116619
+  ],
+  "refine_drift_delta_series": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.01529
+  ],
+  "safe_mode_count": 0,
+  "latest_plan_mode": "normal",
+  "latest_refine_iterations": 2,
+  "latest_refine_final_drift": 0.116619,
+  "latest_refine_drift_delta": 0.01529,
+  "avg_plan_score": 1.75
+}

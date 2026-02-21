@@ -1,0 +1,32 @@
+{
+  "A": {
+    "name": "A",
+    "success_count": 2385,
+    "failure_count": 23,
+    "elo_rating": 344986.290190507,
+    "total_residual_sum": 2325.58,
+    "total_residual_count": 2408,
+    "win_streak": 570,
+    "loss_streak": 0
+  },
+  "B": {
+    "name": "B",
+    "success_count": 0,
+    "failure_count": 0,
+    "elo_rating": 699.7193702810305,
+    "total_residual_sum": 0.0,
+    "total_residual_count": 0,
+    "win_streak": 0,
+    "loss_streak": 712
+  },
+  "C": {
+    "name": "C",
+    "success_count": 24,
+    "failure_count": 4,
+    "elo_rating": 1452.866702496562,
+    "total_residual_sum": 24.0,
+    "total_residual_count": 28,
+    "win_streak": 8,
+    "loss_streak": 0
+  }
+}

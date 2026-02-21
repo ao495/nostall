@@ -1,0 +1,10 @@
+{
+  "version": "v2.0.1",
+  "timestamp": "2026-02-21T21:14:56.161693+00:00",
+  "window_days": 7,
+  "merge_spike_ratio_threshold": 0.5,
+  "std_spike_sigma_threshold": 2.0,
+  "skip_tuning": true,
+  "tuned": false,
+  "reason": "insufficient_history"
+}

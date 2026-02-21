@@ -1,0 +1,7 @@
+{
+  "co_evolution_field_phase": "field_alignment",
+  "field_stability": 0.5476,
+  "attractor_strength": 0.4719,
+  "field_vector_top_axis": "diversification_axis",
+  "top_action": "reinforce_field_alignment"
+}

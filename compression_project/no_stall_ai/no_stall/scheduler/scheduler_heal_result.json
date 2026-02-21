@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-02-21T21:14:34.495749+00:00",
+  "mode": "active",
+  "retry_attempts": [],
+  "summary": {
+    "failed_total": 4,
+    "retried": 0,
+    "retry_success": 0,
+    "retry_failed": 0,
+    "skipped_already_retried_today": 4,
+    "max_retries_per_task": 1
+  },
+  "attempt_log": [
+    {
+      "task": "NoStall_APILaw",
+      "date": "2026-02-19"
+    },
+    {
+      "task": "NoStall_CausalAdoption",
+      "date": "2026-02-19"
+    },
+    {
+      "task": "NoStall_HyperLaw",
+      "date": "2026-02-19"
+    },
+    {
+      "task": "NoStall_LineageFactorTuning",
+      "date": "2026-02-19"
+    },
+    {
+      "task": "NoStall_APILaw",
+      "date": "2026-02-20"
+    },
+    {
+      "task": "NoStall_CausalAdoption",
+      "date": "2026-02-20"
+    },
+    {
+      "task": "NoStall_HyperLaw",
+      "date": "2026-02-20"
+    },
+    {
+      "task": "NoStall_LineageFactorTuning",
+      "date": "2026-02-20"
+    },
+    {
+      "task": "NoStall_APILaw",
+      "date": "2026-02-21",
+      "count": 1
+    },
+    {
+      "task": "NoStall_CausalAdoption",
+      "date": "2026-02-21",
+      "count": 1
+    },
+    {
+      "task": "NoStall_HyperLaw",
+      "date": "2026-02-21",
+      "count": 1
+    },
+    {
+      "task": "NoStall_LineageFactorTuning",
+      "date": "2026-02-21",
+      "count": 1
+    }
+  ]
+}

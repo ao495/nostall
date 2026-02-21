@@ -1,0 +1,29 @@
+{
+  "version": "v0.5.1",
+  "timestamp": "2026-02-21T21:14:53.400855+00:00",
+  "pre_group_count": 1,
+  "group_count": 1,
+  "integration_merges": 0,
+  "roots": [
+    "C0001"
+  ],
+  "events": [],
+  "nodes": [
+    {
+      "cluster_id": "C0001",
+      "domain": "coding",
+      "representative_claim": "例外処理を関数分割すると保守性が向上する",
+      "cluster_size": 3,
+      "centroid_distance_mean": 1.1102230246251565e-16,
+      "centroid_distance_std": 0.0,
+      "centroid_representative_distance": 1.1102230246251565e-16,
+      "parent_id": null,
+      "children_ids": [],
+      "merge_distance": null
+    }
+  ],
+  "thresholds": {
+    "semantic_integration_distance_threshold": 0.18,
+    "semantic_integration_max_std": 0.35
+  }
+}

@@ -1,0 +1,1316 @@
+{
+  "window_days": 7,
+  "windows": {
+    "7": {
+      "window_days": 7,
+      "sample_count": 16,
+      "timeline": [
+        {
+          "cycle_id": 1,
+          "timestamp": "2026-02-21T09:12:45.590656+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 2,
+          "timestamp": "2026-02-21T09:15:56.558656+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 3,
+          "timestamp": "2026-02-21T09:19:42.521647+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 4,
+          "timestamp": "2026-02-21T09:20:13.556818+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 5,
+          "timestamp": "2026-02-21T09:26:14.450927+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 6,
+          "timestamp": "2026-02-21T09:35:12.756250+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 7,
+          "timestamp": "2026-02-21T09:46:24.351013+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 8,
+          "timestamp": "2026-02-21T10:10:59.748955+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 9,
+          "timestamp": "2026-02-21T10:12:28.497086+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 10,
+          "timestamp": "2026-02-21T10:36:22.167373+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 11,
+          "timestamp": "2026-02-21T11:34:15.908188+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.9,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.8,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 12,
+          "timestamp": "2026-02-21T11:42:58.677703+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 13,
+          "timestamp": "2026-02-21T11:49:14.993431+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 14,
+          "timestamp": "2026-02-21T11:55:08.986754+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 15,
+          "timestamp": "2026-02-21T12:00:01.715046+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 16,
+          "timestamp": "2026-02-21T21:14:43.921038+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        }
+      ],
+      "labels": [
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21"
+      ],
+      "weights": {
+        "exploration_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "stability_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.9,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8
+        ],
+        "risk_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "consolidation_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "signals": {
+        "exploration_bias": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stability_bias": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "policy_volatility": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "correction_frequency": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "latest_weights": {
+        "exploration_weight": 0.3,
+        "stability_weight": 0.8,
+        "risk_weight": 0.3,
+        "consolidation_weight": 0.4
+      },
+      "avg_exploration_weight": 0.425,
+      "avg_stability_weight": 0.61875
+    },
+    "30": {
+      "window_days": 30,
+      "sample_count": 16,
+      "timeline": [
+        {
+          "cycle_id": 1,
+          "timestamp": "2026-02-21T09:12:45.590656+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 2,
+          "timestamp": "2026-02-21T09:15:56.558656+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 3,
+          "timestamp": "2026-02-21T09:19:42.521647+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 4,
+          "timestamp": "2026-02-21T09:20:13.556818+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 5,
+          "timestamp": "2026-02-21T09:26:14.450927+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 6,
+          "timestamp": "2026-02-21T09:35:12.756250+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 7,
+          "timestamp": "2026-02-21T09:46:24.351013+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 8,
+          "timestamp": "2026-02-21T10:10:59.748955+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 9,
+          "timestamp": "2026-02-21T10:12:28.497086+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 10,
+          "timestamp": "2026-02-21T10:36:22.167373+00:00",
+          "exploration_weight": 0.5,
+          "stability_weight": 0.5,
+          "risk_weight": 0.5,
+          "consolidation_weight": 0.5,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 0.0,
+            "policy_volatility": 0.0,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": []
+        },
+        {
+          "cycle_id": 11,
+          "timestamp": "2026-02-21T11:34:15.908188+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.9,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.8,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 12,
+          "timestamp": "2026-02-21T11:42:58.677703+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 13,
+          "timestamp": "2026-02-21T11:49:14.993431+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 14,
+          "timestamp": "2026-02-21T11:55:08.986754+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 15,
+          "timestamp": "2026-02-21T12:00:01.715046+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        },
+        {
+          "cycle_id": 16,
+          "timestamp": "2026-02-21T21:14:43.921038+00:00",
+          "exploration_weight": 0.3,
+          "stability_weight": 0.8,
+          "risk_weight": 0.3,
+          "consolidation_weight": 0.4,
+          "signals": {
+            "exploration_bias": 0.0,
+            "stability_bias": 1.0,
+            "policy_volatility": 0.6,
+            "correction_frequency": 0.0
+          },
+          "meta_policy_reason": [
+            "stability_bias_high",
+            "low_exploration_streak"
+          ]
+        }
+      ],
+      "labels": [
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21",
+        "2026-02-21"
+      ],
+      "weights": {
+        "exploration_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "stability_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.9,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8
+        ],
+        "risk_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "consolidation_weight": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "signals": {
+        "exploration_bias": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stability_bias": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "policy_volatility": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.8,
+          0.6,
+          0.6,
+          0.6,
+          0.6,
+          0.6
+        ],
+        "correction_frequency": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "latest_weights": {
+        "exploration_weight": 0.3,
+        "stability_weight": 0.8,
+        "risk_weight": 0.3,
+        "consolidation_weight": 0.4
+      },
+      "avg_exploration_weight": 0.425,
+      "avg_stability_weight": 0.61875
+    }
+  },
+  "sample_count": 16,
+  "timeline": [
+    {
+      "cycle_id": 1,
+      "timestamp": "2026-02-21T09:12:45.590656+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 2,
+      "timestamp": "2026-02-21T09:15:56.558656+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 3,
+      "timestamp": "2026-02-21T09:19:42.521647+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 4,
+      "timestamp": "2026-02-21T09:20:13.556818+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 5,
+      "timestamp": "2026-02-21T09:26:14.450927+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 6,
+      "timestamp": "2026-02-21T09:35:12.756250+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 7,
+      "timestamp": "2026-02-21T09:46:24.351013+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 8,
+      "timestamp": "2026-02-21T10:10:59.748955+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 9,
+      "timestamp": "2026-02-21T10:12:28.497086+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 10,
+      "timestamp": "2026-02-21T10:36:22.167373+00:00",
+      "exploration_weight": 0.5,
+      "stability_weight": 0.5,
+      "risk_weight": 0.5,
+      "consolidation_weight": 0.5,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 0.0,
+        "policy_volatility": 0.0,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": []
+    },
+    {
+      "cycle_id": 11,
+      "timestamp": "2026-02-21T11:34:15.908188+00:00",
+      "exploration_weight": 0.3,
+      "stability_weight": 0.9,
+      "risk_weight": 0.3,
+      "consolidation_weight": 0.4,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 1.0,
+        "policy_volatility": 0.8,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": [
+        "stability_bias_high",
+        "low_exploration_streak"
+      ]
+    },
+    {
+      "cycle_id": 12,
+      "timestamp": "2026-02-21T11:42:58.677703+00:00",
+      "exploration_weight": 0.3,
+      "stability_weight": 0.8,
+      "risk_weight": 0.3,
+      "consolidation_weight": 0.4,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 1.0,
+        "policy_volatility": 0.6,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": [
+        "stability_bias_high",
+        "low_exploration_streak"
+      ]
+    },
+    {
+      "cycle_id": 13,
+      "timestamp": "2026-02-21T11:49:14.993431+00:00",
+      "exploration_weight": 0.3,
+      "stability_weight": 0.8,
+      "risk_weight": 0.3,
+      "consolidation_weight": 0.4,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 1.0,
+        "policy_volatility": 0.6,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": [
+        "stability_bias_high",
+        "low_exploration_streak"
+      ]
+    },
+    {
+      "cycle_id": 14,
+      "timestamp": "2026-02-21T11:55:08.986754+00:00",
+      "exploration_weight": 0.3,
+      "stability_weight": 0.8,
+      "risk_weight": 0.3,
+      "consolidation_weight": 0.4,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 1.0,
+        "policy_volatility": 0.6,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": [
+        "stability_bias_high",
+        "low_exploration_streak"
+      ]
+    },
+    {
+      "cycle_id": 15,
+      "timestamp": "2026-02-21T12:00:01.715046+00:00",
+      "exploration_weight": 0.3,
+      "stability_weight": 0.8,
+      "risk_weight": 0.3,
+      "consolidation_weight": 0.4,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 1.0,
+        "policy_volatility": 0.6,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": [
+        "stability_bias_high",
+        "low_exploration_streak"
+      ]
+    },
+    {
+      "cycle_id": 16,
+      "timestamp": "2026-02-21T21:14:43.921038+00:00",
+      "exploration_weight": 0.3,
+      "stability_weight": 0.8,
+      "risk_weight": 0.3,
+      "consolidation_weight": 0.4,
+      "signals": {
+        "exploration_bias": 0.0,
+        "stability_bias": 1.0,
+        "policy_volatility": 0.6,
+        "correction_frequency": 0.0
+      },
+      "meta_policy_reason": [
+        "stability_bias_high",
+        "low_exploration_streak"
+      ]
+    }
+  ],
+  "labels": [
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21",
+    "2026-02-21"
+  ],
+  "weights": {
+    "exploration_weight": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "stability_weight": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.9,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "risk_weight": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "consolidation_weight": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+    ]
+  },
+  "signals": {
+    "exploration_bias": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "stability_bias": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "policy_volatility": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+    ],
+    "correction_frequency": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "latest_weights": {
+    "exploration_weight": 0.3,
+    "stability_weight": 0.8,
+    "risk_weight": 0.3,
+    "consolidation_weight": 0.4
+  },
+  "avg_exploration_weight": 0.425,
+  "avg_stability_weight": 0.61875
+}

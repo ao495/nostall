@@ -1,0 +1,490 @@
+{
+  "loop_id": "pdca_1765706316",
+  "initial_test": {
+    "status": "completed",
+    "total_tests": 9,
+    "passed": 4,
+    "failed": 5,
+    "timeout": 0,
+    "error": 0,
+    "success_rate": 44.44444444444444,
+    "avg_execution_time_ms": 2368.105226092868,
+    "results": [
+      {
+        "status": "passed",
+        "script_name": "test_all_hooks",
+        "exit_code": 0,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\n全フック統合テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] NavigationHookを設定...\n[OK] NavigationHookが開始されました\n\n[テスト1] 例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[テスト2] コマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[テスト3] 作業ディレクトリを変更します...\n[OK] cwd変化が記録されました\n\n[4] 今日のログサマリー:\n  commands: 73\n  errors: 18\n  navigation: 104\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 4379.019975662231,
+        "executed_at": "2025-12-14T09:58:40.969349+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_auto_heal_b",
+        "exit_code": 1,
+        "stdout": "\n============================================================\nAutoHealMini-B 検証スクリプト\n============================================================\n",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_auto_heal_b.py\", line 204, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_auto_heal_b.py\", line 175, in main\n    print(\"\\n\\u26a0\\ufe0f 注意: Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+        "execution_time_ms": 354.47168350219727,
+        "executed_at": "2025-12-14T09:58:41.824344+00:00"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_error_hooks",
+        "exit_code": 0,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nエラー捕捉フック テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] テスト例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[4] テストコマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[5] 失敗するコマンドを実行します...\n[OK] 失敗コマンドのログが記録されました: exit_code=0\n\n[6] 今日のログサマリー:\n  commands: 75\n  errors: 18\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 506.5016746520996,
+        "executed_at": "2025-12-14T09:58:42.831239+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_factory_layer_integration",
+        "exit_code": 1,
+        "stdout": "[Error] Cannot connect to Commander API at http://localhost:8000\n[Error] Make sure Commander API is running: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)\n",
+        "stderr": "",
+        "execution_time_ms": 7385.8962059021,
+        "executed_at": "2025-12-14T09:58:50.717542+00:00"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_logger_mini",
+        "exit_code": 0,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n=== LoggerMini テスト開始 ===\nToday summary: {'date': '20251214', 'summary': {'actions': 0, 'commands': 76, 'errors': 19, 'navigation': 105, 'minis': 19}}\n=== LoggerMini テスト完了 ===\n",
+        "stderr": "",
+        "execution_time_ms": 322.97325134277344,
+        "executed_at": "2025-12-14T09:58:51.540753+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_loop_heal",
+        "exit_code": 1,
+        "stdout": "\n============================================================\nLoopHealMini 動作確認スクリプト\n============================================================\n",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_loop_heal.py\", line 257, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_loop_heal.py\", line 219, in main\n    print(\"\\n\\u26a0\\ufe0f Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+        "execution_time_ms": 225.20971298217773,
+        "executed_at": "2025-12-14T09:58:52.266510+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_meta_recovery",
+        "exit_code": 1,
+        "stdout": "\n============================================================\nAutoHealMini-C (C-1) 検証スクリプト\n============================================================\n",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_meta_recovery.py\", line 154, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_meta_recovery.py\", line 130, in main\n    print(\"\\n\\u26a0\\ufe0f 注意: Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+        "execution_time_ms": 221.0681438446045,
+        "executed_at": "2025-12-14T09:58:52.987812+00:00"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_navigation_complete",
+        "exit_code": 0,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nNavigation監視 完全テスト\n============================================================\n\n[1] Navigation監視を開始...\n[OK] Navigation監視が開始されました\n\n[2] 現在のコンテキストを取得...\n  cwd: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n  project: compression_project\n\n[テスト1] 作業ディレクトリを変更します...\n  移動先: no_stall\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\no_stall, project=compression_project\n  移動先: scripts\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts, project=compression_project\n  移動先: no_stall_ai\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai, project=compression_project\n\n[3] 今日のログサマリー:\n  navigation: 108\n\n[4] Navigationログファイルを確認:\n  ログ行数: 108\n  最後のログ: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 7640.683174133301,
+        "executed_at": "2025-12-14T09:59:01.129484+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_sample_health",
+        "exit_code": 1,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\nTest Results: 2/2 passed, 0 failed\nSuccess Rate: 100.0%\n",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_sample_health.py\", line 91, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_sample_health.py\", line 83, in main\n    print(f\"{status_symbol} {result.get('test_name')}: {result.get('message')}\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u2713' in position 0: illegal multibyte sequence\n",
+        "execution_time_ms": 277.12321281433105,
+        "executed_at": "2025-12-14T09:59:01.907591+00:00",
+        "success_rate": 100.0
+      }
+    ],
+    "execution_time_ms": 25819.226264953613,
+    "completed_at": "2025-12-14T09:59:02.408090+00:00"
+  },
+  "iterations": 1,
+  "max_iterations": 1,
+  "pdca_results": [
+    {
+      "iteration": 1,
+      "plan": {
+        "status": "plan_created",
+        "failed_tests_count": 5,
+        "failed_tests": [
+          "test_auto_heal_b",
+          "test_factory_layer_integration",
+          "test_loop_heal",
+          "test_meta_recovery",
+          "test_sample_health"
+        ],
+        "actions": [
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: failed",
+            "error_snippet": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_auto_heal_b.py\", line 204, in <module>\n    sys.exit(main())\n             ~~~~"
+          },
+          {
+            "type": "auto_heal",
+            "target": "factory_layer",
+            "reason": "Factory test failed: failed",
+            "error_snippet": ""
+          },
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: failed",
+            "error_snippet": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_loop_heal.py\", line 257, in <module>\n    sys.exit(main())\n             ~~~~^^"
+          },
+          {
+            "type": "meta_recovery",
+            "target": "meta_recovery",
+            "reason": "Meta recovery test failed: failed"
+          },
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: failed",
+            "error_snippet": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_sample_health.py\", line 91, in <module>\n    sys.exit(main())\n             ~~~"
+          }
+        ],
+        "priority": "high",
+        "created_at": "2025-12-14T09:59:02.408169+00:00"
+      },
+      "do": {
+        "status": "completed",
+        "actions_executed": 5,
+        "executed_actions": [
+          "auto_heal",
+          "auto_heal",
+          "auto_heal",
+          "meta_recovery",
+          "auto_heal"
+        ],
+        "success_rate": 0.0,
+        "execution_results": [
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: failed",
+              "error_snippet": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_auto_heal_b.py\", line 204, in <module>\n    sys.exit(main())\n             ~~~~"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T09:59:02.408258+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "factory_layer",
+              "reason": "Factory test failed: failed",
+              "error_snippet": ""
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T09:59:02.408278+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: failed",
+              "error_snippet": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_loop_heal.py\", line 257, in <module>\n    sys.exit(main())\n             ~~~~^^"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T09:59:02.408318+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "meta_recovery",
+              "target": "meta_recovery",
+              "reason": "Meta recovery test failed: failed"
+            },
+            "status": "ok",
+            "result": {
+              "status": "ok",
+              "monitoring": {
+                "timestamp": "2025-12-14T09:59:02.408372+00:00",
+                "overall_health": {
+                  "score": 1.0,
+                  "healthy_count": 8,
+                  "total_count": 8,
+                  "status": "healthy"
+                },
+                "minis_status": {
+                  "testpypi": true,
+                  "github_release": true,
+                  "test_runner": true,
+                  "package_checker": true,
+                  "auto_version": true,
+                  "stripe": true,
+                  "sales_tracker": true,
+                  "auto_reinvest": true
+                },
+                "anomalies": [],
+                "impact_analysis": {
+                  "impact_level": "none",
+                  "affected_minis": [],
+                  "estimated_downtime": 0
+                },
+                "execution_time_ms": 0.019550323486328125
+              },
+              "recovery": {
+                "status": "ok",
+                "message": "No anomalies detected",
+                "execution_time_ms": 0.0007152557373046875
+              },
+              "execution_time_ms": 0.06103515625,
+              "timestamp": "2025-12-14T09:59:02.408381+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: failed",
+              "error_snippet": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_sample_health.py\", line 91, in <module>\n    sys.exit(main())\n             ~~~"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T09:59:02.410380+00:00"
+            }
+          }
+        ],
+        "execution_time_ms": 2.2115707397460938,
+        "completed_at": "2025-12-14T09:59:02.410394+00:00"
+      },
+      "check": {
+        "status": "completed",
+        "retest_summary": {
+          "passed": 4,
+          "failed": 5,
+          "total": 9,
+          "success_rate": 44.44444444444444
+        },
+        "execution_time_ms": 25324.201107025146,
+        "full_result": {
+          "status": "completed",
+          "total_tests": 9,
+          "passed": 4,
+          "failed": 5,
+          "timeout": 0,
+          "error": 0,
+          "success_rate": 44.44444444444444,
+          "avg_execution_time_ms": 2313.0738470289443,
+          "results": [
+            {
+              "status": "passed",
+              "script_name": "test_all_hooks",
+              "exit_code": 0,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\n全フック統合テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] NavigationHookを設定...\n[OK] NavigationHookが開始されました\n\n[テスト1] 例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[テスト2] コマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[テスト3] 作業ディレクトリを変更します...\n[OK] cwd変化が記録されました\n\n[4] 今日のログサマリー:\n  commands: 77\n  errors: 19\n  navigation: 110\n\n============================================================\nテスト完了\n============================================================\n",
+              "stderr": "",
+              "execution_time_ms": 4312.339305877686,
+              "executed_at": "2025-12-14T09:59:08.725535+00:00"
+            },
+            {
+              "status": "failed",
+              "script_name": "test_auto_heal_b",
+              "exit_code": 1,
+              "stdout": "\n============================================================\nAutoHealMini-B 検証スクリプト\n============================================================\n",
+              "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_auto_heal_b.py\", line 204, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_auto_heal_b.py\", line 175, in main\n    print(\"\\n\\u26a0\\ufe0f 注意: Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+              "execution_time_ms": 222.66149520874023,
+              "executed_at": "2025-12-14T09:59:09.448671+00:00"
+            },
+            {
+              "status": "passed",
+              "script_name": "test_error_hooks",
+              "exit_code": 0,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nエラー捕捉フック テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] テスト例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[4] テストコマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[5] 失敗するコマンドを実行します...\n[OK] 失敗コマンドのログが記録されました: exit_code=0\n\n[6] 今日のログサマリー:\n  commands: 79\n  errors: 19\n\n============================================================\nテスト完了\n============================================================\n",
+              "stderr": "",
+              "execution_time_ms": 379.6734809875488,
+              "executed_at": "2025-12-14T09:59:10.328789+00:00"
+            },
+            {
+              "status": "failed",
+              "script_name": "test_factory_layer_integration",
+              "exit_code": 1,
+              "stdout": "[Error] Cannot connect to Commander API at http://localhost:8000\n[Error] Make sure Commander API is running: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)\n",
+              "stderr": "",
+              "execution_time_ms": 7280.82275390625,
+              "executed_at": "2025-12-14T09:59:18.110470+00:00"
+            },
+            {
+              "status": "passed",
+              "script_name": "test_logger_mini",
+              "exit_code": 0,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n=== LoggerMini テスト開始 ===\nToday summary: {'date': '20251214', 'summary': {'actions': 0, 'commands': 80, 'errors': 20, 'navigation': 111, 'minis': 20}}\n=== LoggerMini テスト完了 ===\n",
+              "stderr": "",
+              "execution_time_ms": 313.244104385376,
+              "executed_at": "2025-12-14T09:59:18.924185+00:00"
+            },
+            {
+              "status": "failed",
+              "script_name": "test_loop_heal",
+              "exit_code": 1,
+              "stdout": "\n============================================================\nLoopHealMini 動作確認スクリプト\n============================================================\n",
+              "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_loop_heal.py\", line 257, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_loop_heal.py\", line 219, in main\n    print(\"\\n\\u26a0\\ufe0f Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+              "execution_time_ms": 222.88012504577637,
+              "executed_at": "2025-12-14T09:59:19.647518+00:00"
+            },
+            {
+              "status": "failed",
+              "script_name": "test_meta_recovery",
+              "exit_code": 1,
+              "stdout": "\n============================================================\nAutoHealMini-C (C-1) 検証スクリプト\n============================================================\n",
+              "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_meta_recovery.py\", line 154, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_meta_recovery.py\", line 130, in main\n    print(\"\\n\\u26a0\\ufe0f 注意: Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+              "execution_time_ms": 214.60556983947754,
+              "executed_at": "2025-12-14T09:59:20.362520+00:00"
+            },
+            {
+              "status": "passed",
+              "script_name": "test_navigation_complete",
+              "exit_code": 0,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nNavigation監視 完全テスト\n============================================================\n\n[1] Navigation監視を開始...\n[OK] Navigation監視が開始されました\n\n[2] 現在のコンテキストを取得...\n  cwd: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n  project: compression_project\n\n[テスト1] 作業ディレクトリを変更します...\n  移動先: no_stall\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\no_stall, project=compression_project\n  移動先: scripts\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts, project=compression_project\n  移動先: no_stall_ai\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai, project=compression_project\n\n[3] 今日のログサマリー:\n  navigation: 114\n\n[4] Navigationログファイルを確認:\n  ログ行数: 114\n  最後のログ: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n\n============================================================\nテスト完了\n============================================================\n",
+              "stderr": "",
+              "execution_time_ms": 7608.436107635498,
+              "executed_at": "2025-12-14T09:59:28.471642+00:00"
+            },
+            {
+              "status": "failed",
+              "script_name": "test_sample_health",
+              "exit_code": 1,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\nTest Results: 2/2 passed, 0 failed\nSuccess Rate: 100.0%\n",
+              "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_sample_health.py\", line 91, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_sample_health.py\", line 83, in main\n    print(f\"{status_symbol} {result.get('test_name')}: {result.get('message')}\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u2713' in position 0: illegal multibyte sequence\n",
+              "execution_time_ms": 263.0016803741455,
+              "executed_at": "2025-12-14T09:59:29.235034+00:00",
+              "success_rate": 100.0
+            }
+          ],
+          "execution_time_ms": 25324.201107025146,
+          "completed_at": "2025-12-14T09:59:29.735331+00:00"
+        },
+        "passed": 4,
+        "total_tests": 9,
+        "failed": 5
+      },
+      "act": {
+        "status": "completed",
+        "success": false,
+        "improvement": 0,
+        "initial_failed": 5,
+        "current_failed": 5,
+        "current_success_rate": 44.44444444444444,
+        "elo_updated": false,
+        "elo_updates": [],
+        "registry_entries_added": 0,
+        "pattern_hash": null,
+        "completed_at": "2025-12-14T09:59:29.735405+00:00"
+      }
+    }
+  ],
+  "final_test": {
+    "status": "completed",
+    "total_tests": 9,
+    "passed": 4,
+    "failed": 5,
+    "timeout": 0,
+    "error": 0,
+    "success_rate": 44.44444444444444,
+    "avg_execution_time_ms": 2313.0738470289443,
+    "results": [
+      {
+        "status": "passed",
+        "script_name": "test_all_hooks",
+        "exit_code": 0,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\n全フック統合テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] NavigationHookを設定...\n[OK] NavigationHookが開始されました\n\n[テスト1] 例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[テスト2] コマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[テスト3] 作業ディレクトリを変更します...\n[OK] cwd変化が記録されました\n\n[4] 今日のログサマリー:\n  commands: 77\n  errors: 19\n  navigation: 110\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 4312.339305877686,
+        "executed_at": "2025-12-14T09:59:08.725535+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_auto_heal_b",
+        "exit_code": 1,
+        "stdout": "\n============================================================\nAutoHealMini-B 検証スクリプト\n============================================================\n",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_auto_heal_b.py\", line 204, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_auto_heal_b.py\", line 175, in main\n    print(\"\\n\\u26a0\\ufe0f 注意: Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+        "execution_time_ms": 222.66149520874023,
+        "executed_at": "2025-12-14T09:59:09.448671+00:00"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_error_hooks",
+        "exit_code": 0,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nエラー捕捉フック テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] テスト例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[4] テストコマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[5] 失敗するコマンドを実行します...\n[OK] 失敗コマンドのログが記録されました: exit_code=0\n\n[6] 今日のログサマリー:\n  commands: 79\n  errors: 19\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 379.6734809875488,
+        "executed_at": "2025-12-14T09:59:10.328789+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_factory_layer_integration",
+        "exit_code": 1,
+        "stdout": "[Error] Cannot connect to Commander API at http://localhost:8000\n[Error] Make sure Commander API is running: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)\n",
+        "stderr": "",
+        "execution_time_ms": 7280.82275390625,
+        "executed_at": "2025-12-14T09:59:18.110470+00:00"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_logger_mini",
+        "exit_code": 0,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n=== LoggerMini テスト開始 ===\nToday summary: {'date': '20251214', 'summary': {'actions': 0, 'commands': 80, 'errors': 20, 'navigation': 111, 'minis': 20}}\n=== LoggerMini テスト完了 ===\n",
+        "stderr": "",
+        "execution_time_ms": 313.244104385376,
+        "executed_at": "2025-12-14T09:59:18.924185+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_loop_heal",
+        "exit_code": 1,
+        "stdout": "\n============================================================\nLoopHealMini 動作確認スクリプト\n============================================================\n",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_loop_heal.py\", line 257, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_loop_heal.py\", line 219, in main\n    print(\"\\n\\u26a0\\ufe0f Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+        "execution_time_ms": 222.88012504577637,
+        "executed_at": "2025-12-14T09:59:19.647518+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_meta_recovery",
+        "exit_code": 1,
+        "stdout": "\n============================================================\nAutoHealMini-C (C-1) 検証スクリプト\n============================================================\n",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_meta_recovery.py\", line 154, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_meta_recovery.py\", line 130, in main\n    print(\"\\n\\u26a0\\ufe0f 注意: Commander APIが起動していることを確認してください\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u26a0' in position 2: illegal multibyte sequence\n",
+        "execution_time_ms": 214.60556983947754,
+        "executed_at": "2025-12-14T09:59:20.362520+00:00"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_navigation_complete",
+        "exit_code": 0,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nNavigation監視 完全テスト\n============================================================\n\n[1] Navigation監視を開始...\n[OK] Navigation監視が開始されました\n\n[2] 現在のコンテキストを取得...\n  cwd: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n  project: compression_project\n\n[テスト1] 作業ディレクトリを変更します...\n  移動先: no_stall\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\no_stall, project=compression_project\n  移動先: scripts\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts, project=compression_project\n  移動先: no_stall_ai\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai, project=compression_project\n\n[3] 今日のログサマリー:\n  navigation: 114\n\n[4] Navigationログファイルを確認:\n  ログ行数: 114\n  最後のログ: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 7608.436107635498,
+        "executed_at": "2025-12-14T09:59:28.471642+00:00"
+      },
+      {
+        "status": "failed",
+        "script_name": "test_sample_health",
+        "exit_code": 1,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\nTest Results: 2/2 passed, 0 failed\nSuccess Rate: 100.0%\n",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_sample_health.py\", line 91, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts\\test_sample_health.py\", line 83, in main\n    print(f\"{status_symbol} {result.get('test_name')}: {result.get('message')}\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nUnicodeEncodeError: 'cp932' codec can't encode character '\\u2713' in position 0: illegal multibyte sequence\n",
+        "execution_time_ms": 263.0016803741455,
+        "executed_at": "2025-12-14T09:59:29.235034+00:00",
+        "success_rate": 100.0
+      }
+    ],
+    "execution_time_ms": 25324.201107025146,
+    "completed_at": "2025-12-14T09:59:29.735331+00:00"
+  },
+  "execution_time_ms": 53149.553537368774,
+  "completed_at": "2025-12-14T09:59:29.738407+00:00"
+}

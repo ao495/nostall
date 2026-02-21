@@ -1,0 +1,14 @@
+﻿=== Flux Pro Migration Log ===
+笨・Copied: tests 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\tests
+笨・Copied: recovery_manager.py 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\core
+笨・Copied: benchmark.py 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\reports
+笨・Copied: requirements.txt 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\docs
+笨・Copied: logs 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\logs
+笨・Copied: modes 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\rules
+笨・Copied: LICENSE.txt 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\docs
+笨・Copied: filters 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\rules
+笨・Copied: compression_cli.py 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\core
+笨・Copied: analyze_rule_hits.py 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\reports
+笨・Copied: settings 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\profiles
+笨・Copied: README_ja.md 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\docs
+笨・Copied: analyze_zero_cases.py 竊・C:\Users\kuron\Desktop\gemini_test\compression_project\flux_pro\reports

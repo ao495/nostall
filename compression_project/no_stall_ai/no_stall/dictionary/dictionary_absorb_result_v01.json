@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "processed": 1,
+  "absorbed_new": 0,
+  "merged_partial": 0,
+  "skipped": 1,
+  "rejected": 0,
+  "results": [
+    {
+      "status": "skipped",
+      "reason": "exact_duplicate",
+      "quality_score": 0.7170000000000001
+    }
+  ]
+}

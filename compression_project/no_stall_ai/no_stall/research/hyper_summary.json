@@ -1,0 +1,343 @@
+{
+  "units_file": "no_stall/research/concept_units.jsonl",
+  "mix_file": "no_stall/research/concept_mix_results.jsonl",
+  "total_units": 9,
+  "total_mix_pairs": 36,
+  "candidate_hyper_count": 47,
+  "emitted_hyper_count": 47,
+  "min_mix_score": 0.6,
+  "penalty_mode": "standard",
+  "history_alpha": 0.18,
+  "link_beta": 0.08,
+  "provenance_cap": 0.8,
+  "provenance_mode": "sigmoid",
+  "prov_sigmoid_k": 8.0,
+  "prov_sigmoid_mid": 1.12,
+  "top_k": 100,
+  "top_hyper": [
+    {
+      "triad": [
+        "cu_1f80eb41da0cf7aa",
+        "cu_40e0e5c1104f5110",
+        "cu_c9536603a162d609"
+      ],
+      "hyper_score": 0.617775,
+      "pair_scores": {
+        "ab": 0.853329,
+        "bc": 0.627335,
+        "ac": 0.625209
+      },
+      "intersection_domain": [
+        "api_law"
+      ],
+      "alignment": {
+        "domain": 0.25,
+        "boundary": 1.0,
+        "causal": 0.666667,
+        "history_pair_avg": 0.804738,
+        "link_avg": 0.4
+      },
+      "evidence_strength": 0.375,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.889781,
+      "raw_provenance_boost": 1.336288,
+      "sigmoid_provenance": 0.849451,
+      "common_constraint_sources": [
+        "law:law_candidate.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_31800b62a198254a",
+        "cu_c887ea5fc3d9ba5b",
+        "cu_e169d77e4260f201"
+      ],
+      "hyper_score": 0.609409,
+      "pair_scores": {
+        "ab": 0.675265,
+        "bc": 0.635937,
+        "ac": 0.703855
+      },
+      "intersection_domain": [
+        "api_law"
+      ],
+      "alignment": {
+        "domain": 0.25,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "history_pair_avg": 0.804738,
+        "link_avg": 0.9
+      },
+      "evidence_strength": 0.32312,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.908067,
+      "raw_provenance_boost": 1.388082,
+      "sigmoid_provenance": 0.895169,
+      "common_constraint_sources": [
+        "law:law_candidate.next.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_31800b62a198254a",
+        "cu_9ea25b6d2a68c75a",
+        "cu_c887ea5fc3d9ba5b"
+      ],
+      "hyper_score": 0.586786,
+      "pair_scores": {
+        "ab": 0.641189,
+        "bc": 0.62758,
+        "ac": 0.675265
+      },
+      "intersection_domain": [
+        "api_law",
+        "routing"
+      ],
+      "alignment": {
+        "domain": 0.5,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "history_pair_avg": 0.804738,
+        "link_avg": 0.833333
+      },
+      "evidence_strength": 0.32312,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.905948,
+      "raw_provenance_boost": 1.381176,
+      "sigmoid_provenance": 0.88987,
+      "common_constraint_sources": [
+        "law:law_candidate.next.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_31800b62a198254a",
+        "cu_9ea25b6d2a68c75a",
+        "cu_e169d77e4260f201"
+      ],
+      "hyper_score": 0.586721,
+      "pair_scores": {
+        "ab": 0.641189,
+        "bc": 0.601889,
+        "ac": 0.703855
+      },
+      "intersection_domain": [
+        "api_law"
+      ],
+      "alignment": {
+        "domain": 0.25,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "history_pair_avg": 0.804738,
+        "link_avg": 0.833333
+      },
+      "evidence_strength": 0.32312,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.905948,
+      "raw_provenance_boost": 1.381176,
+      "sigmoid_provenance": 0.88987,
+      "common_constraint_sources": [
+        "law:law_candidate.next.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_c887ea5fc3d9ba5b",
+        "cu_c9536603a162d609",
+        "cu_e169d77e4260f201"
+      ],
+      "hyper_score": 0.58495,
+      "pair_scores": {
+        "ab": 0.670232,
+        "bc": 0.666606,
+        "ac": 0.635937
+      },
+      "intersection_domain": [
+        "api_law"
+      ],
+      "alignment": {
+        "domain": 0.25,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "history_pair_avg": 0.804738,
+        "link_avg": 0.4
+      },
+      "evidence_strength": 0.32312,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.889781,
+      "raw_provenance_boost": 1.336288,
+      "sigmoid_provenance": 0.849451,
+      "common_constraint_sources": [
+        "law:law_candidate.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_1f80eb41da0cf7aa",
+        "cu_40e0e5c1104f5110",
+        "cu_e169d77e4260f201"
+      ],
+      "hyper_score": 0.584759,
+      "pair_scores": {
+        "ab": 0.853329,
+        "bc": 0.635613,
+        "ac": 0.633537
+      },
+      "intersection_domain": [
+        "api_law"
+      ],
+      "alignment": {
+        "domain": 0.25,
+        "boundary": 1.0,
+        "causal": 0.666667,
+        "history_pair_avg": 0.666667,
+        "link_avg": 0.4
+      },
+      "evidence_strength": 0.396241,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.834866,
+      "raw_provenance_boost": 1.23324,
+      "sigmoid_provenance": 0.712165,
+      "common_constraint_sources": [
+        "law:law_candidate.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_1f80eb41da0cf7aa",
+        "cu_40e0e5c1104f5110",
+        "cu_7a8d860264085849"
+      ],
+      "hyper_score": 0.579002,
+      "pair_scores": {
+        "ab": 0.853329,
+        "bc": 0.631107,
+        "ac": 0.628901
+      },
+      "intersection_domain": [
+        "api_law",
+        "causal_adoption"
+      ],
+      "alignment": {
+        "domain": 0.5,
+        "boundary": 1.0,
+        "causal": 0.666667,
+        "history_pair_avg": 0.666667,
+        "link_avg": 0.333333
+      },
+      "evidence_strength": 0.396241,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.83064,
+      "raw_provenance_boost": 1.226867,
+      "sigmoid_provenance": 0.701601,
+      "common_constraint_sources": [
+        "law:law_candidate.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_1f80eb41da0cf7aa",
+        "cu_40e0e5c1104f5110",
+        "cu_c887ea5fc3d9ba5b"
+      ],
+      "hyper_score": 0.576568,
+      "pair_scores": {
+        "ab": 0.853329,
+        "bc": 0.622375,
+        "ac": 0.620201
+      },
+      "intersection_domain": [
+        "api_law"
+      ],
+      "alignment": {
+        "domain": 0.2,
+        "boundary": 1.0,
+        "causal": 0.666667,
+        "history_pair_avg": 0.666667,
+        "link_avg": 0.4
+      },
+      "evidence_strength": 0.396241,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.834866,
+      "raw_provenance_boost": 1.23324,
+      "sigmoid_provenance": 0.712165,
+      "common_constraint_sources": [
+        "law:law_candidate.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_9ea25b6d2a68c75a",
+        "cu_c887ea5fc3d9ba5b",
+        "cu_c9536603a162d609"
+      ],
+      "hyper_score": 0.571514,
+      "pair_scores": {
+        "ab": 0.62758,
+        "bc": 0.670232,
+        "ac": 0.636156
+      },
+      "intersection_domain": [
+        "api_law",
+        "routing"
+      ],
+      "alignment": {
+        "domain": 0.5,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "history_pair_avg": 0.804738,
+        "link_avg": 0.333333
+      },
+      "evidence_strength": 0.32312,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.8869,
+      "raw_provenance_boost": 1.329382,
+      "sigmoid_provenance": 0.842249,
+      "common_constraint_sources": [
+        "law:law_candidate.json"
+      ],
+      "conflicting_points": []
+    },
+    {
+      "triad": [
+        "cu_9ea25b6d2a68c75a",
+        "cu_c887ea5fc3d9ba5b",
+        "cu_e169d77e4260f201"
+      ],
+      "hyper_score": 0.569666,
+      "pair_scores": {
+        "ab": 0.62758,
+        "bc": 0.635937,
+        "ac": 0.601889
+      },
+      "intersection_domain": [
+        "api_law"
+      ],
+      "alignment": {
+        "domain": 0.2,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "history_pair_avg": 1.0,
+        "link_avg": 0.833333
+      },
+      "evidence_strength": 0.350919,
+      "penalty_factor": 1.0,
+      "provenance_boost": 0.916404,
+      "raw_provenance_boost": 1.418667,
+      "sigmoid_provenance": 0.91601,
+      "common_constraint_sources": [
+        "law:law_candidate.json",
+        "law:law_candidate.next.json"
+      ],
+      "conflicting_points": []
+    }
+  ]
+}

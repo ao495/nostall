@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=63", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "no-stall-ai"
+version = "1.1.0"
+description = "Detect and recover from AI reasoning stalls."
+authors = [{ name = "Compression CLI Team" }]
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+examples = []
+
+[project.scripts]
+mini-os = "mini_os_cli:main"
+nostall = "nostall_launcher:main"
+
+[project.entry-points."pytest11"]
+# no_stall_smoke = "no_stall.pytest_smoke"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -p no:no-stall-ai-1.1.0"
+markers = [
+    "smoke: Run smoke test subset",
+]
+testpaths = ["tests"]

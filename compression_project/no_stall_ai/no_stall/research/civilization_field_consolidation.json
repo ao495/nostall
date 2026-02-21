@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-02-13T03:24:37.017623+00:00",
+  "field_consolidation_phase": "axis_merging",
+  "field_consolidation_index": 0.5039,
+  "consolidation_gain": 0.5532,
+  "field_noise_ratio": 0.4468,
+  "axis_merge_ratio": 0.3542,
+  "unified_field_vector": {
+    "resource_axis": 0.2317,
+    "exploration_axis": 0.3542,
+    "stability_axis": 0.2433,
+    "diversification_axis": 0.1708
+  },
+  "source": {
+    "field_stability": 0.5476,
+    "attractor_strength": 0.4719,
+    "evolution_drift": 0.358,
+    "specialization_index": 0.3807,
+    "internal_adaptation_index": 0.4866,
+    "internal_adaptation_shift": 0.0
+  },
+  "actions": [
+    {
+      "action": "merge_minor_axes",
+      "strength": 0.5039,
+      "reason": "axis_merging"
+    },
+    {
+      "action": "propagate_field_vector",
+      "strength": 0.1708,
+      "reason": "diversification_control"
+    }
+  ],
+  "top_action": "merge_minor_axes"
+}

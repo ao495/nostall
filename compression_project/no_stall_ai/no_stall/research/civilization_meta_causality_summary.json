@@ -1,0 +1,60 @@
+{
+  "dominant_factor": "generation",
+  "causal_priority": [
+    "generation",
+    "priority_strength",
+    "novelty_mix",
+    "stability",
+    "ci",
+    "judge_score",
+    "diversity",
+    "nav_signal"
+  ],
+  "top_causal_rules": [
+    {
+      "rule": "generation -> priority_strength",
+      "causality": 0.8558,
+      "confidence": 0.7668,
+      "recommendation": "generation を調整して priority_strength を最適化"
+    },
+    {
+      "rule": "nav_signal -> nav_constraint",
+      "causality": 0.7385,
+      "confidence": 0.84,
+      "recommendation": "nav_signal を調整して nav_constraint を最適化"
+    },
+    {
+      "rule": "nav_signal -> nav_delta",
+      "causality": 0.7385,
+      "confidence": 0.84,
+      "recommendation": "nav_signal を調整して nav_delta を最適化"
+    },
+    {
+      "rule": "nav_delta -> nav_signal",
+      "causality": 0.7065,
+      "confidence": 0.84,
+      "recommendation": "nav_delta を調整して nav_signal を最適化"
+    },
+    {
+      "rule": "nav_delta -> nav_constraint",
+      "causality": 0.7065,
+      "confidence": 0.84,
+      "recommendation": "nav_delta を調整して nav_constraint を最適化"
+    }
+  ],
+  "edge_count": 136,
+  "node_count": 16,
+  "recommended_policy_adjustment": {
+    "insight_mix": {
+      "priority": 0.03,
+      "novelty": 0.0,
+      "repair": -0.03
+    },
+    "steering": {
+      "signal": 0.02,
+      "constraint": 0.0,
+      "delta": 0.01
+    },
+    "generation_step": 1
+  }
+}

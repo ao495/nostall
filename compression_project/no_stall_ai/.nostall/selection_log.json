@@ -1,0 +1,950 @@
+{
+  "history": [
+    {
+      "timestamp": "2026-02-17T00:53:29.227226+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.022934300010093,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.017578900035005,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.007994499988854,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.014054600032978,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.006379800033756,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T00:53:56.194713+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.013116499991156,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.0324108999921,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 17.92289270000765,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 4.173709599999711,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.021927500027232,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T00:53:59.496598+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.01548829994863,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": true,
+          "response_time": 17.76691199996276,
+          "error": null
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 21.357222100021318,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 17.069273400004022,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.007636499998625,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T00:53:59.669207+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": true,
+          "response_time": 27.20595620002132,
+          "error": null
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.03289329999825,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 14.821173000033014,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 13.89386240002932,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.010603400005493,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T00:54:30.475295+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.015599399979692,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.020158100000117,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.0176811999990605,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.06775899999775,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.023719399992842,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T00:54:30.552559+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.053898999991361,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.0419839000096545,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.035483200044837,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.082818299997598,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.007949999999255,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T00:55:35.246002+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.011723900039215,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": true,
+          "response_time": 13.20389389997581,
+          "error": null
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 6.047929899999872,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 3.6040405000094324,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.046566499979235,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T00:55:41.724990+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.09181939996779,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.015621199971065,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.018553600006271,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.029158900026232,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.011131300008856,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T00:55:41.834155+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.139114600024186,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.034714100009296,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.02066099998774,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.010160700010601,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.012291299994104,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T00:56:57.437929+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.00902130000759,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": true,
+          "response_time": 24.201858999964315,
+          "error": null
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 8.10218280000845,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 7.282510299992282,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.04523369995877,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T00:56:57.562000+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.07362209999701,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.010352700017393,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 7.926876800018363,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 2.539069800055586,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.023632600030396,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T01:00:45.345446+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.070279699983075,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.032979900017381,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.011235400044825,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.011676800029818,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.0094150000368245,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T01:00:45.719622+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.070535300008487,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.020840600016527,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.0059157000505365,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.015060700010508,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.011505400005262,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T01:02:06.581926+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.037740700005088,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.02676459995564,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 12.587397499999497,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 3.349602500034962,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.1055412000278,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T01:02:08.828329+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": true,
+          "response_time": 23.063911900040694,
+          "error": null
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.021288599993568,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 16.52473900001496,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 8.748420499963686,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.009346800041385,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T01:02:43.556674+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.041070499981288,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.007362100004684,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 27.966093599970918,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 23.117523499997333,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.04866430000402,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T01:03:42.942220+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.082107199996244,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.012405600049533,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.035597099980805,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.028395700035617,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.022470599971712,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T01:03:43.479016+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 5.111630300001707,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 5.024925799982157,
+          "error": "Model phi3:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 5.011287999979686,
+          "error": "Model deepseek-coder:1.3b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": false,
+          "response_time": 5.041288699954748,
+          "error": "Model llama3.2:latest timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 5.024135200015735,
+          "error": "Model gemma3:4b timed out after 5s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": null
+    },
+    {
+      "timestamp": "2026-02-17T01:05:07.405760+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": true,
+          "response_time": 23.259787100018002,
+          "error": null
+        },
+        {
+          "model": "phi3:latest",
+          "available": true,
+          "response_time": 27.121525699971244,
+          "error": null
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 21.051901999977417,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 7.659026200009976,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.01561010000296,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T01:05:41.030312+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.149228700029198,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.449754100001883,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 30.085298700025305,
+          "error": "Model deepseek-coder:1.3b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 21.533585000026505,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.022072299965657,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T01:05:42.346901+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": false,
+          "response_time": 30.039868300023954,
+          "error": "Model qwen2.5-coder:1.5b-instruct timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.049686199985445,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": false,
+          "response_time": 30.149342000018805,
+          "error": "Model deepseek-coder:1.3b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 22.640038800018374,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.010251600004267,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    },
+    {
+      "timestamp": "2026-02-17T01:08:42.732054+00:00",
+      "ordered_models": [
+        "qwen2.5-coder:1.5b-instruct",
+        "phi3:latest",
+        "deepseek-coder:1.3b",
+        "llama3.2:latest",
+        "gemma3:4b"
+      ],
+      "candidate_results": [
+        {
+          "model": "qwen2.5-coder:1.5b-instruct",
+          "available": true,
+          "response_time": 19.145656200009398,
+          "error": null
+        },
+        {
+          "model": "phi3:latest",
+          "available": false,
+          "response_time": 30.017139399948064,
+          "error": "Model phi3:latest timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        },
+        {
+          "model": "deepseek-coder:1.3b",
+          "available": true,
+          "response_time": 5.797278399986681,
+          "error": null
+        },
+        {
+          "model": "llama3.2:latest",
+          "available": true,
+          "response_time": 4.400413499970455,
+          "error": null
+        },
+        {
+          "model": "gemma3:4b",
+          "available": false,
+          "response_time": 30.008884700015187,
+          "error": "Model gemma3:4b timed out after 30s. The Ollama server may be overloaded or the model is processing slowly."
+        }
+      ],
+      "selected_model": "llama3.2:latest"
+    }
+  ]
+}

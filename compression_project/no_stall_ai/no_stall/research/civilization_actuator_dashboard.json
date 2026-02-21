@@ -1,0 +1,40 @@
+{
+  "phase": "Stabilize",
+  "actuator_mode": "normal",
+  "target_generation": 7,
+  "insight_mix": {
+    "priority": 0.0,
+    "novelty": 0.1135,
+    "repair": 0.8865
+  },
+  "steering_before": {
+    "signal": 0.395,
+    "constraint": 0.2171,
+    "delta": 0.2944
+  },
+  "steering_after": {
+    "signal_target": 0.395,
+    "constraint_target": 0.2171,
+    "delta_target": 0.2953
+  },
+  "stabilizer_adjustment": {
+    "repair_boost": 0.0,
+    "signal_boost": 0.05,
+    "constraint_boost": 0.0,
+    "delta_adjust": 0.0,
+    "novelty_boost": 0.0
+  },
+  "expected_ci_gain": 0.0041,
+  "phase_next": "Stabilize",
+  "safety_guard": {
+    "steering_delta_limit_ok": true,
+    "generation_limit_ok": true,
+    "stabilizer_limit_ok": true,
+    "fallback_mode": "normal"
+  },
+  "recommended_actions": [
+    "Apply insight mix to next generation cycle.",
+    "Apply steering target offsets to controller.",
+    "Apply stabilizer vector to self-repair policy."
+  ]
+}

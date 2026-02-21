@@ -1,0 +1,11 @@
+{
+  "pdca_interval_minutes": 60,
+  "report_target": "flux_pro.dashboard_cli",
+  "auto_archive": true,
+  "weekly_summary": true,
+  "notify": false,
+  "paths": {
+    "reports": "output/ai_review",
+    "archive": "output/ai_review/archive"
+  }
+}

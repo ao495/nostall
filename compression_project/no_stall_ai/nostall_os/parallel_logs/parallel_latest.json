@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-02-14T13:27:50.319368",
+  "scores": {
+    "draft_local": 0.04262470454806604
+  },
+  "chosen": "draft_local",
+  "reason_detail": "chosen=draft_local\nreason=highest_score\ntop_score=0.043\nmode=quality",
+  "timeline": [
+    {
+      "phase": "clarify",
+      "start_ms": 219370761,
+      "end_ms": 219370761,
+      "duration_ms": 0
+    },
+    {
+      "phase": "draft",
+      "start_ms": 219370761,
+      "end_ms": 219370761,
+      "duration_ms": 0
+    },
+    {
+      "phase": "improve",
+      "start_ms": 219370761,
+      "end_ms": 219370761,
+      "duration_ms": 0
+    },
+    {
+      "phase": "quality",
+      "start_ms": 219370761,
+      "end_ms": 219370761,
+      "duration_ms": 0
+    },
+    {
+      "phase": "draft_local",
+      "start_ms": 219370763,
+      "end_ms": 219378622,
+      "duration_ms": 7858
+    }
+  ],
+  "sync_field": {
+    "clarify_needed": false,
+    "quality_ok": true,
+    "answer_length": 204,
+    "too_short": false,
+    "too_long": false,
+    "has_steps": true,
+    "has_code": true,
+    "alignment_severity": "low",
+    "misalignment_signal": 0.0,
+    "force_single_mini": false,
+    "local_error_fallback_applied": false,
+    "evolution_mode": "OS-R",
+    "local_model_timeout_sec": 40,
+    "local_model_timeout_level": "high",
+    "local_model_timeout_remaining": 0,
+    "recent_no_op_ratio": 0.375,
+    "local_model_no_op_free_streak": 1,
+    "phase4_mild_auto_applied": false,
+    "phase4_mild_action": "",
+    "cloud_fallback_degraded": true,
+    "depth_score": 0.3372,
+    "depth_components": {
+      "density": 0.8421,
+      "hierarchy": 0.0,
+      "recursive": 0.2,
+      "structure": 0.0167
+    },
+    "depth_delta": 0.0,
+    "factory_drift_penalty": 0.0,
+    "ultra_mini_penalty": 0.0,
+    "draft_local_duration_ms": 7858,
+    "max_variance_penalty": 0.05,
+    "time_variance_penalty": 0.05,
+    "adaptive_tighten_applied": false,
+    "adaptive_tighten_reason": "",
+    "b2_sync_guard_applied": false,
+    "b2_sync_guard_reason": "",
+    "b2_sigma_floor_applied": false,
+    "b2_sigma_floor_reason": "",
+    "depth_floor_applied": false,
+    "depth_floor_reason": "",
+    "depth_floor_boost": 0.0,
+    "r_deep_adaptive_applied": false,
+    "r_deep_adaptive_reason": "",
+    "r_deep_adaptive_boost": 0.0,
+    "provisional_sigma": 0.95
+  },
+  "sync_score": 1.0,
+  "sync_sigma": 0.95,
+  "cluster_label": "normal"
+}

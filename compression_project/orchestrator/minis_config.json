@@ -1,0 +1,58 @@
+{
+  "hub": {
+    "type": "core",
+    "script": "scripts/run_hub.ps1",
+    "port": 8100,
+    "depends_on": []
+  },
+  "commander": {
+    "type": "core",
+    "script": "scripts/run_commander.ps1",
+    "port": 8200,
+    "depends_on": ["hub"]
+  },
+  "router": {
+    "type": "router",
+    "script": "scripts/run_router_mini.ps1",
+    "port": 8400,
+    "depends_on": ["hub"]
+  },
+  "clarify_001": {
+    "type": "clarify",
+    "script": "scripts/run_mini_clarify_001.ps1",
+    "port": 8101,
+    "depth": 0,
+    "depends_on": ["hub", "router"]
+  },
+  "commit_001": {
+    "type": "commit",
+    "script": "scripts/run_mini_commit_001.ps1",
+    "port": 8201,
+    "depends_on": ["hub", "router"]
+  },
+  "project_map": {
+    "type": "utility",
+    "script": "scripts/run_project_map_mini.ps1",
+    "port": 8302,
+    "depends_on": []
+  },
+  "ecosystem_report": {
+    "type": "utility",
+    "script": "scripts/run_ecosystem_report_mini.ps1",
+    "port": 8303,
+    "depends_on": ["project_map"]
+  },
+  "dependency_graph": {
+    "type": "utility",
+    "script": "scripts/run_dependency_graph_mini.ps1",
+    "port": 8304,
+    "depends_on": ["project_map"]
+  },
+  "auto_clean": {
+    "type": "utility",
+    "script": "scripts/run_auto_clean_mini.ps1",
+    "port": 8305,
+    "depends_on": ["project_map"]
+  }
+}
+

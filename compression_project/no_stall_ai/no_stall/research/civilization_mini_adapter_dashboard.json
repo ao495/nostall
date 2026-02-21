@@ -1,0 +1,157 @@
+{
+  "timestamp": "2026-02-21T04:20:02.544300+00:00",
+  "field_phase": "Tension",
+  "behavior_phase": "Stabilize",
+  "civ_adaptive_coefficient": 0.679,
+  "civilization_influence_strength": 0.6417,
+  "mini_count": 8,
+  "mini_drift_control": -0.2286,
+  "mini_action_bias": {
+    "signal": -0.679,
+    "constraint": -0.5538,
+    "delta": -0.4441
+  },
+  "mini_xp_gain": 0.4617,
+  "mini_evolution_bias": 0.5286,
+  "darwin_bias": {
+    "survival_bonus": 0.479,
+    "mutation_pressure": 0.3221,
+    "selection_focus": "stability"
+  },
+  "mini_adjustments": [
+    {
+      "mini_id": "mini_01",
+      "drift_adjust": -0.2286,
+      "xp_gain": 0.4617,
+      "evolution_bias": 0.5286,
+      "action_bias": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      }
+    },
+    {
+      "mini_id": "mini_02",
+      "drift_adjust": -0.2286,
+      "xp_gain": 0.4617,
+      "evolution_bias": 0.5286,
+      "action_bias": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      }
+    },
+    {
+      "mini_id": "mini_03",
+      "drift_adjust": -0.2286,
+      "xp_gain": 0.4617,
+      "evolution_bias": 0.5286,
+      "action_bias": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      }
+    },
+    {
+      "mini_id": "mini_04",
+      "drift_adjust": -0.2286,
+      "xp_gain": 0.4617,
+      "evolution_bias": 0.5286,
+      "action_bias": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      }
+    },
+    {
+      "mini_id": "mini_05",
+      "drift_adjust": -0.2286,
+      "xp_gain": 0.4617,
+      "evolution_bias": 0.5286,
+      "action_bias": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      }
+    },
+    {
+      "mini_id": "mini_06",
+      "drift_adjust": -0.2286,
+      "xp_gain": 0.4617,
+      "evolution_bias": 0.5286,
+      "action_bias": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      }
+    },
+    {
+      "mini_id": "mini_07",
+      "drift_adjust": -0.2286,
+      "xp_gain": 0.4617,
+      "evolution_bias": 0.5286,
+      "action_bias": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      }
+    },
+    {
+      "mini_id": "mini_08",
+      "drift_adjust": -0.2286,
+      "xp_gain": 0.4617,
+      "evolution_bias": 0.5286,
+      "action_bias": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      }
+    }
+  ],
+  "summary": {
+    "field_phase": "Tension",
+    "behavior_phase": "Stabilize",
+    "civilization_influence_strength": 0.6417,
+    "civ_adaptive_coefficient": 0.679,
+    "mini_count": 8,
+    "dominant_bias_axis": "signal"
+  },
+  "history": [
+    {
+      "timestamp": "2026-02-13T00:28:36.245507+00:00",
+      "field_phase": "Tension",
+      "behavior_phase": "Stabilize",
+      "civilization_influence_strength": 0.6041,
+      "mini_drift_control": -0.2201,
+      "mini_xp_gain": 0.4424,
+      "mini_evolution_bias": 0.5007
+    },
+    {
+      "timestamp": "2026-02-19T04:20:02.350768+00:00",
+      "field_phase": "Tension",
+      "behavior_phase": "Stabilize",
+      "civilization_influence_strength": 0.58,
+      "mini_drift_control": -0.2174,
+      "mini_xp_gain": 0.4248,
+      "mini_evolution_bias": 0.4768
+    },
+    {
+      "timestamp": "2026-02-20T04:20:04.348938+00:00",
+      "field_phase": "Tension",
+      "behavior_phase": "Stabilize",
+      "civilization_influence_strength": 0.6044,
+      "mini_drift_control": -0.2202,
+      "mini_xp_gain": 0.4425,
+      "mini_evolution_bias": 0.501
+    },
+    {
+      "timestamp": "2026-02-21T04:20:02.544300+00:00",
+      "field_phase": "Tension",
+      "behavior_phase": "Stabilize",
+      "civilization_influence_strength": 0.6417,
+      "mini_drift_control": -0.2286,
+      "mini_xp_gain": 0.4617,
+      "mini_evolution_bias": 0.5286
+    }
+  ]
+}

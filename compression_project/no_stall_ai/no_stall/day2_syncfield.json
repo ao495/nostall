@@ -1,0 +1,7 @@
+{
+  "stability": 0.31600000000000017,
+  "latency_score": 0.546,
+  "coherence": 0.38960000000000006,
+  "error_rate": 0.045,
+  "sync_sigma": 0.03
+}

@@ -1,0 +1,97 @@
+{
+  "timestamp": "2025-12-14T13:13:19.445643+00:00",
+  "total_tests": 6,
+  "passed": 3,
+  "failed": 3,
+  "errors": 0,
+  "skipped": 0,
+  "success_rate": 50.0,
+  "total_duration_ms": 12224.57,
+  "test_results": [
+    {
+      "test_name": "Dashboard API",
+      "status": "passed",
+      "duration_ms": 2036.91,
+      "result": {
+        "status": "ok",
+        "timestamp": "2025-12-14T13:13:09.256620+00:00",
+        "statistics": {
+          "total_operations": 0,
+          "successful_operations": 0,
+          "failed_operations": 0,
+          "success_rate": 0.0,
+          "operations_by_type": {},
+          "average_execution_time_ms": 0.0
+        },
+        "minis_status": {
+          "testpypi": true,
+          "github_release": true,
+          "test_runner": true,
+          "package_checker": true,
+          "auto_version": true,
+          "stripe": true,
+          "sales_tracker": true,
+          "auto_reinvest": true
+        },
+        "recent_history": [],
+        "reports": {
+          "latest_sales_report": null,
+          "latest_reinvest_report": null
+        }
+      },
+      "timestamp": "2025-12-14T13:13:09.258018+00:00"
+    },
+    {
+      "test_name": "Weekly Report API",
+      "status": "failed",
+      "duration_ms": 2025.88,
+      "result": {
+        "status": "error",
+        "message": "Weekly report generation not implemented in minimal mode"
+      },
+      "timestamp": "2025-12-14T13:13:11.283945+00:00"
+    },
+    {
+      "test_name": "Scheduler Jobs API",
+      "status": "passed",
+      "duration_ms": 2039.83,
+      "result": {
+        "status": "ok",
+        "jobs": [],
+        "count": 0
+      },
+      "timestamp": "2025-12-14T13:13:13.323812+00:00"
+    },
+    {
+      "test_name": "Package Check",
+      "status": "failed",
+      "duration_ms": 2025.75,
+      "result": {
+        "status": "error",
+        "message": "Package check not implemented in minimal mode"
+      },
+      "timestamp": "2025-12-14T13:13:15.349591+00:00"
+    },
+    {
+      "test_name": "Auto Version",
+      "status": "failed",
+      "duration_ms": 2038.82,
+      "result": {
+        "status": "error",
+        "message": "Auto version not implemented in minimal mode"
+      },
+      "timestamp": "2025-12-14T13:13:17.388448+00:00"
+    },
+    {
+      "test_name": "Status API",
+      "status": "passed",
+      "duration_ms": 2057.13,
+      "result": {
+        "status": "ok",
+        "packages": [],
+        "releases": []
+      },
+      "timestamp": "2025-12-14T13:13:19.445613+00:00"
+    }
+  ]
+}

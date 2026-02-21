@@ -1,0 +1,14 @@
+{
+  "total_checks": 43,
+  "anomalies_detected": 43,
+  "auto_restarts": 45,
+  "last_restart": "2025-11-13T22:12:38",
+  "uptime_minutes": 2.3,
+  "last_status": "cycle_complete",
+  "last_updated": "2025-11-13T22:12:38",
+  "daemon_start_time": "2025-11-13T22:10:20",
+  "mini_status": "cycle_complete",
+  "mini_last_seen": "2025-11-12T19:07:35.672884",
+  "mini_uptime": 0,
+  "mini_stale_notified": true
+}

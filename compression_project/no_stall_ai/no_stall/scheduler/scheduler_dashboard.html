@@ -1,0 +1,1525 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Scheduler OS Dashboard</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:16px;background:#f7f9fc;color:#1f2430}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card{background:#fff;border:1px solid #dbe3ef;border-radius:10px;padding:10px;min-width:180px}
+.v{font-size:20px;font-weight:700}
+table{border-collapse:collapse;width:100%;background:#fff;margin-bottom:12px}
+th,td{border:1px solid #e1e7f0;padding:7px;font-size:12px;text-align:left}
+th{background:#f1f5fb}
+.ok{color:#1b5e20;font-weight:700}
+.ng{color:#b71c1c;font-weight:700}
+.warn{color:#8a6d1d;font-weight:700}
+.info{color:#0d47a1;font-weight:700}
+.sec{margin-top:14px}
+.heatmap-table td{text-align:center;font-size:11px;font-weight:700;color:#1f2430}
+.heat-safe{background-color:#66c2a5}
+.heat-stable{background-color:#fc8d62}
+.heat-fast{background-color:#8da0cb}
+.heat-unknown{background-color:#d6dde8}
+.zd-auto{background-color:#ef5350;color:#fff;text-align:center;font-size:11px;font-weight:700}
+.zd-safe{background-color:#64b5f6;color:#1f2430;text-align:center;font-size:11px;font-weight:700}
+.zd-stable{background-color:#81c784;color:#1f2430;text-align:center;font-size:11px;font-weight:700}
+.zd-fast{background-color:#ffd54f;color:#1f2430;text-align:center;font-size:11px;font-weight:700}
+.zd-defrost{background-color:#ff9800;color:#1f2430;text-align:center;font-size:11px;font-weight:700}
+.rate-breakdown-table td{text-align:right}
+.sign-pos{background-color:rgba(94,191,104,0.18)}
+.sign-neg{background-color:rgba(227,93,93,0.18)}
+.sign-neutral{background-color:rgba(150,150,150,0.10)}
+.sync-heatmap-7d{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.sync-heat-cell{width:18px;height:18px;border-radius:3px;border:1px solid #d9e2ef}
+.sync-heat-pushed{background:#4CAF50}
+.sync-heat-nochanges{background:#FFC107}
+.sync-heat-skipped{background:#FF5722}
+.sync-heat-unknown{background:#9E9E9E}
+.civilization-heatmap-7d{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.civ-heat-cell{width:20px;height:20px;border-radius:4px;border:1px solid #d9e2ef}
+.civilization-calendar{display:grid;grid-template-columns:repeat(7, 18px);gap:4px;margin-top:8px}
+.civ-cal-cell{width:18px;height:18px;border-radius:3px;border:1px solid #d9e2ef}
+.civ-heat-stable-pushed{background:#2E7D32}
+.civ-heat-stable-nochanges{background:#9CCC65}
+.civ-heat-stable-skipped{background:#FF7043}
+.civ-heat-converging-pushed{background:#43A047}
+.civ-heat-converging-nochanges{background:#C0CA33}
+.civ-heat-converging-skipped{background:#FF8A65}
+.civ-heat-exploring-pushed{background:#26A69A}
+.civ-heat-exploring-nochanges{background:#80DEEA}
+.civ-heat-exploring-skipped{background:#EF5350}
+.civ-heat-unknown{background:#9E9E9E}
+.conv-badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.conv-ok{background:#e7f6ea;color:#1b5e20;border:1px solid #b8e0bf}
+.conv-ng{background:#fdecea;color:#b71c1c;border:1px solid #f1b8b8}
+</style></head><body>
+<h2>Scheduler OS (v1.2)</h2>
+<div class="kpi">
+  <div class="card"><div>total tasks</div><div class="v">64</div></div>
+  <div class="card"><div>success</div><div class="v">60</div></div>
+  <div class="card"><div>failed</div><div class="v">4</div></div>
+  <div class="card"><div>retried</div><div class="v">0</div></div>
+  <div class="card"><div>retry_success</div><div class="v">0</div></div>
+  <div class="card"><div>retry_failed</div><div class="v">0</div></div>
+  <div class="card"><div>auto_apply_count</div><div class="v">0</div></div>
+  <div class="card"><div>evolution_profile</div><div class="v ok">balanced</div></div>
+  <div class="card"><div>latest_snapshot_id</div><div style="font-size:12px">2026-02-21_21-14-47_parallel_decision</div></div>
+  <div class="card"><div>latest_commit_hash</div><div class="v">-</div></div>
+  <div class="card"><div>latest_commit_message</div><div style="font-size:12px">(none)</div></div>
+  <div class="card"><div>generation_count</div><div class="v">48</div></div>
+  <div class="card"><div>github_sync_status</div><div class="v">unknown</div></div>
+  <div class="card"><div>Profile Changes (Recent 3)</div><div style='font-size:12px'><span>2026-02-19</span> → <span class='ok'>balanced</span></div></div>
+  <div class="card">
+    <div>mini_health</div>
+    <div class="v warn">yellow</div>
+    <div style="font-size:12px">errors=0, warnings=2</div>
+    <div style="font-size:12px">avg_policy=0.000, entries=0</div>
+  </div>
+</div>
+
+<div class="sec"><h3>GitHub Sync Trend (7 days)</h3>
+<canvas id="githubSyncTrendChart" width="980" height="110" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<div class="sync-heatmap-7d" style="margin-top:8px"><div class='sync-heat-cell sync-heat-skipped' title='02-20: skipped'></div></div>
+</div>
+
+<div class="sec"><h3>Civilization State Heatmap (Sync × Phase, 7 days)</h3>
+<div class="civilization-heatmap-7d"><div class='civ-heat-cell civ-heat-unknown' title='02-20: phase=unknown / sync=skipped'></div></div>
+</div>
+
+<div class="sec"><h3>Civilization Calendar (last 30 days)</h3>
+<div class="civilization-calendar"><div class='civ-cal-cell civ-heat-unknown' title='2026-02-20 / phase=unknown / sync=skipped'></div></div>
+</div>
+
+<div class="sec"><h3>Parallel Decision KPI (v0.2)</h3>
+<div class="kpi">
+  <div class="card"><div>selected proposal</div><div class="v">-</div></div>
+  <div class="card"><div>selected score</div><div class="v">0.000000</div></div>
+  <div class="card"><div>avg_stability</div><div class="v">0.000000</div></div>
+  <div class="card"><div>avg_drift</div><div class="v">0.000000</div></div>
+  <div class="card"><div>avg_risk</div><div class="v">0.000000</div></div>
+  <div class="card"><div>parallel_decision_version</div><div>-</div></div>
+</div>
+<table>
+  <thead><tr><th>proposal</th><th>score</th><th>base_score</th><th>quality_adjustment</th></tr></thead>
+  <tbody><tr><td colspan='4'>no ranked proposals</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Parallel Decision Correlation Panel (v0.4)</h3>
+<div class="kpi">
+  <div class="card"><div>selected proposal</div><div class="v">-</div></div>
+  <div class="card"><div>selected score</div><div class="v">0.000000</div></div>
+  <div class="card"><div>alpha(before → after)</div><div class="v">0.0000 → 0.0000</div></div>
+  <div class="card"><div>beta(before → after)</div><div class="v">0.0000 → 0.0000</div></div>
+  <div class="card"><div>gamma(before → after)</div><div class="v">0.0000 → 0.0000</div></div>
+  <div class="card"><div>parallel_decision_version</div><div>-</div></div>
+</div>
+<table>
+  <thead><tr><th>delta_alpha</th><th>delta_beta</th><th>delta_gamma</th><th>avg_stability</th><th>avg_drift</th><th>avg_risk</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>+0.000000</td>
+      <td>+0.000000</td>
+      <td>+0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+    </tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>proposal</th><th>score</th><th>base_score</th><th>quality_adjustment</th></tr></thead>
+  <tbody><tr><td colspan='4'>no ranked proposals</td></tr></tbody>
+</table>
+<div class="kpi">
+  <div class="card"><div>Corr(alpha, stability)</div><div class="v">+0.000</div></div>
+  <div class="card"><div>Corr(beta, drift)</div><div class="v">+0.000</div></div>
+  <div class="card"><div>Corr(gamma, risk)</div><div class="v">+0.000</div></div>
+</div>
+<div class="kpi">
+  <div class="card"><div>used_lr_alpha</div><div class="v">0.0453</div></div>
+  <div class="card"><div>used_lr_beta</div><div class="v">0.0453</div></div>
+  <div class="card"><div>used_lr_gamma</div><div class="v">0.0453</div></div>
+  <div class="card"><div>prev_lr(alpha,beta,gamma)</div><div style="font-size:12px">0.0378, 0.0378, 0.0378</div></div>
+  <div class="card"><div>raw_lr(alpha,beta,gamma)</div><div style="font-size:12px">0.0375, 0.0375, 0.0375</div></div>
+  <div class="card"><div>auto_lr_corr(alpha,beta,gamma)</div><div style="font-size:12px">+0.000, +0.000, +0.000</div></div>
+  <div class="card"><div>Decision Phase</div><div class="v ng">exploring</div></div>
+  <div class="card"><div>Phase Score</div><div class="v">0.000</div></div>
+  <div class="card"><div>Phase LR Multiplier</div><div class="v">1.200</div></div>
+  <div class="card"><div>Phase Transition</div><div class="v ok">false</div></div>
+</div>
+<div class="kpi">
+  <div class="card"><div>equilibrium_score</div><div class="v">0.000</div></div>
+  <div class="card"><div>phase</div><div class="v ng">exploring</div></div>
+</div>
+<table>
+  <thead><tr><th>axis</th><th>delta_lr</th><th>var_lr</th><th>delta_weight</th><th>score</th></tr></thead>
+  <tbody>
+    <tr><td>alpha</td><td>0.010000</td><td>0.005000</td><td>0.007560</td><td>0.000</td></tr>
+    <tr><td>beta</td><td>0.010000</td><td>0.005000</td><td>0.007560</td><td>0.000</td></tr>
+    <tr><td>gamma</td><td>0.010000</td><td>0.005000</td><td>0.001890</td><td>0.000</td></tr>
+  </tbody>
+</table>
+<canvas id="parallelDecisionWeightTrendChart" width="980" height="170" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<canvas id="parallelDecisionLrTrendChart" width="980" height="120" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;margin-top:8px;"></canvas>
+</div>
+
+<div class="sec"><h3>Task Health</h3>
+<table>
+  <thead><tr><th>task</th><th>last_result</th><th>last_run_time</th><th>next_run_time</th><th>status</th></tr></thead>
+  <tbody><tr><td>NoStall_AnomalyDriftCheck</td><td>0</td><td>/Date(1771628101000)/</td><td>/Date(1771714500000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_APILaw</td><td>1</td><td>/Date(1771696801000)/</td><td>/Date(1771783200000)/</td><td class='ng'>failed</td></tr><tr><td>NoStall_CausalAdoption</td><td>1</td><td>/Date(1771707601000)/</td><td>/Date(1771794000000)/</td><td class='ng'>failed</td></tr><tr><td>NoStall_CivilizationActuator</td><td>0</td><td>/Date(1771637401000)/</td><td>/Date(1771723800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationAdaptiveLoop</td><td>0</td><td>/Date(1771644001000)/</td><td>/Date(1771730400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationAlignmentKernel</td><td>0</td><td>/Date(1771640401000)/</td><td>/Date(1771726800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationAutoDrive</td><td>0</td><td>/Date(1771638001000)/</td><td>/Date(1771724400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationAutoExecutor</td><td>0</td><td>/Date(1771642801000)/</td><td>/Date(1771729200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationAutoFeedback</td><td>0</td><td>/Date(1771643401000)/</td><td>/Date(1771729800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationBehavioralDynamics</td><td>0</td><td>/Date(1771646401000)/</td><td>/Date(1771732800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationBehaviorEvolutionFeedback</td><td>0</td><td>/Date(1771647001000)/</td><td>/Date(1771733400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationCausalDecision</td><td>0</td><td>/Date(1771641601000)/</td><td>/Date(1771728000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationCladeAdaptation</td><td>0</td><td>/Date(1771653601000)/</td><td>/Date(1771740000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationCladeInteraction</td><td>0</td><td>/Date(1771654801000)/</td><td>/Date(1771741200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationCladeInteractionEvolution</td><td>0</td><td>/Date(1771655401000)/</td><td>/Date(1771741800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationCladeSpecialization</td><td>0</td><td>/Date(1771654201000)/</td><td>/Date(1771740600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationCoEvolution</td><td>0</td><td>/Date(1771656001000)/</td><td>/Date(1771742400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationDiversityCoherence</td><td>0</td><td>/Date(1771649401000)/</td><td>/Date(1771735800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationEnvironmentBranching</td><td>0</td><td>/Date(1771652401000)/</td><td>/Date(1771738800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationEnvironmentEvolution</td><td>0</td><td>/Date(1771653001000)/</td><td>/Date(1771739400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationEnvironmentSpeciation</td><td>0</td><td>/Date(1771653301000)/</td><td>/Date(1771739700000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationExternalConstraints</td><td>0</td><td>/Date(1771650001000)/</td><td>/Date(1771736400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationForecast</td><td>0</td><td>/Date(1771636201000)/</td><td>/Date(1771722600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationIndex</td><td>0</td><td>/Date(1771635001000)/</td><td>/Date(1771721400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationInternalAdaptation</td><td>0</td><td>/Date(1771650601000)/</td><td>/Date(1771737000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationJudge</td><td>0</td><td>/Date(1771638601000)/</td><td>/Date(1771725000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationLattice</td><td>0</td><td>/Date(1771635601000)/</td><td>/Date(1771722000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationMetaCausality</td><td>0</td><td>/Date(1771641001000)/</td><td>/Date(1771727400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationMetaPolicy</td><td>0</td><td>/Date(1771639201000)/</td><td>/Date(1771725600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationMetaSupervisor</td><td>0</td><td>/Date(1771638901000)/</td><td>/Date(1771725300000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationMiniAdapter</td><td>0</td><td>/Date(1771647601000)/</td><td>/Date(1771734000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationMiniDarwinAdaptiveEvolution</td><td>0</td><td>/Date(1771651201000)/</td><td>/Date(1771737600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationMultiAgent</td><td>0</td><td>/Date(1771642201000)/</td><td>/Date(1771728600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationMultiEnvironment</td><td>0</td><td>/Date(1771651801000)/</td><td>/Date(1771738200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationMultiFeedback</td><td>0</td><td>/Date(1771648201000)/</td><td>/Date(1771734600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationNavigation</td><td>0</td><td>/Date(1771636801000)/</td><td>/Date(1771723200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationPolicyOrchestrator</td><td>0</td><td>/Date(1771639801000)/</td><td>/Date(1771726200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationStabilizer</td><td>0</td><td>/Date(1771635301000)/</td><td>/Date(1771721700000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationStructuralCoherence</td><td>0</td><td>/Date(1771645801000)/</td><td>/Date(1771732200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationStructuralEvolution</td><td>0</td><td>/Date(1771645201000)/</td><td>/Date(1771731600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationStructuralField</td><td>0</td><td>/Date(1771646101000)/</td><td>/Date(1771732500000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_CivilizationStructuralIntelligence</td><td>0</td><td>/Date(1771644601000)/</td><td>/Date(1771731000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_ConceptDigger</td><td>0</td><td>/Date(1771706401000)/</td><td>/Date(1771792800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_ConceptStarMap</td><td>0</td><td>/Date(1771632001000)/</td><td>/Date(1771718400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_Correlation</td><td>0</td><td>/Date(1771704001000)/</td><td>/Date(1771790400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_DailyReport</td><td>0</td><td>/Date(1771629001000)/</td><td>/Date(1771715400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_EvolutionTree</td><td>0</td><td>/Date(1771625401000)/</td><td>/Date(1771711800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_HealthCheck</td><td>0</td><td>/Date(1771627801000)/</td><td>/Date(1771714200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_HyperLaw</td><td>1</td><td>/Date(1771665338000)/</td><td>/Date(1771709400000)/</td><td class='ng'>failed</td></tr><tr><td>NoStall_InsightFeedback</td><td>0</td><td>/Date(1771630201000)/</td><td>/Date(1771716600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_InsightFlow</td><td>0</td><td>/Date(1771633801000)/</td><td>/Date(1771720200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_InsightInjection</td><td>0</td><td>/Date(1771633201000)/</td><td>/Date(1771719600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_InsightLawDrift</td><td>0</td><td>/Date(1771631401000)/</td><td>/Date(1771717800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_InsightLawStrength</td><td>0</td><td>/Date(1771630801000)/</td><td>/Date(1771717200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_InsightPriority</td><td>0</td><td>/Date(1771632601000)/</td><td>/Date(1771719000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_InsightSteering</td><td>0</td><td>/Date(1771634401000)/</td><td>/Date(1771720800000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_InsightSynthesizer</td><td>0</td><td>/Date(1771629601000)/</td><td>/Date(1771716000000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_LawLifecycle</td><td>0</td><td>/Date(1771624201000)/</td><td>/Date(1771710600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_LineageFactorTuning</td><td>1</td><td>/Date(1771665341000)/</td><td>/Date(1771713600000)/</td><td class='ng'>failed</td></tr><tr><td>NoStall_MiniBehavior</td><td>0</td><td>/Date(1771701001000)/</td><td>/Date(1771787400000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_MiniMath</td><td>0</td><td>/Date(1771699201000)/</td><td>/Date(1771785600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_ParallelCivilizations</td><td>0</td><td>/Date(1771648801000)/</td><td>/Date(1771735200000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_Persona</td><td>0</td><td>/Date(1771702201000)/</td><td>/Date(1771788600000)/</td><td class='ok'>success</td></tr><tr><td>NoStall_SelfStabilizer</td><td>0</td><td>/Date(1771628401000)/</td><td>/Date(1771714800000)/</td><td class='ok'>success</td></tr></tbody>
+</table></div>
+
+<div class="sec"><h3>Self-Heal Result (1 retry/task/day)</h3>
+<table>
+  <thead><tr><th>task</th><th>initial</th><th>retry</th><th>timestamp</th></tr></thead>
+  <tbody><tr><td colspan='4'>no retries</td></tr></tbody>
+</table></div>
+
+<div class="sec"><h3>Dynamic Plan (proposal only)</h3>
+<div class="card" style="margin-bottom:10px">
+  <div>inputs: match_rate=0.0, drift_var=0.0, role_ratio_diff=0.0, revision_recent=1, failures=4</div>
+</div>
+<table>
+  <thead><tr><th>task</th><th>current</th><th>recommended</th><th>shift(min)</th><th>reason</th></tr></thead>
+  <tbody><tr><td>NoStall_ZeroAPIDashboard</td><td>16:25</td><td>16:10</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr><tr><td>NoStall_KernelRevision</td><td>16:30</td><td>16:15</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr><tr><td>NoStall_KernelLongitudinal</td><td>16:45</td><td>16:30</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Decision Trace</h3>
+<div class="kpi">
+  <div class="card"><div>weighted_score</div><div class="v">-0.531039</div></div>
+  <div class="card"><div>final_shift_minutes</div><div class="v">-15</div></div>
+  <div class="card"><div>sensor_stability_score</div><div class="v">1.000</div></div>
+  <div class="card"><div>reason</div><div>zero_api_match_low, task_failures_detected</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div>
+    <table>
+      <thead><tr><th colspan="2">weights</th></tr></thead>
+      <tbody><tr><td>drift_variance</td><td>0.203031</td></tr><tr><td>failure_count_recent</td><td>0.198898</td></tr><tr><td>match_rate</td><td>0.199726</td></tr><tr><td>revision_recent</td><td>0.199448</td></tr><tr><td>role_ratio_diff</td><td>0.198898</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th colspan="2">components</th></tr></thead>
+      <tbody><tr><td>drift_variance</td><td>0.000000</td></tr><tr><td>failure_count_recent</td><td>2.000000</td></tr><tr><td>match_rate</td><td>1.000000</td></tr><tr><td>revision_recent</td><td>0.333333</td></tr><tr><td>role_ratio_diff</td><td>0.000000</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<div class="sec"><h3>Weight Update (v1.6 Self-Tuning)</h3>
+<div class="kpi">
+  <div class="card"><div>applied</div><div class="v">false</div></div>
+  <div class="card"><div>reason</div><div>guard_recent_failures</div></div>
+  <div class="card"><div>alpha_old</div><div class="v">0.100</div></div>
+  <div class="card"><div>alpha_new</div><div class="v">0.100</div></div>
+  <div class="card"><div>alpha_reason</div><div>guard_fail_day</div></div>
+  <div class="card"><div>max_delta</div><div class="v">0.000</div></div>
+</div>
+</div>
+
+<div class="sec"><h3>v1.5 Guarded Auto-Apply</h3>
+<div class="card" style="margin-bottom:10px">
+  <div>decision=hold mode=proposal_only</div>
+  <div>avg_confidence=0.0 recent_failures=4</div>
+</div>
+</div>
+
+<div class="sec"><h3>7–14 day History</h3>
+<div class="card" style="margin-bottom:10px"><div>全体は安定推移です。Scheduler OS の提案モードを継続して観測してください。</div></div>
+<table>
+  <thead><tr><th>date</th><th>failure_count</th><th>heal_count</th><th>heal_success</th><th>avg_plan_shift(min)</th><th>auto_apply_count</th><th>weighted_score</th><th>final_shift</th><th>reason</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>4</td><td>4</td><td>0</td><td>-15.00</td><td>0</td><td>-0.5310</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr><tr><td>2026-02-20</td><td>4</td><td>0</td><td>0</td><td>-15.00</td><td>0</td><td>-0.5310</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr><tr><td>2026-02-21</td><td>4</td><td>0</td><td>0</td><td>-15.00</td><td>0</td><td>-0.5310</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Decision Trace Timeline (7–14 days)</h3>
+<canvas id="decisionTraceChart" width="980" height="220" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<table>
+  <thead><tr><th>date</th><th>weighted_score</th><th>final_shift_minutes</th><th>reason</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>-0.531039</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr><tr><td>2026-02-20</td><td>-0.531039</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr><tr><td>2026-02-21</td><td>-0.531039</td><td>-15</td><td>zero_api_match_low, task_failures_detected</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Output Convergence Trace (v0.1)</h3>
+<div class="kpi">
+  <div class="card"><div>iterations</div><div class="v">5</div></div>
+  <div class="card"><div>converged</div><div class="v"><span class="conv-badge conv-ng">not_converged</span></div></div>
+  <div class="card"><div>anomaly_status(v0.3)</div><div class="v ok">OK</div><div style="font-size:12px">reasons=-</div></div>
+  <div class="card"><div>drift_forecast(v0.4)</div><div class="v ok">Low</div><div style="font-size:12px">likelihood=0.000 / drivers=-</div></div>
+  <div class="card"><div>self_heal(v0.6)</div><div class="v ok">none</div><div style="font-size:12px">triggered=false / severity=none / reasons=stable</div><div style="font-size:12px">applied: rerun=false / reset=false / depth_boost=0 / max_retries=1</div></div>
+  <div class="card"><div>self_heal_outcome(v0.6.2)</div><div class="v ok">not_triggered</div><div style="font-size:12px">delta_like=+0.000 / level_delta=+0 / anomaly_delta=+0</div></div>
+  <div class="card"><div>self_heal_policy(v0.7)</div><div class="v">overall_success=0.000</div><div style="font-size:12px">samples=0 / over_treatment=low / guard_depth=2</div><div style="font-size:12px">depth_bias=0.500 / reset_pref=0.300 / rerun_prio=0.700</div><div style="font-size:12px">top_driver=- / pattern=-</div></div>
+  <div class="card"><div>civilization_insight(v2.1)</div><div class="v critical">critical</div><div style="font-size:12px">generation=37 / population=10 / diversity=0.600</div><div style="font-size:12px">dominance_gap=0.050 / newborn_ratio=0.600</div><div style="font-size:12px">flags=over_specialized, dominance_risk</div><div style="font-size:12px">recommendation=force_diversity_reset_and_reduce_dominance</div></div>
+  <div class="card"><div>civilization_insight_trend(v2.1.2)</div><div class="v critical">latest_stability=0.190</div><div style="font-size:12px">avg_7d=0.190 / slope_7d=+0.0000 / collapse_risk=0.800</div><div style="font-size:12px">mode=safe / depth_limit=1 / reset_boost=0.760 / branch_bias=balanced</div><div style="font-size:12px">samples=7 / flags=divergence</div></div>
+  <div class="card"><div>parallel_civilization_compare(v2.2)</div><div class="v critical">winner=baseline</div><div style="font-size:12px">composite=0.646 / selected=0.901 / profiles=3</div><div style="font-size:12px">winner_margin=+0.007 / decision_confidence=low</div><div style="font-size:12px">winner baseline: composite=0.646, margin=+0.007, status=critical, flags=over_specialized, dominance_risk</div><div style="font-size:12px">driver_contrib: policy=+0.000, evolution=+0.000, civilization_trend=+0.000, driver_affinity=+0.000</div></div>
+  <div class="card"><div>civilization_gene(v2.3)</div><div class="v warning">winner=baseline</div><div style="font-size:12px">dominant_gene=policy (+0.000) / stability_index=0.500</div><div style="font-size:12px">traits=-</div><div style="font-size:12px">winner=baseline, dominant_gene=policy, stability_index=0.500, traits=-</div></div>
+  <div class="card"><div>stability_score</div><div class="v">0.820</div></div>
+  <div class="card"><div>steps_score</div><div class="v">0.429</div></div>
+  <div class="card"><div>final_quality</div><div class="v">0.792</div></div>
+  <div class="card"><div>monotonicity</div><div class="v">1.000</div></div>
+  <div class="card"><div>variance_score</div><div class="v">0.978</div></div>
+  <div class="card"><div>contradiction_score</div><div class="v">1.000</div></div>
+</div>
+<div class="card" style="margin-bottom:8px">
+  <div>instant_drop=false / downward_trend=false / component_anomaly={"variance": false, "monotonicity": false, "contradiction": false}</div>
+</div>
+<canvas id="convergenceTraceChart" width="980" height="180" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<table>
+  <thead><tr><th>iter</th><th>drift</th><th>coherence</th><th>contradiction</th><th>delta_drift</th><th>converged</th><th>output_excerpt</th></tr></thead>
+  <tbody><tr><td>1</td><td>0.8520</td><td>0.9200</td><td class='ok'>0</td><td>-</td><td>false</td><td>zero_api_match_low, task_failures_detected :: B227-refine-1</td></tr><tr><td>2</td><td>0.5720</td><td>0.9200</td><td class='ok'>0</td><td>+0.2800</td><td>false</td><td>zero_api_match_low, task_failures_detected :: B227-refine-2</td></tr><tr><td>3</td><td>0.4320</td><td>0.9200</td><td class='ok'>0</td><td>+0.1400</td><td>false</td><td>zero_api_match_low, task_failures_detected :: B227-refine-3</td></tr><tr><td>4</td><td>0.3970</td><td>0.9200</td><td class='ok'>0</td><td>+0.0350</td><td>false</td><td>zero_api_match_low, task_failures_detected :: B227-refine-4</td></tr><tr><td>5</td><td>0.3820</td><td>0.9200</td><td class='ok'>0</td><td>+0.0150</td><td>false</td><td>zero_api_match_low, task_failures_detected :: B227-refine-5</td></tr></tbody>
+</table>
+<div class="card"><div>final_output_excerpt</div><pre style="white-space:pre-wrap;margin:6px 0 0 0">zero_api_match_low, task_failures_detected :: B227-refine-5</pre></div>
+</div>
+<div class="sec"><h4>Parallel Civilization Comparison (v2.2)</h4>
+<table>
+  <thead><tr><th>rank</th><th>profile</th><th>composite</th><th>selected</th><th>status</th><th>flags</th><th>gene</th></tr></thead>
+  <tbody><tr><td>1</td><td>baseline</td><td>0.646</td><td>0.901</td><td>critical</td><td>over_specialized, dominance_risk</td><td>neutral</td></tr><tr><td>2</td><td>regulation_heavy</td><td>0.639</td><td>0.968</td><td>critical</td><td>over_specialized, dominance_risk</td><td>neutral</td></tr><tr><td>3</td><td>free_evolution</td><td>0.610</td><td>0.953</td><td>critical</td><td>over_specialized, dominance_risk</td><td>neutral</td></tr></tbody>
+</table>
+</div>
+<div class="sec"><h4>Convergence Stability Trend (7 days)</h4>
+<div class="kpi">
+  <div class="card"><div>latest_stability</div><div class="v">0.795</div></div>
+  <div class="card"><div>avg_stability_7d</div><div class="v">0.795</div></div>
+  <div class="card"><div>latest_final_quality</div><div class="v">0.804</div></div>
+</div>
+<canvas id="convergenceStabilityTrendChart" width="980" height="150" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+</div>
+<div class="sec"><h4>Drift Likelihood Trend (7 days)</h4>
+<div class="kpi">
+  <div class="card"><div>latest_likelihood</div><div class="v">0.000</div></div>
+  <div class="card"><div>avg_likelihood_7d</div><div class="v">0.000</div></div>
+  <div class="card"><div>slope_7d</div><div class="v">+0.0000</div></div>
+  <div class="card"><div>drift_velocity_alert</div><div class="v ok">normal</div></div>
+</div>
+<canvas id="convergenceDriftTrendChart" width="980" height="150" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+</div>
+<div class="sec"><h4>Civilization Insight Trend (7 days)</h4>
+<canvas id="civilizationInsightTrendChart" width="980" height="150" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+</div>
+<div class="sec"><h4>Parallel Semantic Integration Trend (v0.5)</h4>
+<div class="kpi">
+  <div class="card"><div>latest_merges</div><div class="v">0</div></div>
+  <div class="card"><div>avg_merges_7d</div><div class="v">0.00</div></div>
+  <div class="card"><div>latest_pre_groups</div><div class="v">1</div></div>
+  <div class="card"><div>latest_post_groups</div><div class="v">1</div></div>
+  <div class="card"><div>latest_compression_delta</div><div class="v">0</div></div>
+  <div class="card"><div>latest_centroid_mean</div><div class="v">0.0000</div></div>
+  <div class="card"><div>latest_centroid_std</div><div class="v">0.0000</div></div>
+</div>
+<canvas id="parallelIntegrationTrendChart" width="980" height="150" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+</div>
+<div class="sec"><h4>Observation Alerts (Gen1 v1.0)</h4>
+<div class="kpi">
+  <div class="card"><div>alert_triggered</div><div class="v ng">true</div></div>
+  <div class="card"><div>window_days</div><div class="v">7</div></div>
+  <div class="card"><div>merge_spike</div><div class="v">false</div></div>
+  <div class="card"><div>std_spike</div><div class="v">false</div></div>
+  <div class="card"><div>missing_history</div><div class="v">true</div></div>
+  <div class="card"><div>missing_count</div><div class="v">4</div></div>
+  <div class="card"><div>merge_delta_ratio</div><div class="v">+0.000</div></div>
+  <div class="card"><div>std_zscore</div><div class="v">+0.000</div></div>
+  <div class="card"><div>false_positive_rate</div><div class="v ok">0.000</div></div>
+  <div class="card"><div>evaluated_alerts</div><div class="v">20</div></div>
+  <div class="card"><div>alert_history_rows</div><div class="v">21</div></div>
+</div>
+</div>
+<div class="sec"><h4>Auto Threshold Tuning (Gen2 v2.01)</h4>
+<div class="kpi">
+  <div class="card"><div>tuning_skipped</div><div class="v warn">true</div></div>
+  <div class="card"><div>tuned</div><div class="v">false</div></div>
+  <div class="card"><div>merge_spike_threshold</div><div class="v">0.5000</div></div>
+  <div class="card"><div>std_spike_threshold</div><div class="v">2.0000</div></div>
+  <div class="card"><div>history_missing_count</div><div class="v">4</div></div>
+  <div class="card"><div>reason</div><div class="v" style="font-size:12px">insufficient_history</div></div>
+  <div class="card"><div>last_tuned_at</div><div class="v" style="font-size:12px">2026-02-21T21:14:56.161693+00:00</div></div>
+</div>
+</div>
+
+<div class="sec"><h3>Reasoning Mode Heatmap (14 days)</h3>
+<table class="heatmap-table">
+  <thead><tr><th>2026-02-19</th><th>2026-02-20</th><th>2026-02-21</th></tr></thead>
+  <tbody><tr><td class='heat-stable' title='2026-02-19'>stable</td><td class='heat-fast' title='2026-02-20'>fast</td><td class='heat-fast' title='2026-02-21'>fast</td></tr></tbody>
+</table>
+<div class="kpi">
+  <div class="card"><div>safe ratio</div><div class="v">0.000</div></div>
+  <div class="card"><div>stable ratio</div><div class="v">0.333</div></div>
+  <div class="card"><div>fast ratio</div><div class="v">0.667</div></div>
+</div>
+</div>
+
+<div class="sec"><h3>Reasoning Mode Transition Matrix (30 days)</h3>
+<table>
+  <thead><tr><th>from \ to</th><th>safe</th><th>stable</th><th>fast</th></tr></thead>
+  <tbody><tr><th>safe</th><td>0</td><td>0</td><td>0</td></tr><tr><th>stable</th><td>0</td><td>0</td><td>1</td></tr><tr><th>fast</th><td>0</td><td>0</td><td>1</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Zero Drift Auto Mode (30 days)</h3>
+<div class="kpi">
+  <div class="card"><div>zero_drift_auto_count_30d</div><div class="v">0</div></div>
+  <div class="card"><div>safe_to_safe_ratio_30d</div><div class="v">0.000</div></div>
+  <div class="card"><div>reasoning_stability_avg_7d</div><div class="v">1.000</div></div>
+  <div class="card"><div>last_zero_drift_reason</div><div style="font-size:12px">-</div></div>
+  <div class="card"><div>defrost_events_count_30d</div><div class="v">0</div></div>
+  <div class="card"><div>last_defrost_reason</div><div style="font-size:12px">-</div></div>
+</div>
+<table class="heatmap-table">
+  <thead><tr><th>2026-02-19</th><th>2026-02-20</th><th>2026-02-21</th></tr></thead>
+  <tbody><tr><td class='zd-stable' title='2026-02-19 | mode=stable | zero_drift_auto=false | zero_drift_defrost=false'>M</td><td class='zd-fast' title='2026-02-20 | mode=fast | zero_drift_auto=false | zero_drift_defrost=false'>F</td><td class='zd-fast' title='2026-02-21 | mode=fast | zero_drift_auto=false | zero_drift_defrost=false'>F</td></tr></tbody>
+</table>
+<table>
+  <thead><tr><th>date</th><th>triggered</th><th>safe_to_safe_ratio</th><th>reasoning_stability</th><th>reasoning_stability_avg_7d</th><th>risk_flags_trigger</th><th>zero_drift_reason</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>false</td><td>0.000</td><td>high</td><td>1.000</td><td>false</td><td>-</td></tr><tr><td>2026-02-20</td><td>false</td><td>0.000</td><td>high</td><td>1.000</td><td>false</td><td>-</td></tr><tr><td>2026-02-21</td><td>false</td><td>0.000</td><td>high</td><td>1.000</td><td>false</td><td>-</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Zero Inference Stability v1.0</h3>
+<div class="cards">
+  <div class="card"><div>latest_zero_drift</div><div class="v">0.117</div></div>
+  <div class="card"><div>latest_zero_coherence</div><div class="v">0.468</div></div>
+  <div class="card"><div>latest_zero_stability</div><div class="v">0.614</div></div>
+  <div class="card"><div>latest_refine_iterations</div><div class="v">2</div></div>
+  <div class="card"><div>latest_drift_initial</div><div class="v">0.132</div></div>
+  <div class="card"><div>latest_drift_final</div><div class="v">0.117</div></div>
+  <div class="card"><div>latest_drift_delta</div><div class="v">+0.015</div></div>
+  <div class="card"><div>latest_drift_ratio</div><div class="v">0.884</div></div>
+  <div class="card"><div>avg_zero_drift_30d</div><div class="v">0.117</div></div>
+  <div class="card"><div>avg_zero_stability_30d</div><div class="v">0.614</div></div>
+  <div class="card"><div>avg_refine_iterations_30d</div><div class="v">2.000</div></div>
+  <div class="card"><div>avg_drift_initial_30d</div><div class="v">0.132</div></div>
+  <div class="card"><div>avg_drift_final_30d</div><div class="v">0.117</div></div>
+  <div class="card"><div>avg_drift_delta_30d</div><div class="v">+0.005</div></div>
+  <div class="card"><div>avg_drift_ratio_30d</div><div class="v">0.884</div></div>
+  <div class="card"><div>adoption_rate_30d</div><div class="v">0.000</div></div>
+  <div class="card"><div>drift_today_vs_yesterday</div><div class="v">+0.117</div></div>
+  <div class="card"><div>drift_today_vs_avg30d</div><div class="v">+0.000</div></div>
+  <div class="card"><div>stability_today_vs_yesterday</div><div class="v">+0.614</div></div>
+  <div class="card"><div>drift_initial_today_vs_yesterday</div><div class="v">+0.132</div></div>
+  <div class="card"><div>drift_delta_today_vs_yesterday</div><div class="v">+0.015</div></div>
+  <div class="card"><div>refine_iterations_today_vs_yesterday</div><div class="v">+2.0</div></div>
+</div>
+<table>
+  <thead><tr><th>date</th><th>zero_drift</th><th>zero_coherence</th><th>zero_stability</th><th>refine_iterations</th><th>drift_initial</th><th>drift_final</th><th>drift_delta</th><th>drift_ratio</th><th>zero_heal_priority</th><th>reasoning_mode</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>-1.000</td><td>-1.000</td><td>-1.000</td><td>0</td><td>-</td><td>-</td><td>+0.000</td><td>-</td><td>1.000</td><td>stable</td></tr><tr><td>2026-02-20</td><td>-1.000</td><td>-1.000</td><td>-1.000</td><td>0</td><td>-</td><td>-</td><td>+0.000</td><td>-</td><td>1.000</td><td>fast</td></tr><tr><td>2026-02-21</td><td>0.117</td><td>0.468</td><td>0.614</td><td>2</td><td>0.132</td><td>0.117</td><td>+0.015</td><td>0.884</td><td>1.574</td><td>fast</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Zero Drift × Rule Update Rate Correlation (30 days)</h3>
+<div class="kpi">
+  <div class="card"><div>zd_auto_count_30d</div><div class="v">0</div></div>
+  <div class="card"><div>avg_rule_update_rate_30d</div><div class="v">0.500</div></div>
+  <div class="card"><div>avg_stability_30d</div><div class="v">1.000</div></div>
+  <div class="card"><div>last_zero_drift_state</div><div class="v">normal</div></div>
+  <div class="card"><div>state_count_normal</div><div class="v">3</div></div>
+  <div class="card"><div>state_count_auto</div><div class="v">0</div></div>
+  <div class="card"><div>state_count_defrost</div><div class="v">0</div></div>
+</div>
+<div class="card" style="margin-bottom:10px;font-size:12px">
+  <span style="display:inline-block;width:10px;height:10px;background:rgba(150,150,150,0.18);margin-right:6px;border-radius:2px"></span>normal
+  <span style="display:inline-block;width:10px;height:10px;background:rgba(80,150,255,0.24);margin:0 6px 0 14px;border-radius:2px"></span>auto
+  <span style="display:inline-block;width:10px;height:10px;background:rgba(255,150,80,0.24);margin:0 6px 0 14px;border-radius:2px"></span>defrost
+</div>
+<canvas id="zeroDriftRateCorrelationChart" width="980" height="180" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<table>
+  <thead><tr><th>date</th><th>rule_update_rate</th><th>reasoning_stability_latest</th><th>zero_drift_state</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>0.500</td><td>1.000</td><td>normal</td></tr><tr><td>2026-02-20</td><td>0.500</td><td>1.000</td><td>normal</td></tr><tr><td>2026-02-21</td><td>0.500</td><td>1.000</td><td>normal</td></tr></tbody>
+</table>
+<h4>Rule Update Rate Breakdown (30 days)</h4>
+<table class="rate-breakdown-table">
+  <thead><tr><th>Date</th><th>Base</th><th>Stability</th><th>Drift</th><th>Spike</th><th>Final</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>0.50</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.50</td></tr><tr><td>2026-02-20</td><td>0.50</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.50</td></tr><tr><td>2026-02-21</td><td>0.50</td><td>1.00</td><td>1.00</td><td>1.00</td><td>0.50</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Causal Influence Panel (ZD × Stability × Rate)</h3>
+<div class="kpi">
+  <div class="card"><div>corr(zero_drift_state, rate)</div><div class="v">0.000</div></div>
+  <div class="card"><div>corr(stability, rate)</div><div class="v">0.000</div></div>
+  <div class="card"><div>corr(risk_flags, rate)</div><div class="v">0.000</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+  <div>
+    <h4 style="margin:6px 0">ZD-state × Stability</h4>
+    <table>
+      <thead><tr><th>from \ to</th><th>low</th><th>mid</th><th>high</th></tr></thead>
+      <tbody><tr><th>normal</th><td>0</td><td>0</td><td>3</td></tr><tr><th>auto</th><td>0</td><td>0</td><td>0</td></tr><tr><th>defrost</th><td>0</td><td>0</td><td>0</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <h4 style="margin:6px 0">ZD-state × Rate</h4>
+    <table>
+      <thead><tr><th>from \ to</th><th>low</th><th>mid</th><th>high</th></tr></thead>
+      <tbody><tr><th>normal</th><td>0</td><td>3</td><td>0</td></tr><tr><th>auto</th><td>0</td><td>0</td><td>0</td></tr><tr><th>defrost</th><td>0</td><td>0</td><td>0</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <h4 style="margin:6px 0">Stability × Rate</h4>
+    <table>
+      <thead><tr><th>from \ to</th><th>low</th><th>mid</th><th>high</th></tr></thead>
+      <tbody><tr><th>low</th><td>0</td><td>0</td><td>0</td></tr><tr><th>mid</th><td>0</td><td>0</td><td>0</td></tr><tr><th>high</th><td>0</td><td>3</td><td>0</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<table>
+  <thead><tr><th>date</th><th>zd_state</th><th>stability</th><th>rate</th><th>drift_7d</th><th>risk_flags</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>normal</td><td>1.000</td><td>0.500</td><td>0.000</td><td>-</td></tr><tr><td>2026-02-20</td><td>normal</td><td>1.000</td><td>0.500</td><td>0.000</td><td>-</td></tr><tr><td>2026-02-21</td><td>normal</td><td>1.000</td><td>0.500</td><td>0.000</td><td>-</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Causal Evolution Map (7d)</h3>
+<div class="kpi">
+  <div class="card"><div>causal_bias_avg_7d</div><div class="v">+0.0000</div></div>
+  <div class="card"><div>causal_speed_avg_7d</div><div class="v">1.0000</div></div>
+  <div class="card"><div>vector_score_stability_avg_7d</div><div class="v">+0.0000</div></div>
+  <div class="card"><div>vector_delta_drift_avg_7d</div><div class="v">+0.0000</div></div>
+  <div class="card"><div>vector_stability_rate_avg_7d</div><div class="v">+0.0000</div></div>
+  <div class="card"><div>positive_bias_streak</div><div class="v">0</div></div>
+  <div class="card"><div>negative_bias_streak</div><div class="v">0</div></div>
+</div>
+<canvas id="causalEvolutionMapChart" width="980" height="170" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<table>
+  <thead><tr><th>date</th><th>mode</th><th>bias</th><th>speed_factor</th><th>vector.score→stability</th><th>vector.delta→drift</th><th>vector.stability→rate</th></tr></thead>
+  <tbody><tr><td>2026-02-21</td><td>slowdown</td><td class='sign-neutral'>+0.0000</td><td class='sign-neutral'>1.0000</td><td>+0.0000</td><td>+0.0000</td><td>+0.0000</td></tr><tr><td>2026-02-21</td><td>slowdown</td><td class='sign-neutral'>+0.0000</td><td class='sign-neutral'>1.0000</td><td>+0.0000</td><td>+0.0000</td><td>+0.0000</td></tr><tr><td>2026-02-21</td><td>slowdown</td><td class='sign-neutral'>+0.0000</td><td class='sign-neutral'>1.0000</td><td>+0.0000</td><td>+0.0000</td><td>+0.0000</td></tr><tr><td>2026-02-21</td><td>slowdown</td><td class='sign-neutral'>+0.0000</td><td class='sign-neutral'>1.0000</td><td>+0.0000</td><td>+0.0000</td><td>+0.0000</td></tr><tr><td>2026-02-21</td><td>slowdown</td><td class='sign-neutral'>+0.0000</td><td class='sign-neutral'>1.0000</td><td>+0.0000</td><td>+0.0000</td><td>+0.0000</td></tr><tr><td>2026-02-21</td><td>slowdown</td><td class='sign-neutral'>+0.0000</td><td class='sign-neutral'>1.0000</td><td>+0.0000</td><td>+0.0000</td><td>+0.0000</td></tr><tr><td>2026-02-21</td><td>slowdown</td><td class='sign-neutral'>+0.0000</td><td class='sign-neutral'>1.0000</td><td>+0.0000</td><td>+0.0000</td><td>+0.0000</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Causal Credit Summary (7d / 30d)</h3>
+<div class="kpi">
+  <div class="card"><div>rows_7d</div><div class="v">76</div></div>
+  <div class="card"><div>rows_30d</div><div class="v">76</div></div>
+  <div class="card"><div>avg_credit_stability_7d</div><div class="v">-0.004</div></div>
+  <div class="card"><div>avg_credit_drift_7d</div><div class="v">+0.000</div></div>
+  <div class="card"><div>avg_credit_spike_7d</div><div class="v">+0.000</div></div>
+  <div class="card"><div>avg_credit_total_7d</div><div class="v">-0.004</div></div>
+  <div class="card"><div>avg_credit_stability_30d</div><div class="v">-0.004</div></div>
+  <div class="card"><div>avg_credit_drift_30d</div><div class="v">+0.000</div></div>
+  <div class="card"><div>avg_credit_spike_30d</div><div class="v">+0.000</div></div>
+  <div class="card"><div>avg_credit_total_30d</div><div class="v">-0.004</div></div>
+  <div class="card"><div>causal_credit_score_latest</div><div class="v">+0.0000</div></div>
+  <div class="card"><div>causal_credit_confidence</div><div class="v">1.0000</div></div>
+  <div class="card"><div>delta_rule_update_rate_applied</div><div class="v">+0.0000</div></div>
+  <div class="card"><div>lag(score→stability, +1d)</div><div class="v">+0.000</div></div>
+  <div class="card"><div>lag(delta→drift, +1d)</div><div class="v">+0.000</div></div>
+  <div class="card"><div>lag(stability→rate, +1d)</div><div class="v">+0.000</div></div>
+</div>
+<canvas id="causalCreditMiniTrendChart" width="980" height="170" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+  <div>
+    <table>
+      <thead><tr><th colspan="2">positive_credit_top3 (7d)</th></tr></thead>
+      <tbody><tr><td colspan='2'>no positive credit</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th colspan="2">negative_credit_top3 (7d)</th></tr></thead>
+      <tbody><tr><td>stability</td><td>-0.0039</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th colspan="2">factors_avg (7d)</th></tr></thead>
+      <tbody>
+        <tr><td>avg_stability_factor_7d</td><td>0.9961</td></tr>
+        <tr><td>avg_drift_factor_7d</td><td>1.0000</td></tr>
+        <tr><td>avg_spike_factor_7d</td><td>1.0000</td></tr>
+        <tr><td>avg_final_rate_7d</td><td>0.6559</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<table>
+  <thead><tr><th colspan="4">causal_estimator_trend (7d)</th></tr></thead>
+  <thead><tr><th>date</th><th>score</th><th>confidence</th><th>delta_rate</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>+0.0000</td><td>0.6333</td><td>+0.0000</td></tr><tr><td>2026-02-20</td><td>+0.0000</td><td>1.0000</td><td>+0.0000</td></tr><tr><td>2026-02-21</td><td>+0.0000</td><td>1.0000</td><td>+0.0000</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Decision Trace Components Heatmap (7–14 days)</h3>
+<table><thead><tr><th>component \ date</th><th>2026-02-19</th><th>2026-02-20</th><th>2026-02-21</th></tr></thead><tbody><tr><th>drift_variance</th><td style="background:rgba(31,91,143,0.080);color:#1d2128;text-align:center">0.000</td><td style="background:rgba(31,91,143,0.080);color:#1d2128;text-align:center">0.000</td><td style="background:rgba(31,91,143,0.080);color:#1d2128;text-align:center">0.000</td></tr><tr><th>match_rate</th><td style="background:rgba(31,91,143,0.490);color:#1d2128;text-align:center">1.000</td><td style="background:rgba(31,91,143,0.490);color:#1d2128;text-align:center">1.000</td><td style="background:rgba(31,91,143,0.490);color:#1d2128;text-align:center">1.000</td></tr><tr><th>role_ratio_diff</th><td style="background:rgba(31,91,143,0.080);color:#1d2128;text-align:center">0.000</td><td style="background:rgba(31,91,143,0.080);color:#1d2128;text-align:center">0.000</td><td style="background:rgba(31,91,143,0.080);color:#1d2128;text-align:center">0.000</td></tr><tr><th>revision_recent</th><td style="background:rgba(31,91,143,0.217);color:#1d2128;text-align:center">0.333</td><td style="background:rgba(31,91,143,0.217);color:#1d2128;text-align:center">0.333</td><td style="background:rgba(31,91,143,0.217);color:#1d2128;text-align:center">0.333</td></tr><tr><th>failure_count_recent</th><td style="background:rgba(31,91,143,0.900);color:#fff;text-align:center">2.000</td><td style="background:rgba(31,91,143,0.900);color:#fff;text-align:center">2.000</td><td style="background:rgba(31,91,143,0.900);color:#fff;text-align:center">2.000</td></tr></tbody></table>
+</div>
+
+<div class="sec"><h3>Weight Evolution Timeline (7–14 days)</h3>
+<canvas id="weightEvolutionChart" width="980" height="220" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<table>
+  <thead><tr><th>date</th><th>drift_variance</th><th>Δ</th><th>match_rate</th><th>Δ</th><th>role_ratio_diff</th><th>Δ</th><th>revision_recent</th><th>Δ</th><th>failure_count_recent</th><th>Δ</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>0.2030</td><td>+0.0000</td><td>0.1997</td><td>+0.0000</td><td>0.1989</td><td>+0.0000</td><td>0.1994</td><td>+0.0000</td><td>0.1989</td><td>+0.0000</td></tr><tr><td>2026-02-20</td><td>0.2030</td><td>+0.0000</td><td>0.1997</td><td>+0.0000</td><td>0.1989</td><td>+0.0000</td><td>0.1994</td><td>+0.0000</td><td>0.1989</td><td>+0.0000</td></tr><tr><td>2026-02-21</td><td>0.2030</td><td>+0.0000</td><td>0.1997</td><td>+0.0000</td><td>0.1989</td><td>+0.0000</td><td>0.1994</td><td>+0.0000</td><td>0.1989</td><td>+0.0000</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Alpha Timeline (7–14 days)</h3>
+<canvas id="alphaTimelineChart" width="980" height="180" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<table>
+  <thead><tr><th>date</th><th>alpha_old</th><th>alpha_new</th><th>reason</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>0.1000</td><td>0.1000</td><td>guard_fail_day</td></tr><tr><td>2026-02-20</td><td>0.1000</td><td>0.1000</td><td>guard_fail_day</td></tr><tr><td>2026-02-21</td><td>0.1000</td><td>0.1000</td><td>guard_fail_day</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Mini Decision Trace (v1.8-B)</h3>
+<canvas id="miniDecisionTraceChart" width="980" height="180" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<table>
+  <thead><tr><th>date</th><th>mini_id</th><th>role</th><th>policy_score</th><th>policy_bonus</th><th>selector_score</th><th>elite</th><th>retire</th></tr></thead>
+  <tbody><tr><td colspan='8'>no mini decision trace</td></tr></tbody>
+</table>
+</div>
+
+<div class="sec"><h3>Mini Trace Health</h3>
+<div class="kpi">
+  <div class="card"><div>health_ok</div><div class="v warn">true</div></div>
+  <div class="card"><div>warnings</div><div class="v">2</div></div>
+  <div class="card"><div>errors</div><div class="v">0</div></div>
+  <div class="card"><div>last_check</div><div>2026-02-21T21:14:45.069068+00:00</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+  <div>
+    <table>
+      <thead><tr><th>errors</th></tr></thead>
+      <tbody><tr><td>no errors</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>warnings</th></tr></thead>
+      <tbody><tr><td>recent_rows_low=0<1</td></tr><tr><td>selector_score_low=0.0000</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th colspan="2">stats</th></tr></thead>
+      <tbody><tr><td>avg_policy_bonus_recent</td><td>0.000000</td></tr><tr><td>avg_policy_score_recent</td><td>0.000000</td></tr><tr><td>avg_selector_score_recent</td><td>0.000000</td></tr><tr><td>recent_rows</td><td>0</td></tr><tr><td>total_rows</td><td>0</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<div class="sec"><h3>Mini Feedback (v1.9)</h3>
+<div class="kpi">
+  <div class="card"><div>feedback_applied</div><div class="v warn">false</div></div>
+  <div class="card"><div>beta</div><div class="v">0.000</div></div>
+  <div class="card"><div>sensor_stability_latest</div><div class="v">1.000</div></div>
+  <div class="card"><div>sensor_stability_avg_7d</div><div class="v">1.000</div></div>
+  <div class="card"><div>law_template_source</div><div class="v ok">internal</div></div>
+  <div class="card"><div>external_ratio</div><div class="v">0.000</div></div>
+  <div class="card"><div>guard_reasons</div><div>health_not_green, avg_policy_score_low, recent_failures_guard, beta_disabled</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+  <div>
+    <table>
+      <thead><tr><th colspan="2">inputs</th></tr></thead>
+      <tbody><tr><td>avg_policy_score_7d</td><td>0.000000</td></tr><tr><td>health_green</td><td>False</td></tr><tr><td>policy_score_std_7d</td><td>0.000000</td></tr><tr><td>recent_failures</td><td>4</td></tr><tr><td>scheduler_drift_7d</td><td>0.000000</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th colspan="2">mini_success_components</th></tr></thead>
+      <tbody><tr><td colspan='2'>no data</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th colspan="2">weight_delta</th></tr></thead>
+      <tbody><tr><td>drift_variance</td><td>0.000000</td></tr><tr><td>failure_count_recent</td><td>0.000000</td></tr><tr><td>match_rate</td><td>0.000000</td></tr><tr><td>revision_recent</td><td>0.000000</td></tr><tr><td>role_ratio_diff</td><td>0.000000</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:1fr;gap:10px">
+  <div>
+    <table>
+      <thead><tr><th colspan="2">law_template_source_summary</th></tr></thead>
+      <tbody><tr><td colspan='2'>no data</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:1fr;gap:10px">
+  <div>
+    <table>
+      <thead><tr><th colspan="2">sensor_stability_summary</th></tr></thead>
+      <tbody>
+        <tr><td>latest</td><td>1.000000</td></tr>
+        <tr><td>avg_7d</td><td>1.000000</td></tr>
+        <tr><td>min</td><td>1.000000</td></tr>
+        <tr><td>max</td><td>1.000000</td></tr>
+        <tr><td>count</td><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<div class="sec"><h3>Mini Feedback Trend (14 days)</h3>
+<canvas id="miniFeedbackTrendChart" width="980" height="180" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+  <div>
+    <table>
+      <thead><tr><th>date</th><th>applied</th><th>beta</th><th>guard</th></tr></thead>
+      <tbody><tr><td>2026-02-19</td><td>false</td><td>0.0000</td><td>health_not_green, avg_policy_score_low, recent_failures_guard, beta_disabled</td></tr><tr><td>2026-02-20</td><td>false</td><td>0.0000</td><td>health_not_green, avg_policy_score_low, recent_failures_guard, beta_disabled</td></tr><tr><td>2026-02-21</td><td>false</td><td>0.0000</td><td>health_not_green, avg_policy_score_low, recent_failures_guard, beta_disabled</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th>guard_reason</th><th>count(14d)</th></tr></thead>
+      <tbody><tr><td>avg_policy_score_low</td><td>3</td></tr><tr><td>beta_disabled</td><td>3</td></tr><tr><td>health_not_green</td><td>3</td></tr><tr><td>recent_failures_guard</td><td>3</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<div style="display:grid;grid-template-columns:1fr;gap:10px">
+  <div>
+    <table>
+      <thead><tr><th>law_template_source</th><th>count(14d)</th></tr></thead>
+      <tbody><tr><td>internal</td><td>3</td></tr></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<div class="sec"><h3>Evolution Control (v2.0)</h3>
+<div class="kpi">
+  <div class="card"><div>mode</div><div class="v">slowdown</div></div>
+  <div class="card"><div>evolution_speed</div><div class="v warn">slowdown</div></div>
+  <div class="card"><div>evolution_speed_reason</div><div>risk_slowdown|flip_freq_lv0</div></div>
+  <div class="card"><div>evolution_speed_reason_flip_level</div><div class="v ok">flip_freq_lv0</div></div>
+  <div class="card"><div>rule_update_rate</div><div class="v warn">0.500</div></div>
+  <div class="card"><div>rule_update_rate_reason</div><div>slowdown|variable_control|causal_control|causal_evolution</div></div>
+  <div class="card"><div>freeze</div><div class="v ok">false</div></div>
+  <div class="card"><div>beta_target</div><div class="v">0.000</div></div>
+  <div class="card"><div>alpha_target</div><div class="v">0.030</div></div>
+  <div class="card"><div>law_dependency</div><div class="v ok">internal-stable</div></div>
+  <div class="card"><div>reasoning_stability</div><div class="v ok">high</div></div>
+  <div class="card"><div>reasoning_stability_latest</div><div class="v">1.000</div></div>
+  <div class="card"><div>reasoning_stability_avg_7d</div><div class="v">1.000</div></div>
+  <div class="card"><div>reasoning_instability</div><div class="v ok">false</div></div>
+  <div class="card"><div>law_source_latest</div><div>internal</div></div>
+  <div class="card"><div>external_ratio_today</div><div class="v">0.000</div></div>
+  <div class="card"><div>external_ratio_7d</div><div class="v">0.000</div></div>
+  <div class="card"><div>external_ratio_14d</div><div class="v">0.000</div></div>
+  <div class="card"><div>law_template_external_spike</div><div class="v ok">false</div></div>
+  <div class="card"><div>causal_rate_factor</div><div class="v ok">1.000</div></div>
+  <div class="card"><div>causal_rate_reason</div><div>causal_within_epsilon</div></div>
+  <div class="card"><div>causal_speed_factor</div><div class="v ok">1.000</div></div>
+  <div class="card"><div>causal_speed_reason</div><div>causal_evolution_applied</div></div>
+  <div class="card"><div>causal_evolution_bias</div><div class="v">+0.000</div></div>
+  <div class="card"><div>causal_bias_run_length</div><div class="v">0</div></div>
+  <div class="card"><div>causal_bias_flip</div><div>none</div></div>
+  <div class="card"><div>flip_negative_count_7d</div><div class="v">0</div></div>
+  <div class="card"><div>flip_negative_ratio_7d</div><div class="v">0.000</div></div>
+  <div class="card"><div>flip_negative_level_7d</div><div class="v ok">0</div></div>
+  <div class="card"><div>causal_speed_drop_streak</div><div class="v">0</div></div>
+  <div class="card"><div>causal_vector_inversion_count</div><div class="v">0</div></div>
+  <div class="card"><div>flip_slowdown_applied</div><div class="v ok">false</div></div>
+  <div class="card"><div>lag_score→stability</div><div class="v">+0.000</div></div>
+  <div class="card"><div>lag_delta→drift</div><div class="v">+0.000</div></div>
+  <div class="card"><div>lag_stability→rate</div><div class="v">+0.000</div></div>
+  <div class="card"><div>causal_effect(score→stability)</div><div class="v">+0.000</div></div>
+  <div class="card"><div>causal_effect(delta→drift)</div><div class="v">+0.000</div></div>
+  <div class="card"><div>causal_effect(stability→rate)</div><div class="v">+0.000</div></div>
+  <div class="card"><div>causal_confidence_latest</div><div class="v">1.000</div></div>
+  <div class="card"><div>causal_confidence_avg_7d</div><div class="v">0.878</div></div>
+  <div class="card"><div>causal_vector(score,delta,rate)</div><div style="font-size:12px">+0.000, +0.000, +0.000</div></div>
+  <div class="card"><div>causal_bias_negative_run</div><div class="v ok">false</div></div>
+  <div class="card"><div>causal_bias_flip_negative</div><div class="v ok">false</div></div>
+  <div class="card"><div>causal_speed_drop</div><div class="v ok">false</div></div>
+  <div class="card"><div>causal_vector_inversion</div><div class="v ok">false</div></div>
+  <div class="card"><div>causal_flip_negative_high_frequency</div><div class="v ok">false</div></div>
+  <div class="card"><div>reason</div><div>risk_slowdown</div></div>
+  <div class="card"><div>risk_flags</div><div>-</div></div>
+</div>
+<div class="card" style="margin-bottom:10px">
+  <div style="font-weight:700;margin-bottom:6px">Recent Profile Changes</div>
+  <div style='display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.4'><span class='ok' style='font-size:12px'>●</span><span class='ok'>balanced</span><span style='color:#5b6577'>(2026-02-19)</span></div>
+</div>
+<canvas id="evolutionControlChart" width="980" height="180" style="border:1px solid #e1e7f0;background:#fff;border-radius:8px;"></canvas>
+<table>
+  <thead><tr><th>date</th><th>mode</th><th>evolution_speed</th><th>beta_target</th><th>alpha_target</th><th>law_dependency</th><th>external_7d</th><th>external_14d</th><th>external_spike</th><th>reasoning_stability</th><th>reasoning_latest</th><th>reasoning_avg_7d</th><th>reasoning_instability</th><th>freeze</th><th>evolution_speed_reason</th><th>reason</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>slowdown</td><td>slowdown</td><td>0.0000</td><td>0.0300</td><td>internal-stable</td><td>0.000</td><td>0.000</td><td>false</td><td>high</td><td>1.000</td><td>1.000</td><td>false</td><td>false</td><td>risk_slowdown|flip_freq_lv0</td><td>risk_slowdown</td></tr><tr><td>2026-02-20</td><td>slowdown</td><td>slowdown</td><td>0.0000</td><td>0.0300</td><td>internal-stable</td><td>0.000</td><td>0.000</td><td>false</td><td>high</td><td>1.000</td><td>1.000</td><td>false</td><td>false</td><td>risk_slowdown|flip_freq_lv0</td><td>risk_slowdown</td></tr><tr><td>2026-02-21</td><td>slowdown</td><td>slowdown</td><td>0.0000</td><td>0.0300</td><td>internal-stable</td><td>0.000</td><td>0.000</td><td>false</td><td>high</td><td>1.000</td><td>1.000</td><td>false</td><td>false</td><td>risk_slowdown|flip_freq_lv0</td><td>risk_slowdown</td></tr></tbody>
+</table>
+<table>
+  <thead><tr><th>date</th><th>causal_bias_flip</th><th>flip_negative_level</th><th>slowdown_applied</th></tr></thead>
+  <tbody><tr><td>2026-02-19</td><td>none</td><td>0</td><td>false</td></tr><tr><td>2026-02-20</td><td>none</td><td>0</td><td>false</td></tr><tr><td>2026-02-21</td><td>none</td><td>0</td><td>false</td></tr></tbody>
+</table>
+</div>
+<script>
+const TRACE = {"dates": ["2026-02-19", "2026-02-20", "2026-02-21"], "weighted_scores": [-0.531039, -0.531039, -0.531039], "final_shifts": [-15, -15, -15], "drift_sensor": [0.0, 0.0, 0.0], "variance_sensor": [0.0, 0.0, 0.0], "contradiction_sensor": [0.0, 0.0, 0.0]};
+const WEIGHTS = {"dates": ["2026-02-19", "2026-02-20", "2026-02-21"], "drift_variance": [0.203031, 0.203031, 0.203031], "drift_variance_delta": [0.0, 0.0, 0.0], "match_rate": [0.199726, 0.199726, 0.199726], "match_rate_delta": [0.0, 0.0, 0.0], "role_ratio_diff": [0.198898, 0.198898, 0.198898], "role_ratio_diff_delta": [0.0, 0.0, 0.0], "revision_recent": [0.199448, 0.199448, 0.199448], "revision_recent_delta": [0.0, 0.0, 0.0], "failure_count_recent": [0.198898, 0.198898, 0.198898], "failure_count_recent_delta": [0.0, 0.0, 0.0]};
+const ALPHA = {"dates": ["2026-02-19", "2026-02-20", "2026-02-21"], "alpha_old": [0.1, 0.1, 0.1], "alpha_new": [0.1, 0.1, 0.1]};
+const MINI_TRACE = {"dates": [], "avg_policy_score": [], "avg_policy_bonus": [], "avg_selector_score": []};
+const MINI_FEEDBACK = {"dates": ["2026-02-19", "2026-02-20", "2026-02-21"], "applied": [0, 0, 0], "beta": [0.0, 0.0, 0.0]};
+const EVOLUTION = {"dates": ["2026-02-19", "2026-02-20", "2026-02-21"], "mode_code": [-1, -1, -1], "speed_code": [-1, -1, -1], "beta_target": [0.0, 0.0, 0.0], "alpha_target": [0.03, 0.03, 0.03], "external_ratio_7d_avg": [0.0, 0.0, 0.0], "external_ratio_14d_avg": [0.0, 0.0, 0.0], "reasoning_stability_latest": [1.0, 1.0, 1.0], "reasoning_stability_avg_7d": [1.0, 1.0, 1.0], "reasoning_stability_code": [2, 2, 2], "causal_rate_factor": [1.0, 1.0, 1.0], "lag_score_stability": [0.0, 0.0, 0.0], "causal_effect_score_stability": [0.0, 0.0, 0.0], "causal_speed_factor": [1.0, 1.0, 1.0], "causal_evolution_bias": [0.0, 0.0, 0.0], "causal_bias_run_length": [0, 0, 0], "causal_speed_drop_streak": [0, 0, 0]};
+const ZD_RATE = {"points": [{"date": "2026-02-19", "rate": 0.5, "stability": 1.0, "zd_state": "normal"}, {"date": "2026-02-20", "rate": 0.5, "stability": 1.0, "zd_state": "normal"}, {"date": "2026-02-21", "rate": 0.5, "stability": 1.0, "zd_state": "normal"}], "zero_drift_auto_count_30d": 0, "avg_rule_update_rate_30d": 0.5, "avg_stability_30d": 1.0, "last_zero_drift_state": "normal", "state_counts": {"normal": 3, "auto": 0, "defrost": 0}};
+const CAUSAL_EST = [{"date": "2026-02-19", "score": 0.0, "confidence": 0.633333, "delta_rate": 0.0}, {"date": "2026-02-20", "score": 0.0, "confidence": 1.0, "delta_rate": 0.0}, {"date": "2026-02-21", "score": 0.0, "confidence": 1.0, "delta_rate": 0.0}];
+const CAUSAL_EV_MAP = {"entries": [{"date": "2026-02-21", "bias": 0.0, "speed": 1.0, "score_stability": 0.0, "delta_drift": 0.0, "stability_rate": 0.0, "mode": "slowdown"}, {"date": "2026-02-21", "bias": 0.0, "speed": 1.0, "score_stability": 0.0, "delta_drift": 0.0, "stability_rate": 0.0, "mode": "slowdown"}, {"date": "2026-02-21", "bias": 0.0, "speed": 1.0, "score_stability": 0.0, "delta_drift": 0.0, "stability_rate": 0.0, "mode": "slowdown"}, {"date": "2026-02-21", "bias": 0.0, "speed": 1.0, "score_stability": 0.0, "delta_drift": 0.0, "stability_rate": 0.0, "mode": "slowdown"}, {"date": "2026-02-21", "bias": 0.0, "speed": 1.0, "score_stability": 0.0, "delta_drift": 0.0, "stability_rate": 0.0, "mode": "slowdown"}, {"date": "2026-02-21", "bias": 0.0, "speed": 1.0, "score_stability": 0.0, "delta_drift": 0.0, "stability_rate": 0.0, "mode": "slowdown"}, {"date": "2026-02-21", "bias": 0.0, "speed": 1.0, "score_stability": 0.0, "delta_drift": 0.0, "stability_rate": 0.0, "mode": "slowdown"}], "causal_bias_avg_7d": 0.0, "causal_speed_avg_7d": 1.0, "vector_score_stability_avg_7d": 0.0, "vector_delta_drift_avg_7d": 0.0, "vector_stability_rate_avg_7d": 0.0, "positive_bias_streak": 0, "negative_bias_streak": 0, "trend_bias_7d": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "trend_speed_7d": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "trend_vector_score_stability_7d": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "trend_vector_delta_drift_7d": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "trend_vector_stability_rate_7d": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]};
+const PD3TREND = {"dates": ["2026-02-21T21:14:47.760767+00:00", "2026-02-21T21:14:47.822568+00:00"], "alpha": [0.99244, 0.983382], "beta": [0.49244, 0.483382], "gamma": [0.69811, 0.695846], "lr_alpha": [0.0378, 0.045288], "lr_beta": [0.0378, 0.045288], "lr_gamma": [0.0378, 0.045288], "quality_stability": [1.0, 1.0], "quality_drift": [0.0, 0.0], "quality_risk": [0.25, 0.25]};
+const GITHUB_SYNC_TREND = {"labels": ["02-20"], "values": [0.3], "statuses": ["skipped"]};
+const CONVERGENCE_TRACE = {"iterations": [{"iter": 1, "drift": 0.852, "coherence": 0.92, "contradiction_count": 0, "delta_drift": null, "converged": false, "output_excerpt": "zero_api_match_low, task_failures_detected :: B227-refine-1"}, {"iter": 2, "drift": 0.572, "coherence": 0.92, "contradiction_count": 0, "delta_drift": 0.28, "converged": false, "output_excerpt": "zero_api_match_low, task_failures_detected :: B227-refine-2"}, {"iter": 3, "drift": 0.432, "coherence": 0.92, "contradiction_count": 0, "delta_drift": 0.13999999999999996, "converged": false, "output_excerpt": "zero_api_match_low, task_failures_detected :: B227-refine-3"}, {"iter": 4, "drift": 0.39699999999999996, "coherence": 0.92, "contradiction_count": 0, "delta_drift": 0.03500000000000003, "converged": false, "output_excerpt": "zero_api_match_low, task_failures_detected :: B227-refine-4"}, {"iter": 5, "drift": 0.382, "coherence": 0.92, "contradiction_count": 0, "delta_drift": 0.014999999999999958, "converged": false, "output_excerpt": "zero_api_match_low, task_failures_detected :: B227-refine-5"}], "converged": false, "iterations_count": 5, "final_output_excerpt": "zero_api_match_low, task_failures_detected :: B227-refine-5"};
+const CONV_STAB_TREND = {"labels": ["02-21", "02-21", "02-21", "02-21", "02-21", "02-21", "02-21"], "stability": [0.794822619047619, 0.794822619047619, 0.794822619047619, 0.794822619047619, 0.794822619047619, 0.794822619047619, 0.794822619047619], "final_quality": [0.80425, 0.80425, 0.80425, 0.80425, 0.80425, 0.80425, 0.80425], "steps": [0.4285714285714286, 0.4285714285714286, 0.4285714285714286, 0.4285714285714286, 0.4285714285714286, 0.4285714285714286, 0.4285714285714286]};
+const CONV_DRIFT_TREND = {"labels": ["02-21", "02-21", "02-21", "02-21", "02-21", "02-21", "02-21"], "likelihood": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "levels": ["Low", "Low", "Low", "Low", "Low", "Low", "Low"]};
+const CONV_CIV_TREND = {"labels": ["02-21", "02-21", "02-21", "02-21", "02-21", "02-21", "02-21"], "diversity_risk": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7], "bias_risk": [0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8], "pressure_risk": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "overall_stability": [0.19000000000000006, 0.19000000000000006, 0.19000000000000006, 0.19000000000000006, 0.19000000000000006, 0.19000000000000006, 0.19000000000000006], "status": ["critical", "critical", "critical", "critical", "critical", "critical", "critical"]};
+const PAR_INT_TREND = {"labels": ["02-21", "02-21", "02-21", "02-21", "02-21", "02-21", "02-21"], "integration_merges": [0, 0, 0, 0, 0, 0, 0], "pre_group_count": [1, 1, 1, 1, 1, 1, 1], "group_count": [1, 1, 1, 1, 1, 1, 1], "centroid_distance_mean_avg": [1.1102230246251565e-16, 1.1102230246251565e-16, 1.1102230246251565e-16, 1.1102230246251565e-16, 1.1102230246251565e-16, 1.1102230246251565e-16, 1.1102230246251565e-16], "centroid_distance_std_avg": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "compression_delta": [0, 0, 0, 0, 0, 0, 0]};
+function drawTraceChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const scores = (data.weighted_scores || []).map(v => Number(v) || 0);
+  const shifts = (data.final_shifts || []).map(v => Number(v) || 0);
+  const sensor = (data.drift_sensor || []).map(v => Number(v) || 0);
+  const variance = (data.variance_sensor || []).map(v => Number(v) || 0);
+  const contradiction = (data.contradiction_sensor || []).map(v => Number(v) || 0);
+  const n = Math.min(scores.length, shifts.length);
+  if (n < 2) return;
+  const sensorSafe = Array.from({length: n}, (_, i) => Number(sensor[i]) || 0);
+  const varianceSafe = Array.from({length: n}, (_, i) => Number(variance[i]) || 0);
+  const contradictionSafe = Array.from({length: n}, (_, i) => Number(contradiction[i]) || 0);
+
+  const all = [...scores.slice(0, n), ...shifts.slice(0, n), ...sensorSafe, ...varianceSafe, ...contradictionSafe];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+
+  // baseline
+  ctx.beginPath();
+  ctx.strokeStyle = "rgba(120,120,120,0.25)";
+  ctx.lineWidth = 1;
+  ctx.moveTo(0, h / 2);
+  ctx.lineTo(w, h / 2);
+  ctx.stroke();
+
+  function drawLine(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  drawLine(scores, "rgba(78,121,167,0.85)");   // weighted_score
+  drawLine(shifts, "rgba(242,142,43,0.85)");   // final_shift_minutes
+  drawLine(sensorSafe, "rgba(89,161,79,0.85)");    // drift_sensor
+  drawLine(varianceSafe, "rgba(156,117,95,0.85)"); // variance_sensor
+  drawLine(contradictionSafe, "rgba(186,176,171,0.95)"); // contradiction_sensor
+
+  // legend
+  ctx.fillStyle = "rgba(78,121,167,0.9)";
+  ctx.fillRect(10, 8, 10, 10);
+  ctx.fillStyle = "#1f2430";
+  ctx.font = "12px Segoe UI";
+  ctx.fillText("Weighted Score", 26, 17);
+  ctx.fillStyle = "rgba(242,142,43,0.9)";
+  ctx.fillRect(150, 8, 10, 10);
+  ctx.fillStyle = "#1f2430";
+  ctx.fillText("Final Shift (min)", 166, 17);
+  ctx.fillStyle = "rgba(89,161,79,0.9)";
+  ctx.fillRect(300, 8, 10, 10);
+  ctx.fillStyle = "#1f2430";
+  ctx.fillText("Drift Sensor", 316, 17);
+  ctx.fillStyle = "rgba(156,117,95,0.9)";
+  ctx.fillRect(430, 8, 10, 10);
+  ctx.fillStyle = "#1f2430";
+  ctx.fillText("Variance Sensor", 446, 17);
+  ctx.fillStyle = "rgba(186,176,171,0.95)";
+  ctx.fillRect(570, 8, 10, 10);
+  ctx.fillStyle = "#1f2430";
+  ctx.fillText("Contradiction Sensor", 586, 17);
+}
+drawTraceChart("decisionTraceChart", TRACE);
+
+function drawWeightChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const k1 = (data.drift_variance || []).map(v => Number(v) || 0);
+  const k2 = (data.match_rate || []).map(v => Number(v) || 0);
+  const k3 = (data.role_ratio_diff || []).map(v => Number(v) || 0);
+  const k4 = (data.revision_recent || []).map(v => Number(v) || 0);
+  const k5 = (data.failure_count_recent || []).map(v => Number(v) || 0);
+  const d1 = (data.drift_variance_delta || []).map(v => Number(v) || 0);
+  const d2 = (data.match_rate_delta || []).map(v => Number(v) || 0);
+  const d3 = (data.role_ratio_diff_delta || []).map(v => Number(v) || 0);
+  const d4 = (data.revision_recent_delta || []).map(v => Number(v) || 0);
+  const d5 = (data.failure_count_recent_delta || []).map(v => Number(v) || 0);
+  const n = Math.min(k1.length, k2.length, k3.length, k4.length, k5.length);
+  if (n < 2) return;
+  const all = [...k1, ...k2, ...k3, ...k4, ...k5, ...d1, ...d2, ...d3, ...d4, ...d5];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  draw(k1, "rgba(89,161,79,0.85)");
+  draw(k2, "rgba(78,121,167,0.85)");
+  draw(k3, "rgba(156,117,95,0.85)");
+  draw(k4, "rgba(242,142,43,0.85)");
+  draw(k5, "rgba(186,176,171,0.95)");
+  draw(d1, "rgba(89,161,79,0.35)");
+  draw(d2, "rgba(78,121,167,0.35)");
+  draw(d3, "rgba(156,117,95,0.35)");
+  draw(d4, "rgba(242,142,43,0.35)");
+  draw(d5, "rgba(186,176,171,0.45)");
+}
+drawWeightChart("weightEvolutionChart", WEIGHTS);
+
+function drawAlphaChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const oldA = (data.alpha_old || []).map(v => Number(v) || 0);
+  const newA = (data.alpha_new || []).map(v => Number(v) || 0);
+  const n = Math.min(oldA.length, newA.length);
+  if (n < 2) return;
+  const all = [...oldA, ...newA];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  draw(oldA, "rgba(78,121,167,0.55)");
+  draw(newA, "rgba(89,161,79,0.9)");
+}
+drawAlphaChart("alphaTimelineChart", ALPHA);
+
+function drawMiniTraceChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const p = (data.avg_policy_score || []).map(v => Number(v) || 0);
+  const b = (data.avg_policy_bonus || []).map(v => Number(v) || 0);
+  const s = (data.avg_selector_score || []).map(v => Number(v) || 0);
+  const n = Math.min(p.length, b.length, s.length);
+  if (n < 2) return;
+  const all = [...p, ...b, ...s];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  draw(p, "rgba(78,121,167,0.85)");
+  draw(b, "rgba(89,161,79,0.85)");
+  draw(s, "rgba(242,142,43,0.85)");
+}
+drawMiniTraceChart("miniDecisionTraceChart", MINI_TRACE);
+
+function drawMiniFeedbackTrendChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const applied = (data.applied || []).map(v => Number(v) || 0);
+  const beta = (data.beta || []).map(v => Number(v) || 0);
+  const n = Math.min(applied.length, beta.length);
+  if (n < 2) return;
+  const all = [...applied, ...beta];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  draw(applied, "rgba(89,161,79,0.9)");
+  draw(beta, "rgba(78,121,167,0.9)");
+}
+drawMiniFeedbackTrendChart("miniFeedbackTrendChart", MINI_FEEDBACK);
+
+function drawEvolutionControlChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const mode = (data.mode_code || []).map(v => Number(v) || 0);
+  const speed = (data.speed_code || []).map(v => Number(v) || 0);
+  const beta = (data.beta_target || []).map(v => Number(v) || 0);
+  const alpha = (data.alpha_target || []).map(v => Number(v) || 0);
+  const ext7 = (data.external_ratio_7d_avg || []).map(v => Number(v) || 0);
+  const ext14 = (data.external_ratio_14d_avg || []).map(v => Number(v) || 0);
+  const rsLatest = (data.reasoning_stability_latest || []).map(v => Number(v) || 0);
+  const rsAvg = (data.reasoning_stability_avg_7d || []).map(v => Number(v) || 0);
+  const causalRate = (data.causal_rate_factor || []).map(v => Number(v) || 0);
+  const lagSS = (data.lag_score_stability || []).map(v => Number(v) || 0);
+  const effSS = (data.causal_effect_score_stability || []).map(v => Number(v) || 0);
+  const causalSpeed = (data.causal_speed_factor || []).map(v => Number(v) || 0);
+  const causalBias = (data.causal_evolution_bias || []).map(v => Number(v) || 0);
+  const biasRun = (data.causal_bias_run_length || []).map(v => Number(v) || 0);
+  const speedDrop = (data.causal_speed_drop_streak || []).map(v => Number(v) || 0);
+  const n = Math.min(
+    mode.length, speed.length, beta.length, alpha.length,
+    ext7.length, ext14.length, rsLatest.length, rsAvg.length,
+    causalRate.length, lagSS.length, effSS.length, causalSpeed.length, causalBias.length,
+    biasRun.length, speedDrop.length
+  );
+  if (n < 2) return;
+  const all = [...mode, ...speed, ...beta, ...alpha, ...ext7, ...ext14, ...rsLatest, ...rsAvg, ...causalRate, ...lagSS, ...effSS, ...causalSpeed, ...causalBias, ...biasRun, ...speedDrop];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  draw(mode, "rgba(242,142,43,0.90)");
+  draw(speed, "rgba(255,152,0,0.90)");
+  draw(beta, "rgba(78,121,167,0.90)");
+  draw(alpha, "rgba(89,161,79,0.90)");
+  draw(ext7, "rgba(123,104,238,0.85)");
+  draw(ext14, "rgba(160,82,45,0.85)");
+  draw(rsLatest, "rgba(46,139,87,0.85)");
+  draw(rsAvg, "rgba(0,128,128,0.85)");
+  draw(causalRate, "rgba(106,90,205,0.90)");
+  draw(lagSS, "rgba(255,99,71,0.85)");
+  draw(effSS, "rgba(199,21,133,0.85)");
+  draw(causalSpeed, "rgba(255,140,0,0.90)");
+  draw(causalBias, "rgba(70,130,180,0.90)");
+  draw(biasRun, "rgba(165,42,42,0.75)");
+  draw(speedDrop, "rgba(47,79,79,0.75)");
+}
+drawEvolutionControlChart("evolutionControlChart", EVOLUTION);
+
+function drawZeroDriftRateCorrelationChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const points = Array.isArray(data.points) ? data.points : [];
+  const n = points.length;
+  if (n < 2) return;
+
+  const rate = points.map(p => Number(p.rate) || 0);
+  const stability = points.map(p => Number(p.stability) || 0);
+  const all = [...rate, ...stability];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+  const bandWidth = n > 1 ? step : w;
+
+  // state background bands (v1.2)
+  for (let i = 0; i < n; i++) {
+    const state = String((points[i] && points[i].zd_state) || "normal").toLowerCase();
+    let color = "rgba(150,150,150,0.18)";
+    if (state === "auto") color = "rgba(80,150,255,0.24)";
+    else if (state === "defrost") color = "rgba(255,150,80,0.24)";
+    const x = i === 0 ? 0 : (i * step - (bandWidth / 2));
+    const bw = i === 0 || i === n - 1 ? (bandWidth / 2) : bandWidth;
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.max(0, x), 0, bw, h);
+  }
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  draw(rate, "rgba(242,142,43,0.90)");
+  draw(stability, "rgba(46,139,87,0.90)");
+
+  // legend
+  ctx.fillStyle = "rgba(242,142,43,0.90)";
+  ctx.fillRect(10, 8, 10, 10);
+  ctx.fillStyle = "#1f2430";
+  ctx.font = "12px Segoe UI";
+  ctx.fillText("Rule Update Rate", 26, 17);
+  ctx.fillStyle = "rgba(46,139,87,0.90)";
+  ctx.fillRect(160, 8, 10, 10);
+  ctx.fillStyle = "#1f2430";
+  ctx.fillText("Reasoning Stability", 176, 17);
+}
+drawZeroDriftRateCorrelationChart("zeroDriftRateCorrelationChart", ZD_RATE);
+
+function drawCausalCreditMiniTrendChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const pts = Array.isArray(data) ? data : [];
+  const n = pts.length;
+  if (n < 2) return;
+  const score = pts.map(p => Number(p.score) || 0);
+  const conf = pts.map(p => Number(p.confidence) || 0);
+  const delta = pts.map(p => Number(p.delta_rate) || 0);
+  const all = [...score, ...conf, ...delta];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  draw(score, "rgba(78,121,167,0.9)");
+  draw(conf, "rgba(89,161,79,0.9)");
+  draw(delta, "rgba(242,142,43,0.9)");
+}
+drawCausalCreditMiniTrendChart("causalCreditMiniTrendChart", CAUSAL_EST);
+
+function drawCausalEvolutionMapChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+  const rows = Array.isArray(data.entries) ? data.entries : [];
+  const n = rows.length;
+  if (n < 2) return;
+
+  const bias = rows.map(r => Number(r.bias) || 0);
+  const speed = rows.map(r => Number(r.speed) || 1);
+  const s1 = rows.map(r => Number(r.score_stability) || 0);
+  const s2 = rows.map(r => Number(r.delta_drift) || 0);
+  const s3 = rows.map(r => Number(r.stability_rate) || 0);
+  const all = [...bias, ...speed, ...s1, ...s2, ...s3];
+  const minV = Math.min(...all), maxV = Math.max(...all), span = (maxV - minV) || 1;
+  const step = w / (n - 1);
+  const bandWidth = n > 1 ? step : w;
+
+  for (let i = 0; i < n; i++) {
+    const mode = String((rows[i] && rows[i].mode) || "normal").toLowerCase();
+    let color = "rgba(180,180,180,0.10)";
+    if (mode === "slowdown") color = "rgba(80,150,255,0.16)";
+    else if (mode === "freeze") color = "rgba(255,80,80,0.16)";
+    else if (mode === "defrost") color = "rgba(255,165,0,0.16)";
+    const x = i === 0 ? 0 : (i * step - (bandWidth / 2));
+    const bw = i === 0 || i === n - 1 ? (bandWidth / 2) : bandWidth;
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.max(0, x), 0, bw, h);
+  }
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < n; i++) {
+      const x = i * step;
+      const y = h - ((vals[i] - minV) / span) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  draw(bias, "rgba(33,150,243,0.95)");
+  draw(speed, "rgba(255,140,0,0.95)");
+  draw(s1, "rgba(46,139,87,0.9)");
+  draw(s2, "rgba(220,20,60,0.85)");
+  draw(s3, "rgba(106,90,205,0.9)");
+}
+drawCausalEvolutionMapChart("causalEvolutionMapChart", CAUSAL_EV_MAP);
+
+function drawParallelDecisionWeightTrendChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const a = (data.alpha || []).map(v => Number(v) || 0);
+  const b = (data.beta || []).map(v => Number(v) || 0);
+  const g = (data.gamma || []).map(v => Number(v) || 0);
+  const qs = (data.quality_stability || []).map(v => Number(v) || 0);
+  const qd = (data.quality_drift || []).map(v => Number(v) || 0);
+  const qr = (data.quality_risk || []).map(v => Number(v) || 0);
+  const n = Math.min(a.length, b.length, g.length, qs.length, qd.length, qr.length);
+  if (n < 2) return;
+
+  const pad = 18;
+  const minV = Math.min(...a, ...b, ...g, ...qs, ...qd, ...qr, 0.0);
+  const maxV = Math.max(...a, ...b, ...g, ...qs, ...qd, ...qr, 1.2);
+  const rng = Math.max(0.001, maxV - minV);
+  const x = i => pad + (i * (w - pad * 2) / (n - 1));
+  const y = v => h - pad - ((v - minV) / rng) * (h - pad * 2);
+
+  function draw(vals, color, dashed) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash(dashed ? [5, 4] : []);
+    for (let i = 0; i < vals.length; i++) {
+      const px = x(i), py = y(vals[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Weights (solid)
+  draw(a, "rgba(220,20,60,0.95)", false);
+  draw(b, "rgba(65,105,225,0.95)", false);
+  draw(g, "rgba(46,139,87,0.95)", false);
+  // Quality summary (dashed overlay)
+  draw(qs, "rgba(220,20,60,0.55)", true);
+  draw(qd, "rgba(65,105,225,0.55)", true);
+  draw(qr, "rgba(46,139,87,0.55)", true);
+}
+drawParallelDecisionWeightTrendChart("parallelDecisionWeightTrendChart", PD3TREND);
+
+function drawParallelDecisionLrTrendChart(canvasId, data) {
+  const c = document.getElementById(canvasId);
+  if (!c) return;
+  const ctx = c.getContext("2d");
+  const w = c.width, h = c.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const la = (data.lr_alpha || []).map(v => Number(v) || 0);
+  const lb = (data.lr_beta || []).map(v => Number(v) || 0);
+  const lg = (data.lr_gamma || []).map(v => Number(v) || 0);
+  const n = Math.min(la.length, lb.length, lg.length);
+  if (n < 2) return;
+
+  const pad = 14;
+  const minV = Math.min(...la, ...lb, ...lg, 0.0);
+  const maxV = Math.max(...la, ...lb, ...lg, 0.1);
+  const rng = Math.max(0.001, maxV - minV);
+  const x = i => pad + (i * (w - pad * 2) / (n - 1));
+  const y = v => h - pad - ((v - minV) / rng) * (h - pad * 2);
+
+  function draw(vals, color) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    for (let i = 0; i < vals.length; i++) {
+      const px = x(i), py = y(vals[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  draw(la, "rgba(220,20,60,0.95)");
+  draw(lb, "rgba(65,105,225,0.95)");
+  draw(lg, "rgba(46,139,87,0.95)");
+}
+drawParallelDecisionLrTrendChart("parallelDecisionLrTrendChart", PD3TREND);
+
+function drawConvergenceTraceChart(canvasId, data) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !data) return;
+  const rows = Array.isArray(data.iterations) ? data.iterations : [];
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
+  if (!rows.length) return;
+  const pad = 28;
+  const x = (i) => pad + (w - pad * 2) * (rows.length <= 1 ? 0 : i / (rows.length - 1));
+  const y = (v) => h - pad - (h - pad * 2) * (Math.max(0, Math.min(1, Number(v) || 0)));
+  ctx.strokeStyle = "#d5deea";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, y(0)); ctx.lineTo(w - pad, y(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(0.5)); ctx.lineTo(w - pad, y(0.5)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(1)); ctx.lineTo(w - pad, y(1)); ctx.stroke();
+
+  const drawLine = (key, color) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < rows.length; i++) {
+      const px = x(i), py = y(rows[i][key]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  };
+  drawLine("drift", "rgba(220,20,60,0.95)");
+  drawLine("coherence", "rgba(65,105,225,0.95)");
+
+  for (let i = 0; i < rows.length; i++) {
+    const contrad = Number(rows[i].contradiction_count || 0);
+    const px = x(i), py = y(rows[i].drift);
+    ctx.fillStyle = contrad > 0 ? "#e53935" : "#2e7d32";
+    ctx.beginPath();
+    ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+drawConvergenceTraceChart("convergenceTraceChart", CONVERGENCE_TRACE);
+
+function drawConvergenceStabilityTrendChart(canvasId, trend) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !trend) return;
+  const labels = trend.labels || [];
+  const stability = trend.stability || [];
+  const finalQuality = trend.final_quality || [];
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
+  if (!labels.length) return;
+  const pad = 26;
+  const x = (i) => pad + (w - pad * 2) * (labels.length <= 1 ? 0 : i / (labels.length - 1));
+  const y = (v) => h - pad - (h - pad * 2) * (Math.max(0, Math.min(1, Number(v) || 0)));
+  ctx.strokeStyle = "#d5deea";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, y(0)); ctx.lineTo(w - pad, y(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(0.5)); ctx.lineTo(w - pad, y(0.5)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(1)); ctx.lineTo(w - pad, y(1)); ctx.stroke();
+  const drawLine = (vals, color) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < vals.length; i++) {
+      const px = x(i), py = y(vals[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  };
+  drawLine(stability, "rgba(46,139,87,0.95)");
+  drawLine(finalQuality, "rgba(65,105,225,0.95)");
+}
+drawConvergenceStabilityTrendChart("convergenceStabilityTrendChart", CONV_STAB_TREND);
+
+function drawConvergenceDriftTrendChart(canvasId, trend) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !trend) return;
+  const labels = trend.labels || [];
+  const likelihood = trend.likelihood || [];
+  const levels = trend.levels || [];
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
+  if (!labels.length) return;
+  const pad = 26;
+  const x = (i) => pad + (w - pad * 2) * (labels.length <= 1 ? 0 : i / (labels.length - 1));
+  const y = (v) => h - pad - (h - pad * 2) * (Math.max(0, Math.min(1, Number(v) || 0)));
+  ctx.strokeStyle = "#d5deea";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, y(0)); ctx.lineTo(w - pad, y(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(0.5)); ctx.lineTo(w - pad, y(0.5)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(1)); ctx.lineTo(w - pad, y(1)); ctx.stroke();
+  ctx.strokeStyle = "rgba(123,31,162,0.9)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i < likelihood.length; i++) {
+    const px = x(i), py = y(likelihood[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  for (let i = 0; i < likelihood.length; i++) {
+    const px = x(i), py = y(likelihood[i]);
+    const lv = String(levels[i] || "Low");
+    let c = "#2e7d32";
+    if (lv === "Medium") c = "#ef6c00";
+    else if (lv === "High") c = "#c62828";
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+drawConvergenceDriftTrendChart("convergenceDriftTrendChart", CONV_DRIFT_TREND);
+
+function drawCivilizationInsightTrendChart(canvasId, trend) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !trend) return;
+  const labels = Array.isArray(trend.labels) ? trend.labels : [];
+  const diversity = Array.isArray(trend.diversity_risk) ? trend.diversity_risk : [];
+  const bias = Array.isArray(trend.bias_risk) ? trend.bias_risk : [];
+  const pressure = Array.isArray(trend.pressure_risk) ? trend.pressure_risk : [];
+  const stability = Array.isArray(trend.overall_stability) ? trend.overall_stability : [];
+  const n = Math.min(labels.length, diversity.length, bias.length, pressure.length, stability.length);
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
+  if (n < 2) return;
+  const pad = 26;
+  const x = (i) => pad + (w - pad * 2) * (i / (n - 1));
+  const y = (v) => h - pad - (h - pad * 2) * (Math.max(0, Math.min(1, Number(v) || 0)));
+  ctx.strokeStyle = "#d5deea";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, y(0)); ctx.lineTo(w - pad, y(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(0.5)); ctx.lineTo(w - pad, y(0.5)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(1)); ctx.lineTo(w - pad, y(1)); ctx.stroke();
+
+  function drawLine(vals, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const px = x(i), py = y(vals[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  drawLine(diversity, "rgba(220,20,60,0.95)");
+  drawLine(bias, "rgba(255,140,0,0.95)");
+  drawLine(pressure, "rgba(106,90,205,0.95)");
+  drawLine(stability, "rgba(46,139,87,0.95)");
+}
+drawCivilizationInsightTrendChart("civilizationInsightTrendChart", CONV_CIV_TREND);
+
+function drawParallelIntegrationTrendChart(canvasId, trend) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !trend) return;
+  const labels = Array.isArray(trend.labels) ? trend.labels : [];
+  const merges = Array.isArray(trend.integration_merges) ? trend.integration_merges : [];
+  const pre = Array.isArray(trend.pre_group_count) ? trend.pre_group_count : [];
+  const post = Array.isArray(trend.group_count) ? trend.group_count : [];
+  const mean = Array.isArray(trend.centroid_distance_mean_avg) ? trend.centroid_distance_mean_avg : [];
+  const std = Array.isArray(trend.centroid_distance_std_avg) ? trend.centroid_distance_std_avg : [];
+  const n = Math.min(labels.length, merges.length, pre.length, post.length, mean.length, std.length);
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
+  if (n < 2) return;
+  const pad = 26;
+  const x = (i) => pad + (w - pad * 2) * (i / (n - 1));
+  const all = [];
+  for (let i = 0; i < n; i++) {
+    all.push(Number(merges[i]) || 0);
+    all.push(Number(pre[i]) || 0);
+    all.push(Number(post[i]) || 0);
+    all.push(Number(mean[i]) || 0);
+    all.push(Number(std[i]) || 0);
+  }
+  const minV = Math.min(...all);
+  const maxV = Math.max(...all);
+  const span = (maxV - minV) || 1;
+  const y = (v) => h - pad - (h - pad * 2) * ((Number(v) - minV) / span);
+  ctx.strokeStyle = "#d5deea";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, y(minV)); ctx.lineTo(w - pad, y(minV)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y((minV + maxV) / 2)); ctx.lineTo(w - pad, y((minV + maxV) / 2)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(maxV)); ctx.lineTo(w - pad, y(maxV)); ctx.stroke();
+
+  function draw(vals, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const px = x(i), py = y(vals[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+  draw(merges, "rgba(123,31,162,0.95)");
+  draw(pre, "rgba(220,20,60,0.80)");
+  draw(post, "rgba(46,139,87,0.90)");
+  draw(mean, "rgba(65,105,225,0.85)");
+  draw(std, "rgba(255,140,0,0.85)");
+}
+drawParallelIntegrationTrendChart("parallelIntegrationTrendChart", PAR_INT_TREND);
+
+function drawGithubSyncTrendChart(canvasId, trend) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !trend) return;
+  const labels = trend.labels || [];
+  const vals = trend.values || [];
+  const status = trend.statuses || [];
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+  const pad = 28;
+  const x = (i) => pad + (w - pad * 2) * (labels.length <= 1 ? 0 : i / (labels.length - 1));
+  const y = (v) => h - pad - (h - pad * 2) * (Math.max(0, Math.min(1, Number(v) || 0)));
+  ctx.strokeStyle = "#d5deea";
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(pad, y(0)); ctx.lineTo(w - pad, y(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(0.5)); ctx.lineTo(w - pad, y(0.5)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(pad, y(1)); ctx.lineTo(w - pad, y(1)); ctx.stroke();
+  ctx.strokeStyle = "rgba(80,120,220,0.9)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i < vals.length; i++) {
+    const px = x(i), py = y(vals[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  for (let i = 0; i < vals.length; i++) {
+    const px = x(i), py = y(vals[i]);
+    const st = String(status[i] || "unknown");
+    let c = "#9aa7b8";
+    if (st === "pushed") c = "#2e7d32";
+    else if (st === "no_changes") c = "#1565c0";
+    else if (st === "skipped" || st === "dry_run") c = "#ef6c00";
+    ctx.fillStyle = c;
+    ctx.beginPath();
+    ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+drawGithubSyncTrendChart("githubSyncTrendChart", GITHUB_SYNC_TREND);
+</script>
+</body></html>

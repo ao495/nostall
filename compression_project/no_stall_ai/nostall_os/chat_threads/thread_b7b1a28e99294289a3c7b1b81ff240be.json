@@ -1,0 +1,13 @@
+{
+  "thread_id": "b7b1a28e99294289a3c7b1b81ff240be",
+  "messages": [
+    {
+      "role": "user",
+      "text": "v11 e2e smoke test"
+    },
+    {
+      "role": "assistant",
+      "text": "質問:\n結果が空でした。入力を短くするか、目的を1つに絞って再実行してください。\n\n回答:\n[cloud_fallback] unavailable"
+    }
+  ]
+}

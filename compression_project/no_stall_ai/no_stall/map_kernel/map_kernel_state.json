@@ -1,0 +1,109 @@
+{
+  "version": "map-kernel-mvp-v1",
+  "xp_field": {
+    "cycle_stats": {
+      "total_cycles": 0,
+      "success_rate": 0.0,
+      "avg_drift": 0.0,
+      "avg_runtime_ms": 0.0,
+      "avg_score": 0.0
+    },
+    "mode_usage": {},
+    "mini_success_rate": {},
+    "drift_events": [],
+    "law_activation_stats": {},
+    "reward_detail_mix": {
+      "success": 0.0,
+      "goal_progress": 0.0,
+      "goal_reached": 0.0,
+      "runtime_eff": 0.0,
+      "drift_penalty": 0.0,
+      "failure_penalty": 0.0
+    }
+  },
+  "laws": {
+    "drift_correction_law": {
+      "weight": 1.0,
+      "enabled": true
+    },
+    "consistency_law": {
+      "weight": 1.0,
+      "enabled": true
+    },
+    "mode_selection_law": {
+      "weight": 1.0,
+      "enabled": true
+    },
+    "future_attractor_law": {
+      "weight": 1.0,
+      "enabled": true
+    },
+    "cost_efficiency_law": {
+      "weight": 1.0,
+      "enabled": true
+    }
+  },
+  "rules": [
+    {
+      "id": "r_drift_stabilize",
+      "if": {
+        "drift_gt": 0.35
+      },
+      "then": {
+        "next_mode": "stabilize"
+      }
+    },
+    {
+      "id": "r_cost_local",
+      "if": {
+        "cost_gt": 0.8
+      },
+      "then": {
+        "next_mode": "local_priority"
+      }
+    },
+    {
+      "id": "r_ambiguity_clarify",
+      "if": {
+        "ambiguity_gt": 0.6
+      },
+      "then": {
+        "next_mode": "clarify"
+      }
+    },
+    {
+      "id": "r_runtime_early_stop",
+      "if": {
+        "runtime_ms_gt": 12000
+      },
+      "then": {
+        "next_mode": "early_stop"
+      }
+    }
+  ],
+  "constraints": {
+    "max_runtime_ms": 20000,
+    "max_depth": 8,
+    "max_cost": 1.0,
+    "max_drift": 0.5,
+    "forbidden_modes": [],
+    "safety_rules": [
+      "no_unsafe_action",
+      "no_unbounded_retry"
+    ]
+  },
+  "_accumulators": {
+    "success_count": 0,
+    "drift_sum": 0.0,
+    "runtime_sum": 0.0,
+    "score_sum": 0.0,
+    "reward_detail_sum": {
+      "success": 0.0,
+      "goal_progress": 0.0,
+      "goal_reached": 0.0,
+      "runtime_eff": 0.0,
+      "drift_penalty": 0.0,
+      "failure_penalty": 0.0
+    }
+  }
+}

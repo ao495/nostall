@@ -1,0 +1,45 @@
+{
+  "boost_conditions": {
+    "feedback_applied_streak_min": 4,
+    "health_green_streak_min": 4,
+    "drift_7d_lt": 0.1,
+    "weight_delta_std_7d_lt": 0.012
+  },
+  "slowdown_conditions": {
+    "warnings_gt": 0,
+    "feedback_guard_contains": "drift_guard",
+    "drift_7d_gt": 0.18
+  },
+  "freeze_conditions": {
+    "errors_gt": 0,
+    "feedback_false_streak_gte": 4,
+    "weight_delta_sum_3d_gt": 0.08
+  },
+  "defrost_conditions": {
+    "health_green_streak_gte": 3,
+    "drift_3d_lt": 0.15
+  },
+  "targets": {
+    "normal": {
+      "beta": 0.025
+    },
+    "boost": {
+      "beta": 0.05,
+      "alpha_step_up": 0.003
+    },
+    "slowdown": {
+      "beta": 0.0,
+      "alpha_cap": 0.025
+    },
+    "freeze": {
+      "beta": 0.0,
+      "alpha_cap": 0.02
+    }
+  },
+  "ranges": {
+    "alpha_min": 0.01,
+    "alpha_max": 0.08,
+    "beta_min": 0.0,
+    "beta_max": 0.05
+  }
+}

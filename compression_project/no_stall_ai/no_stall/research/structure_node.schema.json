@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NoStallStructureNode",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "intent"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique node identifier."
+    },
+    "type": {
+      "type": "string",
+      "enum": ["Input", "Process", "Decision", "Output", "Constraint", "Effect"],
+      "description": "Node category in structure graph."
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Goal represented by this node."
+    },
+    "io_schema": {
+      "type": "object",
+      "description": "I/O type view for translation to code.",
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "outputs": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "description": "Constraint expressions, directly bridgeable to LawEngine.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Relative compute/complexity cost."
+    },
+    "risk": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Estimated inconsistency or side-effect risk."
+    },
+    "meta": {
+      "type": "object",
+      "description": "Extra metadata for route search.",
+      "additionalProperties": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+id,rule
+1,remove_conjunction_and
+1,remove_conjunction_but
+1,remove_intensifier_absolutely
+2,remove_conjunction_and
+2,remove_conjunction_but
+2,remove_intensifier_absolutely
+3,remove_conjunction_but
+3,remove_intensifier_absolutely
+4,remove_conjunction_and
+5,remove_conjunction_and
+5,remove_conjunction_but

@@ -1,0 +1,59 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Cycle Runner] Starting observation cycle...
+[Cycle] #1
+[DEBUG] ENTER run_parallel_phase
+[DEBUG] BEFORE CORE LOGIC
+[DEBUG] _call_local_model START prompt_len: 86
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_gateway prompt length: 104
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 86
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 89
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 92
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[call_local_model] OK model=phi3 response_len=961 result_preview='Ping is a network administration utility used to test the reachability of a host on an Internet Prot'
+[probe_model] SUCCESS model=phi3 elapsed=15.83s result_len=961
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=15.83s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.02s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.02s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.03s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.03s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[DEBUG] _call_local_model selected_model='phi3' findings=[{'model': 'phi3', 'available': True, 'response_time': 15.833348499960266, 'error': None}, {'model': 'gemma', 'available': False, 'response_time': 0.017499699955806136, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.02896659995894879, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model calling with model='phi3'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=216 result_preview='1. ステップ: データを観測し、ノイズを除去して前処理する。\n2. ステッド: ノイズなしのデータを入力としてシミュレーションモデルにセットアップする。\n3. ステッド: シミュレーション結果を比較'
+[DEBUG] _call_local_model result_len=216 result_repr='1. ステップ: データを観測し、ノイズを除去して前処理する。\n2. ステッド: ノイズなしのデータを入力としてシミュレーションモデルにセットアップする。\n3. ステッド: シミュレーション結果を比較'
+[DEBUG] results: {"draft_cloud": "[cloud_fallback] unavailable", "clarify": "[cloud_fallback] unavailable\n[cloud_fallback] unavailable\u3002", "quality": "[cloud_fallback] unavailable\u3002", "draft": "[cloud_fallback] unavailable\u3002", "improve": "[cloud_fallback] unavailable\u3002", "draft_local": "1. \u30b9\u30c6\u30c3\u30d7: \u30c7\u30fc\u30bf\u3092\u89b3\u6e2c\u3057\u3001\u30ce\u30a4\u30ba\u3092\u9664\u53bb\u3057\u3066\u524d\u51e6\u7406\u3059\u308b\u3002\n2. \u30b9\u30c6\u30c3\u30c9: \u30ce\u30a4\u30ba\u306a\u3057\u306e\u30c7\u30fc\u30bf\u3092\u5165\u529b\u3068\u3057\u3066\u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3\u30e2\u30c7\u30eb\u306b\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u3059\u308b\u3002\n3. \u30b9\u30c6\u30c3\u30c9: \u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3\u7d50\u679c\u3092\u6bd4\u8f03\u3059\u308b\u3053\u3068\u3067\u3001\u73fe\u5b9f\u306e\u30c7\u30fc\u30bf\u304c\u30e2\u30c7\u30eb\u306b\u3069\u306e\u7a0b\u5ea6\u5408\u81f4\u3057\u3066\u3044\u308b\u304b\u5206\u6790\u3059\u308b\u3002\n4. \u30b9\u30c6\u30c3\u30c9: \u7d50\u679c\u304b\u3089\u4e88\u6e2c\u30e2\u30c7\u30eb\u3092\u5fae\u8abf\u6574\u3059\u308b\u3053\u3068\u3067\u3001\u3088\u308a\u6b63\u78ba\u306a\u4e88\u6e2c\u304c\u53ef\u80fd\u306b\u306a\u308b\u3002\n5. \u30b9\u30c6\u30c3\u30c9: \u5fa9\u5143\u3057\u305f\u89b3\u6e2c\u30c7\u30fc\u30bf\u3092\u518d\u5229\u7528\u3057\u3066\u65b0\u305f\u306a\u30c7\u30fc\u30bf\u30bb\u30c3\u30c8\u3092\u69cb\u7bc9\u3059\u308b\u3002"}
+[DEBUG] candidates: {"draft": "[cloud_fallback] unavailable\u3002", "draft_local": "1. \u30b9\u30c6\u30c3\u30d7: \u30c7\u30fc\u30bf\u3092\u89b3\u6e2c\u3057\u3001\u30ce\u30a4\u30ba\u3092\u9664\u53bb\u3057\u3066\u524d\u51e6\u7406\u3059\u308b\u3002\n2. \u30b9\u30c6\u30c3\u30c9: \u30ce\u30a4\u30ba\u306a\u3057\u306e\u30c7\u30fc\u30bf\u3092\u5165\u529b\u3068\u3057\u3066\u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3\u30e2\u30c7\u30eb\u306b\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u3059\u308b\u3002\n3. \u30b9\u30c6\u30c3\u30c9: \u30b7\u30df\u30e5\u30ec\u30fc\u30b7\u30e7\u30f3\u7d50\u679c\u3092\u6bd4\u8f03\u3059\u308b\u3053\u3068\u3067\u3001\u73fe\u5b9f\u306e\u30c7\u30fc\u30bf\u304c\u30e2\u30c7\u30eb\u306b\u3069\u306e\u7a0b\u5ea6\u5408\u81f4\u3057\u3066\u3044\u308b\u304b\u5206\u6790\u3059\u308b\u3002\n4. \u30b9\u30c6\u30c3\u30c9: \u7d50\u679c\u304b\u3089\u4e88\u6e2c\u30e2\u30c7\u30eb\u3092\u5fae\u8abf\u6574\u3059\u308b\u3053\u3068\u3067\u3001\u3088\u308a\u6b63\u78ba\u306a\u4e88\u6e2c\u304c\u53ef\u80fd\u306b\u306a\u308b\u3002\n5. \u30b9\u30c6\u30c3\u30c9: \u5fa9\u5143\u3057\u305f\u89b3\u6e2c\u30c7\u30fc\u30bf\u3092\u518d\u5229\u7528\u3057\u3066\u65b0\u305f\u306a\u30c7\u30fc\u30bf\u30bb\u30c3\u30c8\u3092\u69cb\u7bc9\u3059\u308b\u3002", "draft_cloud": "[cloud_fallback] unavailable", "improve": "[cloud_fallback] unavailable\u3002"}
+[DEBUG] scored: [(0.5498666666666667, 'draft_local', '1. ステップ: データを観測し、ノイズを除去して前処理する。\n2. ステッド: ノイズなしのデータを入力としてシミュレーションモデルにセットアップする。\n3. ステッド: シミュレーション結果を比較することで、現実のデータがモデルにどの程度合致しているか分析する。\n4. ステッド: 結果から予測モデルを微調整することで、より正確な予測が可能になる。\n5. ステッド: 復元した観測データを再利用して新たなデータセットを構築する。'), (0.04872247850679074, 'draft', '[cloud_fallback] unavailable。'), (0.04872201074045127, 'improve', '[cloud_fallback] unavailable。'), (0.04864578015030323, 'draft_cloud', '[cloud_fallback] unavailable')]
+[DEBUG] EXIT inner core, result = '1. ステップ: データを観測し、ノイズを除去して前処理する。 2.'
+[DEBUG] BEFORE FINALIZE CALL with phase_state = '1. ステップ: データを観測し、ノイズを除去して前処理する。 2.'
+
+[Result] No answer returned (runner raised an error).
+
+[observation_cycle_count] 0
+[ultra_mini_history] Empty
+[mini_factory_history] Empty

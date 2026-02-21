@@ -1,0 +1,1 @@
+{"model": "qwen2.5-coder:1.5b-instruct", "messages": [{"role": "user", "content": "nostall 接続テスト: こんにちは とだけ返してください。"}], "max_tokens": 128, "timeout_seconds": 30}

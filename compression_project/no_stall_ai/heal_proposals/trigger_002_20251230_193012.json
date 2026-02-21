@@ -1,0 +1,30 @@
+{
+  "trigger_id": "trigger_002",
+  "trigger_type": "anomaly",
+  "proposal_type": "PATCH",
+  "description": "問題設計ミスが検出されました。タスク設計の見直しを推奨します。",
+  "impact_scope": {
+    "affected_components": [
+      "ShadowRunMini"
+    ],
+    "affected_files": [
+      "src/task_executor.py"
+    ],
+    "severity": "medium",
+    "scope": "タスク設計・粒度"
+  },
+  "risk_assessment": {
+    "level": "medium",
+    "rollback_possible": true,
+    "data_loss_risk": false,
+    "downtime_risk": false,
+    "note": "タスク設計の変更は既存の動作に影響する可能性があります"
+  },
+  "reason_code": "heal_supervisor:TASK_MISFIT",
+  "context": {
+    "task_type": "complex_analysis",
+    "estimated_time": 300,
+    "actual_time": 1200
+  },
+  "timestamp": "2025-12-30T19:30:11.991538"
+}

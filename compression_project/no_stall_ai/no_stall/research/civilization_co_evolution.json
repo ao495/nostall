@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-02-21T06:40:03.050127+00:00",
+  "co_evolution_phase": "moderate_coupling",
+  "co_evolution_coupling": 0.472,
+  "evolution_drift": 0.3581,
+  "dual_pressure_vector": {
+    "civilization_pressure": 0.4476,
+    "mini_pressure": 0.5126,
+    "combined": 0.4801
+  },
+  "pressure_channels": {
+    "evolutionary_pressure_index": 0.4922,
+    "adaptive_evolution_boost": 0.3963,
+    "internal_adaptation_shift": 0.6887,
+    "environment_evolution_shift": 0.4947,
+    "specialization_index": 0.3807,
+    "clade_adaptation_index": 0.3509
+  },
+  "constraints": {
+    "constraint_pressure": 0.7182,
+    "internal_adaptation_index": 0.4852
+  },
+  "actions": [
+    {
+      "action": "couple_specialization_paths",
+      "strength": 0.472,
+      "reason": "moderate_coupling"
+    },
+    {
+      "action": "contain_constraint_pressure",
+      "strength": 0.7182,
+      "reason": "constraint_guard"
+    }
+  ],
+  "top_action": "couple_specialization_paths"
+}

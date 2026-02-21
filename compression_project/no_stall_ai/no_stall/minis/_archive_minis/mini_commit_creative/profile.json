@@ -1,0 +1,18 @@
+{
+  "mini_type": "commit",
+  "base_url": "http://127.0.0.1:8402",
+  "system_prompt": "創造性を重視し、柔軟な処理を行うCommitアシスタント。",
+  "style": "creative",
+  "tags": [
+    "commit",
+    "generic",
+    "precise",
+    "creative"
+  ],
+  "parameters": {
+    "temperature": 0.7,
+    "max_tokens": 1024
+  },
+  "mini_id": "mini_commit_creative",
+  "module": "no_stall_ai.no_stall.mini_services.mini_commit_001:app"
+}

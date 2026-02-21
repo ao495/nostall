@@ -1,0 +1,42 @@
+{
+  "archived_utc": "2026-02-12T10:00:11.931392+00:00",
+  "source_file": "no_stall\\ab_test\\law.json",
+  "payload": {
+    "rule_id": "api_reduce_v1",
+    "conditions": {
+      "intent_type": [
+        "lookup",
+        "classification"
+      ],
+      "context_density_min": 0.6,
+      "coherence_min": 0.7,
+      "sigma_min": 0.85,
+      "difficulty_max": 0.85,
+      "context_redundancy_min": 0.0
+    },
+    "action": "use_internal",
+    "params": {
+      "internal_cost_multiplier": 0.35,
+      "internal_quality_penalty": 0.01
+    },
+    "fallback": {
+      "if_quality_drop": true,
+      "rollback_threshold": {
+        "coherence": 0.65,
+        "sigma": 0.9
+      }
+    },
+    "lifecycle": {
+      "state": "deprecated",
+      "adoption_count": 0,
+      "effect_mean": 0.0,
+      "regression_rate": 0.0,
+      "causal_strength": 0.0,
+      "last_used": "",
+      "decay_factor": 0.0,
+      "maturity_score": 0.0,
+      "updated_utc": "2026-02-12T10:00:11.930761+00:00"
+    },
+    "causal_rules": []
+  }
+}

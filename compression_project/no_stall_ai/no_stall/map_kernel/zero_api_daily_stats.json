@@ -1,0 +1,118 @@
+{
+  "date": "2026-02-18",
+  "total": 0,
+  "match": 0,
+  "match_rate": 0.0,
+  "divergence_patterns": {},
+  "divergence_heatmap": {
+    "stabilize": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    },
+    "exploration": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    },
+    "converge": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    },
+    "grow": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    },
+    "continue": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    },
+    "early_stop": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    },
+    "local_priority": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    },
+    "clarify": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    },
+    "other": {
+      "stabilize": 0,
+      "exploration": 0,
+      "converge": 0,
+      "grow": 0,
+      "continue": 0,
+      "early_stop": 0,
+      "local_priority": 0,
+      "clarify": 0,
+      "other": 0
+    }
+  },
+  "top_pattern": "",
+  "kernel_law_weights": {
+    "drift_correction": 1.0,
+    "consistency": 1.0,
+    "mode_selection": 1.0
+  },
+  "zero_api_summary": {
+    "avg_confidence": 0.0,
+    "high_confidence_cases": 0
+  }
+}

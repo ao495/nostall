@@ -1,0 +1,76 @@
+{
+  "loop_id": "pdca_1765851540",
+  "initial_test": {
+    "status": "completed",
+    "passed": 6,
+    "failed": 0,
+    "total_tests": 6,
+    "success_rate": 1.0,
+    "results": [
+      {
+        "status": "passed",
+        "test_name": "mock_test_1"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_2"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_3"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_4"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_5"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_6"
+      }
+    ],
+    "execution_time_ms": 100.0
+  },
+  "iterations": 1,
+  "max_iterations": 1,
+  "pdca_results": [],
+  "final_test": {
+    "status": "completed",
+    "passed": 6,
+    "failed": 0,
+    "total_tests": 6,
+    "success_rate": 1.0,
+    "results": [
+      {
+        "status": "passed",
+        "test_name": "mock_test_1"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_2"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_3"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_4"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_5"
+      },
+      {
+        "status": "passed",
+        "test_name": "mock_test_6"
+      }
+    ],
+    "execution_time_ms": 100.0
+  },
+  "execution_time_ms": 2.8219223022460938,
+  "completed_at": "2025-12-16T02:19:00.332526+00:00"
+}

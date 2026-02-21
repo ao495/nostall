@@ -1,0 +1,283 @@
+{
+  "version": "v0.2",
+  "timestamp": "2026-02-21T21:14:39.940210+00:00",
+  "views": [
+    "abstract",
+    "implementation",
+    "counterexample",
+    "drift_probe",
+    "constraint_hard",
+    "multiview_logic"
+  ],
+  "problems": {
+    "abstract": {
+      "view": "abstract",
+      "problem_id": "abstract_0001",
+      "problem_text": "abstract 視点で弱点を探索せよ",
+      "metadata": {
+        "difficulty": 0.65,
+        "expected_structure": [
+          "tree",
+          "constraint"
+        ],
+        "seed": 0
+      }
+    },
+    "implementation": {
+      "view": "implementation",
+      "problem_id": "implementation_0001",
+      "problem_text": "implementation 視点で弱点を探索せよ",
+      "metadata": {
+        "difficulty": 0.65,
+        "expected_structure": [
+          "tree",
+          "constraint"
+        ],
+        "seed": 0
+      }
+    },
+    "counterexample": {
+      "view": "counterexample",
+      "problem_id": "counterexample_0001",
+      "problem_text": "counterexample 視点で弱点を探索せよ",
+      "metadata": {
+        "difficulty": 0.65,
+        "expected_structure": [
+          "tree",
+          "constraint"
+        ],
+        "seed": 0
+      }
+    },
+    "drift_probe": {
+      "view": "drift_probe",
+      "problem_id": "drift_probe_0001",
+      "problem_text": "drift_probe 視点で弱点を探索せよ",
+      "metadata": {
+        "difficulty": 0.65,
+        "expected_structure": [
+          "tree",
+          "constraint"
+        ],
+        "seed": 0
+      }
+    },
+    "constraint_hard": {
+      "view": "constraint_hard",
+      "problem_id": "constraint_hard_0001",
+      "problem_text": "constraint_hard 視点で弱点を探索せよ",
+      "metadata": {
+        "difficulty": 0.65,
+        "expected_structure": [
+          "tree",
+          "constraint"
+        ],
+        "seed": 0
+      }
+    },
+    "multiview_logic": {
+      "view": "multiview_logic",
+      "problem_id": "multiview_logic_0001",
+      "problem_text": "multiview_logic 視点で弱点を探索せよ",
+      "metadata": {
+        "difficulty": 0.65,
+        "expected_structure": [
+          "tree",
+          "constraint"
+        ],
+        "seed": 0
+      }
+    }
+  },
+  "solutions": {
+    "abstract": {
+      "view": "abstract",
+      "problem_id": "abstract_0001",
+      "solution_text": "トピック 'abstract' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "solution_structure": {
+        "layers": 2,
+        "consistency_score": 0.8400000000000001,
+        "contradiction": false
+      },
+      "local_metrics": {
+        "drift": 0.22199999999999998,
+        "stability": 0.64,
+        "novelty": 0.4
+      }
+    },
+    "implementation": {
+      "view": "implementation",
+      "problem_id": "implementation_0001",
+      "solution_text": "トピック 'implementation' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "solution_structure": {
+        "layers": 2,
+        "consistency_score": 0.8400000000000001,
+        "contradiction": false
+      },
+      "local_metrics": {
+        "drift": 0.22199999999999998,
+        "stability": 0.64,
+        "novelty": 0.4
+      }
+    },
+    "counterexample": {
+      "view": "counterexample",
+      "problem_id": "counterexample_0001",
+      "solution_text": "トピック 'counterexample' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "solution_structure": {
+        "layers": 2,
+        "consistency_score": 0.8400000000000001,
+        "contradiction": false
+      },
+      "local_metrics": {
+        "drift": 0.22199999999999998,
+        "stability": 0.64,
+        "novelty": 0.4
+      }
+    },
+    "drift_probe": {
+      "view": "drift_probe",
+      "problem_id": "drift_probe_0001",
+      "solution_text": "トピック 'drift_probe' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "solution_structure": {
+        "layers": 2,
+        "consistency_score": 0.8400000000000001,
+        "contradiction": false
+      },
+      "local_metrics": {
+        "drift": 0.22199999999999998,
+        "stability": 0.64,
+        "novelty": 0.4
+      }
+    },
+    "constraint_hard": {
+      "view": "constraint_hard",
+      "problem_id": "constraint_hard_0001",
+      "solution_text": "トピック 'constraint_hard' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "solution_structure": {
+        "layers": 2,
+        "consistency_score": 0.8400000000000001,
+        "contradiction": false
+      },
+      "local_metrics": {
+        "drift": 0.22199999999999998,
+        "stability": 0.64,
+        "novelty": 0.4
+      }
+    },
+    "multiview_logic": {
+      "view": "multiview_logic",
+      "problem_id": "multiview_logic_0001",
+      "solution_text": "トピック 'multiview_logic' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "solution_structure": {
+        "layers": 2,
+        "consistency_score": 0.8400000000000001,
+        "contradiction": false
+      },
+      "local_metrics": {
+        "drift": 0.22199999999999998,
+        "stability": 0.64,
+        "novelty": 0.4
+      }
+    }
+  },
+  "local": {
+    "abstract": {
+      "ok": true,
+      "view": "abstract",
+      "fused_text": "トピック 'abstract' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "fused_quality": 0.74,
+      "local_c_index": 0.6974,
+      "drift": 0.22199999999999998,
+      "cross_contradiction": false,
+      "flags": {
+        "drift_spike": false,
+        "contradiction": false
+      }
+    },
+    "implementation": {
+      "ok": true,
+      "view": "implementation",
+      "fused_text": "トピック 'implementation' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "fused_quality": 0.74,
+      "local_c_index": 0.6974,
+      "drift": 0.22199999999999998,
+      "cross_contradiction": false,
+      "flags": {
+        "drift_spike": false,
+        "contradiction": false
+      }
+    },
+    "counterexample": {
+      "ok": true,
+      "view": "counterexample",
+      "fused_text": "トピック 'counterexample' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "fused_quality": 0.74,
+      "local_c_index": 0.6974,
+      "drift": 0.22199999999999998,
+      "cross_contradiction": false,
+      "flags": {
+        "drift_spike": false,
+        "contradiction": false
+      }
+    },
+    "drift_probe": {
+      "ok": true,
+      "view": "drift_probe",
+      "fused_text": "トピック 'drift_probe' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "fused_quality": 0.74,
+      "local_c_index": 0.6974,
+      "drift": 0.22199999999999998,
+      "cross_contradiction": false,
+      "flags": {
+        "drift_spike": false,
+        "contradiction": false
+      }
+    },
+    "constraint_hard": {
+      "ok": true,
+      "view": "constraint_hard",
+      "fused_text": "トピック 'constraint_hard' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "fused_quality": 0.74,
+      "local_c_index": 0.6974,
+      "drift": 0.22199999999999998,
+      "cross_contradiction": false,
+      "flags": {
+        "drift_spike": false,
+        "contradiction": false
+      }
+    },
+    "multiview_logic": {
+      "ok": true,
+      "view": "multiview_logic",
+      "fused_text": "トピック 'multiview_logic' を分解し、サブタスク解決後に辞書へ永続化する。",
+      "fused_quality": 0.74,
+      "local_c_index": 0.6974,
+      "drift": 0.22199999999999998,
+      "cross_contradiction": false,
+      "flags": {
+        "drift_spike": false,
+        "contradiction": false
+      }
+    }
+  },
+  "global": {
+    "global_summary": "[abstract] トピック 'abstract' を分解し、サブタスク解決後に辞書へ永続化する。\n[implementation] トピック 'implementation' を分解し、サブタスク解決後に辞書へ永続化する。\n[counterexample] トピック 'counterexample' を分解し、サブタスク解決後に辞書へ永続化する。\n[drift_probe] トピック 'drift_probe' を分解し、サブタスク解決後に辞書へ永続化する。\n[constraint_hard] トピック 'constraint_hard' を分解し、サブタスク解決後に辞書へ永続化する。\n[multiview_logic] トピック 'multiview_logic' を分解し、サブタスク解決後に辞書へ永続化する。",
+    "global_c_index": 0.6974,
+    "fuse_details": {
+      "views_used": [
+        "abstract",
+        "implementation",
+        "counterexample",
+        "drift_probe",
+        "constraint_hard",
+        "multiview_logic"
+      ],
+      "dropped_views": []
+    },
+    "flags": {
+      "global_instability": false,
+      "fallback_used": false
+    }
+  }
+}

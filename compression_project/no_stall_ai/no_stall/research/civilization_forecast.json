@@ -1,0 +1,102 @@
+{
+  "horizon": 7,
+  "forecast": [
+    {
+      "step": 1,
+      "ci": 0.0914,
+      "tension": 0.9013,
+      "cohesion": 0.0,
+      "entropy": 0.0198,
+      "phase": "Recovery",
+      "center_of_mass": {
+        "signal": 0.1922,
+        "constraint": 0.0234,
+        "delta": 0.0906
+      }
+    },
+    {
+      "step": 2,
+      "ci": 0.0899,
+      "tension": 0.8113,
+      "cohesion": 0.0,
+      "entropy": 0.0,
+      "phase": "Recovery",
+      "center_of_mass": {
+        "signal": 0.1922,
+        "constraint": 0.0208,
+        "delta": 0.0928
+      }
+    },
+    {
+      "step": 3,
+      "ci": 0.0885,
+      "tension": 0.7303,
+      "cohesion": 0.0,
+      "entropy": 0.0,
+      "phase": "Recovery",
+      "center_of_mass": {
+        "signal": 0.1922,
+        "constraint": 0.0182,
+        "delta": 0.0951
+      }
+    },
+    {
+      "step": 4,
+      "ci": 0.0871,
+      "tension": 0.6574,
+      "cohesion": 0.0,
+      "entropy": 0.0,
+      "phase": "Recovery",
+      "center_of_mass": {
+        "signal": 0.1922,
+        "constraint": 0.0156,
+        "delta": 0.0974
+      }
+    },
+    {
+      "step": 5,
+      "ci": 0.0856,
+      "tension": 0.5918,
+      "cohesion": 0.0,
+      "entropy": 0.0,
+      "phase": "Recovery",
+      "center_of_mass": {
+        "signal": 0.1922,
+        "constraint": 0.013,
+        "delta": 0.0997
+      }
+    },
+    {
+      "step": 6,
+      "ci": 0.0842,
+      "tension": 0.5328,
+      "cohesion": 0.0,
+      "entropy": 0.0,
+      "phase": "Recovery",
+      "center_of_mass": {
+        "signal": 0.1922,
+        "constraint": 0.0104,
+        "delta": 0.1019
+      }
+    },
+    {
+      "step": 7,
+      "ci": 0.0828,
+      "tension": 0.4796,
+      "cohesion": 0.0,
+      "entropy": 0.0,
+      "phase": "Recovery",
+      "center_of_mass": {
+        "signal": 0.1922,
+        "constraint": 0.0078,
+        "delta": 0.1042
+      }
+    }
+  ],
+  "summary": {
+    "growth_probability": 0.0,
+    "peak_probability": 0.0,
+    "decline_risk": 0.168,
+    "expected_phase_shift": "none"
+  }
+}

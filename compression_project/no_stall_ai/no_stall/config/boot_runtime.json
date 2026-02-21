@@ -1,0 +1,26 @@
+{
+  "ports": {
+    "commander": 8201,
+    "hub": 8101,
+    "clarify": 8301,
+    "fix": 8302,
+    "check": 8303,
+    "generate": 8304,
+    "github": 8412,
+    "portwatch": 8490,
+    "aggregator": 8320,
+    "errordetect": 8312,
+    "selfaudit": 8311,
+    "reasoninglog": 8310,
+    "recoveryanalyzer": 8330,
+    "rulesmanager": 9004,
+    "networkwatch": 9003,
+    "autoheal": 8340,
+    "metaautohealoptimizer": 8314,
+    "redundancyscan": 8311,
+    "shadowrun": 8310,
+    "stabilityjudge": 8312
+  },
+  "timestamp": 1768037589.966226,
+  "boot_version": "1.0.0"
+}

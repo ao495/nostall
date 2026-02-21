@@ -1,0 +1,127 @@
+{
+  "timestamp": "2025-11-21T13:44:37.202555+00:00",
+  "timestamp_readable": "2025-11-21_13-44",
+  "world_state": {
+    "phase": "implementation",
+    "scope": "router",
+    "intent": "AIの自律開発インフラ完成",
+    "facts": []
+  },
+  "progress": {
+    "router": {
+      "total_minis": 0,
+      "active_minis": 0,
+      "last_selection": null
+    },
+    "evolution": {
+      "elite_count": 0,
+      "retired_count": 0,
+      "total_minis": 0
+    },
+    "predictor": {
+      "summary": {},
+      "per_mini_count": 0
+    },
+    "drift": {
+      "avg_drift": 0.0,
+      "status": "Stable",
+      "high_drift_minis": []
+    },
+    "synergy": [],
+    "elite_retired": {
+      "recent_elite": [],
+      "recent_retired": []
+    }
+  },
+  "file_structure": {
+    "minis": [
+      "bottleneck_analyzer_001",
+      "improvement_001",
+      "llm_detector_001",
+      "llm_optimizer_001",
+      "mini_clarify_001",
+      "mini_clarify_aggressive",
+      "mini_clarify_contextual",
+      "mini_clarify_fast_0_9a7c28d7",
+      "mini_clarify_friendly",
+      "mini_clarify_precise",
+      "mini_clarify_reasoning",
+      "mini_clarify_structural",
+      "mini_clarify_structural_3_446cc1ba",
+      "mini_commit_creative",
+      "mini_commit_fast",
+      "mini_commit_precise",
+      "mini_inspector_001",
+      "mini_selftest_001",
+      "mini_snapshot_dev"
+    ],
+    "modules": [
+      "auto_maintain",
+      "auto_pdca",
+      "checkpoints",
+      "clarify_mini",
+      "clarify_mini_test",
+      "cluster_bench",
+      "commander",
+      "commander_api",
+      "commander_enhanced",
+      "commander_pdca",
+      "commit_mini",
+      "config",
+      "context",
+      "context_injector",
+      "controller",
+      "depth_loop",
+      "depth_policy",
+      "detectors",
+      "drift_regularizer",
+      "dummy_checkpoint_manager",
+      "dummy_loop_detector",
+      "dummy_policy",
+      "dummy_scorer",
+      "hub_api",
+      "hub_app",
+      "licensing",
+      "llm_client",
+      "log_rotation",
+      "logger",
+      "logger_api",
+      "make_minis",
+      "metrics",
+      "mini_agent",
+      "mini_base",
+      "mini_evolution",
+      "mini_evolution_manager",
+      "mini_generation_manager",
+      "mini_lifecycle",
+      "mini_manager",
+      "mini_swarm_manager",
+      "mini_variation_manager",
+      "nostall_core",
+      "notify",
+      "parallel_dispatch",
+      "pdca",
+      "pdca_controller",
+      "policy",
+      "prompts",
+      "pytest_smoke",
+      "relay_manager",
+      "router",
+      "routing_config",
+      "scorer",
+      "server",
+      "shadow_commander",
+      "structure_checker",
+      "synergy_updater",
+      "test_mini_learning_simulation",
+      "utils",
+      "version",
+      "watchdog"
+    ]
+  },
+  "next_will": [
+    "Router × Future scoreの動作検証",
+    "predictor → evolution連動の最終チューニング",
+    "年末調整アプリに戻る前にsnapshotを取る習慣を整備"
+  ]
+}

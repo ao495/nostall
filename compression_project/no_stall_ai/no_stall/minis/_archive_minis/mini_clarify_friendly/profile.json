@@ -1,0 +1,21 @@
+{
+  "mini_type": "clarify",
+  "role": "clarify",
+  "depth": 0,
+  "base_url": "http://127.0.0.1:8302",
+  "system_prompt": "ユーザーが話しやすいように、丁寧かつ柔らかい聞き方をするClarifyアシスタント。",
+  "style": "friendly",
+  "tags": [
+    "clarify",
+    "generic",
+    "precise",
+    "friendly",
+    "depth0"
+  ],
+  "parameters": {
+    "temperature": 0.5,
+    "max_tokens": 512
+  },
+  "mini_id": "mini_clarify_friendly",
+  "module": "no_stall_ai.no_stall.mini_services.mini_clarify_001:app"
+}

@@ -416,6 +416,7 @@ def process_samples(
 
     summarize_results(log_file)
 
+from pathlib import Path
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run compression tests across sample inputs.")

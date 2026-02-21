@@ -1,0 +1,307 @@
+{
+  "recent": [
+    {
+      "node": "n1",
+      "failure_type": "none",
+      "router_cause": "unknown",
+      "strategy_mode": "research_opt",
+      "patch_strategy": "schema_clamp",
+      "success": true
+    },
+    {
+      "node": "n_router",
+      "failure_type": "none",
+      "router_cause": "sigma_drop",
+      "strategy_mode": "research_opt",
+      "patch_strategy": "minimal_safety",
+      "success": true
+    },
+    {
+      "node": "node_x",
+      "failure_type": "output_schema_mismatch",
+      "router_cause": "unknown",
+      "strategy_mode": "unknown",
+      "patch_strategy": "minimal_safety",
+      "success": false
+    },
+    {
+      "node": "node_y",
+      "failure_type": "none",
+      "router_cause": "unknown",
+      "strategy_mode": "research_opt",
+      "patch_strategy": "minimal_safety",
+      "success": true
+    },
+    {
+      "node": "node_z",
+      "failure_type": "output_schema_mismatch",
+      "router_cause": "unknown",
+      "strategy_mode": "unknown",
+      "patch_strategy": "minimal_safety",
+      "success": false
+    }
+  ],
+  "edge_strategy_stats": {
+    "cause:unknown->sigma_drop": {
+      "schema_clamp": {
+        "success": 0.0,
+        "fail": 31.0,
+        "count": 31.0
+      },
+      "minimal_safety": {
+        "success": 17.0,
+        "fail": 0.0,
+        "count": 17.0
+      }
+    },
+    "strategy:none->schema_clamp": {
+      "schema_clamp": {
+        "success": 3.0,
+        "fail": 31.0,
+        "count": 34.0
+      }
+    },
+    "mode_failure:research_opt->output_schema_mismatch": {
+      "schema_clamp": {
+        "success": 0.0,
+        "fail": 17.0,
+        "count": 17.0
+      },
+      "none": {
+        "success": 0.0,
+        "fail": 18.0,
+        "count": 18.0
+      },
+      "minimal_safety": {
+        "success": 0.0,
+        "fail": 36.0,
+        "count": 36.0
+      }
+    },
+    "cause:sigma_drop->sigma_drop": {
+      "schema_clamp": {
+        "success": 30.0,
+        "fail": 30.0,
+        "count": 60.0
+      }
+    },
+    "strategy:schema_clamp->schema_clamp": {
+      "schema_clamp": {
+        "success": 53.0,
+        "fail": 33.0,
+        "count": 86.0
+      }
+    },
+    "mode_failure:structure_opt->output_schema_mismatch": {
+      "schema_clamp": {
+        "success": 0.0,
+        "fail": 33.0,
+        "count": 33.0
+      },
+      "none": {
+        "success": 0.0,
+        "fail": 30.0,
+        "count": 30.0
+      }
+    },
+    "mode_failure:structure_opt->none": {
+      "schema_clamp": {
+        "success": 48.0,
+        "fail": 0.0,
+        "count": 48.0
+      }
+    },
+    "cause:sigma_drop->unknown": {
+      "none": {
+        "success": 0.0,
+        "fail": 13.0,
+        "count": 13.0
+      },
+      "schema_clamp": {
+        "success": 17.0,
+        "fail": 0.0,
+        "count": 17.0
+      },
+      "minimal_safety": {
+        "success": 0.0,
+        "fail": 17.0,
+        "count": 17.0
+      }
+    },
+    "strategy:schema_clamp->none": {
+      "none": {
+        "success": 0.0,
+        "fail": 16.0,
+        "count": 16.0
+      }
+    },
+    "cause:unknown->unknown": {
+      "none": {
+        "success": 17.0,
+        "fail": 59.0,
+        "count": 76.0
+      },
+      "minimal_safety": {
+        "success": 35.0,
+        "fail": 52.0,
+        "count": 87.0
+      },
+      "schema_clamp": {
+        "success": 3.0,
+        "fail": 0.0,
+        "count": 3.0
+      }
+    },
+    "strategy:none->none": {
+      "none": {
+        "success": 17.0,
+        "fail": 37.0,
+        "count": 54.0
+      }
+    },
+    "strategy:none->minimal_safety": {
+      "minimal_safety": {
+        "success": 0.0,
+        "fail": 2.0,
+        "count": 2.0
+      }
+    },
+    "strategy:minimal_safety->minimal_safety": {
+      "minimal_safety": {
+        "success": 35.0,
+        "fail": 67.0,
+        "count": 102.0
+      }
+    },
+    "mode_failure:unknown->output_schema_mismatch": {
+      "minimal_safety": {
+        "success": 0.0,
+        "fail": 33.0,
+        "count": 33.0
+      },
+      "none": {
+        "success": 0.0,
+        "fail": 19.0,
+        "count": 19.0
+      }
+    },
+    "mode_failure:unknown->none": {
+      "minimal_safety": {
+        "success": 35.0,
+        "fail": 0.0,
+        "count": 35.0
+      }
+    },
+    "strategy:minimal_safety->none": {
+      "none": {
+        "success": 0.0,
+        "fail": 19.0,
+        "count": 19.0
+      }
+    },
+    "mode_failure:research_opt->unknown": {
+      "schema_clamp": {
+        "success": 0.0,
+        "fail": 2.0,
+        "count": 2.0
+      }
+    },
+    "cause:sigma_drop->law_reject": {
+      "schema_clamp": {
+        "success": 3.0,
+        "fail": 2.0,
+        "count": 5.0
+      }
+    },
+    "mode_failure:research_opt->none": {
+      "schema_clamp": {
+        "success": 4.0,
+        "fail": 0.0,
+        "count": 4.0
+      },
+      "minimal_safety": {
+        "success": 17.0,
+        "fail": 0.0,
+        "count": 17.0
+      },
+      "none": {
+        "success": 17.0,
+        "fail": 0.0,
+        "count": 17.0
+      }
+    },
+    "cause:law_reject->sigma_drop": {
+      "schema_clamp": {
+        "success": 3.0,
+        "fail": 1.0,
+        "count": 4.0
+      }
+    },
+    "mode_failure:robust_opt->unknown": {
+      "schema_clamp": {
+        "success": 0.0,
+        "fail": 1.0,
+        "count": 1.0
+      }
+    },
+    "mode_failure:creative_opt->none": {
+      "schema_clamp": {
+        "success": 2.0,
+        "fail": 0.0,
+        "count": 2.0
+      }
+    },
+    "mode_failure:robust_opt->none": {
+      "schema_clamp": {
+        "success": 1.0,
+        "fail": 0.0,
+        "count": 1.0
+      }
+    },
+    "mode_failure:structure_opt->unknown": {
+      "schema_clamp": {
+        "success": 0.0,
+        "fail": 1.0,
+        "count": 1.0
+      }
+    },
+    "cause:law_reject->unknown": {
+      "minimal_safety": {
+        "success": 0.0,
+        "fail": 1.0,
+        "count": 1.0
+      }
+    },
+    "strategy:schema_clamp->minimal_safety": {
+      "minimal_safety": {
+        "success": 17.0,
+        "fail": 1.0,
+        "count": 18.0
+      }
+    },
+    "mode_failure:default->output_schema_mismatch": {
+      "none": {
+        "success": 0.0,
+        "fail": 5.0,
+        "count": 5.0
+      },
+      "schema_clamp": {
+        "success": 0.0,
+        "fail": 10.0,
+        "count": 10.0
+      },
+      "minimal_safety": {
+        "success": 0.0,
+        "fail": 1.0,
+        "count": 1.0
+      }
+    },
+    "mode_failure:default->none": {
+      "schema_clamp": {
+        "success": 1.0,
+        "fail": 0.0,
+        "count": 1.0
+      }
+    }
+  }
+}

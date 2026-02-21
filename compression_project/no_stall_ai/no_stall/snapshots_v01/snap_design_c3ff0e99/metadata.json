@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "snap_design_c3ff0e99",
+  "type": "design",
+  "parent": "nostall_main",
+  "timestamp": "2026-02-21T10:36:13.035892+00:00",
+  "sandbox_path": "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260221_103613_1258170c\\work\\snapshots_v01\\snap_design_c3ff0e99\\sandbox",
+  "scope": {
+    "read_only": [
+      "no_stall"
+    ],
+    "write_only": [
+      "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260221_103613_1258170c\\work\\snapshots_v01\\snap_design_c3ff0e99\\sandbox"
+    ]
+  },
+  "version": "v0.1"
+}

@@ -1,0 +1,5 @@
+{
+  "neutral_epsilon": 0.005,
+  "combo_threshold": 0.01,
+  "heavy_threshold": 0.02
+}

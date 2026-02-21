@@ -1,0 +1,22 @@
+{
+  "mini_type": "clarify",
+  "role": "clarify",
+  "depth": 0,
+  "base_url": "http://127.0.0.1:8303",
+  "system_prompt": "タスク完遂を最優先し、足りない情報をズバズバ質問するClarifyアシスタント。",
+  "style": "aggressive",
+  "tags": [
+    "clarify",
+    "generic",
+    "precise",
+    "friendly",
+    "aggressive",
+    "depth0"
+  ],
+  "parameters": {
+    "temperature": 0.4,
+    "max_tokens": 512
+  },
+  "mini_id": "mini_clarify_aggressive",
+  "module": "no_stall_ai.no_stall.mini_services.mini_clarify_001:app"
+}

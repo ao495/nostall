@@ -1,0 +1,7 @@
+{
+  "local_drift_limit": 0.7,
+  "local_consistency_min": 0.5,
+  "global_mean_drift_limit": 0.6,
+  "max_cross_contradictions": 1,
+  "min_views": 3
+}

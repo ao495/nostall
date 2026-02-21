@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Concept-Digger Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4fbf9;
+      --card: #ffffff;
+      --line: #d6ebe5;
+      --ink: #1b2723;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #e9f9f3 0%, var(--bg) 50%);
+      color: var(--ink);
+      font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+    }
+    .head {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      min-height: 300px;
+    }
+    @media (min-width: 980px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h2>NoStall Concept-Digger Dashboard</h2>
+      <div>concept_pool: no_stall/concept_digger/concept_pool.jsonl</div>
+      <div>concept_draft: no_stall/concept_digger/concept_draft.jsonl</div>
+      <div>pool_count: <span id="pool_count"></span> / draft_count: <span id="draft_count"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="quality_plot"></div></div>
+      <div class="card"><div id="status_plot"></div></div>
+      <div class="card"><div id="view_plot"></div></div>
+      <div class="card"><div id="metric_plot"></div></div>
+    </div>
+  </div>
+  <script>
+    const D = {"pool_count": 3, "draft_count": 9, "timestamp": ["2026-02-19T20:40:03.454532+00:00", "2026-02-20T20:40:03.280764+00:00", "2026-02-21T20:40:03.785526+00:00"], "confidence": [0.971619, 0.985174, 0.989966], "quality": [0.873309, 0.880087, 0.882483], "status_distribution": {"x": ["promote"], "y": [3]}, "view_distribution": {"x": ["structure", "causal", "phenomenon"], "y": [3, 3, 3]}, "draft_metrics_avg": {"novelty": 0.4000416666666667, "consistency": 0.9822533333333333, "complexity": 0.15735077777777778, "evidence_strength": 0.6327777777777778}};
+    document.getElementById("pool_count").textContent = D.pool_count;
+    document.getElementById("draft_count").textContent = D.draft_count;
+    const base = {
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      margin: { l: 50, r: 16, t: 44, b: 48 },
+      xaxis: { tickangle: -20, gridcolor: "#e6f4ef" },
+      yaxis: { gridcolor: "#e6f4ef" },
+      font: { family: "Segoe UI, Yu Gothic UI, sans-serif", color: "#1b2723" }
+    };
+
+    Plotly.newPlot("quality_plot", [
+      { x: D.timestamp, y: D.confidence, mode: "lines+markers", name: "confidence", line: { color: "#208060", width: 3 } },
+      { x: D.timestamp, y: D.quality, mode: "lines+markers", name: "quality_score", line: { color: "#2d5f9a", width: 3 } }
+    ], { ...base, title: "essence confidence & quality trend" }, {responsive: true});
+
+    Plotly.newPlot("status_plot", [{
+      x: D.status_distribution.x,
+      y: D.status_distribution.y,
+      type: "bar",
+      marker: { color: "#7464a8" }
+    }], { ...base, title: "evaluation status distribution" }, {responsive: true});
+
+    Plotly.newPlot("view_plot", [{
+      x: D.view_distribution.x,
+      y: D.view_distribution.y,
+      type: "bar",
+      marker: { color: "#2f9089" }
+    }], { ...base, title: "draft view distribution" }, {responsive: true});
+
+    Plotly.newPlot("metric_plot", [{
+      x: ["novelty", "consistency", "complexity", "evidence_strength"],
+      y: [D.draft_metrics_avg.novelty, D.draft_metrics_avg.consistency, D.draft_metrics_avg.complexity, D.draft_metrics_avg.evidence_strength],
+      type: "bar",
+      marker: { color: "#de7e00" }
+    }], { ...base, title: "draft metric averages" }, {responsive: true});
+  </script>
+</body>
+</html>

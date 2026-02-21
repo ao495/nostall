@@ -1,0 +1,17 @@
+{
+  "kernel_state": "Cautious",
+  "hard_break": false,
+  "fail_count": 1,
+  "warn_count": 2,
+  "warnings": [
+    "invariant_fail_count=1",
+    "invariant_warn_count=2",
+    "ci_drop_over_0.05_3cycles"
+  ],
+  "recommendations": {
+    "mode": "cautious",
+    "repair_boost": 0.1,
+    "novelty_suppression": 0.02,
+    "steering_delta_cap": 0.01
+  }
+}

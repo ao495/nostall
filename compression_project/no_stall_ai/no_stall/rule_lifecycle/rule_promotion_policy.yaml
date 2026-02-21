@@ -1,0 +1,55 @@
+# Rule Promotion Policy
+# ルール昇格ポリシー
+
+# 昇格条件
+promotion_conditions:
+  # 提案 → 仮採用
+  proposed_to_trial:
+    trial_count: 0  # 条件なし（すぐに仮採用可能）
+    fail_count: 0
+    decision_change_count: 0
+  
+  # 仮採用 → 準自動
+  trial_to_semi_auto:
+    trial_count: 20
+    fail_count: 0
+    decision_change_count: 0
+    stable_rate: 0.9
+  
+  # 準自動 → 本採用
+  semi_auto_to_auto:
+    trial_count: 50
+    fail_count: 0
+    decision_change_count: 0
+    stable_rate: 0.95
+
+# 停止条件
+suspension_conditions:
+  # 失敗時の即時停止
+  on_failure:
+    fail_count: 1  # 1回でも失敗したら停止
+    
+  # 不安定性の検出
+  on_instability:
+    decision_change_count: 1  # decisionが1回でも変わったら停止
+    instability_detected: true
+
+# ロールバック条件
+rollback_conditions:
+  # 準自動から仮採用へ戻す
+  semi_auto_to_trial:
+    fail_count: 1
+    decision_change_count: 1
+  
+  # 仮採用から提案へ戻す
+  trial_to_proposed:
+    fail_count: 2
+    decision_change_count: 2
+
+# 監視間隔
+monitoring:
+  check_interval_seconds: 300  # 5分ごとに自動昇格をチェック
+  batch_size: 10  # 一度にチェックするルール数
+
+
+

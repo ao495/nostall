@@ -1,0 +1,145 @@
+{
+  "timestamp": "2026-02-21T21:14:44.356190+00:00",
+  "mode": "proposal_only",
+  "reasoning_mode_selected": "fast",
+  "reasoning_mode_reason": "reasoning_stability=high",
+  "inputs": {
+    "zero_api_match_rate": 0.0,
+    "drift_variance": 0.0,
+    "sensor_stability_score": 1.0,
+    "avg_abs_weight_delta_7d": 0.0,
+    "evolution_speed": "slowdown",
+    "evolution_speed_reason": "risk_slowdown|flip_freq_lv0",
+    "evolution_speed_reason_flip_level": "flip_freq_lv0",
+    "rule_update_rate": 0.5,
+    "rule_update_rate_reason": "slowdown|variable_control|causal_control|causal_evolution|causal_estimator(+0.000)",
+    "causal_credit_score": 0.0,
+    "causal_credit_confidence": 1.0,
+    "causal_credit_delta_rule_update_rate": 0.0,
+    "role_ratio_diff": 0.0,
+    "revision_recent": 1,
+    "failure_count_recent": 4,
+    "heal_retry_failed": 0,
+    "zero_drift": 0.116619,
+    "zero_coherence": 0.468192,
+    "zero_stability": 0.613508,
+    "refine_iterations": 2,
+    "drift_initial": 0.131909,
+    "drift_final": 0.116619,
+    "drift_delta": 0.01529,
+    "drift_ratio": 0.884087
+  },
+  "decision_trace": {
+    "weights": {
+      "drift_variance": 0.20303079696920304,
+      "match_rate": 0.19972580027419973,
+      "role_ratio_diff": 0.1988978011021989,
+      "revision_recent": 0.19944780055219946,
+      "failure_count_recent": 0.1988978011021989
+    },
+    "components": {
+      "drift_variance": 0.0,
+      "match_rate": 1.0,
+      "role_ratio_diff": 0.0,
+      "revision_recent": 0.3333333333333333,
+      "failure_count_recent": 2.0
+    },
+    "weighted_score": -0.531039,
+    "final_shift_minutes": -15,
+    "reasoning_mode_selected": "fast",
+    "reasoning_mode_reason": "reasoning_stability=high",
+    "zero_drift_auto": false,
+    "zero_drift_reason": "",
+    "zero_drift_defrost": false,
+    "zero_drift_defrost_mode": "stable",
+    "zero_drift_defrost_reason": "",
+    "evolution_speed": "slowdown",
+    "evolution_speed_reason": "risk_slowdown|flip_freq_lv0",
+    "evolution_speed_reason_flip_level": "flip_freq_lv0",
+    "rule_update_rate": 0.5,
+    "rule_update_rate_reason": "slowdown|variable_control|causal_control|causal_evolution|causal_estimator(+0.000)",
+    "causal_credit_estimator": {
+      "applied": true,
+      "reason": "ok",
+      "sample_size": 30,
+      "score": 0.0,
+      "delta_rule_update_rate": 0.0,
+      "confidence": 1.0,
+      "means": {
+        "stability": 0.0,
+        "drift": 0.0,
+        "spike": 0.0,
+        "external": 0.0
+      },
+      "variance_total": 0.0,
+      "weights": {
+        "stability": 1.0,
+        "drift": 0.7,
+        "spike": 0.7,
+        "external": 0.3
+      }
+    },
+    "safe_to_safe_ratio_30d": 0.0,
+    "reasoning_stability_latest": "high",
+    "reasoning_stability_avg_7d": 1.0,
+    "sensor_stability_score": 1.0,
+    "zero_drift": 0.116619,
+    "zero_coherence": 0.468192,
+    "zero_stability": 0.613508,
+    "refine_iterations": 2,
+    "drift_initial": 0.131909,
+    "drift_final": 0.116619,
+    "drift_delta": 0.01529,
+    "drift_ratio": 0.884087,
+    "heal_priority": 1.574039,
+    "reason": "zero_api_match_low, task_failures_detected",
+    "weight_update": {
+      "applied": false,
+      "reason": "guard_recent_failures",
+      "recent_failures": 4,
+      "old": {
+        "drift_variance": 0.203031,
+        "match_rate": 0.199726,
+        "role_ratio_diff": 0.198898,
+        "revision_recent": 0.199448,
+        "failure_count_recent": 0.198898
+      },
+      "new": {
+        "drift_variance": 0.203031,
+        "match_rate": 0.199726,
+        "role_ratio_diff": 0.198898,
+        "revision_recent": 0.199448,
+        "failure_count_recent": 0.198898
+      },
+      "alpha_old": 0.1,
+      "alpha_new": 0.1,
+      "alpha_reason": "guard_fail_day"
+    }
+  },
+  "proposed_changes": [
+    {
+      "task": "NoStall_ZeroAPIDashboard",
+      "current_time": "16:25",
+      "recommended_time": "16:10",
+      "shift_minutes": -15,
+      "reason": "zero_api_match_low, task_failures_detected"
+    },
+    {
+      "task": "NoStall_KernelRevision",
+      "current_time": "16:30",
+      "recommended_time": "16:15",
+      "shift_minutes": -15,
+      "reason": "zero_api_match_low, task_failures_detected"
+    },
+    {
+      "task": "NoStall_KernelLongitudinal",
+      "current_time": "16:45",
+      "recommended_time": "16:30",
+      "shift_minutes": -15,
+      "reason": "zero_api_match_low, task_failures_detected"
+    }
+  ],
+  "rule_update_rate": 0.5,
+  "rule_update_rate_reason": "slowdown|variable_control|causal_control|causal_evolution|causal_estimator(+0.000)",
+  "notes": "No changes applied (proposal mode)."
+}

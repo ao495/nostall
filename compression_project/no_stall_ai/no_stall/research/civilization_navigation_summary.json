@@ -1,0 +1,32 @@
+{
+  "navigation_vector": {
+    "signal": 0.0,
+    "constraint": 0.0,
+    "delta": 0.0061
+  },
+  "critical_nodes": [
+    "inslaw_30bfdce22f38",
+    "inslaw_bbbc705318ea",
+    "inslaw_e787a86b8835",
+    "inslaw_9a55f8a2eda4",
+    "inslaw_77e8094f083a"
+  ],
+  "insight_mix": {
+    "priority": 0.0,
+    "novelty": 0.0248,
+    "repair": 0.9752
+  },
+  "forecast_impact": {
+    "ci_shift": 0.0041,
+    "risk_reduction": 0.024,
+    "phase_likelihood": {
+      "Growth": 0.0041,
+      "Peak": 0.0008
+    }
+  },
+  "recommended_actions": [
+    "Repair cluster inslaw_30bfdce22f38 を優先的に強化せよ。",
+    "Signal vector を +0.000 に向ける Insight を生成せよ。",
+    "Novelty は抑制しつつ、Critical Node への集中を維持せよ。"
+  ]
+}

@@ -1,0 +1,4 @@
+id,rule
+1,remove_weak_adverb_very
+2,remove_weak_adverb_really
+3,remove_weak_adverb_extremely

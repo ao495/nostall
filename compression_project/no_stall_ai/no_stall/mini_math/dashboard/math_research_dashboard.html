@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Mini Math Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --ink: #1a1f29;
+      --line: #d8dee8;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eff5ff 0%, var(--bg) 40%);
+      color: var(--ink);
+      font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+    }
+    .head {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      min-height: 280px;
+    }
+    @media (min-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h2>NoStall Mini Math Research Dashboard</h2>
+      <div>source: no_stall\mini_math\mini_math_results.jsonl</div>
+      <div>records: <span id="records"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="halt_plot"></div></div>
+      <div class="card"><div id="depth_plot"></div></div>
+      <div class="card"><div id="growth_plot"></div></div>
+      <div class="card"><div id="monotonic_plot"></div></div>
+      <div class="card"><div id="cumulative_plot"></div></div>
+    </div>
+  </div>
+<script>
+const S = {"timestamps": ["2026-02-19T18:40:03.102362+00:00", "2026-02-19T18:40:03.188709+00:00", "2026-02-19T18:40:03.256520+00:00", "2026-02-19T18:40:03.324356+00:00", "2026-02-19T18:40:03.390224+00:00", "2026-02-19T18:40:03.455593+00:00", "2026-02-19T18:40:03.521424+00:00", "2026-02-19T18:40:03.588840+00:00", "2026-02-19T18:40:03.658695+00:00", "2026-02-19T18:40:03.725304+00:00", "2026-02-19T18:40:03.791522+00:00", "2026-02-19T18:40:03.858389+00:00", "2026-02-20T18:40:03.198068+00:00", "2026-02-20T18:40:03.266245+00:00", "2026-02-20T18:40:03.332669+00:00", "2026-02-20T18:40:03.397880+00:00", "2026-02-20T18:40:03.464331+00:00", "2026-02-20T18:40:03.535015+00:00", "2026-02-20T18:40:03.610347+00:00", "2026-02-20T18:40:03.683172+00:00", "2026-02-20T18:40:03.755574+00:00", "2026-02-20T18:40:03.826240+00:00", "2026-02-20T18:40:03.900778+00:00", "2026-02-20T18:40:03.969058+00:00", "2026-02-21T18:40:03.874531+00:00", "2026-02-21T18:40:03.975194+00:00", "2026-02-21T18:40:04.046128+00:00", "2026-02-21T18:40:04.116344+00:00", "2026-02-21T18:40:04.189898+00:00", "2026-02-21T18:40:04.261479+00:00", "2026-02-21T18:40:04.332033+00:00", "2026-02-21T18:40:04.410139+00:00", "2026-02-21T18:40:04.480735+00:00", "2026-02-21T18:40:04.553959+00:00", "2026-02-21T18:40:04.629103+00:00", "2026-02-21T18:40:04.698440+00:00"], "exploration_depth": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12], "halt_like_flags": [1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0], "cumulative_discoveries": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36], "halt_distribution": {"labels": ["halt_like", "non_halt_like"], "values": [11, 25]}, "monotonicity_distribution": {"labels": ["none"], "values": [36]}, "growth_distribution": {"labels": ["irregular"], "values": [36]}};
+document.getElementById("records").textContent = S.timestamps.length;
+const base = {
+  paper_bgcolor: "rgba(0,0,0,0)",
+  plot_bgcolor: "rgba(0,0,0,0)",
+  margin: { l: 50, r: 16, t: 44, b: 48 },
+  xaxis: { tickangle: -20, gridcolor: "#e7edf5" },
+  yaxis: { gridcolor: "#e7edf5" },
+  font: { family: "Segoe UI, Yu Gothic UI, sans-serif", color: "#1a1f29" }
+};
+
+Plotly.newPlot("halt_plot", [{
+  x: S.halt_distribution.labels, y: S.halt_distribution.values, type: "bar",
+  marker: { color: ["#4f7cac", "#df6f4f"] }
+}], { ...base, title: "halt-like vs non-halt-like" }, {responsive: true});
+
+Plotly.newPlot("depth_plot", [{
+  x: S.timestamps, y: S.exploration_depth, mode: "lines+markers",
+  line: { color: "#1f5b8f", width: 3 },
+  name: "exploration_depth"
+}], { ...base, title: "exploration depth trend", xaxis: { ...base.xaxis, title: "timestamp" } }, {responsive: true});
+
+Plotly.newPlot("growth_plot", [{
+  x: S.growth_distribution.labels, y: S.growth_distribution.values, type: "bar",
+  marker: { color: "#498467" }
+}], { ...base, title: "growth pattern distribution" }, {responsive: true});
+
+Plotly.newPlot("monotonic_plot", [{
+  x: S.monotonicity_distribution.labels, y: S.monotonicity_distribution.values, type: "bar",
+  marker: { color: "#7a5ea6" }
+}], { ...base, title: "monotonicity distribution" }, {responsive: true});
+
+Plotly.newPlot("cumulative_plot", [{
+  x: S.timestamps, y: S.cumulative_discoveries, mode: "lines+markers",
+  line: { color: "#de7e00", width: 3 },
+  name: "cumulative discoveries"
+}], { ...base, title: "cumulative discoveries", xaxis: { ...base.xaxis, title: "timestamp" } }, {responsive: true});
+</script>
+</body>
+</html>

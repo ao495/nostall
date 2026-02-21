@@ -1,0 +1,60 @@
+{
+  "timestamp": "2026-02-13T05:34:48.004121+00:00",
+  "tri_overlayer_phase": "weak_coupling",
+  "tri_coupling_index": 0.1344,
+  "unified_field": {
+    "resource_axis": 0.2762,
+    "exploration_axis": 0.2864,
+    "stability_axis": 0.2284,
+    "diversification_axis": 0.209
+  },
+  "civilization_projection": {
+    "policy_shift_vector": {
+      "resource_axis": 0.1374,
+      "exploration_axis": 0.0764,
+      "stability_axis": 0.0309,
+      "diversification_axis": 0.021
+    },
+    "specialization_bias": 0.1708,
+    "adaptation_level_shift": 0.4298
+  },
+  "mini_projection": {
+    "mini_behavior_bias": {
+      "resource_axis": 0.1946,
+      "exploration_axis": 0.2018,
+      "stability_axis": 0.1609,
+      "diversification_axis": 0.1472
+    },
+    "mini_drift_control": {
+      "resource_axis": -0.0262,
+      "exploration_axis": -0.0364,
+      "stability_axis": 0.0216,
+      "diversification_axis": 0.041
+    },
+    "mini_xp_gain": 0.211,
+    "mini_mutation_bias": 0.1497
+  },
+  "darwin_projection": {
+    "darwin_selection_pressure": 0.293,
+    "darwin_mutation_focus": {
+      "resource_axis": 0.2762,
+      "exploration_axis": 0.2864,
+      "stability_axis": 0.2284,
+      "diversification_axis": 0.209
+    },
+    "darwin_survival_bias": 0.6397
+  },
+  "actions": [
+    {
+      "action": "reinforce_field_alignment",
+      "strength": 0.1344,
+      "reason": "weak_coupling"
+    },
+    {
+      "action": "couple_layers_incrementally",
+      "strength": 0.0968,
+      "reason": "layer_balance"
+    }
+  ],
+  "top_action": "reinforce_field_alignment"
+}

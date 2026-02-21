@@ -1,0 +1,5 @@
+[
+  {"name": "fast", "url": "http://localhost:8765/", "expect_status": 200, "timeout_sec": 2.0},
+  {"name": "slow", "url": "http://localhost:8766/", "expect_status": 200, "timeout_sec": 2.0},
+  {"name": "fail", "url": "http://localhost:9999/", "expect_status": 200, "timeout_sec": 1.0}
+]

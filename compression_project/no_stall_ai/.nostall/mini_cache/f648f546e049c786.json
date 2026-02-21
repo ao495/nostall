@@ -1,0 +1,22 @@
+{
+  "text": "Hello! How can I assist you today?",
+  "model": "qwen2.5-coder:1.5b-instruct",
+  "mode": "auto",
+  "cached": false,
+  "latency_ms": 527.080100029707,
+  "meta": {
+    "model": "qwen2.5-coder:1.5b-instruct",
+    "timestamp": "2026-02-15T09:57:57.358994+00:00",
+    "stats": {
+      "total_calls": 1,
+      "cache_hits": 0,
+      "retries": 0,
+      "errors": 0,
+      "avg_latency_ms": 0.0
+    }
+  },
+  "drift": 0.3,
+  "attempt": 1,
+  "cached_at": "2026-02-15T09:57:57.359044+00:00",
+  "prompt_hash": "f648f546e049c786"
+}

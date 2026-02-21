@@ -1,0 +1,4 @@
+goal,deadline,priority,category
+コード修正,30,high,dev
+要約,15,low,nlp
+ログ解析,20,medium,ops

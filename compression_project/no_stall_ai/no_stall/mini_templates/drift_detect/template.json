@@ -1,0 +1,4 @@
+{
+  "name": "drift_detect",
+  "description": "Detects semantic drift between goal and generated segments."
+}

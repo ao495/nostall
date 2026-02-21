@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-02-12T09:29:44.567538+00:00",
+  "output": "no_stall/research/concept_units.jsonl",
+  "total_units": 2,
+  "by_view": {
+    "structure": 2,
+    "causal": 0,
+    "phenomenon": 0
+  },
+  "sources": {
+    "law_files": 2,
+    "concept_pool": false,
+    "causal_adoption": false,
+    "mini_math": false,
+    "mini_behavior": false
+  }
+}

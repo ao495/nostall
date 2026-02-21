@@ -1,0 +1,347 @@
+{
+  "loop_id": "pdca_1765697059",
+  "initial_test": {
+    "status": "completed",
+    "total_tests": 6,
+    "passed": 0,
+    "failed": 0,
+    "timeout": 0,
+    "error": 6,
+    "success_rate": 0.0,
+    "avg_execution_time_ms": 0.19915898640950522,
+    "results": [
+      {
+        "status": "error",
+        "script_name": "test_auto_maintain",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_auto_maintain.py",
+        "execution_time_ms": 0.05698204040527344
+      },
+      {
+        "status": "error",
+        "script_name": "test_commander_improve",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_commander_improve.py",
+        "execution_time_ms": 0.3693103790283203
+      },
+      {
+        "status": "error",
+        "script_name": "test_execution_mini",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_execution_mini.py",
+        "execution_time_ms": 0.19311904907226562
+      },
+      {
+        "status": "error",
+        "script_name": "test_patterndetect_mini",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_patterndetect_mini.py",
+        "execution_time_ms": 0.19788742065429688
+      },
+      {
+        "status": "error",
+        "script_name": "test_snapshot_mini",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_snapshot_mini.py",
+        "execution_time_ms": 0.17595291137695312
+      },
+      {
+        "status": "error",
+        "script_name": "test_synergy_update",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_synergy_update.py",
+        "execution_time_ms": 0.20170211791992188
+      }
+    ],
+    "execution_time_ms": 3006.65545463562,
+    "completed_at": "2025-12-14T07:24:22.034001+00:00"
+  },
+  "iterations": 1,
+  "max_iterations": 1,
+  "pdca_results": [
+    {
+      "iteration": 1,
+      "plan": {
+        "status": "plan_created",
+        "failed_tests_count": 6,
+        "failed_tests": [
+          "test_auto_maintain",
+          "test_commander_improve",
+          "test_execution_mini",
+          "test_patterndetect_mini",
+          "test_snapshot_mini",
+          "test_synergy_update"
+        ],
+        "actions": [
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: error",
+            "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_auto_maintain.py"
+          },
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: error",
+            "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_commander_improve.py"
+          },
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: error",
+            "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_execution_mini.py"
+          },
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: error",
+            "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_patterndetect_mini.py"
+          },
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: error",
+            "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_snapshot_mini.py"
+          },
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: error",
+            "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_synergy_update.py"
+          }
+        ],
+        "priority": "high",
+        "created_at": "2025-12-14T07:24:22.034076+00:00"
+      },
+      "do": {
+        "status": "completed",
+        "actions_executed": 6,
+        "executed_actions": [
+          "auto_heal",
+          "auto_heal",
+          "auto_heal",
+          "auto_heal",
+          "auto_heal",
+          "auto_heal"
+        ],
+        "success_rate": 0.0,
+        "execution_results": [
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: error",
+              "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_auto_maintain.py"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T07:24:22.034900+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: error",
+              "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_commander_improve.py"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T07:24:22.034950+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: error",
+              "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_execution_mini.py"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T07:24:22.034990+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: error",
+              "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_patterndetect_mini.py"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T07:24:22.035026+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: error",
+              "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_snapshot_mini.py"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T07:24:22.035060+00:00"
+            }
+          },
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: error",
+              "error_snippet": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_synergy_update.py"
+            },
+            "status": "ok",
+            "recovered": false,
+            "result": {
+              "status": "ok",
+              "message": "No issues detected",
+              "timestamp": "2025-12-14T07:24:22.035094+00:00"
+            }
+          }
+        ],
+        "execution_time_ms": 1.0287761688232422,
+        "completed_at": "2025-12-14T07:24:22.035118+00:00"
+      },
+      "check": {
+        "status": "completed",
+        "retest_summary": {
+          "passed": 0,
+          "failed": 0,
+          "total": 6,
+          "success_rate": 0.0
+        },
+        "execution_time_ms": 3004.8797130584717,
+        "full_result": {
+          "status": "completed",
+          "total_tests": 6,
+          "passed": 0,
+          "failed": 0,
+          "timeout": 0,
+          "error": 6,
+          "success_rate": 0.0,
+          "avg_execution_time_ms": 0.22502740224202475,
+          "results": [
+            {
+              "status": "error",
+              "script_name": "test_auto_maintain",
+              "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_auto_maintain.py",
+              "execution_time_ms": 0.05173683166503906
+            },
+            {
+              "status": "error",
+              "script_name": "test_commander_improve",
+              "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_commander_improve.py",
+              "execution_time_ms": 0.33926963806152344
+            },
+            {
+              "status": "error",
+              "script_name": "test_execution_mini",
+              "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_execution_mini.py",
+              "execution_time_ms": 0.1952648162841797
+            },
+            {
+              "status": "error",
+              "script_name": "test_patterndetect_mini",
+              "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_patterndetect_mini.py",
+              "execution_time_ms": 0.28133392333984375
+            },
+            {
+              "status": "error",
+              "script_name": "test_snapshot_mini",
+              "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_snapshot_mini.py",
+              "execution_time_ms": 0.21886825561523438
+            },
+            {
+              "status": "error",
+              "script_name": "test_synergy_update",
+              "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_synergy_update.py",
+              "execution_time_ms": 0.2636909484863281
+            }
+          ],
+          "execution_time_ms": 3004.8797130584717,
+          "completed_at": "2025-12-14T07:24:27.040663+00:00"
+        },
+        "passed": 0,
+        "total_tests": 6,
+        "failed": 0
+      },
+      "act": {
+        "status": "completed",
+        "success": false,
+        "improvement": 0,
+        "initial_failed": 6,
+        "current_failed": 6,
+        "current_success_rate": 0.0,
+        "elo_updated": false,
+        "elo_updates": [],
+        "registry_entries_added": 0,
+        "pattern_hash": null,
+        "completed_at": "2025-12-14T07:24:27.040743+00:00"
+      }
+    }
+  ],
+  "final_test": {
+    "status": "completed",
+    "total_tests": 6,
+    "passed": 0,
+    "failed": 0,
+    "timeout": 0,
+    "error": 6,
+    "success_rate": 0.0,
+    "avg_execution_time_ms": 0.22502740224202475,
+    "results": [
+      {
+        "status": "error",
+        "script_name": "test_auto_maintain",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_auto_maintain.py",
+        "execution_time_ms": 0.05173683166503906
+      },
+      {
+        "status": "error",
+        "script_name": "test_commander_improve",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_commander_improve.py",
+        "execution_time_ms": 0.33926963806152344
+      },
+      {
+        "status": "error",
+        "script_name": "test_execution_mini",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_execution_mini.py",
+        "execution_time_ms": 0.1952648162841797
+      },
+      {
+        "status": "error",
+        "script_name": "test_patterndetect_mini",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_patterndetect_mini.py",
+        "execution_time_ms": 0.28133392333984375
+      },
+      {
+        "status": "error",
+        "script_name": "test_snapshot_mini",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_snapshot_mini.py",
+        "execution_time_ms": 0.21886825561523438
+      },
+      {
+        "status": "error",
+        "script_name": "test_synergy_update",
+        "error": "Script not found: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\scripts\\test_synergy_update.py",
+        "execution_time_ms": 0.2636909484863281
+      }
+    ],
+    "execution_time_ms": 3004.8797130584717,
+    "completed_at": "2025-12-14T07:24:27.040663+00:00"
+  },
+  "execution_time_ms": 8014.00351524353,
+  "completed_at": "2025-12-14T07:24:27.041339+00:00"
+}

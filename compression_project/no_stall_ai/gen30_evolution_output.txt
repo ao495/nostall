@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\run_gen30_evolution.py", line 288, in <module>
+    runner = Gen30EvolutionRunner()
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\run_gen30_evolution.py", line 48, in __init__
+    self._load_evolution_state()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\run_gen30_evolution.py", line 65, in _load_evolution_state
+    print(f"\n\U0001f4ca Current Generation: {self.current_gen}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'cp932' codec can't encode character '\U0001f4ca' in position 2: illegal multibyte sequence

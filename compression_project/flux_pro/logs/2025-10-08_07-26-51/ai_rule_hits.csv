@@ -1,0 +1,4 @@
+id,rule
+4,remove_conjunction_and
+6,remove_repetitive_phrase_past history
+7,remove_intensifier_absolutely

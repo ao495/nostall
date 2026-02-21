@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Step Learning Dashboard</title>
+  <style>
+    body { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; background: #f5f7fb; margin: 0; color: #172033; }
+    .wrap { max-width: 1200px; margin: 18px auto; padding: 0 12px; }
+    .card { background: #fff; border: 1px solid #d8e1ee; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 6px 8px; font-size: 12px; text-align: left; }
+    .meta { color: #64748b; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Step Learning Dashboard</h2>
+      <div class="meta">generated_utc: <span id="g"></span> / records: <span id="c"></span></div>
+    </div>
+    <div class="card"><h3>Step Success Trends</h3><table id="t1"></table></div>
+    <div class="card"><h3>Node x FailureType Heatmap</h3><table id="t2"></table></div>
+    <div class="card"><h3>Mini x Success Rate Matrix</h3><table id="t3"></table></div>
+    <div class="card"><h3>Patch Effect</h3><table id="t4"></table></div>
+    <div class="card"><h3>Mode x FailureType Heatmap</h3><table id="t5"></table></div>
+    <div class="card"><h3>Router DominantCause x Step Metrics</h3><table id="t6"></table></div>
+    <div class="card"><h3>Patch Effect x Router Cause</h3><table id="t7"></table></div>
+    <div class="card"><h3>Cause x RouterMode Matrix</h3><table id="t8"></table></div>
+    <div class="card"><h3>Patch Strategy Effectiveness</h3><table id="t9"></table></div>
+    <div class="card"><h3>Correlation Explorer</h3><table id="t10"></table></div>
+  </div>
+  <script>
+    const P = {"generated_utc": "2026-02-14T05:05:23.770228+00:00", "record_count": 33, "panels": {"trends": [{"bucket": "2026-02-14", "success_rate": 0.3939393939393939, "schema_match_rate": 0.3939393939393939, "constraint_violation_rate": 0.0, "fallback_usage_rate": 0.6060606060606061}], "node_failure": {"nodes": ["n_router", "node_x", "node_y", "node_z"], "failure_types": ["none", "output_schema_mismatch"], "matrix": [[3, 0], [4, 14], [6, 0], [0, 6]]}, "mini_success": [{"mini_id": "context_runner", "success_rate": 1.0, "schema_match_rate": 1.0, "fallback_rate": 0.0}, {"mini_id": "step_filler", "success_rate": 0.0, "schema_match_rate": 0.0, "fallback_rate": 1.0}], "patch_effect": {"samples": 33, "success_rate": 0.3939393939393939, "fallback_rate": 0.6060606060606061}, "mode_failure_heatmap": {"modes": ["research_opt", "unknown"], "failure_types": ["none", "output_schema_mismatch"], "matrix": [[9, 0], [4, 20]]}, "router_cause_metrics": [{"cause": "sigma_drop", "samples": 3, "step_success_rate": 1.0, "schema_match_rate": 1.0, "fallback_usage_rate": 0.0}, {"cause": "unknown", "samples": 18, "step_success_rate": 0.3333333333333333, "schema_match_rate": 0.3333333333333333, "fallback_usage_rate": 0.6666666666666666}], "cause_mode_matrix": {"causes": ["sigma_drop", "unknown"], "router_modes": ["robust_opt"], "matrix": [[3], [0]]}, "patch_effect_by_cause": [{"cause": "sigma_drop", "fallback_success_rate": null, "non_fallback_success_rate": 1.0, "fallback_rate": 0.0}, {"cause": "unknown", "fallback_success_rate": 0.0, "non_fallback_success_rate": 1.0, "fallback_rate": 0.6666666666666666}], "patch_strategy_effectiveness": {"strategy_success": {"minimal_safety": 0.42857142857142855, "none": 0.3684210526315789}, "strategy_violation": {"minimal_safety": 0.0, "none": 0.0}, "strategy_fallback": {"minimal_safety": 0.5714285714285714, "none": 0.631578947368421}, "strategy_failure_counts": {"minimal_safety": {"output_schema_mismatch": 8, "none": 6}, "none": {"output_schema_mismatch": 12, "none": 7}}}, "correlations": {"step_success_vs_sigma_corr": null}}};
+    const fmt = (v) => (v === null || v === undefined || Number.isNaN(v)) ? "n/a" : Number(v).toFixed(4);
+    document.getElementById("g").textContent = P.generated_utc || "";
+    document.getElementById("c").textContent = String(P.record_count || 0);
+
+    const trends = (P.panels || {}).trends || [];
+    document.getElementById("t1").innerHTML =
+      "<thead><tr><th>bucket</th><th>success</th><th>schema_match</th><th>constraint_violation</th><th>fallback</th></tr></thead>" +
+      "<tbody>" + trends.map(r => `<tr><td>${r.bucket}</td><td>${fmt(r.success_rate)}</td><td>${fmt(r.schema_match_rate)}</td><td>${fmt(r.constraint_violation_rate)}</td><td>${fmt(r.fallback_usage_rate)}</td></tr>`).join("") + "</tbody>";
+
+    const nf = (P.panels || {}).node_failure || {};
+    const nodes = nf.nodes || [];
+    const fs = nf.failure_types || [];
+    const m = nf.matrix || [];
+    const head2 = "<thead><tr><th>node</th>" + fs.map(x => `<th>${x}</th>`).join("") + "</tr></thead>";
+    const body2 = "<tbody>" + nodes.map((n, i) => `<tr><td>${n}</td>${(m[i] || []).map(v => `<td>${v}</td>`).join("")}</tr>`).join("") + "</tbody>";
+    document.getElementById("t2").innerHTML = head2 + body2;
+
+    const ms = (P.panels || {}).mini_success || [];
+    document.getElementById("t3").innerHTML =
+      "<thead><tr><th>mini_id</th><th>success_rate</th><th>schema_match_rate</th><th>fallback_rate</th></tr></thead>" +
+      "<tbody>" + ms.map(r => `<tr><td>${r.mini_id}</td><td>${fmt(r.success_rate)}</td><td>${fmt(r.schema_match_rate)}</td><td>${fmt(r.fallback_rate)}</td></tr>`).join("") + "</tbody>";
+
+    const pe = (P.panels || {}).patch_effect || {};
+    document.getElementById("t4").innerHTML =
+      "<thead><tr><th>samples</th><th>success_rate</th><th>fallback_rate</th></tr></thead>" +
+      `<tbody><tr><td>${pe.samples || 0}</td><td>${fmt(pe.success_rate)}</td><td>${fmt(pe.fallback_rate)}</td></tr></tbody>`;
+
+    const mh = (P.panels || {}).mode_failure_heatmap || {};
+    const modes = mh.modes || [];
+    const ftypes = mh.failure_types || [];
+    const mm = mh.matrix || [];
+    const mHead = "<thead><tr><th>mode</th>" + ftypes.map(x => `<th>${x}</th>`).join("") + "</tr></thead>";
+    const mBody = "<tbody>" + modes.map((mode, i) => `<tr><td>${mode}</td>${(mm[i] || []).map(v => `<td>${v}</td>`).join("")}</tr>`).join("") + "</tbody>";
+    document.getElementById("t5").innerHTML = mHead + mBody;
+
+    const cm = (P.panels || {}).router_cause_metrics || [];
+    document.getElementById("t6").innerHTML =
+      "<thead><tr><th>cause</th><th>samples</th><th>step_success</th><th>schema_match</th><th>fallback_usage</th></tr></thead>" +
+      "<tbody>" + cm.map(r => `<tr><td>${r.cause}</td><td>${r.samples || 0}</td><td>${fmt(r.step_success_rate)}</td><td>${fmt(r.schema_match_rate)}</td><td>${fmt(r.fallback_usage_rate)}</td></tr>`).join("") + "</tbody>";
+
+    const pbc = (P.panels || {}).patch_effect_by_cause || [];
+    document.getElementById("t7").innerHTML =
+      "<thead><tr><th>cause</th><th>fallback_success</th><th>non_fallback_success</th><th>fallback_rate</th></tr></thead>" +
+      "<tbody>" + pbc.map(r => `<tr><td>${r.cause}</td><td>${fmt(r.fallback_success_rate)}</td><td>${fmt(r.non_fallback_success_rate)}</td><td>${fmt(r.fallback_rate)}</td></tr>`).join("") + "</tbody>";
+
+    const cmx = (P.panels || {}).cause_mode_matrix || {};
+    const cCauses = cmx.causes || [];
+    const cModes = cmx.router_modes || [];
+    const cMat = cmx.matrix || [];
+    const cHead = "<thead><tr><th>cause</th>" + cModes.map(x => `<th>${x}</th>`).join("") + "</tr></thead>";
+    const cBody = "<tbody>" + cCauses.map((cause, i) => `<tr><td>${cause}</td>${(cMat[i] || []).map(v => `<td>${v}</td>`).join("")}</tr>`).join("") + "</tbody>";
+    document.getElementById("t8").innerHTML = cHead + cBody;
+
+    const pse = (P.panels || {}).patch_strategy_effectiveness || {};
+    const ss = pse.strategy_success || {};
+    const sv = pse.strategy_violation || {};
+    const sf = pse.strategy_fallback || {};
+    const strategies = Object.keys(ss);
+    document.getElementById("t9").innerHTML =
+      "<thead><tr><th>strategy</th><th>success_rate</th><th>constraint_violation_rate</th><th>fallback_rate</th></tr></thead>" +
+      "<tbody>" + strategies.sort().map(s => `<tr><td>${s}</td><td>${fmt(ss[s])}</td><td>${fmt(sv[s])}</td><td>${fmt(sf[s])}</td></tr>`).join("") + "</tbody>";
+
+    const corr = ((P.panels || {}).correlations || {}).step_success_vs_sigma_corr;
+    document.getElementById("t10").innerHTML =
+      "<thead><tr><th>metric</th><th>value</th></tr></thead>" +
+      `<tbody><tr><td>step_success_vs_sigma_corr</td><td>${fmt(corr)}</td></tr></tbody>`;
+  </script>
+</body>
+</html>

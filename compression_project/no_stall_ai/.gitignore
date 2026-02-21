@@ -1,0 +1,44 @@
+# Environment
+.venv/
+venv/
+env/
+ENV/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# PyInstaller
+*.manifest
+
+# Logs and runtime files
+debug.log
+*.log
+nohup.out
+# Telemetry/metrics
+media/telemetry/
+
+# Secrets
+.env
+cookies.txt
+conversion_history.json
+
+# IDE / editor folders
+.vscode/
+.idea/
+
+# Misc
+*.tmp
+*.bak
+*.swp
+
+# Not tracked but helpful
+pip-log.txt
+pip-delete-this-directory.txt

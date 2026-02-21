@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Parallel Civilizations</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Parallel Civilizations Processor</h2>
+      <div>source: <code>no_stall/research/parallel_civilizations.json</code> / <code>no_stall/research/parallel_civilizations_summary.json</code> / <code>no_stall/research/parallel_civilizations_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | divergence: <b id="cds"></b> | interaction: <b id="is"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="overview_plot"></div></div>
+      <div class="card"><div id="distance_plot"></div></div>
+      <div class="card"><div id="stability_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card">
+        <h3>Actions</h3>
+        <pre id="actions"></pre>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <pre id="summary"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T04:40:03.008023+00:00", "parallel_phase": "convergent", "num_civilizations": 3, "parallel_civilization_tensor": {"labels": ["civilization_A", "civilization_B", "civilization_C"], "distance_matrix": [[0.0, 0.0313, 0.0372], [0.0313, 0.0, 0.0685], [0.0372, 0.0685, 0.0]]}, "civilization_stability": {"civilization_A": 0.5935, "civilization_B": 0.5663, "civilization_C": 0.6301}, "local_divergence": {"civilization_A": 0.0343, "civilization_B": 0.0499, "civilization_C": 0.0529}, "interaction_strength": 0.9555, "civilization_divergence_score": 0.0457, "actions": [{"action": "hybridize_close_civs", "pairs": [["civilization_A", "civilization_B"], ["civilization_A", "civilization_C"], ["civilization_B", "civilization_C"]], "strength": 0.9315}], "eliminated_civilizations": [], "forked_civilizations": [], "merged_pairs": [["civilization_A", "civilization_B"], ["civilization_A", "civilization_C"], ["civilization_B", "civilization_C"]], "summary": {"parallel_phase": "convergent", "num_civilizations": 3, "civilization_divergence_score": 0.0457, "interaction_strength": 0.9555, "eliminated_count": 0, "forked_count": 0, "merged_count": 3, "top_action": "hybridize_close_civs"}, "history": [{"timestamp": "2026-02-13T01:17:40.104528+00:00", "parallel_phase": "convergent", "civilization_divergence_score": 0.0458, "interaction_strength": 0.9554, "eliminated_count": 0, "forked_count": 0, "merged_count": 3, "top_action": "hybridize_close_civs"}, {"timestamp": "2026-02-19T04:40:02.930835+00:00", "parallel_phase": "convergent", "civilization_divergence_score": 0.0457, "interaction_strength": 0.9554, "eliminated_count": 0, "forked_count": 0, "merged_count": 3, "top_action": "hybridize_close_civs"}, {"timestamp": "2026-02-20T04:40:03.953919+00:00", "parallel_phase": "convergent", "civilization_divergence_score": 0.0458, "interaction_strength": 0.9554, "eliminated_count": 0, "forked_count": 0, "merged_count": 3, "top_action": "hybridize_close_civs"}, {"timestamp": "2026-02-21T04:40:03.008023+00:00", "parallel_phase": "convergent", "civilization_divergence_score": 0.0457, "interaction_strength": 0.9555, "eliminated_count": 0, "forked_count": 0, "merged_count": 3, "top_action": "hybridize_close_civs"}]};
+document.getElementById("phase").textContent = S.parallel_phase || "";
+document.getElementById("cds").textContent = Number(S.civilization_divergence_score||0).toFixed(4);
+document.getElementById("is").textContent = Number(S.interaction_strength||0).toFixed(4);
+
+Plotly.newPlot("overview_plot", [
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.civilization_divergence_score||0),
+    domain:{x:[0,0.48], y:[0,1]},
+    title:{text:"Divergence Score"},
+    gauge:{axis:{range:[0,1]}}
+  },
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.interaction_strength||0),
+    domain:{x:[0.52,1], y:[0,1]},
+    title:{text:"Interaction Strength"},
+    gauge:{axis:{range:[0,1]}}
+  }
+], {title:"Parallel Civilization Overview"}, {responsive:true});
+
+const T = S.parallel_civilization_tensor || {};
+const labels = Array.isArray(T.labels) ? T.labels : [];
+const dist = Array.isArray(T.distance_matrix) ? T.distance_matrix : [];
+Plotly.newPlot("distance_plot", [{
+  z: dist, x: labels, y: labels, type:"heatmap", colorscale:"Plasma", zmin:0, zmax:1
+}], {title:"Parallel Civilization Tensor (Distance)"}, {responsive:true});
+
+const st = S.civilization_stability || {};
+const ld = S.local_divergence || {};
+const civIds = Object.keys(st);
+Plotly.newPlot("stability_plot", [
+  {x:civIds, y:civIds.map(k=>Number(st[k]||0)), type:"bar", name:"stability"},
+  {x:civIds, y:civIds.map(k=>Number(ld[k]||0)), type:"bar", name:"local_divergence"}
+], {title:"Civilization Stability / Local Divergence", barmode:"group", yaxis:{range:[0,1]}}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.civilization_divergence_score||0)), type:"scatter", mode:"lines+markers", name:"divergence"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.interaction_strength||0)), type:"scatter", mode:"lines+markers", name:"interaction"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.eliminated_count||0)), type:"scatter", mode:"lines+markers", name:"eliminated"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.forked_count||0)), type:"scatter", mode:"lines+markers", name:"forked"}
+], {title:"Parallel Civilization Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

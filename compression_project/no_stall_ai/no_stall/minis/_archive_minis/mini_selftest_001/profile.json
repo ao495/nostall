@@ -1,0 +1,24 @@
+{
+  "mini_id": "mini_selftest_001",
+  "role": "selftest",
+  "depth": 0,
+  "port": 8312,
+  "module": "no_stall_ai.no_stall.mini_services.mini_selftest_001:app",
+  "metadata": {
+    "version": "1.0",
+    "description": "Cluster self-test and auto-recovery mini",
+    "category": "infra",
+    "abilities": ["cluster_test", "auto_repair", "webhook_notify"]
+  }
+}
+
+
+
+
+
+
+
+
+
+
+

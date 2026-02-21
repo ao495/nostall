@@ -1,0 +1,8 @@
+{
+  "field_phase": "Tension",
+  "evolution_coupling_index": 0.5815,
+  "cycle_stability_score": 0.7056,
+  "darwin_adaptive_pressure": 0.373,
+  "mini_coherence_score": 0.6423,
+  "top_action": "maintain_balanced_feedback"
+}

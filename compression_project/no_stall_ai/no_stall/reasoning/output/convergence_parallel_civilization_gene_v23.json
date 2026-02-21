@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-02-21T21:14:55.494742+00:00",
+  "version": "v2.3",
+  "source_multi_compare": "no_stall\\reasoning\\output\\convergence_parallel_multi_compare_v22.json",
+  "winner_profile": "baseline",
+  "winner_branch_id": "B005",
+  "winner_contributions": {
+    "policy_net": 0.0,
+    "evolution_net": 0.0,
+    "civilization_trend_net": 0.0,
+    "driver_affinity_net": 0.0
+  },
+  "selected_traits": {},
+  "trait_signature": [],
+  "gene_signature_top": [
+    {
+      "gene": "policy",
+      "key": "policy_net",
+      "value": 0.0,
+      "direction": "neutral",
+      "strength": 0.0
+    },
+    {
+      "gene": "evolution",
+      "key": "evolution_net",
+      "value": 0.0,
+      "direction": "neutral",
+      "strength": 0.0
+    },
+    {
+      "gene": "civilization_trend",
+      "key": "civilization_trend_net",
+      "value": 0.0,
+      "direction": "neutral",
+      "strength": 0.0
+    },
+    {
+      "gene": "driver_affinity",
+      "key": "driver_affinity_net",
+      "value": 0.0,
+      "direction": "neutral",
+      "strength": 0.0
+    }
+  ],
+  "dominant_gene": {
+    "gene": "policy",
+    "key": "policy_net",
+    "value": 0.0,
+    "direction": "neutral",
+    "strength": 0.0
+  },
+  "contribution_summary": {
+    "positive_sum": 0.0,
+    "negative_sum": 0.0,
+    "net_sum": 0.0,
+    "stability_index": 0.5
+  },
+  "explanation": "winner=baseline, dominant_gene=policy, stability_index=0.500, traits=-"
+}

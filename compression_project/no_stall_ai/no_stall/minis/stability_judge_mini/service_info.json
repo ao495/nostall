@@ -1,0 +1,19 @@
+{
+  "mini_id": "stability_judge_mini",
+  "name": "StabilityJudge Mini",
+  "description": "挙動一致率を評価するMini。N回の実行結果から、挙動の安定性を判定する",
+  "version": "1.0.0",
+  "skill": "evaluation",
+  "capabilities": [
+    "stability_evaluation",
+    "behavior_analysis"
+  ],
+  "endpoints": {
+    "health": "/health",
+    "evaluate": "/stability_judge/evaluate"
+  },
+  "port": 8312
+}
+
+
+

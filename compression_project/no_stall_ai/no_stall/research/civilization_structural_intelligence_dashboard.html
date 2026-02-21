@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Structural-Intelligence</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    ul { margin:8px 0 0 16px; }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Structural-Intelligence</h2>
+      <div>source: <code>no_stall/research/civilization_structural_intelligence.json</code> / <code>no_stall/research/civilization_structural_intelligence_actions.json</code> / <code>no_stall/research/civilization_structural_intelligence_summary.json</code> / <code>no_stall/research/civilization_structural_intelligence_history.jsonl</code></div>
+      <div>pattern: <b id="pattern"></b> | score: <b id="score"></b> | expected_ci_gain: <b id="ci_gain"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="score_gauge"></div></div>
+      <div class="card"><div id="metrics_plot"></div></div>
+      <div class="card"><div id="actions_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card">
+        <h3>Weak Points</h3>
+        <ul id="weak_points"></ul>
+      </div>
+      <div class="card">
+        <h3>Top Actions</h3>
+        <pre id="top_actions"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T03:30:03.068890+00:00", "structural_score": 0.4136, "structure_pattern": "Fragmented", "weak_points": ["low_mesh_density", "causal_entropy_high", "loop_overload"], "metrics": {"mesh_density": 0.0805, "causal_entropy": 0.9889, "causal_integrity": 0.0111, "alignment_consistency": 0.75, "dynamical_balance": 0.8065, "decision_stability": 0.7946}, "expected_ci_gain": 0.2819, "generation_shift_suggestion": -1.0, "action_plan": [{"action": "patch_causal_gaps", "weight": 0.5}, {"action": "increase_mesh_density", "weight": 0.4}, {"action": "reduce_fragmentation", "weight": 0.3}], "top_3_actions": [{"action": "patch_causal_gaps", "weight": 0.5}, {"action": "increase_mesh_density", "weight": 0.4}, {"action": "reduce_fragmentation", "weight": 0.3}], "history_tail": [{"timestamp": "2026-02-12T23:46:45.538824+00:00", "structural_score": 0.4132, "structure_pattern": "Fragmented", "weak_points_count": 3, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.3024}, {"timestamp": "2026-02-19T03:30:02.990539+00:00", "structural_score": 0.3928, "structure_pattern": "Linear-Stack", "weak_points_count": 4, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2646}, {"timestamp": "2026-02-20T03:30:04.777914+00:00", "structural_score": 0.4186, "structure_pattern": "Fragmented", "weak_points_count": 3, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2875}, {"timestamp": "2026-02-21T03:30:03.068890+00:00", "structural_score": 0.4136, "structure_pattern": "Fragmented", "weak_points_count": 3, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2819}], "summary": {"structural_score": 0.4136, "structure_pattern": "Fragmented", "weak_points_count": 3, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2819, "node_count": 30, "edge_count": 35}};
+const M = S.metrics || {};
+document.getElementById("pattern").textContent = S.structure_pattern || "";
+document.getElementById("score").textContent = Number(S.structural_score||0).toFixed(4);
+document.getElementById("ci_gain").textContent = Number(S.expected_ci_gain||0).toFixed(4);
+
+Plotly.newPlot("score_gauge", [{
+  type:"indicator", mode:"gauge+number", value:Number(S.structural_score||0),
+  number:{valueformat:".4f"},
+  gauge:{axis:{range:[0,1]}, bar:{color:"#2563eb"}},
+  title:{text:"Structural Score"}
+}], {margin:{l:20,r:20,t:40,b:20}}, {responsive:true});
+
+Plotly.newPlot("metrics_plot", [{
+  x:["mesh_density","causal_entropy","causal_integrity","alignment_consistency","dynamical_balance","decision_stability"],
+  y:[
+    Number(M.mesh_density||0), Number(M.causal_entropy||0), Number(M.causal_integrity||0),
+    Number(M.alignment_consistency||0), Number(M.dynamical_balance||0), Number(M.decision_stability||0)
+  ],
+  type:"bar",
+  marker:{color:["#0ea5e9","#ef4444","#16a34a","#2563eb","#f59e0b","#7c3aed"]}
+}], {title:"Structure Metrics", yaxis:{range:[0,1]}}, {responsive:true});
+
+const A = Array.isArray(S.action_plan) ? S.action_plan.slice(0, 10) : [];
+Plotly.newPlot("actions_plot", [{
+  x:A.map(a=>String(a.action||"")),
+  y:A.map(a=>Number(a.weight||0)),
+  type:"bar",
+  marker:{color:"#1f5b8f"}
+}], {title:"Action Plan Priority"}, {responsive:true});
+
+const H = Array.isArray(S.history_tail) ? S.history_tail : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map((_,i)=>i+1), y:H.map(h=>Number(h.structural_score||0)), type:"scatter", mode:"lines+markers", name:"structural_score"},
+  {x:H.map((_,i)=>i+1), y:H.map(h=>Number(h.expected_ci_gain||0)), type:"scatter", mode:"lines+markers", name:"expected_ci_gain"}
+], {title:"Structural Trend (last 30)"}, {responsive:true});
+
+for (const w of (Array.isArray(S.weak_points) ? S.weak_points : [])) {
+  const li = document.createElement("li");
+  li.textContent = w;
+  document.getElementById("weak_points").appendChild(li);
+}
+document.getElementById("top_actions").textContent = JSON.stringify(S.top_3_actions || [], null, 2);
+</script>
+</body></html>

@@ -4,3 +4,4 @@ Pillow
 pylnk3
 psutil
 pynput
+tiktoken

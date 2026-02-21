@@ -1,0 +1,29 @@
+{
+  "expected_ci_shift": 0.0474,
+  "expected_cohesion_gain": 0.024,
+  "policy_risk_level": "Low",
+  "warnings": [],
+  "stability": {
+    "policy_consistency": 0.9785,
+    "ci_trend": -0.001433,
+    "risk_margin": 0.182,
+    "cohesion_trajectory": 0.024
+  },
+  "policy_phase": "Exploration",
+  "policy_window": 55,
+  "global_directives": {
+    "insight_mix": {
+      "priority": 0.0369,
+      "novelty": 0.1106,
+      "repair": 0.8525
+    },
+    "steering": {
+      "signal": 0.145,
+      "constraint": 0.2171,
+      "delta": 0.2468
+    },
+    "generation_target": 7,
+    "risk_limit": 0.35,
+    "cohesion_target": 0.12
+  }
+}

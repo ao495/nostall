@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-02-21T04:30:03.153272+00:00",
+  "field_phase": "Tension",
+  "mini_metrics": {
+    "mini_action_effectiveness": 0.5358,
+    "mini_coherence_score": 0.6423,
+    "mini_count": 8
+  },
+  "darwin_metrics": {
+    "survival_rate": 0.479,
+    "mutation_pressure": 0.3221,
+    "diversity_index": 0.5,
+    "drift_delta": -0.2286
+  },
+  "darwin_adaptive_pressure": 0.373,
+  "multifeedback_tensor": {
+    "civ_to_civ": 0.6641,
+    "civ_to_mini": 0.6417,
+    "civ_to_darwin": 0.5083,
+    "mini_to_civ": 0.6423,
+    "mini_to_mini": 0.5358,
+    "mini_to_darwin": 0.5315,
+    "darwin_to_civ": 0.4895,
+    "darwin_to_mini": 0.5784,
+    "darwin_to_darwin": 0.6357
+  },
+  "civilization_influence_delta": {
+    "coherence": 0.3659,
+    "evolution_velocity": 0.3626,
+    "ci": 0.2979,
+    "entropy": -0.2782
+  },
+  "evolution_coupling_index": 0.5815,
+  "cycle_stability_score": 0.7056,
+  "actions": [
+    {
+      "action": "maintain_balanced_feedback",
+      "strength": 0.7056
+    },
+    {
+      "action": "monitor_darwin_variance",
+      "strength": 0.373
+    }
+  ]
+}

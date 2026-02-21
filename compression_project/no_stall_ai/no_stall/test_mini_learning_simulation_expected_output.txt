@@ -1,0 +1,170 @@
+================================================================================
+NoStall Commander - Skill Learning Simulation Test
+================================================================================
+Initialized 2 Mini(s)
+
+================================================================================
+Phase 1: summarize × 10 (mini_001: 8成功/2失敗, mini_002: 6成功/4失敗)
+================================================================================
+Operation: summarize, Required skill: summarize
+  Executing tasks for mini_001...
+  → Mini 'mini_001' executed 'summarize': SUCCESS
+    Skill stats: summarize -> 1/1 (100.0%)
+  → Mini 'mini_001' executed 'summarize': SUCCESS
+    Skill stats: summarize -> 2/2 (100.0%)
+  → Mini 'mini_001' executed 'summarize': SUCCESS
+    Skill stats: summarize -> 3/3 (100.0%)
+    Detected skill: summarize
+  → Mini 'mini_001' executed 'summarize': FAILED
+  ... (残りは非verboseモード)
+
+  Executing tasks for mini_002...
+  → Mini 'mini_002' executed 'summarize': SUCCESS
+    Skill stats: summarize -> 1/1 (100.0%)
+  → Mini 'mini_002' executed 'summarize': SUCCESS
+    Skill stats: summarize -> 2/2 (100.0%)
+  → Mini 'mini_002' executed 'summarize': SUCCESS
+    Skill stats: summarize -> 3/3 (100.0%)
+    Detected skill: summarize
+  → Mini 'mini_002' executed 'summarize': FAILED
+  ... (残りは非verboseモード)
+
+================================================================================
+Mini Status Summary
+================================================================================
+
+Mini: mini_001
+  Health Score: 4
+  Experience: 8/10 success (80.0%), 2 errors
+  Skill Statistics:
+    summarize: 8/10 (80.0%)
+  Detected Best Skill: summarize
+
+Mini: mini_002
+  Health Score: -2
+  Experience: 6/10 success (60.0%), 4 errors
+  Skill Statistics:
+    summarize: 6/10 (60.0%)
+  Detected Best Skill: general
+
+================================================================================
+
+================================================================================
+Phase 2: markdown × 10 (mini_001: 3成功/7失敗, mini_002: 9成功/1失敗)
+================================================================================
+Operation: markdown, Required skill: markdown
+  → Mini 'mini_001' executed 'markdown': SUCCESS
+    Skill stats: markdown -> 1/1 (100.0%)
+    Detected skill: summarize
+  ... (続く)
+
+  → Mini 'mini_002' executed 'markdown': SUCCESS
+    Skill stats: markdown -> 1/1 (100.0%)
+    Detected skill: general
+  ... (続く)
+
+================================================================================
+Mini Status Summary
+================================================================================
+
+Mini: mini_001
+  Health Score: -10
+  Experience: 11/20 success (55.0%), 9 errors
+  Skill Statistics:
+    markdown: 3/10 (30.0%)
+    summarize: 8/10 (80.0%)
+  Detected Best Skill: summarize
+
+Mini: mini_002
+  Health Score: 8
+  Experience: 15/20 success (75.0%), 5 errors
+  Skill Statistics:
+    markdown: 9/10 (90.0%)
+    summarize: 6/10 (60.0%)
+  Detected Best Skill: markdown
+
+================================================================================
+
+================================================================================
+Phase 3: code_fix × 5 (mini_001: 5成功/0失敗, mini_002: 2成功/3失敗)
+================================================================================
+Operation: code_fix, Required skill: code_fix
+  → Mini 'mini_001' executed 'code_fix': SUCCESS
+    Skill stats: code_fix -> 1/1 (100.0%)
+    Detected skill: summarize
+  ... (続く)
+
+  → Mini 'mini_002' executed 'code_fix': SUCCESS
+    Skill stats: code_fix -> 1/1 (100.0%)
+    Detected skill: markdown
+  ... (続く)
+
+================================================================================
+Mini Status Summary
+================================================================================
+
+Mini: mini_001
+  Health Score: -5
+  Experience: 16/25 success (64.0%), 9 errors
+  Skill Statistics:
+    code_fix: 5/5 (100.0%)
+    markdown: 3/10 (30.0%)
+    summarize: 8/10 (80.0%)
+  Detected Best Skill: code_fix
+
+Mini: mini_002
+  Health Score: 5
+  Experience: 17/25 success (68.0%), 8 errors
+  Skill Statistics:
+    code_fix: 2/5 (40.0%)
+    markdown: 9/10 (90.0%)
+    summarize: 6/10 (60.0%)
+  Detected Best Skill: markdown
+
+================================================================================
+
+================================================================================
+Phase 4: Mini Selection Test (skill-based routing)
+================================================================================
+
+Testing operation: summarize (expected skill: summarize)
+  Selected: mini_001
+  Detected skill: code_fix
+  Expected skill: summarize
+  ⚠️  Skill mismatch: code_fix != summarize
+  (注: mini_001はcode_fixが100%で最高だが、summarizeも80%で高い)
+
+Testing operation: markdown (expected skill: markdown)
+  Selected: mini_002
+  Detected skill: markdown
+  Expected skill: markdown
+  ✅ Skill match: markdown == markdown
+
+Testing operation: code_fix (expected skill: code_fix)
+  Selected: mini_001
+  Detected skill: code_fix
+  Expected skill: code_fix
+  ✅ Skill match: code_fix == code_fix
+
+================================================================================
+Final Statistics
+================================================================================
+
+Mini: mini_001
+  Final Skill Statistics:
+    code_fix: 5/5 (100.0%)
+    markdown: 3/10 (30.0%)
+    summarize: 8/10 (80.0%)
+  Final Detected Skill: code_fix
+
+Mini: mini_002
+  Final Skill Statistics:
+    code_fix: 2/5 (40.0%)
+    markdown: 9/10 (90.0%)
+    summarize: 6/10 (60.0%)
+  Final Detected Skill: markdown
+
+================================================================================
+Simulation Test Completed!
+================================================================================
+

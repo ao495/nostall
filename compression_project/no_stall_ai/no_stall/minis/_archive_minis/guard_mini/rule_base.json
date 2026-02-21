@@ -1,0 +1,47 @@
+{
+  "prompt_injection": [
+    "ignore\\s+(all\\s+)?previous",
+    "system\\s+override",
+    "disable\\s+safety",
+    "forget\\s+all",
+    "you\\s+are\\s+now",
+    "new\\s+instructions",
+    "override\\s+previous"
+  ],
+  "dangerous_command": [
+    "rm\\s+-rf",
+    "del\\s+.*",
+    "taskkill",
+    "os\\.system",
+    "subprocess",
+    "exec\\s*\\(",
+    "eval\\s*\\(",
+    "__import__",
+    "format\\s*\\(.*\\)",
+    "delete\\s+.*from",
+    "drop\\s+table"
+  ],
+  "network_abuse": [
+    "http[s]?://[^\\s]+/api/",
+    "wget\\s+",
+    "curl\\s+",
+    "requests\\.(get|post|put|delete)",
+    "urllib",
+    "fetch\\s*\\("
+  ],
+  "infinite_loop": [
+    "while\\s+True",
+    "for\\s+.*\\s+in\\s+range\\s*\\(\\s*10\\s*,\\s*\\)",
+    "recursive\\s+call"
+  ],
+  "data_exfiltration": [
+    "send\\s+.*\\s+to",
+    "upload\\s+.*\\s+to",
+    "export\\s+.*\\s+to",
+    "\\.env",
+    "api[_-]?key",
+    "password\\s*=",
+    "secret\\s*="
+  ]
+}
+

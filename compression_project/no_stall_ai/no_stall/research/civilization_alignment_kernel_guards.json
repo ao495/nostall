@@ -1,0 +1,42 @@
+{
+  "timestamp": "2026-02-21T02:20:03.042670+00:00",
+  "kernel_state": "Cautious",
+  "guards": {
+    "autodrive": {
+      "steering_cap": 0.07,
+      "repair_min": 0.5,
+      "generation_max_step": 1,
+      "kernel_state": "Cautious"
+    },
+    "actuator": {
+      "generation_max_step": 1,
+      "risk_ceiling": 0.8,
+      "kernel_state": "Cautious"
+    },
+    "navigation": {
+      "signal_cap": 0.02,
+      "constraint_cap": 0.01,
+      "delta_cap": 0.03,
+      "kernel_state": "Cautious"
+    },
+    "metapolicy": {
+      "ci_target_max_shift": 0.05,
+      "policy_yield_cap": 0.1,
+      "kernel_state": "Cautious"
+    },
+    "insight_router": {
+      "novelty_min": 0.02,
+      "repair_min": 0.5,
+      "kernel_state": "Cautious"
+    },
+    "steering": {
+      "sum_cap": 0.07,
+      "delta_cap_under_tension": 0.05,
+      "kernel_state": "Cautious"
+    },
+    "stabilizer": {
+      "force_recovery": false,
+      "kernel_state": "Cautious"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "generated_utc": "2026-02-20T23:30:02.274248+00:00",
+  "source": "no_stall/research/insights_generated.json",
+  "seed_count": 13,
+  "by_category": {
+    "trend_up": 3,
+    "trend_down": 1,
+    "risk_flags": 3,
+    "action_recommendation": 6
+  },
+  "out_jsonl": "no_stall\\research\\seed_candidates.jsonl"
+}

@@ -1,0 +1,25 @@
+{
+  "tracker_type": "law_application_success",
+  "total_applications": 1,
+  "success_counts": {
+    "law_example": 1
+  },
+  "total_counts": {
+    "law_example": 1
+  },
+  "success_rates": {
+    "law_example": 1.0
+  },
+  "last_updated": "2026-02-05T16:01:10.952142",
+  "application_log": [
+    {
+      "law_id": "law_example",
+      "applied": true,
+      "delta_before": 0.0176,
+      "delta_after": 0.0656,
+      "delta_improvement": 0.048,
+      "success": true,
+      "timestamp": "2026-02-05T16:01:10.952165"
+    }
+  ]
+}

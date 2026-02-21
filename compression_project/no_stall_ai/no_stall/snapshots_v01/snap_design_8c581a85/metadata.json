@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "snap_design_8c581a85",
+  "type": "design",
+  "parent": "nostall_main",
+  "timestamp": "2026-02-20T00:09:40.476739+00:00",
+  "sandbox_path": "no_stall\\snapshots_v01\\snap_design_8c581a85\\sandbox",
+  "scope": {
+    "read_only": [
+      "no_stall"
+    ],
+    "write_only": [
+      "no_stall\\snapshots_v01\\snap_design_8c581a85\\sandbox"
+    ]
+  },
+  "version": "v0.1"
+}

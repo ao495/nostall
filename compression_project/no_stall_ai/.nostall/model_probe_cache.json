@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-02-09T23:57:19.677312+00:00",
+  "probes": {
+    "phi3": {
+      "available": true,
+      "response_time": 5.745508600026369,
+      "error": null,
+      "checked_epoch": 1770681439.6548173
+    },
+    "gemma": {
+      "available": false,
+      "response_time": 0.004709200002253056,
+      "error": "404 Client Error: Not Found for url: http://localhost:11434/api/generate",
+      "checked_epoch": 1770681439.6596196
+    },
+    "llama": {
+      "available": false,
+      "response_time": 0.017567900009453297,
+      "error": "404 Client Error: Not Found for url: http://localhost:11434/api/generate",
+      "checked_epoch": 1770681439.6773083
+    }
+  },
+  "ttl_sec": 600,
+  "selected_model": "phi3"
+}

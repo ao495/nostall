@@ -1,0 +1,460 @@
+{
+  "timestamp": "2026-02-21T21:14:55.155502+00:00",
+  "version": "v2.0",
+  "policy_context": {
+    "policy_version": "v0.7",
+    "active_drivers": [],
+    "policy_path": "no_stall\\reasoning\\output\\convergence_self_heal_policy_v22_free_evolution.json",
+    "drift_forecast_path": "no_stall\\reasoning\\output\\convergence_drift_forecast_v04.json",
+    "civilization_state_path": "no_stall\\reasoning\\output\\convergence_parallel_civilization_state_v22_free_evolution.json",
+    "civilization_insight_path": "no_stall\\reasoning\\output\\convergence_parallel_civilization_insight_v21.json",
+    "civilization_insight_trend_path": "no_stall\\reasoning\\output\\convergence_parallel_civilization_insight_trend_v211.json"
+  },
+  "civilization": {
+    "generation_before": 31,
+    "generation_after": 32,
+    "population_size": 10,
+    "survivor_ids": [
+      "B015",
+      "B012",
+      "B027"
+    ],
+    "selected_branch_id": "B015"
+  },
+  "branches": [
+    {
+      "branch": 1,
+      "branch_id": "B015",
+      "score": 0.9534351841208435,
+      "score_breakdown": {
+        "base": 0.8172258333333333,
+        "policy_net": 0.08399999999999999,
+        "evolution_net": 0.022209350787510157,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.08,
+        "civilization_trend_net": -0.05
+      },
+      "traits": {
+        "name": "aggressive_depth_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_aggressive_penalty",
+        "trend_divergence_conservative_bonus"
+      ],
+      "evolution": {
+        "weight": 1.0,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": true,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.794822619047619,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.80425,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9855555555555555,
+        "contradiction_score": 0.8
+      }
+    },
+    {
+      "branch": 2,
+      "branch_id": "B012",
+      "score": 0.9297681920377531,
+      "score_breakdown": {
+        "base": 0.8166723333333333,
+        "policy_net": 0.08399999999999999,
+        "evolution_net": -0.0009041412955801686,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.08,
+        "civilization_trend_net": -0.05
+      },
+      "traits": {
+        "name": "aggressive_depth_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_aggressive_penalty",
+        "trend_divergence_conservative_bonus"
+      ],
+      "evolution": {
+        "weight": 0.9075460316676387,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": true,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.794417619047619,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.8029000000000001,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9855555555555555,
+        "contradiction_score": 0.8
+      }
+    },
+    {
+      "branch": 3,
+      "branch_id": "B027",
+      "score": 0.9290301217642436,
+      "score_breakdown": {
+        "base": 0.8161188333333333,
+        "policy_net": 0.08399999999999999,
+        "evolution_net": -0.0010887115690896565,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.08,
+        "civilization_trend_net": -0.05
+      },
+      "traits": {
+        "name": "aggressive_depth_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_aggressive_penalty",
+        "trend_divergence_conservative_bonus"
+      ],
+      "evolution": {
+        "weight": 0.9068077505736007,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": true,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.794012619047619,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.8015500000000001,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9855555555555555,
+        "contradiction_score": 0.8
+      }
+    },
+    {
+      "branch": 4,
+      "branch_id": "B221",
+      "score": 0.8807196841208433,
+      "score_breakdown": {
+        "base": 0.7330103333333333,
+        "policy_net": 0.06799999999999999,
+        "evolution_net": 0.009709350787510146,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.08,
+        "civilization_trend_net": -0.010000000000000009
+      },
+      "traits": {
+        "name": "aggressive_depth_m0_m2",
+        "depth_heavy": true,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_conservative_bonus",
+        "trend_divergence_conservative_bonus"
+      ],
+      "evolution": {
+        "weight": 0.95,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": false,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.8204576190476192,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.7934500000000001,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9780555555555556,
+        "contradiction_score": 1.0
+      }
+    },
+    {
+      "branch": 5,
+      "branch_id": "B222",
+      "score": 0.8829183666419077,
+      "score_breakdown": {
+        "base": 0.8131668333333334,
+        "policy_net": 0.072,
+        "evolution_net": -0.012248466691425652,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.1,
+        "civilization_trend_net": -0.09000000000000001
+      },
+      "traits": {
+        "name": "aggressive_depth_m0_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": false
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical",
+        "policy_branch_bias_exploratory"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_aggressive_penalty",
+        "trend_divergence_depth_penalty"
+      ],
+      "evolution": {
+        "weight": 0.8621687300842568,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": true,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.791852619047619,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.79435,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9855555555555555,
+        "contradiction_score": 0.8
+      }
+    },
+    {
+      "branch": 6,
+      "branch_id": "B223",
+      "score": 0.8441695248820736,
+      "score_breakdown": {
+        "base": 0.7145933333333333,
+        "policy_net": 0.028000000000000004,
+        "evolution_net": -0.012423808451259677,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.08,
+        "civilization_trend_net": 0.033999999999999996
+      },
+      "traits": {
+        "name": "aggressive_depth_m0_m1",
+        "depth_heavy": false,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_conservative_bonus",
+        "trend_divergence_conservative_bonus"
+      ],
+      "evolution": {
+        "weight": 0.8614673630449207,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": false,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.7923476190476191,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.7997500000000001,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9780555555555556,
+        "contradiction_score": 0.8
+      }
+    },
+    {
+      "branch": 7,
+      "branch_id": "B224",
+      "score": 0.8818266841208433,
+      "score_breakdown": {
+        "base": 0.7341173333333333,
+        "policy_net": 0.06799999999999999,
+        "evolution_net": 0.009709350787510146,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.08,
+        "civilization_trend_net": -0.010000000000000009
+      },
+      "traits": {
+        "name": "aggressive_depth_m0_m2",
+        "depth_heavy": true,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_conservative_bonus",
+        "trend_divergence_conservative_bonus"
+      ],
+      "evolution": {
+        "weight": 0.95,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": false,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.8212676190476191,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.79615,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9780555555555556,
+        "contradiction_score": 1.0
+      }
+    },
+    {
+      "branch": 8,
+      "branch_id": "B225",
+      "score": 0.8840253666419077,
+      "score_breakdown": {
+        "base": 0.8142738333333334,
+        "policy_net": 0.072,
+        "evolution_net": -0.012248466691425652,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.1,
+        "civilization_trend_net": -0.09000000000000001
+      },
+      "traits": {
+        "name": "aggressive_depth_m0_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": false
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical",
+        "policy_branch_bias_exploratory"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_aggressive_penalty",
+        "trend_divergence_depth_penalty"
+      ],
+      "evolution": {
+        "weight": 0.8621687300842568,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": true,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.792662619047619,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.79705,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9855555555555555,
+        "contradiction_score": 0.8
+      }
+    },
+    {
+      "branch": 9,
+      "branch_id": "B226",
+      "score": 0.8425090248820737,
+      "score_breakdown": {
+        "base": 0.7129328333333333,
+        "policy_net": 0.028000000000000004,
+        "evolution_net": -0.012423808451259677,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.08,
+        "civilization_trend_net": 0.033999999999999996
+      },
+      "traits": {
+        "name": "aggressive_depth_m0_m1",
+        "depth_heavy": false,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_conservative_bonus",
+        "trend_divergence_conservative_bonus"
+      ],
+      "evolution": {
+        "weight": 0.8614673630449207,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": false,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.7911326190476191,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.7957,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9780555555555556,
+        "contradiction_score": 0.8
+      }
+    },
+    {
+      "branch": 10,
+      "branch_id": "B227",
+      "score": 0.8801661841208434,
+      "score_breakdown": {
+        "base": 0.7324568333333333,
+        "policy_net": 0.06799999999999999,
+        "evolution_net": 0.009709350787510146,
+        "driver_affinity_net": 0.0,
+        "civilization_net": 0.08,
+        "civilization_trend_net": -0.010000000000000009
+      },
+      "traits": {
+        "name": "aggressive_depth_m0_m2",
+        "depth_heavy": true,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "civilization_reasons": [
+        "civilization_state:critical"
+      ],
+      "civilization_trend_reasons": [
+        "civ_trend_collapse:0.800",
+        "trend_safe_conservative_bonus",
+        "trend_divergence_conservative_bonus"
+      ],
+      "evolution": {
+        "weight": 0.95,
+        "mean_weight": 0.9111625968499594
+      },
+      "converged": false,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.8200526190476192,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.7921,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9780555555555556,
+        "contradiction_score": 1.0
+      }
+    }
+  ],
+  "selected_branch": 1,
+  "selected_score": 0.9534351841208435
+}

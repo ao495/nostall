@@ -1,0 +1,10 @@
+Compression CLI v1.0.0 - 初回リリース
+
+- 新規: --rules-file オプションでルールの選択適用が可能に
+- 新規: analyze_rule_hits.py で cross-mode / cross-run 比較が可能に
+- 新規: compare レポートに Markdown & PDF チャートを自動出力
+- 追加: AI/Human/Common モードの同時比較分析を搭載
+- 追加: run-tag によるログの自動バージョン分離をサポート
+- 追加: 発火頻度×削減効果のスコアリング導入
+- 追加: トップルール抽出／Selective圧縮対応
+- 追加: PDF/Markdownレポート出力を実装

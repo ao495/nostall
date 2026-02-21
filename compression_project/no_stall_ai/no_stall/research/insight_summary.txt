@@ -1,0 +1,14 @@
+Insight Summary
+- generated_utc: 2026-02-20T23:20:02.266369+00:00
+- trend_up: 3
+  - 法則安定数が退役数以上です (0 / 0)。
+  - 異常検知は安定域。現在の夜間運転を継続できます。
+  - Hyper候補が未生成です。concept供給またはmix閾値を見直してください。
+- trend_down: 1
+  - Hyper候補が0件です。concept供給またはmix閾値の確認が必要です。
+- risk_flags: 1
+  - Health fail_count=2
+- emerging_patterns: 0
+- action_recommendation:
+  - risk_flags に該当したラインの閾値と入力データを確認してください。
+  - concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。

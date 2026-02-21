@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-02-21T03:00:03.057807+00:00",
+  "executor_phase": "Recover",
+  "executor_mix_before": {
+    "navigation": 0.4372,
+    "insight": 0.2607,
+    "generation": 0.1007,
+    "stability": 0.2014
+  },
+  "executor_mix_after": {
+    "navigation": 0.4372,
+    "insight": 0.2607,
+    "generation": 0.1007,
+    "stability": 0.2014
+  },
+  "executor_actions": {
+    "adjust_mix": {
+      "priority": 0.0,
+      "novelty": 0.0196,
+      "repair": -0.0196
+    },
+    "adjust_generation": 0,
+    "adjust_steering": {
+      "signal": 0.0,
+      "constraint": 0.0,
+      "delta": 0.0
+    },
+    "apply_policy_bias": {
+      "ci_target": 0.2711,
+      "policy_phase": "Exploration"
+    },
+    "invoke_recovery": true
+  },
+  "risk_level": "High",
+  "kernel_status": {
+    "passed": false,
+    "warnings": [
+      "ci_drop_guard",
+      "policy_ci_target_guard"
+    ],
+    "failures": [
+      "steering_sum_guard"
+    ]
+  },
+  "expected_ci_gain": 0.0997,
+  "autonomy_level": 2
+}

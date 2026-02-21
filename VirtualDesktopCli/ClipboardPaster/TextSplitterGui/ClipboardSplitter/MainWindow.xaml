@@ -1,0 +1,29 @@
+﻿<Window x:Class="ClipboardSplitter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Clipboard Splitter" Height="300" Width="400">
+	<Grid Margin="10">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<!-- 入力欄 -->
+		<TextBox x:Name="InputTextBox" Grid.Row="0" Height="60"
+                 TextWrapping="Wrap" AcceptsReturn="True"/>
+
+		<!-- 表示欄 -->
+		<TextBlock x:Name="DisplayBlock" Grid.Row="1" Margin="0,10"
+                   Text="ここに分割したテキストが表示されます"
+                   TextWrapping="Wrap"/>
+
+		<!-- ボタン群 -->
+		<StackPanel Grid.Row="2" Orientation="Horizontal"
+                    HorizontalAlignment="Center" Margin="0,10">
+			<Button x:Name="PrevButton" Content="◀ 前へ" Width="80" Margin="5"/>
+			<Button x:Name="CopyButton" Content="コピー" Width="80" Margin="5"/>
+			<Button x:Name="NextButton" Content="次へ ▶" Width="80" Margin="5"/>
+		</StackPanel>
+	</Grid>
+</Window>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization -> Mini Adapter</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization -> Mini Adapter</h2>
+      <div>source: <code>no_stall/research/civilization_mini_adapter.json</code> / <code>no_stall/research/civilization_mini_adapter_summary.json</code> / <code>no_stall/research/civilization_mini_adapter_history.jsonl</code></div>
+      <div>field_phase: <b id="fp"></b> | behavior_phase: <b id="bp"></b> | CIS: <b id="cis"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="cis_plot"></div></div>
+      <div class="card"><div id="bias_plot"></div></div>
+      <div class="card"><div id="mini_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card">
+        <h3>Darwin Bias</h3>
+        <pre id="darwin"></pre>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <pre id="summary"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T04:20:02.544300+00:00", "field_phase": "Tension", "behavior_phase": "Stabilize", "civ_adaptive_coefficient": 0.679, "civilization_influence_strength": 0.6417, "mini_count": 8, "mini_drift_control": -0.2286, "mini_action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}, "mini_xp_gain": 0.4617, "mini_evolution_bias": 0.5286, "darwin_bias": {"survival_bonus": 0.479, "mutation_pressure": 0.3221, "selection_focus": "stability"}, "mini_adjustments": [{"mini_id": "mini_01", "drift_adjust": -0.2286, "xp_gain": 0.4617, "evolution_bias": 0.5286, "action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}}, {"mini_id": "mini_02", "drift_adjust": -0.2286, "xp_gain": 0.4617, "evolution_bias": 0.5286, "action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}}, {"mini_id": "mini_03", "drift_adjust": -0.2286, "xp_gain": 0.4617, "evolution_bias": 0.5286, "action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}}, {"mini_id": "mini_04", "drift_adjust": -0.2286, "xp_gain": 0.4617, "evolution_bias": 0.5286, "action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}}, {"mini_id": "mini_05", "drift_adjust": -0.2286, "xp_gain": 0.4617, "evolution_bias": 0.5286, "action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}}, {"mini_id": "mini_06", "drift_adjust": -0.2286, "xp_gain": 0.4617, "evolution_bias": 0.5286, "action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}}, {"mini_id": "mini_07", "drift_adjust": -0.2286, "xp_gain": 0.4617, "evolution_bias": 0.5286, "action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}}, {"mini_id": "mini_08", "drift_adjust": -0.2286, "xp_gain": 0.4617, "evolution_bias": 0.5286, "action_bias": {"signal": -0.679, "constraint": -0.5538, "delta": -0.4441}}], "summary": {"field_phase": "Tension", "behavior_phase": "Stabilize", "civilization_influence_strength": 0.6417, "civ_adaptive_coefficient": 0.679, "mini_count": 8, "dominant_bias_axis": "signal"}, "history": [{"timestamp": "2026-02-13T00:28:36.245507+00:00", "field_phase": "Tension", "behavior_phase": "Stabilize", "civilization_influence_strength": 0.6041, "mini_drift_control": -0.2201, "mini_xp_gain": 0.4424, "mini_evolution_bias": 0.5007}, {"timestamp": "2026-02-19T04:20:02.350768+00:00", "field_phase": "Tension", "behavior_phase": "Stabilize", "civilization_influence_strength": 0.58, "mini_drift_control": -0.2174, "mini_xp_gain": 0.4248, "mini_evolution_bias": 0.4768}, {"timestamp": "2026-02-20T04:20:04.348938+00:00", "field_phase": "Tension", "behavior_phase": "Stabilize", "civilization_influence_strength": 0.6044, "mini_drift_control": -0.2202, "mini_xp_gain": 0.4425, "mini_evolution_bias": 0.501}, {"timestamp": "2026-02-21T04:20:02.544300+00:00", "field_phase": "Tension", "behavior_phase": "Stabilize", "civilization_influence_strength": 0.6417, "mini_drift_control": -0.2286, "mini_xp_gain": 0.4617, "mini_evolution_bias": 0.5286}]};
+document.getElementById("fp").textContent = S.field_phase || "";
+document.getElementById("bp").textContent = S.behavior_phase || "";
+document.getElementById("cis").textContent = Number(S.civilization_influence_strength||0).toFixed(4);
+
+Plotly.newPlot("cis_plot", [{
+  type:"indicator",
+  mode:"gauge+number",
+  value:Number(S.civilization_influence_strength||0),
+  gauge:{
+    axis:{range:[0,1]},
+    bar:{color:"#1f5b8f"},
+    steps:[
+      {range:[0,0.35], color:"#fde2e2"},
+      {range:[0.35,0.65], color:"#fff3bf"},
+      {range:[0.65,1], color:"#d3f9d8"}
+    ]
+  }
+}], {title:"Civilization Influence Strength"}, {responsive:true});
+
+const B = S.mini_action_bias || {};
+Plotly.newPlot("bias_plot", [{
+  x:["signal","constraint","delta"],
+  y:[Number(B.signal||0), Number(B.constraint||0), Number(B.delta||0)],
+  type:"bar",
+  marker:{color:["#2563eb","#16a34a","#7c3aed"]}
+}], {title:"Mini Action Bias", yaxis:{range:[-1,1]}}, {responsive:true});
+
+Plotly.newPlot("mini_plot", [{
+  x:["mini_drift","mini_xp_gain","mini_evolution_bias","civ_adaptive_coefficient"],
+  y:[Number(S.mini_drift_control||0), Number(S.mini_xp_gain||0), Number(S.mini_evolution_bias||0), Number(S.civ_adaptive_coefficient||0)],
+  type:"bar",
+  marker:{color:["#ef4444","#f59e0b","#1f5b8f","#16a34a"]}
+}], {title:"Mini Ecosystem Controls"}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.civilization_influence_strength||0)), type:"scatter", mode:"lines+markers", name:"CIS"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.mini_xp_gain||0)), type:"scatter", mode:"lines+markers", name:"mini_xp_gain"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.mini_evolution_bias||0)), type:"scatter", mode:"lines+markers", name:"mini_evolution_bias"}
+], {title:"Mini Adaptation Trend"}, {responsive:true});
+
+document.getElementById("darwin").textContent = JSON.stringify(S.darwin_bias || {}, null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

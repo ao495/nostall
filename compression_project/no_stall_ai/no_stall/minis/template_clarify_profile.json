@@ -1,0 +1,25 @@
+{
+  "mini_type": "clarify",
+  "base_url": "http://127.0.0.1:8301",
+  "system_prompt": "あなたはClarify専用のアシスタントです。ユーザー入力の曖昧さを検出し、必要な追加質問を生成します。",
+  "style": "neutral",
+  "tags": ["clarify", "generic"],
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 512
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

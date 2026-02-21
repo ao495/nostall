@@ -1,0 +1,88 @@
+{
+  "generated_utc": "2026-02-20T23:10:02.319321+00:00",
+  "metrics": {
+    "hyper_count": 0,
+    "hyper_top_score": 0.0,
+    "law_stable_count": 0,
+    "law_deprecated_count": 0,
+    "evolution_nodes": 25,
+    "lineage_mean_score": 0.0,
+    "anomaly_risk_level": "green",
+    "anomaly_score": 0.3,
+    "drift_risk_level": "green",
+    "drift_risk_score": 0.135,
+    "stabilizer_bucket": "low",
+    "lineage_factor_after": 0.05,
+    "lineage_factor_next": 0.0,
+    "health_status": "warning",
+    "health_fail_count": 2,
+    "lineage_effect_mean_delta": 0.0,
+    "lineage_effect_mean_shift": 0.0,
+    "reasoner_daily": {
+      "policy_counts": {},
+      "policy_source_counts": {},
+      "success_rate": 0.0,
+      "core_score_before_avg": null,
+      "core_score_after_avg": null,
+      "core_score_after_by_source": {},
+      "failure_to_success": 0.0,
+      "drift_reduction_avg": null,
+      "rule_hits": {},
+      "total_runs": 0,
+      "retry_triggered_runs": 0
+    }
+  },
+  "comments": [
+    "異常検知は安定域。現在の夜間運転を継続できます。",
+    "Hyper候補が未生成です。concept供給またはmix閾値を見直してください。",
+    "法則ライフサイクルは概ね健全です。",
+    "Healthで失敗ライン 2 件を検出。対象ラインのログ確認を推奨。",
+    "Reasoner日次: 実行ログが未収集です。Reasoner Daily Report パイプラインを確認してください。"
+  ],
+  "sources": {
+    "hyper_summary": {
+      "path": "no_stall\\research\\hyper_summary.json",
+      "exists": true
+    },
+    "law_lifecycle_data": {
+      "path": "no_stall\\research\\law_lifecycle_data.json",
+      "exists": true
+    },
+    "evolution_tree_summary": {
+      "path": "no_stall\\research\\evolution_tree_summary.json",
+      "exists": true
+    },
+    "evolution_predictor_summary": {
+      "path": "no_stall\\research\\evolution_predictor_summary.json",
+      "exists": true
+    },
+    "anomaly_report": {
+      "path": "no_stall\\research\\anomaly_report.json",
+      "exists": true
+    },
+    "drift_forecast": {
+      "path": "no_stall\\research\\drift_forecast.json",
+      "exists": true
+    },
+    "stabilizer_actions": {
+      "path": "no_stall\\research\\stabilizer_actions.json",
+      "exists": true
+    },
+    "lineage_factor_next": {
+      "path": "no_stall\\research\\lineage_factor_next.json",
+      "exists": false
+    },
+    "health_report": {
+      "path": "no_stall\\research\\health_report.json",
+      "exists": true
+    },
+    "lineage_effect_report": {
+      "path": "no_stall\\research\\lineage_effect_report.json",
+      "exists": false
+    },
+    "reasoner_daily_report": {
+      "path": "no_stall\\research\\reasoner_daily_report.json",
+      "exists": false
+    }
+  }
+}

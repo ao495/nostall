@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-02-21T21:14:52.915428+00:00",
+  "version": "v0.7",
+  "sample_count": 0,
+  "recommended_policy": {
+    "depth_boost_bias": 0.5,
+    "reset_preference": 0.3,
+    "rerun_priority": 0.7,
+    "guard_max_depth_boost": 2
+  },
+  "effectiveness_summary": {
+    "strong_heal_success": 0.0,
+    "reset_success": 0.0,
+    "rerun_only_success": 0.0,
+    "overall_success": 0.0
+  },
+  "treatment_mix": {
+    "strong_heal_ratio": 0.0,
+    "reset_ratio": 0.0
+  },
+  "over_treatment_risk": "low",
+  "driver_policy": {},
+  "detected_patterns": [],
+  "civilization_insight": {
+    "status": "critical",
+    "diversity_risk": 0.0,
+    "bias_risk": 0.0,
+    "pressure_risk": 0.0,
+    "overall_stability": 1.0,
+    "warnings": []
+  },
+  "civilization_adjustments": {
+    "depth_limit": 2,
+    "reset_boost": 0.0,
+    "branch_bias": "balanced",
+    "mode": "safe"
+  },
+  "civilization_trend": {
+    "collapse_risk": 0.8,
+    "trend_flags": [
+      "divergence"
+    ],
+    "trend_adjustments": {
+      "mode": "safe",
+      "depth_limit": 1,
+      "reset_boost": 0.76,
+      "branch_bias": "balanced"
+    }
+  }
+}

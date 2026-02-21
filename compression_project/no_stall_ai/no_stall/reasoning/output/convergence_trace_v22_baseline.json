@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-02-21T21:14:55.037089+00:00",
+  "mode": "converge_v20_civilization_selected",
+  "parallel": {
+    "version": "v2.0",
+    "branches": 10,
+    "survivors": 4,
+    "generation_before": 31,
+    "generation_after": 32,
+    "selected_branch": 1,
+    "selected_branch_id": "B005",
+    "selected_score": 0.9014359563977516
+  },
+  "prompt_excerpt": "zero_api_match_low, task_failures_detected",
+  "iterations": [
+    {
+      "iteration": 1,
+      "output": "zero_api_match_low, task_failures_detected :: B005-refine-1",
+      "drift": 0.82,
+      "coherence": 0.92,
+      "contradiction_count": 0,
+      "delta_drift": null,
+      "converged": false
+    },
+    {
+      "iteration": 2,
+      "output": "zero_api_match_low, task_failures_detected :: B005-refine-2",
+      "drift": 0.59,
+      "coherence": 0.92,
+      "contradiction_count": 0,
+      "delta_drift": 0.22999999999999998,
+      "converged": false
+    },
+    {
+      "iteration": 3,
+      "output": "zero_api_match_low, task_failures_detected :: B005-refine-3",
+      "drift": 0.44,
+      "coherence": 0.92,
+      "contradiction_count": 0,
+      "delta_drift": 0.14999999999999997,
+      "converged": false
+    },
+    {
+      "iteration": 4,
+      "output": "zero_api_match_low, task_failures_detected :: B005-refine-4",
+      "drift": 0.39999999999999997,
+      "coherence": 0.92,
+      "contradiction_count": 0,
+      "delta_drift": 0.040000000000000036,
+      "converged": false
+    },
+    {
+      "iteration": 5,
+      "output": "zero_api_match_low, task_failures_detected :: B005-refine-5",
+      "drift": 0.38,
+      "coherence": 0.92,
+      "contradiction_count": 0,
+      "delta_drift": 0.019999999999999962,
+      "converged": false
+    }
+  ],
+  "converged": false,
+  "iterations_count": 5,
+  "final_output_excerpt": "zero_api_match_low, task_failures_detected :: B005-refine-5"
+}

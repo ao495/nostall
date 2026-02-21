@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-02-21T21:14:46.953511+00:00",
+  "applied": false,
+  "beta": 0.0,
+  "guard_reasons": [
+    "health_not_green",
+    "avg_policy_score_low",
+    "recent_failures_guard",
+    "beta_disabled"
+  ],
+  "inputs": {
+    "health_green": false,
+    "avg_policy_score_7d": 0.0,
+    "policy_score_std_7d": 0.0,
+    "scheduler_drift_7d": 0.0,
+    "recent_failures": 4
+  },
+  "mini_success_components": {},
+  "law_template_source_summary": {
+    "latest_source": "internal",
+    "counts": {},
+    "external_ratio": 0.0,
+    "total_observed": 0
+  },
+  "sensor_stability": {
+    "latest": 1.0,
+    "avg_7d": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "count": 3
+  },
+  "weight_update": {
+    "old": {
+      "drift_variance": 0.203031,
+      "match_rate": 0.199726,
+      "role_ratio_diff": 0.198898,
+      "revision_recent": 0.199448,
+      "failure_count_recent": 0.198898
+    },
+    "new": {
+      "drift_variance": 0.203031,
+      "match_rate": 0.199726,
+      "role_ratio_diff": 0.198898,
+      "revision_recent": 0.199448,
+      "failure_count_recent": 0.198898
+    },
+    "delta": {
+      "drift_variance": 0.0,
+      "match_rate": 0.0,
+      "role_ratio_diff": 0.0,
+      "revision_recent": 0.0,
+      "failure_count_recent": 0.0
+    }
+  }
+}

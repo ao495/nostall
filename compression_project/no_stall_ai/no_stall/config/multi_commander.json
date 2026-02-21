@@ -1,0 +1,40 @@
+{
+  "commanders": [
+    {
+      "name": "A",
+      "base_url": "http://127.0.0.1:8200",
+      "enabled": true,
+      "profile": "conservative",
+      "personality": "stability"
+    },
+    {
+      "name": "B",
+      "base_url": "http://127.0.0.1:8201",
+      "enabled": true,
+      "profile": "explore",
+      "personality": "aggressive"
+    },
+    {
+      "name": "C",
+      "base_url": "http://127.0.0.1:8202",
+      "enabled": true,
+      "profile": "research",
+      "personality": "research"
+    },
+    {
+      "name": "D",
+      "base_url": "http://127.0.0.1:8203",
+      "enabled": false,
+      "profile": "speed",
+      "personality": "speed"
+    },
+    {
+      "name": "E",
+      "base_url": "http://127.0.0.1:8204",
+      "enabled": false,
+      "profile": "exploration",
+      "personality": "exploration"
+    }
+  ]
+}
+

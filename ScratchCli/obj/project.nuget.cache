@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "V5qDdtFyg/c=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\kuron\\Desktop\\gemini_test\\ScratchCli\\ScratchCli.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\kuron\\.nuget\\packages\\system.commandline\\2.0.0-rc.1.25451.107\\system.commandline.2.0.0-rc.1.25451.107.nupkg.sha512"
+  ],
+  "logs": []
+}

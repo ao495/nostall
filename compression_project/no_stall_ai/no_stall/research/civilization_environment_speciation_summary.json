@@ -1,0 +1,8 @@
+{
+  "environment_speciation_phase": "speciation_seed",
+  "speciation_index": 0.2892,
+  "trait_split_strength": 0.1782,
+  "lineage_distance": 0.1151,
+  "environment_clade_count": 1,
+  "top_action": "increase_trait_pressure"
+}

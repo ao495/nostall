@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "history_jsonl": "no_stall\\minis\\parallel_cycle_history_v02.jsonl",
+  "row": {
+    "timestamp": "2026-02-21T21:14:39.940210+00:00",
+    "version": "v0.2",
+    "views_count": 6,
+    "global_c_index": 0.6974,
+    "fallback_used": false,
+    "global_instability": false,
+    "dropped_views_count": 0
+  }
+}

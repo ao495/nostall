@@ -1,0 +1,69 @@
+{
+  "mode": "test",
+  "updated_at": "2025-11-12T17:06:33.887940",
+  "plans": [
+    {
+      "plan_name": "Flux CLI Free — Basic Compression",
+      "price_id": "price_1SSYRx0jhhIsI2Aj9IgX4Ibv",
+      "amount": 0.0,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "test",
+      "updated_at": "2025-11-12T17:06:33.878828"
+    },
+    {
+      "plan_name": "free",
+      "price_id": "price_1SSY0T0jhhIsI2Aj8FwieyZJ",
+      "amount": 0.0,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "test",
+      "updated_at": "2025-11-12T17:06:33.878837"
+    },
+    {
+      "plan_name": "Flux CLI Pro — AI Text Compression & Communication Tool",
+      "price_id": "price_1SSYS10jhhIsI2AjxwJwYSJm",
+      "amount": 9.8,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "test",
+      "updated_at": "2025-11-12T17:06:33.878805"
+    },
+    {
+      "plan_name": "pro",
+      "price_id": "price_1SSY160jhhIsI2AjtV5Jbx5x",
+      "amount": 9.8,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "test",
+      "updated_at": "2025-11-12T17:06:33.878833"
+    },
+    {
+      "plan_name": "Flux Enterprise — AI Compression Infrastructure Suite",
+      "price_id": "price_1SSYRz0jhhIsI2AjNTqBhMjZ",
+      "amount": 39.8,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "test",
+      "updated_at": "2025-11-12T17:06:33.878822"
+    },
+    {
+      "plan_name": "enterrise",
+      "price_id": "price_1SSXtp0jhhIsI2AjeFrRnmnq",
+      "amount": 39.8,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "test",
+      "updated_at": "2025-11-12T17:06:33.878842"
+    },
+    {
+      "plan_name": "test",
+      "price_id": "price_1SQjms0jhhIsI2AjSXSg2fFL",
+      "amount": 200.0,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "test",
+      "updated_at": "2025-11-12T17:06:33.878846"
+    }
+  ]
+}

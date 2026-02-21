@@ -1,0 +1,15 @@
+{
+  "service_name": "AutoHealMini",
+  "port": 8340,
+  "module": "no_stall_ai.no_stall.minis.auto_heal_mini.service",
+  "description": "完全自律修復システム - Miniの健康状態を監視し、異常を自動検知・修復",
+  "capabilities": [
+    "health_monitoring",
+    "anomaly_detection",
+    "auto_recovery",
+    "predictive_healing"
+  ]
+}
+
+
+

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parallel Mini Reinforcement Dashboard v0.2</title>
+  <style>
+    body { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; background:#f7f8fb; margin:0; padding:16px; }
+    .card { background:#fff; border:1px solid #d9dce5; border-radius:10px; padding:12px; margin-bottom:12px; }
+    .kpi { display:grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap:10px; }
+    .kpi .item { background:#f3f6fc; border:1px solid #d6deef; border-radius:8px; padding:10px; }
+    table { width:100%; border-collapse: collapse; font-size:12px; }
+    th, td { border-bottom:1px solid #e5e7eb; text-align:left; padding:6px; }
+    th { background:#eef2ff; }
+    .toolbar { display:flex; gap:8px; margin-bottom:8px; }
+    .btn { border:1px solid #cfd5e3; background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; }
+    .btn.active { background:#2f5fa8; color:#fff; border-color:#2f5fa8; }
+    canvas { width:100%; max-width:1100px; height:180px; border:1px solid #e5e7eb; border-radius:8px; background:#fff; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Mini Reinforcement Trend (v0.2)</h3>
+    <div class="toolbar">
+      <button id="window-7" class="btn">7d</button>
+      <button id="window-30" class="btn">30d</button>
+    </div>
+    <div id="headline">window_days: 7 / sample_count: 15</div>
+  </div>
+  <div class="card kpi">
+    <div class="item"><b>latest_global_c_index</b><div id="kpi-latest">0.6974</div></div>
+    <div class="item"><b>avg_global_c_index</b><div id="kpi-avg">0.6974</div></div>
+    <div class="item"><b>fallback_rate</b><div id="kpi-fallback">0.0000</div></div>
+    <div class="item"><b>avg_dropped_views_count</b><div id="kpi-dropped">0.0000</div></div>
+  </div>
+  <div class="card">
+    <h4>Trend Charts</h4>
+    <canvas id="chart-cindex" width="1100" height="180"></canvas>
+    <canvas id="chart-fallback" width="1100" height="180"></canvas>
+    <canvas id="chart-dropped" width="1100" height="180"></canvas>
+  </div>
+  <div class="card">
+    <h4>Detail Table</h4>
+    <table>
+      <tr><th>date</th><th>global_c_index</th><th>fallback</th><th>dropped_views_count</th></tr>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+  <script>
+    const DATA = {"7": {"window_days": 7, "sample_count": 15, "latest_global_c_index": 0.6974, "avg_global_c_index": 0.6974, "fallback_rate": 0.0, "avg_dropped_views_count": 0.0, "labels": ["2026-02-20", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21"], "global_c_index_series": [0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974], "fallback_series": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "dropped_views_series": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}, "30": {"window_days": 30, "sample_count": 15, "latest_global_c_index": 0.6974, "avg_global_c_index": 0.6974, "fallback_rate": 0.0, "avg_dropped_views_count": 0.0, "labels": ["2026-02-20", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21"], "global_c_index_series": [0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974], "fallback_series": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "dropped_views_series": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}};
+    const MA = {"7": {"c_index": {"ma3": [0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974], "ma5": [0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974]}, "fallback_rate": {"ma3": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, "dropped_views": {"ma3": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}}, "30": {"c_index": {"ma3": [0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974], "ma5": [0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974]}, "fallback_rate": {"ma3": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}, "dropped_views": {"ma3": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}}};
+    const THRESHOLDS = {"c_index": {"warning": 0.5, "critical": 0.3}, "fallback_rate": {"warning": 0.3, "critical": 0.5}, "dropped_views": {"warning": 2, "critical": 4}};
+    const ACTIVE_DEFAULT = "7";
+    let active = DATA[ACTIVE_DEFAULT] ? ACTIVE_DEFAULT : (DATA["7"] ? "7" : Object.keys(DATA)[0]);
+
+    function drawLine(canvasId, values, maxValue, color) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!values || values.length === 0) return;
+      const pad = 20;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+      ctx.strokeStyle = "#d1d5db";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, pad + h);
+      ctx.lineTo(pad + w, pad + h);
+      ctx.stroke();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      values.forEach((v, i) => {
+        const x = pad + (values.length === 1 ? 0 : (w * i / (values.length - 1)));
+        const y = pad + h - (Math.max(0, Math.min(maxValue, v)) / maxValue) * h;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function drawOverlayLine(canvasId, values, maxValue, color, dash) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      if (!values || values.length === 0) return;
+      const pad = 20;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash(dash || []);
+      ctx.beginPath();
+      values.forEach((v, i) => {
+        const x = pad + (values.length === 1 ? 0 : (w * i / (values.length - 1)));
+        const y = pad + h - (Math.max(0, Math.min(maxValue, v)) / maxValue) * h;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function drawThresholdLine(canvasId, value, maxValue, color) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      const pad = 20;
+      const h = canvas.height - pad * 2;
+      const y = pad + h - (Math.max(0, Math.min(maxValue, value)) / maxValue) * h;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pad, y);
+      ctx.lineTo(canvas.width - pad, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    function render(windowKey) {
+      const s = DATA[windowKey];
+      if (!s) return;
+      const ma = MA[windowKey] || {};
+      active = windowKey;
+      document.getElementById("headline").textContent =
+        `window_days: ${s.window_days} / sample_count: ${s.sample_count}`;
+      document.getElementById("kpi-latest").textContent = Number(s.latest_global_c_index).toFixed(4);
+      document.getElementById("kpi-avg").textContent = Number(s.avg_global_c_index).toFixed(4);
+      document.getElementById("kpi-fallback").textContent = Number(s.fallback_rate).toFixed(4);
+      document.getElementById("kpi-dropped").textContent = Number(s.avg_dropped_views_count).toFixed(4);
+
+      drawLine("chart-cindex", s.global_c_index_series, 1.0, "#2563eb");
+      drawOverlayLine("chart-cindex", (((ma.c_index||{}).ma3)||[]), 1.0, "#60a5fa", [3,2]);
+      drawOverlayLine("chart-cindex", (((ma.c_index||{}).ma5)||[]), 1.0, "#1d4ed8", [1,3]);
+      drawThresholdLine("chart-cindex", THRESHOLDS.c_index.warning, 1.0, "#f59e0b");
+      drawThresholdLine("chart-cindex", THRESHOLDS.c_index.critical, 1.0, "#dc2626");
+
+      drawLine("chart-fallback", s.fallback_series, 1.0, "#dc2626");
+      drawOverlayLine("chart-fallback", (((ma.fallback_rate||{}).ma3)||[]), 1.0, "#fca5a5", [3,2]);
+      drawThresholdLine("chart-fallback", THRESHOLDS.fallback_rate.warning, 1.0, "#f59e0b");
+      drawThresholdLine("chart-fallback", THRESHOLDS.fallback_rate.critical, 1.0, "#dc2626");
+
+      const maxDropped = Math.max(1, ...s.dropped_views_series, 1);
+      drawLine("chart-dropped", s.dropped_views_series, maxDropped, "#7c3aed");
+      drawOverlayLine("chart-dropped", (((ma.dropped_views||{}).ma3)||[]), maxDropped, "#c4b5fd", [3,2]);
+      drawThresholdLine("chart-dropped", THRESHOLDS.dropped_views.warning, maxDropped, "#f59e0b");
+      drawThresholdLine("chart-dropped", THRESHOLDS.dropped_views.critical, maxDropped, "#dc2626");
+
+      const body = document.getElementById("table-body");
+      body.innerHTML = "";
+      for (let i = 0; i < s.labels.length; i++) {
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          `<td>${s.labels[i]}</td><td>${Number(s.global_c_index_series[i]).toFixed(4)}</td><td>${s.fallback_series[i]}</td><td>${s.dropped_views_series[i]}</td>`;
+        body.appendChild(tr);
+      }
+
+      const b7 = document.getElementById("window-7");
+      const b30 = document.getElementById("window-30");
+      if (b7) b7.classList.toggle("active", windowKey === "7");
+      if (b30) b30.classList.toggle("active", windowKey === "30");
+    }
+
+    document.getElementById("window-7")?.addEventListener("click", () => render("7"));
+    document.getElementById("window-30")?.addEventListener("click", () => render("30"));
+    render(active);
+  </script>
+</body>
+</html>

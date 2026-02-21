@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Insight Injection</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1280px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    table { width:100%; border-collapse:collapse; }
+    th, td { border:1px solid #e5e7eb; padding:6px 8px; font-size:12px; text-align:left; }
+    th { background:#f3f4f6; }
+    .mono { font-family:Consolas, monospace; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Insight Injection / Auto-Genesis</h2>
+      <div>summary source: <span class="mono">no_stall/research/generated_insights_summary.json</span></div>
+      <div>log source: <span class="mono">no_stall/research/generated_insights.jsonl</span></div>
+      <div>recent count: <span id="recent_count"></span>, avg_weight: <span id="avg_w"></span></div>
+      <div>type breakdown: <span id="type_breakdown"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="type_plot"></div></div>
+      <div class="card"><div id="cluster_plot"></div></div>
+      <div class="card"><h3>Top Injection Weight</h3><div id="top_table"></div></div>
+      <div class="card"><h3>Generated Insight Samples</h3><div id="sample_table"></div></div>
+    </div>
+  </div>
+<script>
+const S = {"generated_utc": "2026-02-21T00:20:02.905425+00:00", "count_recent": 11, "count_total": 11, "type_breakdown_recent": {"repair": 10, "priority": 1}, "cluster_distribution_recent": {"DECLINE:risk_flags": 3, "DECLINE:trend_down": 2, "DECLINE:action_recommendation": 4, "DECLINE:trend_up": 2}, "average_injection_weight": 0.492864, "top_weight_rows": [{"timestamp": "2026-02-20T00:20:03.753005+00:00", "injection_type": "priority", "origin_concept": "insight_concept_c94f48395564", "cluster_id": "DECLINE:risk_flags", "concept_status": "DECLINE", "category": "risk_flags", "signal": "Health fail_count=7", "injection_weight": 0.5545, "generated_insight": "Health fail_count=7 の再発条件を分解し、risk_flags 向けの予防制約を段階化する。", "score": 0.48175}, {"timestamp": "2026-02-20T00:20:03.753027+00:00", "injection_type": "repair", "origin_concept": "insight_concept_c94f48395564", "cluster_id": "DECLINE:risk_flags", "concept_status": "DECLINE", "category": "risk_flags", "signal": "Health fail_count=7", "injection_weight": 0.5545, "generated_insight": "Health fail_count=7 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。", "score": 0.51175}, {"timestamp": "2026-02-12T12:50:33.418014+00:00", "injection_type": "repair", "origin_concept": "insight_concept_c94f48395564", "cluster_id": "DECLINE:risk_flags", "concept_status": "DECLINE", "category": "risk_flags", "signal": "Health fail_count=7", "injection_weight": 0.5455, "generated_insight": "Health fail_count=7 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。", "score": 0.49825}, {"timestamp": "2026-02-20T00:20:03.753044+00:00", "injection_type": "repair", "origin_concept": "insight_concept_76afd7c08bef", "cluster_id": "DECLINE:trend_down", "concept_status": "DECLINE", "category": "action_recommendation", "signal": "hyper_zero", "injection_weight": 0.532, "generated_insight": "hyper_zero の退潮要因を逆向きに検証し、trend_down の制約過多を緩和する改善仮説を投入する。", "score": 0.478}, {"timestamp": "2026-02-12T12:50:33.418042+00:00", "injection_type": "repair", "origin_concept": "insight_concept_76afd7c08bef", "cluster_id": "DECLINE:trend_down", "concept_status": "DECLINE", "category": "action_recommendation", "signal": "hyper_zero", "injection_weight": 0.523, "generated_insight": "hyper_zero の退潮要因を逆向きに検証し、trend_down の制約過多を緩和する改善仮説を投入する。", "score": 0.4645}, {"timestamp": "2026-02-20T00:20:03.753054+00:00", "injection_type": "repair", "origin_concept": "insight_concept_2275bcfd8535", "cluster_id": "DECLINE:action_recommendation", "concept_status": "DECLINE", "category": "action_recommendation", "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。", "injection_weight": 0.5185, "generated_insight": "risk_flags に該当したラインの閾値と入力データを確認してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。", "score": 0.45775}, {"timestamp": "2026-02-20T00:20:03.753063+00:00", "injection_type": "repair", "origin_concept": "insight_concept_01c998a62c1f", "cluster_id": "DECLINE:action_recommendation", "concept_status": "DECLINE", "category": "action_recommendation", "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。", "injection_weight": 0.514, "generated_insight": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。", "score": 0.451}, {"timestamp": "2026-02-12T12:50:33.418054+00:00", "injection_type": "repair", "origin_concept": "insight_concept_2275bcfd8535", "cluster_id": "DECLINE:action_recommendation", "concept_status": "DECLINE", "category": "action_recommendation", "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。", "injection_weight": 0.5095, "generated_insight": "risk_flags に該当したラインの閾値と入力データを確認してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。", "score": 0.44425}, {"timestamp": "2026-02-12T12:50:33.418063+00:00", "injection_type": "repair", "origin_concept": "insight_concept_01c998a62c1f", "cluster_id": "DECLINE:action_recommendation", "concept_status": "DECLINE", "category": "action_recommendation", "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。", "injection_weight": 0.505, "generated_insight": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。", "score": 0.4375}, {"timestamp": "2026-02-20T00:20:03.753070+00:00", "injection_type": "repair", "origin_concept": "insight_concept_c0d21764766f", "cluster_id": "DECLINE:trend_up", "concept_status": "DECLINE", "category": "action_recommendation", "signal": "daily_comment", "injection_weight": 0.337, "generated_insight": "daily_comment の退潮要因を逆向きに検証し、trend_up の制約過多を緩和する改善仮説を投入する。", "score": 0.3605}, {"timestamp": "2026-02-12T12:50:33.418072+00:00", "injection_type": "repair", "origin_concept": "insight_concept_c0d21764766f", "cluster_id": "DECLINE:trend_up", "concept_status": "DECLINE", "category": "action_recommendation", "signal": "daily_comment", "injection_weight": 0.328, "generated_insight": "daily_comment の退潮要因を逆向きに検証し、trend_up の制約過多を緩和する改善仮説を投入する。", "score": 0.347}], "engine_summary": {"generated_utc": "2026-02-21T00:20:02.905425+00:00", "count": 0, "type_breakdown": {"priority": 0, "novelty": 0, "repair": 0}, "cluster_distribution": {}, "novelty_histogram": {"ge_0_8": 0, "lt_0_8": 13}, "average_injection_weight": 0.0, "decline_ratio": 1.0}};
+document.getElementById("recent_count").textContent = S.count_recent ?? 0;
+document.getElementById("avg_w").textContent = Number(S.average_injection_weight || 0).toFixed(3);
+document.getElementById("type_breakdown").textContent = JSON.stringify(S.type_breakdown_recent || {});
+
+const t = S.type_breakdown_recent || {};
+Plotly.newPlot(
+  "type_plot",
+  [{ labels: Object.keys(t), values: Object.values(t), type: "pie" }],
+  { title: "Injection Type Breakdown", margin: { l:8, r:8, t:44, b:8 } },
+  { responsive: true }
+);
+
+const c = S.cluster_distribution_recent || {};
+Plotly.newPlot(
+  "cluster_plot",
+  [{ x: Object.keys(c), y: Object.values(c), type: "bar", marker: { color: "#1f5b8f" } }],
+  { title: "Cluster Distribution", margin: { l:50, r:12, t:44, b:90 } },
+  { responsive: true }
+);
+
+function toTable(rows, cols) {
+  if (!rows || rows.length === 0) return "<div>no rows</div>";
+  const head = "<thead><tr>" + cols.map(c => `<th>${c}</th>`).join("") + "</tr></thead>";
+  const body = "<tbody>" + rows.map(r => "<tr>" + cols.map(c => `<td>${r[c] ?? ''}</td>`).join("") + "</tr>").join("") + "</tbody>";
+  return `<table>${head}${body}</table>`;
+}
+
+const topRows = (S.top_weight_rows || []).map(x => ({
+  timestamp: x.timestamp || "",
+  type: x.injection_type || "",
+  concept: x.origin_concept || "",
+  weight: Number(x.injection_weight || 0).toFixed(3),
+  score: Number(x.score || 0).toFixed(3)
+}));
+document.getElementById("top_table").innerHTML = toTable(topRows, ["timestamp", "type", "concept", "weight", "score"]);
+
+const sampleRows = (S.top_weight_rows || []).map(x => ({
+  type: x.injection_type || "",
+  concept: x.origin_concept || "",
+  generated_insight: x.generated_insight || ""
+}));
+document.getElementById("sample_table").innerHTML = toTable(sampleRows, ["type", "concept", "generated_insight"]);
+</script>
+</body></html>

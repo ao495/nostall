@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-02-21T06:30:02.871492+00:00",
+  "interaction_evolution_phase": "high_dynamic",
+  "evolutionary_pressure_index": 0.4922,
+  "adaptive_evolution_boost": 0.3963,
+  "internal_adaptation_shift": 0.6887,
+  "environment_evolution_shift": 0.4947,
+  "clade_role_rebalance_vector": {
+    "rows": [
+      {
+        "clade_id": "clade_1",
+        "before_vector": {
+          "exploration_drive": 0.2662,
+          "resource_concentration": 0.4986,
+          "defensive_coherence": 0.135,
+          "mutation_openness": 0.1002
+        },
+        "after_vector": {
+          "exploration_drive": 0.2611,
+          "resource_concentration": 0.4206,
+          "defensive_coherence": 0.1711,
+          "mutation_openness": 0.1472
+        }
+      }
+    ],
+    "aggregate_vector": {
+      "exploration_drive": 0.2611,
+      "resource_concentration": 0.4206,
+      "defensive_coherence": 0.1711,
+      "mutation_openness": 0.1472
+    },
+    "dominant_axis": "resource_concentration"
+  },
+  "source": {
+    "competition_pressure": 0.4104,
+    "cooperation_gain": 0.7547,
+    "interference_index": 0.2002,
+    "hybridization_potential": 0.655,
+    "specialization_index": 0.3807,
+    "adaptive_evolution_index": 0.567,
+    "environment_evolution_index": 0.3951,
+    "internal_adaptation_index": 0.4852,
+    "constraint_pressure": 0.7182,
+    "environment_resilience": 0.5719,
+    "clade_divergence_gain": 0.218
+  },
+  "actions": [
+    {
+      "action": "increase_adaptive_diversity",
+      "strength": 0.4922,
+      "reason": "high_dynamic"
+    },
+    {
+      "action": "preserve_adaptive_balance",
+      "strength": 0.3963,
+      "reason": "adaptive_evolution_boost"
+    },
+    {
+      "action": "shift_environment_traits",
+      "strength": 0.4947,
+      "reason": "environment_evolution_shift"
+    }
+  ],
+  "top_action": "increase_adaptive_diversity"
+}

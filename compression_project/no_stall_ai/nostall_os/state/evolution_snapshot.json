@@ -1,0 +1,59 @@
+{
+  "updated_at": "2026-02-14T13:27:50.994003",
+  "darwin_last": {
+    "timestamp": "2026-02-14T13:27:50.963009",
+    "winning_mode": "OS-C",
+    "score": -0.75,
+    "fitness": 0.875,
+    "effective_fitness": 0.875,
+    "sync_sigma": 0.95,
+    "drift_penalty": 0.0,
+    "sigma_penalty": 0.75,
+    "time_penalty": 0.05,
+    "cloud_fallback_degraded": true,
+    "no_op": false,
+    "no_op_reason": "",
+    "cluster_label": "normal"
+  },
+  "darwin_summary": {
+    "timestamp": "2026-02-14T13:27:50.963439",
+    "window": 20,
+    "effective_window": 14,
+    "dominant_mode": "OS-C",
+    "dominance_ratio": 1.0,
+    "avg_fitness": 0.8692,
+    "avg_sync_sigma": 0.9368,
+    "min_sync_sigma": 0.8514,
+    "max_sync_sigma": 0.96,
+    "delta_variance": 0.002239,
+    "cluster_normal_ratio": 1.0,
+    "degraded_ratio": 1.0,
+    "mode_counts": {
+      "OS-C": 14
+    },
+    "no_op_events": 6,
+    "effective_events": 14,
+    "evolution_mode": "OS-R",
+    "promoted_to_refine": false,
+    "promotion_window": 7,
+    "promotion_min_sigma": 0.9358,
+    "promotion_delta_variance": 0.000708,
+    "promotion_dominance_ratio": 1.0,
+    "promotion_cluster_normal_ratio": 1.0
+  },
+  "evolution_last": {
+    "timestamp": "2026-02-14T13:27:50.963009",
+    "mode": "OS-C",
+    "fitness": 0.875,
+    "effective_fitness": 0.875,
+    "sync_sigma": 0.95,
+    "drift_penalty": 0.0,
+    "sigma_penalty": 0.75,
+    "time_penalty": 0.05,
+    "no_op": false,
+    "cluster_label": "normal"
+  },
+  "evolution_mode": "OS-R",
+  "evolution_mode_reason": "effective_events=7, sigma_min=0.9100, delta_variance=0.000870, dominance=1.0000, normal_ratio=1.0000",
+  "evolution_mode_updated_at": "2026-02-10T10:39:04.642284"
+}

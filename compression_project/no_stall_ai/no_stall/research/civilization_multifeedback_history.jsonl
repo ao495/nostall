@@ -1,0 +1,4 @@
+{"timestamp": "2026-02-13T00:46:16.466891+00:00", "evolution_coupling_index": 0.556, "cycle_stability_score": 0.701, "darwin_adaptive_pressure": 0.3224, "mini_coherence_score": 0.6193, "top_action": "maintain_balanced_feedback"}
+{"timestamp": "2026-02-19T04:30:02.581006+00:00", "evolution_coupling_index": 0.5372, "cycle_stability_score": 0.6883, "darwin_adaptive_pressure": 0.3308, "mini_coherence_score": 0.6027, "top_action": "maintain_balanced_feedback"}
+{"timestamp": "2026-02-20T04:30:04.281664+00:00", "evolution_coupling_index": 0.5562, "cycle_stability_score": 0.7007, "darwin_adaptive_pressure": 0.3238, "mini_coherence_score": 0.6195, "top_action": "maintain_balanced_feedback"}
+{"timestamp": "2026-02-21T04:30:03.153272+00:00", "evolution_coupling_index": 0.5815, "cycle_stability_score": 0.7056, "darwin_adaptive_pressure": 0.373, "mini_coherence_score": 0.6423, "top_action": "maintain_balanced_feedback"}

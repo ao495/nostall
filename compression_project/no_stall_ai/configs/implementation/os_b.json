@@ -1,0 +1,18 @@
+{
+  "id": "OS-B",
+  "role": "mirror_clone",
+  "description": "OS-A をミラーし、差分検証と安全性チェックを担うクローンモード。",
+  "mutation_rate": 0.01,
+  "exploration_bias": 0.02,
+  "selection_weight": 0.3,
+  "drift_tolerance": 0.08,
+  "sigma_target": 0.05,
+  "factory": {
+    "alignment_threshold": 0.75,
+    "trim_lower_bound": 0.25,
+    "trim_upper_bound": 0.4,
+    "misalignment_lower_bound": 0.16,
+    "trim_aggressiveness": 0.2,
+    "drift_sensitivity": 0.18
+  }
+}

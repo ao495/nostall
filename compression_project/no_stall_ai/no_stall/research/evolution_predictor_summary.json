@@ -1,0 +1,210 @@
+{
+  "generated_utc": "2026-02-12T10:21:46.972454+00:00",
+  "input_counts": {
+    "nodes": 25,
+    "edges": 27,
+    "events": 19,
+    "law_nodes": 9
+  },
+  "weights": {
+    "w1_age": 0.3,
+    "w2_branching": 0.3,
+    "w3_maturity": 0.3,
+    "w4_regression": 0.2
+  },
+  "global_context": {
+    "maturity_score": 0.0,
+    "regression_rate": 0.0
+  },
+  "top_lineages": [
+    {
+      "timestamp": "2026-02-12T10:21:46.972367+00:00",
+      "node_id": "hyperlaw_0d6eff7c4170",
+      "label": "hyperlaw_0d6eff7c4170",
+      "kind": "law_hyper",
+      "state": "candidate",
+      "age_days": 0.023206,
+      "branching_factor": 3,
+      "retire_count": 0,
+      "growth_rate": 129.275785,
+      "lineage_longevity": 3.023206,
+      "survival_probability": 0.645656,
+      "lineage_score": 0.822828,
+      "features": {
+        "age_norm": 1.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 1.0,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T10:21:46.972392+00:00",
+      "node_id": "hyperlaw_706907a32f74",
+      "label": "hyperlaw_706907a32f74",
+      "kind": "law_hyper",
+      "state": "candidate",
+      "age_days": 0.023206,
+      "branching_factor": 3,
+      "retire_count": 0,
+      "growth_rate": 129.275785,
+      "lineage_longevity": 3.023206,
+      "survival_probability": 0.645656,
+      "lineage_score": 0.822828,
+      "features": {
+        "age_norm": 1.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 1.0,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T10:21:46.972403+00:00",
+      "node_id": "hyperlaw_72be63cc6bbc",
+      "label": "hyperlaw_72be63cc6bbc",
+      "kind": "law_hyper",
+      "state": "candidate",
+      "age_days": 0.023206,
+      "branching_factor": 3,
+      "retire_count": 0,
+      "growth_rate": 129.275785,
+      "lineage_longevity": 3.023206,
+      "survival_probability": 0.645656,
+      "lineage_score": 0.822828,
+      "features": {
+        "age_norm": 1.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 1.0,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T10:21:46.972410+00:00",
+      "node_id": "hyperlaw_d5b1367e6fea",
+      "label": "hyperlaw_d5b1367e6fea",
+      "kind": "law_hyper",
+      "state": "candidate",
+      "age_days": 0.023206,
+      "branching_factor": 3,
+      "retire_count": 0,
+      "growth_rate": 129.275785,
+      "lineage_longevity": 3.023206,
+      "survival_probability": 0.645656,
+      "lineage_score": 0.822828,
+      "features": {
+        "age_norm": 1.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 1.0,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T10:21:46.972418+00:00",
+      "node_id": "hyperlaw_077292cffc1d",
+      "label": "hyperlaw_077292cffc1d",
+      "kind": "law_hyper",
+      "state": "candidate",
+      "age_days": 0.023206,
+      "branching_factor": 3,
+      "retire_count": 0,
+      "growth_rate": 129.275785,
+      "lineage_longevity": 3.023206,
+      "survival_probability": 0.645656,
+      "lineage_score": 0.822828,
+      "features": {
+        "age_norm": 1.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 1.0,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T10:21:46.972427+00:00",
+      "node_id": "hyperlaw_6cfe49031ac1",
+      "label": "hyperlaw_6cfe49031ac1",
+      "kind": "law_hyper",
+      "state": "candidate",
+      "age_days": 0.023206,
+      "branching_factor": 3,
+      "retire_count": 0,
+      "growth_rate": 129.275785,
+      "lineage_longevity": 3.023206,
+      "survival_probability": 0.645656,
+      "lineage_score": 0.822828,
+      "features": {
+        "age_norm": 1.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 1.0,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T10:21:46.972434+00:00",
+      "node_id": "file:law_candidate.json",
+      "label": "law_candidate.json",
+      "kind": "law_file",
+      "state": "deprecated",
+      "age_days": 0.0,
+      "branching_factor": 3,
+      "retire_count": 3,
+      "growth_rate": 0.0,
+      "lineage_longevity": 1.0,
+      "survival_probability": 0.544879,
+      "lineage_score": 0.437827,
+      "features": {
+        "age_norm": 0.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 0.330775,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T10:21:46.972440+00:00",
+      "node_id": "file:law_candidate.next.json",
+      "label": "law_candidate.next.json",
+      "kind": "law_file",
+      "state": "deprecated",
+      "age_days": 0.0,
+      "branching_factor": 3,
+      "retire_count": 3,
+      "growth_rate": 0.0,
+      "lineage_longevity": 1.0,
+      "survival_probability": 0.544879,
+      "lineage_score": 0.437827,
+      "features": {
+        "age_norm": 0.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 0.330775,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T10:21:46.972445+00:00",
+      "node_id": "file:law.json",
+      "label": "law.json",
+      "kind": "law_file",
+      "state": "deprecated",
+      "age_days": 0.0,
+      "branching_factor": 3,
+      "retire_count": 3,
+      "growth_rate": 0.0,
+      "lineage_longevity": 1.0,
+      "survival_probability": 0.544879,
+      "lineage_score": 0.437827,
+      "features": {
+        "age_norm": 0.0,
+        "branching_norm": 1.0,
+        "longevity_norm": 0.330775,
+        "maturity_score": 0.0,
+        "regression_rate": 0.0
+      }
+    }
+  ]
+}

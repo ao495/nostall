@@ -1,0 +1,12 @@
+# ルールチェック用テストケース
+
+1. This is an (example text that never closes
+2. He tried hard but
+3. Weight: 42kg and height is 180cm
+4. This is the point: important detail should follow
+5. Broken (case but numbers like 123 remain
+6. And cutoff right before that
+7. Another test with 99m but cutoff at the same time but
+8. Example with dash — critical part should not vanish
+9. Closing bracket mismatch (abc))
+10. Partial recovery check: This sentence is broken and will force recovery but

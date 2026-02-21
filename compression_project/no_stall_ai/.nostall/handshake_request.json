@@ -1,0 +1,10 @@
+{
+  "request_id": "f3b9d6c2-bab2-4462-b412-92e321076e4a",
+  "prompt": "ping に 1語で返答してください。",
+  "preferred_model": "qwen2.5-coder:1.5b-instruct",
+  "stream_requested": false,
+  "timeout_seconds": 15,
+  "timestamp": 1771295640.8131151,
+  "processed": true,
+  "processing_started_at": "2026-02-17T02:34:01.052958+00:00"
+}

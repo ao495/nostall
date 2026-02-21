@@ -1,0 +1,27 @@
+{
+  "trigger_id": "trigger_003",
+  "trigger_type": "error",
+  "proposal_type": "PATCH",
+  "description": "実行系の問題が検出されました。実行環境の修正を推奨します。",
+  "impact_scope": {
+    "affected_components": [
+      "StabilityJudgeMini"
+    ],
+    "affected_files": [],
+    "severity": "low",
+    "scope": "実行環境・ツール"
+  },
+  "risk_assessment": {
+    "level": "low",
+    "rollback_possible": true,
+    "data_loss_risk": false,
+    "downtime_risk": false,
+    "note": "実行環境の修正は一時的な停止を伴う可能性があります"
+  },
+  "reason_code": "heal_supervisor:EXECUTION_ISSUE",
+  "context": {
+    "timeout_seconds": 30,
+    "api_endpoint": "http://127.0.0.1:8200/commander/run"
+  },
+  "timestamp": "2025-12-30T19:30:12.000381"
+}

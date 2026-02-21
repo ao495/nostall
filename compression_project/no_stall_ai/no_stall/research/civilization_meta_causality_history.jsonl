@@ -1,0 +1,4 @@
+{"timestamp": "2026-02-12T14:49:14.460011+00:00", "dominant_factor": "decline_risk", "edge_count": 56, "node_count": 8, "top_rule": "nav_signal -> nav_constraint"}
+{"timestamp": "2026-02-19T02:30:02.964801+00:00", "dominant_factor": "nav_constraint", "edge_count": 70, "node_count": 10, "top_rule": "nav_constraint -> nav_signal"}
+{"timestamp": "2026-02-20T02:30:02.739172+00:00", "dominant_factor": "generation", "edge_count": 95, "node_count": 11, "top_rule": "generation -> priority_strength"}
+{"timestamp": "2026-02-21T02:30:03.003844+00:00", "dominant_factor": "generation", "edge_count": 136, "node_count": 16, "top_rule": "generation -> priority_strength"}

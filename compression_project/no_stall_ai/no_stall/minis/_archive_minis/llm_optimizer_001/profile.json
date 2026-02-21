@@ -1,0 +1,26 @@
+{
+  "mini_type": "optimizer",
+  "role": "llm_optimizer",
+  "mini_id": "llm_optimizer_001",
+  "module": "no_stall_ai.no_stall.mini_services.llm_optimizer_mini:app",
+  "tags": [
+    "optimizer",
+    "llm",
+    "recommendation",
+    "optimization"
+  ],
+  "parameters": {
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  "description": "検出されたLLMに基づいて最適化レコメンドを生成するMiniサービス"
+}
+
+
+
+
+
+
+
+
+

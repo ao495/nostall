@@ -1,0 +1,59 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Cycle Runner] Starting observation cycle...
+[Cycle] #1
+[DEBUG] ENTER run_parallel_phase
+[DEBUG] BEFORE CORE LOGIC
+[DEBUG] _call_local_model START prompt_len: 86
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_gateway prompt length: 104
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 86
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 89
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 92
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[call_local_model] OK model=phi3 response_len=777 result_preview='`ping` is a network administration utility used to test the reachability of a host on an Internet Pr'
+[probe_model] SUCCESS model=phi3 elapsed=18.70s result_len=777
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=18.70s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.02s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.02s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[DEBUG] _call_local_model selected_model='phi3' findings=[{'model': 'phi3', 'available': True, 'response_time': 18.697888299939223, 'error': None}, {'model': 'gemma', 'available': False, 'response_time': 0.00655599997844547, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.020725700072944164, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model calling with model='phi3'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=242 result_preview='Observation cycle #1:\n\n1. 目次を開く - 視界の指示に従ってまず、本の順番を把握する。\n\n2. ページを開く - 目次から選んだ章に飛び込み、読み進める。\n\n3. テキストと'
+[DEBUG] _call_local_model result_len=242 result_repr='Observation cycle #1:\n\n1. 目次を開く - 視界の指示に従ってまず、本の順番を把握する。\n\n2. ページを開く - 目次から選んだ章に飛び込み、読み進める。\n\n3. テキストと'
+[DEBUG] results: {"draft_cloud": "[cloud_fallback] unavailable", "draft": "[cloud_fallback] unavailable\u3002", "quality": "[cloud_fallback] unavailable\u3002", "improve": "[cloud_fallback] unavailable\u3002", "clarify": "[cloud_fallback] unavailable\n[cloud_fallback] unavailable\u3002", "draft_local": "Observation cycle #1:\n\n1. \u76ee\u6b21\u3092\u958b\u304f - \u8996\u754c\u306e\u6307\u793a\u306b\u5f93\u3063\u3066\u307e\u305a\u3001\u672c\u306e\u9806\u756a\u3092\u628a\u63e1\u3059\u308b\u3002\n\n2. \u30da\u30fc\u30b8\u3092\u958b\u304f - \u76ee\u6b21\u304b\u3089\u9078\u3093\u3060\u7ae0\u306b\u98db\u3073\u8fbc\u307f\u3001\u8aad\u307f\u9032\u3081\u308b\u3002\n\n3. \u30c6\u30ad\u30b9\u30c8\u3068\u30a4\u30e9\u30b9\u30c8\u306e\u898b\u5206\u3051\u308b - \u753b\u50cf\u3084\u30c7\u30b6\u30a4\u30f3\u304c\u91cd\u8981\u306a\u60c5\u5831\u3092\u4f1d\u3048\u3066\u3044\u308b\u5834\u5408\u306f\u3001\u305d\u308c\u3089\u3092\u6ce8\u610f\u6df1\u304f\u5206\u6790\u3059\u308b\u3002\n\n4. \u30b3\u30f3\u30c6\u30af\u30b9\u30c8\u306e\u7406\u89e3 - \u6587\u7ae0\u5185\u5bb9\u3068\u5468\u56f2\u306e\u51fa\u6765\u4e8b\u3084\u30ad\u30e3\u30e9\u30af\u30bf\u30fc\u306e\u884c\u52d5\u304c\u3069\u306e\u3088\u3046\u306b\u95a2\u9023\u3057\u3066\u3044\u308b\u304b\u3092\u8003\u3048\u308b\u3002\n\n5. \u611f\u60c5\u7684\u53cd\u5fdc - \u53d7\u3051\u53d6\u3063\u305f\u60c5\u5831\u306b\u5bfe\u3059\u308b\u5185\u9762\u306e\u611f\u60c5\u3084\u601d\u8003\u3092\u7406\u89e3\u3059\u308b\u3002"}
+[DEBUG] candidates: {"draft": "[cloud_fallback] unavailable\u3002", "draft_local": "Observation cycle #1:\n\n1. \u76ee\u6b21\u3092\u958b\u304f - \u8996\u754c\u306e\u6307\u793a\u306b\u5f93\u3063\u3066\u307e\u305a\u3001\u672c\u306e\u9806\u756a\u3092\u628a\u63e1\u3059\u308b\u3002\n\n2. \u30da\u30fc\u30b8\u3092\u958b\u304f - \u76ee\u6b21\u304b\u3089\u9078\u3093\u3060\u7ae0\u306b\u98db\u3073\u8fbc\u307f\u3001\u8aad\u307f\u9032\u3081\u308b\u3002\n\n3. \u30c6\u30ad\u30b9\u30c8\u3068\u30a4\u30e9\u30b9\u30c8\u306e\u898b\u5206\u3051\u308b - \u753b\u50cf\u3084\u30c7\u30b6\u30a4\u30f3\u304c\u91cd\u8981\u306a\u60c5\u5831\u3092\u4f1d\u3048\u3066\u3044\u308b\u5834\u5408\u306f\u3001\u305d\u308c\u3089\u3092\u6ce8\u610f\u6df1\u304f\u5206\u6790\u3059\u308b\u3002\n\n4. \u30b3\u30f3\u30c6\u30af\u30b9\u30c8\u306e\u7406\u89e3 - \u6587\u7ae0\u5185\u5bb9\u3068\u5468\u56f2\u306e\u51fa\u6765\u4e8b\u3084\u30ad\u30e3\u30e9\u30af\u30bf\u30fc\u306e\u884c\u52d5\u304c\u3069\u306e\u3088\u3046\u306b\u95a2\u9023\u3057\u3066\u3044\u308b\u304b\u3092\u8003\u3048\u308b\u3002\n\n5. \u611f\u60c5\u7684\u53cd\u5fdc - \u53d7\u3051\u53d6\u3063\u305f\u60c5\u5831\u306b\u5bfe\u3059\u308b\u5185\u9762\u306e\u611f\u60c5\u3084\u601d\u8003\u3092\u7406\u89e3\u3059\u308b\u3002", "draft_cloud": "[cloud_fallback] unavailable", "improve": "[cloud_fallback] unavailable\u3002"}
+[DEBUG] scored: [(0.7684000000000001, 'draft_local', 'Observation cycle #1:\n\n1. 目次を開く - 視界の指示に従ってまず、本の順番を把握する。\n\n2. ページを開く - 目次から選んだ章に飛び込み、読み進める。\n\n3. テキストとイラストの見分ける - 画像やデザインが重要な情報を伝えている場合は、それらを注意深く分析する。\n\n4. コンテクストの理解 - 文章内容と周囲の出来事やキャラクターの行動がどのように関連しているかを考える。\n\n5. 感情的反応 - 受け取った情報に対する内面の感情や思考を理解する。'), (0.04870939024044977, 'draft', '[cloud_fallback] unavailable。'), (0.04870882402999268, 'improve', '[cloud_fallback] unavailable。'), (0.048643815841884736, 'draft_cloud', '[cloud_fallback] unavailable')]
+[DEBUG] EXIT inner core, result = 'Observation cycle #1:\n\n1. 目次を開く - 視界の指示に従ってまず、本の順番を把握する。 2.'
+[DEBUG] BEFORE FINALIZE CALL with phase_state = 'Observation cycle #1:\n\n1. 目次を開く - 視界の指示に従ってまず、本の順番を把握する。 2.'
+
+[Result] No answer returned (runner raised an error).
+
+[observation_cycle_count] 0
+[ultra_mini_history] Empty
+[mini_factory_history] Empty

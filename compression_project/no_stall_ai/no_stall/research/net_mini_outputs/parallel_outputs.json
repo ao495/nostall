@@ -1,0 +1,31 @@
+{
+  "entries": [
+    {
+      "domain": "coding",
+      "claim": "例外処理を関数分割すると保守性が向上する",
+      "patterns": [
+        {
+          "name": "exception-split",
+          "structure": [
+            "try",
+            "except",
+            "specific-handler"
+          ],
+          "example": "py"
+        }
+      ],
+      "rationale": [
+        "分岐の見通しが改善する",
+        "局所修正が容易",
+        "IO例外を分離できる"
+      ],
+      "meta": {
+        "drift_score": 0.19999999999999998,
+        "confidence": 0.7200000000000001,
+        "votes": 3,
+        "source": "net_mini_parallel",
+        "timestamp": "2026-02-21T21:14:53.399235+00:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"timestamp": "2026-02-12T14:14:07.151505+00:00", "ci": 0.2201, "flow_rate": 0.4627, "judge_score": 0.2431, "judge_level": "Warning", "nonlinear": false, "phase_prediction": "Recovery"}
+{"timestamp": "2026-02-19T01:50:02.855865+00:00", "ci": 0.3241, "flow_rate": 0.4258, "judge_score": 0.2868, "judge_level": "Warning", "nonlinear": false, "phase_prediction": "Stabilize"}
+{"timestamp": "2026-02-20T01:50:02.725043+00:00", "ci": 0.2475, "flow_rate": 0.4627, "judge_score": 0.2537, "judge_level": "Warning", "nonlinear": false, "phase_prediction": "Recovery"}
+{"timestamp": "2026-02-21T01:50:02.985620+00:00", "ci": 0.2158, "flow_rate": 0.4724, "judge_score": 0.2421, "judge_level": "Warning", "nonlinear": false, "phase_prediction": "Recovery"}

@@ -1,0 +1,239 @@
+{
+  "timestamp": "2026-02-20T09:42:30.439766+00:00",
+  "version": "v0.5",
+  "metrics": {
+    "impact": 1.0,
+    "cost": 1.0,
+    "stability": 1.0,
+    "risk": 0.8
+  },
+  "snapshot_quality": {
+    "design": {
+      "stability_score": 1.0,
+      "drift_score": 0.0,
+      "risk_score": 0.25
+    },
+    "implement": {
+      "stability_score": 1.0,
+      "drift_score": 0.0,
+      "risk_score": 0.25
+    },
+    "test": {
+      "stability_score": 1.0,
+      "drift_score": 0.0,
+      "risk_score": 0.25
+    }
+  },
+  "snapshot_quality_summary": {
+    "avg_stability": 1.0,
+    "avg_drift": 0.0,
+    "avg_risk": 0.25
+  },
+  "weights_before": {
+    "alpha": 0.99244,
+    "beta": 0.49244,
+    "gamma": 0.69811
+  },
+  "weights_after": {
+    "alpha": 0.983382,
+    "beta": 0.483382,
+    "gamma": 0.695846
+  },
+  "ranked": [
+    {
+      "name": "safety_first",
+      "base_score": 0.95,
+      "quality_adjustment": 0.981495,
+      "score": 1.195374,
+      "base_weights": {
+        "impact": 0.2,
+        "cost": 0.1,
+        "stability": 0.45,
+        "risk": 0.25
+      },
+      "quality_profile": {
+        "stability": 1.2,
+        "drift": 1.1,
+        "risk": 1.2
+      }
+    },
+    {
+      "name": "balanced",
+      "base_score": 0.97,
+      "quality_adjustment": 0.817913,
+      "score": 1.174478,
+      "base_weights": {
+        "impact": 0.35,
+        "cost": 0.2,
+        "stability": 0.3,
+        "risk": 0.15
+      },
+      "quality_profile": {
+        "stability": 1.0,
+        "drift": 1.0,
+        "risk": 1.0
+      }
+    },
+    {
+      "name": "speed_first",
+      "base_score": 0.98,
+      "quality_adjustment": 0.5082,
+      "score": 1.10705,
+      "base_weights": {
+        "impact": 0.3,
+        "cost": 0.4,
+        "stability": 0.2,
+        "risk": 0.1
+      },
+      "quality_profile": {
+        "stability": 0.6,
+        "drift": 0.6,
+        "risk": 0.5
+      }
+    },
+    {
+      "name": "cost_first",
+      "base_score": 0.98,
+      "quality_adjustment": 0.374051,
+      "score": 1.073513,
+      "base_weights": {
+        "impact": 0.2,
+        "cost": 0.5,
+        "stability": 0.2,
+        "risk": 0.1
+      },
+      "quality_profile": {
+        "stability": 0.5,
+        "drift": 0.8,
+        "risk": 0.7
+      }
+    }
+  ],
+  "selected": {
+    "id": "safety_first",
+    "score": 1.195374
+  },
+  "ranked_proposals": [
+    {
+      "name": "safety_first",
+      "base_score": 0.95,
+      "quality_adjustment": 0.981495,
+      "score": 1.195374,
+      "base_weights": {
+        "impact": 0.2,
+        "cost": 0.1,
+        "stability": 0.45,
+        "risk": 0.25
+      },
+      "quality_profile": {
+        "stability": 1.2,
+        "drift": 1.1,
+        "risk": 1.2
+      }
+    },
+    {
+      "name": "balanced",
+      "base_score": 0.97,
+      "quality_adjustment": 0.817913,
+      "score": 1.174478,
+      "base_weights": {
+        "impact": 0.35,
+        "cost": 0.2,
+        "stability": 0.3,
+        "risk": 0.15
+      },
+      "quality_profile": {
+        "stability": 1.0,
+        "drift": 1.0,
+        "risk": 1.0
+      }
+    },
+    {
+      "name": "speed_first",
+      "base_score": 0.98,
+      "quality_adjustment": 0.5082,
+      "score": 1.10705,
+      "base_weights": {
+        "impact": 0.3,
+        "cost": 0.4,
+        "stability": 0.2,
+        "risk": 0.1
+      },
+      "quality_profile": {
+        "stability": 0.6,
+        "drift": 0.6,
+        "risk": 0.5
+      }
+    },
+    {
+      "name": "cost_first",
+      "base_score": 0.98,
+      "quality_adjustment": 0.374051,
+      "score": 1.073513,
+      "base_weights": {
+        "impact": 0.2,
+        "cost": 0.5,
+        "stability": 0.2,
+        "risk": 0.1
+      },
+      "quality_profile": {
+        "stability": 0.5,
+        "drift": 0.8,
+        "risk": 0.7
+      }
+    }
+  ],
+  "selected_proposal": "safety_first",
+  "selected_score": 1.195374,
+  "auto_lr": {
+    "base_lr": {
+      "alpha": 0.03,
+      "beta": 0.03,
+      "gamma": 0.03
+    },
+    "prev_lr": {
+      "alpha": 0.0378,
+      "beta": 0.0378,
+      "gamma": 0.0378
+    },
+    "raw_lr": {
+      "alpha": 0.0375,
+      "beta": 0.0375,
+      "gamma": 0.0375
+    },
+    "used_lr": {
+      "alpha": 0.045288,
+      "beta": 0.045288,
+      "gamma": 0.045288
+    },
+    "corr_alpha_stability": 0.0,
+    "corr_beta_drift": 0.0,
+    "corr_gamma_risk": 0.0,
+    "lr_decay": 0.8,
+    "lr_lambda": 0.25,
+    "neg_corr_boost": 1.5,
+    "lr_min": 0.01,
+    "lr_max": 0.1,
+    "phase_lr_multiplier": 1.2
+  },
+  "phase": {
+    "phase": "exploring",
+    "phase_score": 0.0,
+    "candidate_phase": "exploring",
+    "candidate_streak": 1,
+    "lr_multiplier": 1.2,
+    "last_transition": "2026-02-20T09:42:30.397499+00:00",
+    "transition_applied": false,
+    "state_path": "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260220_094230_c4631b49\\work\\parallel_decision_output\\decision_phase_state_v01.json"
+  },
+  "meta": {
+    "version": "v0.5",
+    "updated_by": "runtime_eval+auto_lr+phase_v061",
+    "weights": {
+      "base_alpha_lr": 0.03,
+      "base_beta_lr": 0.03,
+      "base_gamma_lr": 0.03,
+      "max_step": 0.05
+    }
+  }
+}

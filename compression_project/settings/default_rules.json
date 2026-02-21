@@ -1,0 +1,5 @@
+{
+  "ai": ["remove_conjunction_and", "remove_intensifier_absolutely"],
+  "human": ["human_remove_conjunction_and", "human_add_period_at_end"],
+  "common": ["common_remove_conjunction_and"]
+}

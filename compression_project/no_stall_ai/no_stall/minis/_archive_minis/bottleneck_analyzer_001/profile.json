@@ -1,0 +1,26 @@
+{
+  "mini_type": "analyzer",
+  "role": "bottleneck_analyzer",
+  "mini_id": "bottleneck_analyzer_001",
+  "module": "no_stall_ai.no_stall.mini_services.bottleneck_analyzer_mini:app",
+  "tags": [
+    "analyzer",
+    "bottleneck",
+    "performance",
+    "monitoring"
+  ],
+  "parameters": {
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  "description": "システム全体のボトルネックを検出・分析するMiniサービス"
+}
+
+
+
+
+
+
+
+
+

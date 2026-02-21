@@ -1,0 +1,456 @@
+{
+  "loop_id": "pdca_1765809108",
+  "initial_test": {
+    "status": "completed",
+    "total_tests": 9,
+    "passed": 8,
+    "failed": 1,
+    "timeout": 1,
+    "error": 0,
+    "success_rate": 88.89,
+    "avg_execution_time_ms": 41870.58880594042,
+    "results": [
+      {
+        "status": "passed",
+        "script_name": "test_all_hooks",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\n全フック統合テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] NavigationHookを設定...\n[OK] NavigationHookが開始されました\n\n[テスト1] 例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[テスト2] コマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[テスト3] 作業ディレクトリを変更します...\n[OK] cwd変化が記録されました\n\n[4] 今日のログサマリー:\n  commands: 17\n  errors: 4\n  navigation: 29\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 4307.291507720947,
+        "executed_at": "2025-12-15T14:31:53.038322+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null
+      },
+      {
+        "status": "passed",
+        "script_name": "test_auto_heal_b",
+        "exit_code": 0,
+        "original_exit_code": 1,
+        "stdout": "\n============================================================\nAutoHealMini-B 検証スクリプト\n============================================================\n\n⚠️ 注意: Commander APIが起動していることを確認してください\n   URL: http://localhost:8000\n\n\n============================================================\nAutoHealMini-B 検証: timeout_error テスト\n============================================================\n\n[試行 1/3]\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\n\n============================================================\nAutoHealMini-B 検証: Preventive Check テスト\n============================================================\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\n\n============================================================\nAutoHealMini-B 検証: Pattern Registry 確認\n============================================================\nℹ️ AutoHealパターンはまだ記録されていません\n   （これは正常です。初回実行時はパターンがまだ登録されていません）\n\n============================================================\n検証結果サマリー\n============================================================\n1. timeout_errorテスト: ❌ FAIL\n2. Preventive Check: ❌ FAIL\n3. Pattern Registry確認: ✅ PASS\n\n⚠️ 一部の検証で問題が発生しました\n",
+        "stderr": "",
+        "execution_time_ms": 24329.972743988037,
+        "executed_at": "2025-12-15T14:32:17.868797+00:00",
+        "auto_passed": true,
+        "noise_type": "Timeout",
+        "message": "Auto-passed (environment noise)"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_error_hooks",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nエラー捕捉フック テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] テスト例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[4] テストコマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[5] 失敗するコマンドを実行します...\n[OK] 失敗コマンドのログが記録されました: exit_code=0\n\n[6] 今日のログサマリー:\n  commands: 19\n  errors: 4\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 391.1244869232178,
+        "executed_at": "2025-12-15T14:32:18.760350+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null
+      },
+      {
+        "status": "passed",
+        "script_name": "test_factory_layer_integration",
+        "exit_code": 0,
+        "original_exit_code": 1,
+        "stdout": "[Error] Cannot connect to Commander API at http://localhost:8000\n[Error] Make sure Commander API is running: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)\n",
+        "stderr": "",
+        "execution_time_ms": 7287.979602813721,
+        "executed_at": "2025-12-15T14:32:26.548743+00:00",
+        "auto_passed": true,
+        "noise_type": "Timeout",
+        "message": "Auto-passed (environment noise)"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_logger_mini",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n=== LoggerMini テスト開始 ===\nToday summary: {'date': '20251215', 'summary': {'actions': 0, 'commands': 20, 'errors': 5, 'navigation': 30, 'minis': 5}}\n=== LoggerMini テスト完了 ===\n",
+        "stderr": "",
+        "execution_time_ms": 323.6539363861084,
+        "executed_at": "2025-12-15T14:32:27.372655+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null
+      },
+      {
+        "status": "timeout",
+        "script_name": "test_loop_heal",
+        "execution_time_ms": 300019.82402801514,
+        "timeout_seconds": 300.0,
+        "executed_at": "2025-12-15T14:37:27.893606+00:00"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_meta_recovery",
+        "exit_code": 0,
+        "original_exit_code": 1,
+        "stdout": "\n============================================================\nAutoHealMini-C (C-1) 検証スクリプト\n============================================================\n\n⚠️ 注意: Commander APIが起動していることを確認してください\n   URL: http://localhost:8000\n\n\n============================================================\nAutoHealMini-C (C-1) 検証: Meta Recovery テスト\n============================================================\n\n[メタ復旧実行]\nRequest URL: http://localhost:8000/api/factory/meta-recovery\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)\n\n============================================================\n検証結果サマリー\n============================================================\nMeta Recovery: ❌ FAIL\n\n⚠️ 一部の検証で問題が発生しました\n",
+        "stderr": "",
+        "execution_time_ms": 32273.28872680664,
+        "executed_at": "2025-12-15T14:38:00.667288+00:00",
+        "auto_passed": true,
+        "noise_type": "Timeout",
+        "message": "Auto-passed (environment noise)"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_navigation_complete",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nNavigation監視 完全テスト\n============================================================\n\n[1] Navigation監視を開始...\n[OK] Navigation監視が開始されました\n\n[2] 現在のコンテキストを取得...\n  cwd: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n  project: compression_project\n\n[テスト1] 作業ディレクトリを変更します...\n  移動先: no_stall\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\no_stall, project=compression_project\n  移動先: scripts\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts, project=compression_project\n  移動先: no_stall_ai\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai, project=compression_project\n\n[3] 今日のログサマリー:\n  navigation: 36\n\n[4] Navigationログファイルを確認:\n  ログ行数: 36\n  最後のログ: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 7634.233236312866,
+        "executed_at": "2025-12-15T14:38:08.802395+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null
+      },
+      {
+        "status": "passed",
+        "script_name": "test_sample_health",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\nTest Results: 2/2 passed, 0 failed\nSuccess Rate: 100.0%\n✓ test_basic_health: Basic health check passed\n✓ test_factory_layer_available: Factory Layer is available\n",
+        "stderr": "",
+        "execution_time_ms": 267.9309844970703,
+        "executed_at": "2025-12-15T14:38:09.570633+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null,
+        "success_rate": 100.0
+      }
+    ],
+    "execution_time_ms": 381341.8655395508,
+    "completed_at": "2025-12-15T14:38:10.071565+00:00",
+    "overall_status": "degraded"
+  },
+  "iterations": 1,
+  "max_iterations": 1,
+  "pdca_results": [
+    {
+      "iteration": 1,
+      "plan": {
+        "status": "plan_created",
+        "failed_tests_count": 1,
+        "failed_tests": [
+          "test_loop_heal"
+        ],
+        "actions": [
+          {
+            "type": "auto_heal",
+            "target": "general",
+            "reason": "Test failed: timeout",
+            "error_snippet": ""
+          }
+        ],
+        "priority": "medium",
+        "created_at": "2025-12-15T14:38:10.071628+00:00"
+      },
+      "do": {
+        "status": "completed",
+        "actions_executed": 1,
+        "executed_actions": [],
+        "success_rate": 0.0,
+        "execution_results": [
+          {
+            "action": {
+              "type": "auto_heal",
+              "target": "general",
+              "reason": "Test failed: timeout",
+              "error_snippet": ""
+            },
+            "status": "error",
+            "error": "'list' object has no attribute 'get'"
+          }
+        ],
+        "execution_time_ms": 32.121896743774414,
+        "completed_at": "2025-12-15T14:38:10.103763+00:00"
+      },
+      "check": {
+        "status": "completed",
+        "retest_summary": {
+          "passed": 8,
+          "failed": 1,
+          "total": 9,
+          "success_rate": 88.89
+        },
+        "execution_time_ms": 381353.8930416107,
+        "full_result": {
+          "status": "completed",
+          "total_tests": 9,
+          "passed": 8,
+          "failed": 1,
+          "timeout": 1,
+          "error": 0,
+          "success_rate": 88.89,
+          "avg_execution_time_ms": 41871.77965376112,
+          "results": [
+            {
+              "status": "passed",
+              "script_name": "test_all_hooks",
+              "exit_code": 0,
+              "original_exit_code": null,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\n全フック統合テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] NavigationHookを設定...\n[OK] NavigationHookが開始されました\n\n[テスト1] 例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[テスト2] コマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[テスト3] 作業ディレクトリを変更します...\n[OK] cwd変化が記録されました\n\n[4] 今日のログサマリー:\n  commands: 21\n  errors: 5\n  navigation: 38\n\n============================================================\nテスト完了\n============================================================\n",
+              "stderr": "",
+              "execution_time_ms": 4320.334434509277,
+              "executed_at": "2025-12-15T14:38:16.425870+00:00",
+              "auto_passed": false,
+              "noise_type": null,
+              "message": null
+            },
+            {
+              "status": "passed",
+              "script_name": "test_auto_heal_b",
+              "exit_code": 0,
+              "original_exit_code": 1,
+              "stdout": "\n============================================================\nAutoHealMini-B 検証スクリプト\n============================================================\n\n⚠️ 注意: Commander APIが起動していることを確認してください\n   URL: http://localhost:8000\n\n\n============================================================\nAutoHealMini-B 検証: timeout_error テスト\n============================================================\n\n[試行 1/3]\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\n\n============================================================\nAutoHealMini-B 検証: Preventive Check テスト\n============================================================\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\n\n============================================================\nAutoHealMini-B 検証: Pattern Registry 確認\n============================================================\nℹ️ AutoHealパターンはまだ記録されていません\n   （これは正常です。初回実行時はパターンがまだ登録されていません）\n\n============================================================\n検証結果サマリー\n============================================================\n1. timeout_errorテスト: ❌ FAIL\n2. Preventive Check: ❌ FAIL\n3. Pattern Registry確認: ✅ PASS\n\n⚠️ 一部の検証で問題が発生しました\n",
+              "stderr": "",
+              "execution_time_ms": 24328.947067260742,
+              "executed_at": "2025-12-15T14:38:41.255161+00:00",
+              "auto_passed": true,
+              "noise_type": "Timeout",
+              "message": "Auto-passed (environment noise)"
+            },
+            {
+              "status": "passed",
+              "script_name": "test_error_hooks",
+              "exit_code": 0,
+              "original_exit_code": null,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nエラー捕捉フック テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] テスト例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[4] テストコマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[5] 失敗するコマンドを実行します...\n[OK] 失敗コマンドのログが記録されました: exit_code=0\n\n[6] 今日のログサマリー:\n  commands: 23\n  errors: 5\n\n============================================================\nテスト完了\n============================================================\n",
+              "stderr": "",
+              "execution_time_ms": 387.6385688781738,
+              "executed_at": "2025-12-15T14:38:42.143256+00:00",
+              "auto_passed": false,
+              "noise_type": null,
+              "message": null
+            },
+            {
+              "status": "passed",
+              "script_name": "test_factory_layer_integration",
+              "exit_code": 0,
+              "original_exit_code": 1,
+              "stdout": "[Error] Cannot connect to Commander API at http://localhost:8000\n[Error] Make sure Commander API is running: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)\n",
+              "stderr": "",
+              "execution_time_ms": 7327.337980270386,
+              "executed_at": "2025-12-15T14:38:49.971268+00:00",
+              "auto_passed": true,
+              "noise_type": "Timeout",
+              "message": "Auto-passed (environment noise)"
+            },
+            {
+              "status": "passed",
+              "script_name": "test_logger_mini",
+              "exit_code": 0,
+              "original_exit_code": null,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n=== LoggerMini テスト開始 ===\nToday summary: {'date': '20251215', 'summary': {'actions': 0, 'commands': 24, 'errors': 6, 'navigation': 39, 'minis': 6}}\n=== LoggerMini テスト完了 ===\n",
+              "stderr": "",
+              "execution_time_ms": 310.82653999328613,
+              "executed_at": "2025-12-15T14:38:50.782312+00:00",
+              "auto_passed": false,
+              "noise_type": null,
+              "message": null
+            },
+            {
+              "status": "timeout",
+              "script_name": "test_loop_heal",
+              "execution_time_ms": 300013.17048072815,
+              "timeout_seconds": 300.0,
+              "executed_at": "2025-12-15T14:43:51.296141+00:00"
+            },
+            {
+              "status": "passed",
+              "script_name": "test_meta_recovery",
+              "exit_code": 0,
+              "original_exit_code": 1,
+              "stdout": "\n============================================================\nAutoHealMini-C (C-1) 検証スクリプト\n============================================================\n\n⚠️ 注意: Commander APIが起動していることを確認してください\n   URL: http://localhost:8000\n\n\n============================================================\nAutoHealMini-C (C-1) 検証: Meta Recovery テスト\n============================================================\n\n[メタ復旧実行]\nRequest URL: http://localhost:8000/api/factory/meta-recovery\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)\n\n============================================================\n検証結果サマリー\n============================================================\nMeta Recovery: ❌ FAIL\n\n⚠️ 一部の検証で問題が発生しました\n",
+              "stderr": "",
+              "execution_time_ms": 32280.52282333374,
+              "executed_at": "2025-12-15T14:44:24.077831+00:00",
+              "auto_passed": true,
+              "noise_type": "Timeout",
+              "message": "Auto-passed (environment noise)"
+            },
+            {
+              "status": "passed",
+              "script_name": "test_navigation_complete",
+              "exit_code": 0,
+              "original_exit_code": null,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nNavigation監視 完全テスト\n============================================================\n\n[1] Navigation監視を開始...\n[OK] Navigation監視が開始されました\n\n[2] 現在のコンテキストを取得...\n  cwd: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n  project: compression_project\n\n[テスト1] 作業ディレクトリを変更します...\n  移動先: no_stall\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\no_stall, project=compression_project\n  移動先: scripts\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts, project=compression_project\n  移動先: no_stall_ai\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai, project=compression_project\n\n[3] 今日のログサマリー:\n  navigation: 42\n\n[4] Navigationログファイルを確認:\n  ログ行数: 42\n  最後のログ: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n\n============================================================\nテスト完了\n============================================================\n",
+              "stderr": "",
+              "execution_time_ms": 7619.10605430603,
+              "executed_at": "2025-12-15T14:44:32.198034+00:00",
+              "auto_passed": false,
+              "noise_type": null,
+              "message": null
+            },
+            {
+              "status": "passed",
+              "script_name": "test_sample_health",
+              "exit_code": 0,
+              "original_exit_code": null,
+              "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\nTest Results: 2/2 passed, 0 failed\nSuccess Rate: 100.0%\n✓ test_basic_health: Basic health check passed\n✓ test_factory_layer_available: Factory Layer is available\n",
+              "stderr": "",
+              "execution_time_ms": 258.1329345703125,
+              "executed_at": "2025-12-15T14:44:32.956828+00:00",
+              "auto_passed": false,
+              "noise_type": null,
+              "message": null,
+              "success_rate": 100.0
+            }
+          ],
+          "execution_time_ms": 381353.8930416107,
+          "completed_at": "2025-12-15T14:44:33.458034+00:00",
+          "overall_status": "degraded"
+        },
+        "passed": 8,
+        "total_tests": 9,
+        "failed": 1
+      },
+      "act": {
+        "status": "completed",
+        "success": false,
+        "improvement": 0,
+        "initial_failed": 1,
+        "current_failed": 1,
+        "current_success_rate": 88.88888888888889,
+        "elo_updated": false,
+        "elo_updates": [],
+        "registry_entries_added": 0,
+        "pattern_hash": null,
+        "completed_at": "2025-12-15T14:44:33.458072+00:00"
+      }
+    }
+  ],
+  "final_test": {
+    "status": "completed",
+    "total_tests": 9,
+    "passed": 8,
+    "failed": 1,
+    "timeout": 1,
+    "error": 0,
+    "success_rate": 88.89,
+    "avg_execution_time_ms": 41871.77965376112,
+    "results": [
+      {
+        "status": "passed",
+        "script_name": "test_all_hooks",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\n全フック統合テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] NavigationHookを設定...\n[OK] NavigationHookが開始されました\n\n[テスト1] 例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[テスト2] コマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[テスト3] 作業ディレクトリを変更します...\n[OK] cwd変化が記録されました\n\n[4] 今日のログサマリー:\n  commands: 21\n  errors: 5\n  navigation: 38\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 4320.334434509277,
+        "executed_at": "2025-12-15T14:38:16.425870+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null
+      },
+      {
+        "status": "passed",
+        "script_name": "test_auto_heal_b",
+        "exit_code": 0,
+        "original_exit_code": 1,
+        "stdout": "\n============================================================\nAutoHealMini-B 検証スクリプト\n============================================================\n\n⚠️ 注意: Commander APIが起動していることを確認してください\n   URL: http://localhost:8000\n\n\n============================================================\nAutoHealMini-B 検証: timeout_error テスト\n============================================================\n\n[試行 1/3]\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\n\n============================================================\nAutoHealMini-B 検証: Preventive Check テスト\n============================================================\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=10)\n\n============================================================\nAutoHealMini-B 検証: Pattern Registry 確認\n============================================================\nℹ️ AutoHealパターンはまだ記録されていません\n   （これは正常です。初回実行時はパターンがまだ登録されていません）\n\n============================================================\n検証結果サマリー\n============================================================\n1. timeout_errorテスト: ❌ FAIL\n2. Preventive Check: ❌ FAIL\n3. Pattern Registry確認: ✅ PASS\n\n⚠️ 一部の検証で問題が発生しました\n",
+        "stderr": "",
+        "execution_time_ms": 24328.947067260742,
+        "executed_at": "2025-12-15T14:38:41.255161+00:00",
+        "auto_passed": true,
+        "noise_type": "Timeout",
+        "message": "Auto-passed (environment noise)"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_error_hooks",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nエラー捕捉フック テスト\n============================================================\n\n[1] エラーフックをインストール...\n[OK] エラーフックがインストールされました\n\n[2] CommandHookを設定...\n[OK] CommandHookが設定されました\n\n[3] テスト例外を発生させます...\n[OK] 例外がキャッチされました: これはテスト用の例外です\n\n[4] テストコマンドを実行します...\n[OK] コマンド実行完了: exit_code=0\n\n[5] 失敗するコマンドを実行します...\n[OK] 失敗コマンドのログが記録されました: exit_code=0\n\n[6] 今日のログサマリー:\n  commands: 23\n  errors: 5\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 387.6385688781738,
+        "executed_at": "2025-12-15T14:38:42.143256+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null
+      },
+      {
+        "status": "passed",
+        "script_name": "test_factory_layer_integration",
+        "exit_code": 0,
+        "original_exit_code": 1,
+        "stdout": "[Error] Cannot connect to Commander API at http://localhost:8000\n[Error] Make sure Commander API is running: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=5)\n",
+        "stderr": "",
+        "execution_time_ms": 7327.337980270386,
+        "executed_at": "2025-12-15T14:38:49.971268+00:00",
+        "auto_passed": true,
+        "noise_type": "Timeout",
+        "message": "Auto-passed (environment noise)"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_logger_mini",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n=== LoggerMini テスト開始 ===\nToday summary: {'date': '20251215', 'summary': {'actions': 0, 'commands': 24, 'errors': 6, 'navigation': 39, 'minis': 6}}\n=== LoggerMini テスト完了 ===\n",
+        "stderr": "",
+        "execution_time_ms": 310.82653999328613,
+        "executed_at": "2025-12-15T14:38:50.782312+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null
+      },
+      {
+        "status": "timeout",
+        "script_name": "test_loop_heal",
+        "execution_time_ms": 300013.17048072815,
+        "timeout_seconds": 300.0,
+        "executed_at": "2025-12-15T14:43:51.296141+00:00"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_meta_recovery",
+        "exit_code": 0,
+        "original_exit_code": 1,
+        "stdout": "\n============================================================\nAutoHealMini-C (C-1) 検証スクリプト\n============================================================\n\n⚠️ 注意: Commander APIが起動していることを確認してください\n   URL: http://localhost:8000\n\n\n============================================================\nAutoHealMini-C (C-1) 検証: Meta Recovery テスト\n============================================================\n\n[メタ復旧実行]\nRequest URL: http://localhost:8000/api/factory/meta-recovery\n❌ Error: HTTPConnectionPool(host='localhost', port=8000): Read timed out. (read timeout=30)\n\n============================================================\n検証結果サマリー\n============================================================\nMeta Recovery: ❌ FAIL\n\n⚠️ 一部の検証で問題が発生しました\n",
+        "stderr": "",
+        "execution_time_ms": 32280.52282333374,
+        "executed_at": "2025-12-15T14:44:24.077831+00:00",
+        "auto_passed": true,
+        "noise_type": "Timeout",
+        "message": "Auto-passed (environment noise)"
+      },
+      {
+        "status": "passed",
+        "script_name": "test_navigation_complete",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\n============================================================\nNavigation監視 完全テスト\n============================================================\n\n[1] Navigation監視を開始...\n[OK] Navigation監視が開始されました\n\n[2] 現在のコンテキストを取得...\n  cwd: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n  project: compression_project\n\n[テスト1] 作業ディレクトリを変更します...\n  移動先: no_stall\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\no_stall, project=compression_project\n  移動先: scripts\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\scripts, project=compression_project\n  移動先: no_stall_ai\n    コンテキスト: cwd=C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai, project=compression_project\n\n[3] 今日のログサマリー:\n  navigation: 42\n\n[4] Navigationログファイルを確認:\n  ログ行数: 42\n  最後のログ: C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\n\n============================================================\nテスト完了\n============================================================\n",
+        "stderr": "",
+        "execution_time_ms": 7619.10605430603,
+        "executed_at": "2025-12-15T14:44:32.198034+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null
+      },
+      {
+        "status": "passed",
+        "script_name": "test_sample_health",
+        "exit_code": 0,
+        "original_exit_code": null,
+        "stdout": "[Version] Warning: version signature mismatch - fallback to default version info\nTest Results: 2/2 passed, 0 failed\nSuccess Rate: 100.0%\n✓ test_basic_health: Basic health check passed\n✓ test_factory_layer_available: Factory Layer is available\n",
+        "stderr": "",
+        "execution_time_ms": 258.1329345703125,
+        "executed_at": "2025-12-15T14:44:32.956828+00:00",
+        "auto_passed": false,
+        "noise_type": null,
+        "message": null,
+        "success_rate": 100.0
+      }
+    ],
+    "execution_time_ms": 381353.8930416107,
+    "completed_at": "2025-12-15T14:44:33.458034+00:00",
+    "overall_status": "degraded"
+  },
+  "execution_time_ms": 764728.7151813507,
+  "completed_at": "2025-12-15T14:44:33.458403+00:00"
+}

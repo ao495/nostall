@@ -1,0 +1,158 @@
+{
+  "generated_utc": "2026-02-14T05:05:23.770228+00:00",
+  "record_count": 33,
+  "panels": {
+    "trends": [
+      {
+        "bucket": "2026-02-14",
+        "success_rate": 0.3939393939393939,
+        "schema_match_rate": 0.3939393939393939,
+        "constraint_violation_rate": 0.0,
+        "fallback_usage_rate": 0.6060606060606061
+      }
+    ],
+    "node_failure": {
+      "nodes": [
+        "n_router",
+        "node_x",
+        "node_y",
+        "node_z"
+      ],
+      "failure_types": [
+        "none",
+        "output_schema_mismatch"
+      ],
+      "matrix": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    "mini_success": [
+      {
+        "mini_id": "context_runner",
+        "success_rate": 1.0,
+        "schema_match_rate": 1.0,
+        "fallback_rate": 0.0
+      },
+      {
+        "mini_id": "step_filler",
+        "success_rate": 0.0,
+        "schema_match_rate": 0.0,
+        "fallback_rate": 1.0
+      }
+    ],
+    "patch_effect": {
+      "samples": 33,
+      "success_rate": 0.3939393939393939,
+      "fallback_rate": 0.6060606060606061
+    },
+    "mode_failure_heatmap": {
+      "modes": [
+        "research_opt",
+        "unknown"
+      ],
+      "failure_types": [
+        "none",
+        "output_schema_mismatch"
+      ],
+      "matrix": [
+        [
+          9,
+          0
+        ],
+        [
+          4,
+          20
+        ]
+      ]
+    },
+    "router_cause_metrics": [
+      {
+        "cause": "sigma_drop",
+        "samples": 3,
+        "step_success_rate": 1.0,
+        "schema_match_rate": 1.0,
+        "fallback_usage_rate": 0.0
+      },
+      {
+        "cause": "unknown",
+        "samples": 18,
+        "step_success_rate": 0.3333333333333333,
+        "schema_match_rate": 0.3333333333333333,
+        "fallback_usage_rate": 0.6666666666666666
+      }
+    ],
+    "cause_mode_matrix": {
+      "causes": [
+        "sigma_drop",
+        "unknown"
+      ],
+      "router_modes": [
+        "robust_opt"
+      ],
+      "matrix": [
+        [
+          3
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    "patch_effect_by_cause": [
+      {
+        "cause": "sigma_drop",
+        "fallback_success_rate": null,
+        "non_fallback_success_rate": 1.0,
+        "fallback_rate": 0.0
+      },
+      {
+        "cause": "unknown",
+        "fallback_success_rate": 0.0,
+        "non_fallback_success_rate": 1.0,
+        "fallback_rate": 0.6666666666666666
+      }
+    ],
+    "patch_strategy_effectiveness": {
+      "strategy_success": {
+        "minimal_safety": 0.42857142857142855,
+        "none": 0.3684210526315789
+      },
+      "strategy_violation": {
+        "minimal_safety": 0.0,
+        "none": 0.0
+      },
+      "strategy_fallback": {
+        "minimal_safety": 0.5714285714285714,
+        "none": 0.631578947368421
+      },
+      "strategy_failure_counts": {
+        "minimal_safety": {
+          "output_schema_mismatch": 8,
+          "none": 6
+        },
+        "none": {
+          "output_schema_mismatch": 12,
+          "none": 7
+        }
+      }
+    },
+    "correlations": {
+      "step_success_vs_sigma_corr": null
+    }
+  }
+}

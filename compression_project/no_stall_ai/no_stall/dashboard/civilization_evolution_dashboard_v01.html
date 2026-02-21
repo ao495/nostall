@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Civilization Evolution Dashboard v0.1</title>
+  <style>
+    body { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; background:#f7f8fb; margin:0; padding:16px; }
+    .card { background:#fff; border:1px solid #d9dce5; border-radius:10px; padding:12px; margin-bottom:12px; }
+    .toolbar { display:flex; gap:8px; margin-bottom:8px; }
+    .btn { border:1px solid #cfd5e3; background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; }
+    .btn.active { background:#1f5b8f; color:#fff; border-color:#1f5b8f; }
+    .kpi { display:grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap:10px; }
+    .item { background:#f3f6fc; border:1px solid #d6deef; border-radius:8px; padding:10px; }
+    canvas { width:100%; max-width:1100px; height:170px; border:1px solid #e5e7eb; border-radius:8px; background:#fff; margin-bottom:8px; }
+    table { width:100%; border-collapse: collapse; font-size:12px; }
+    th, td { border-bottom:1px solid #e5e7eb; text-align:left; padding:6px; }
+    th { background:#eef2ff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Civilization Evolution Timeline (Day4.5 v0.1)</h3>
+    <div class="toolbar">
+      <button id="window-7" class="btn">7d</button>
+      <button id="window-30" class="btn">30d</button>
+    </div>
+    <div id="headline">window_days: 7 / sample_count: 16</div>
+  </div>
+  <div class="card kpi">
+    <div class="item"><b>latest_strategy</b><div id="kpi-strategy">stabilization</div></div>
+    <div class="item"><b>avg_strategy_score</b><div id="kpi-score">0.3094</div></div>
+    <div class="item"><b>avg_correction_frequency</b><div id="kpi-cfreq">0.0000</div></div>
+    <div class="item"><b>samples</b><div id="kpi-count">16</div></div>
+  </div>
+  <div class="card">
+    <h4>Evolution Charts</h4>
+    <canvas id="chart-evolution-strategy" width="1100" height="170"></canvas>
+    <canvas id="chart-long-trend" width="1100" height="170"></canvas>
+    <canvas id="chart-policy-correlation" width="1100" height="170"></canvas>
+  </div>
+  <div class="card">
+    <h4>Timeline Table</h4>
+    <table>
+      <tr><th>cycle</th><th>date</th><th>strategy</th><th>score</th><th>long(c/v)</th><th>policy</th></tr>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+  <script>
+    const DATA = {"7": {"window_days": 7, "sample_count": 16, "timeline": [{"cycle_id": 1, "timestamp": "2026-02-21T09:12:45.590656+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 2, "timestamp": "2026-02-21T09:15:56.558656+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 3, "timestamp": "2026-02-21T09:19:42.521647+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 4, "timestamp": "2026-02-21T09:20:13.556818+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 5, "timestamp": "2026-02-21T09:26:14.450927+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 6, "timestamp": "2026-02-21T09:35:12.756250+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 7, "timestamp": "2026-02-21T09:46:24.351013+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 8, "timestamp": "2026-02-21T10:10:59.748955+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 9, "timestamp": "2026-02-21T10:12:28.497086+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 10, "timestamp": "2026-02-21T10:36:22.167373+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 11, "timestamp": "2026-02-21T11:34:15.908188+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 12, "timestamp": "2026-02-21T11:42:58.677703+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 13, "timestamp": "2026-02-21T11:49:14.993431+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 14, "timestamp": "2026-02-21T11:55:08.986754+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 15, "timestamp": "2026-02-21T12:00:01.715046+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 16, "timestamp": "2026-02-21T21:14:43.921038+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}], "labels": ["2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21"], "strategy_score_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55], "long_c_index_series": [0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974], "long_variance_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "correction_frequency_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "latest_strategy": "stabilization", "avg_strategy_score": 0.309375, "avg_correction_frequency": 0.0}, "30": {"window_days": 30, "sample_count": 16, "timeline": [{"cycle_id": 1, "timestamp": "2026-02-21T09:12:45.590656+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 2, "timestamp": "2026-02-21T09:15:56.558656+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 3, "timestamp": "2026-02-21T09:19:42.521647+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 4, "timestamp": "2026-02-21T09:20:13.556818+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 5, "timestamp": "2026-02-21T09:26:14.450927+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 6, "timestamp": "2026-02-21T09:35:12.756250+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 7, "timestamp": "2026-02-21T09:46:24.351013+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.0, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 8, "timestamp": "2026-02-21T10:10:59.748955+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 9, "timestamp": "2026-02-21T10:12:28.497086+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 10, "timestamp": "2026-02-21T10:36:22.167373+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "risk_taking"}, {"cycle_id": 11, "timestamp": "2026-02-21T11:34:15.908188+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 12, "timestamp": "2026-02-21T11:42:58.677703+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 13, "timestamp": "2026-02-21T11:49:14.993431+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 14, "timestamp": "2026-02-21T11:55:08.986754+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 15, "timestamp": "2026-02-21T12:00:01.715046+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}, {"cycle_id": 16, "timestamp": "2026-02-21T21:14:43.921038+00:00", "strategy": "stabilization", "strategy_color": "#f59e0b", "strategy_value": 2, "strategy_score": 0.55, "long_trend": {"c_index": 0.6974, "variance": 0.0}, "correction": {"triggered": false, "frequency": 0.0}, "policy_mode": "normal"}], "labels": ["2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21"], "strategy_score_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55, 0.55], "long_c_index_series": [0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974, 0.6974], "long_variance_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "correction_frequency_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "latest_strategy": "stabilization", "avg_strategy_score": 0.309375, "avg_correction_frequency": 0.0}};
+    const ACTIVE_DEFAULT = "7";
+    let active = DATA[ACTIVE_DEFAULT] ? ACTIVE_DEFAULT : (DATA["7"] ? "7" : Object.keys(DATA)[0]);
+
+    function drawEvolutionStrategyTimeline(tl) {
+      const canvas = document.getElementById("chart-evolution-strategy");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!tl || tl.length === 0) return;
+      const pad = 18;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+      const bw = Math.max(8, w / tl.length - 2);
+      tl.forEach((row, i) => {
+        const x = pad + i * (w / tl.length);
+        const bh = (Math.max(1, Number(row.strategy_value || 1)) / 4.0) * h;
+        const y = pad + h - bh;
+        ctx.fillStyle = row.strategy_color || "#64748b";
+        ctx.fillRect(x, y, bw, bh);
+      });
+
+      const vals = tl.map(x => Number(x.strategy_score || 0));
+      const minV = Math.min(...vals, 0);
+      const maxV = Math.max(...vals, 1);
+      const scale = (v) => {
+        if (maxV === minV) return pad + h / 2;
+        return pad + h - ((v - minV) / (maxV - minV)) * h;
+      };
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      vals.forEach((v, i) => {
+        const x = pad + (vals.length === 1 ? 0 : (w * i / (vals.length - 1)));
+        const y = scale(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function drawLongTrendView(tl) {
+      const canvas = document.getElementById("chart-long-trend");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!tl || tl.length === 0) return;
+      const pad = 18;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+      const cidx = tl.map(x => Number((x.long_trend||{}).c_index || 0));
+      const vavg = tl.map(x => Number((x.long_trend||{}).variance || 0));
+      const cfreq = tl.map(x => Number((x.correction||{}).frequency || 0));
+      const minV = Math.min(...cidx, ...vavg, ...cfreq, 0);
+      const maxV = Math.max(...cidx, ...vavg, ...cfreq, 1);
+      const scale = (v) => {
+        if (maxV === minV) return pad + h / 2;
+        return pad + h - ((v - minV) / (maxV - minV)) * h;
+      };
+      const drawLine = (arr, color) => {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        arr.forEach((v, i) => {
+          const x = pad + (arr.length === 1 ? 0 : (w * i / (arr.length - 1)));
+          const y = scale(v);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      };
+      drawLine(cidx, "#2563eb");
+      drawLine(vavg, "#dc2626");
+      drawLine(cfreq, "#7c3aed");
+    }
+
+    function drawPolicyEvolutionCorrelation(tl) {
+      const canvas = document.getElementById("chart-policy-correlation");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!tl || tl.length === 0) return;
+      const pad = 18;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+      const rows = ["risk_taking", "normal", "conservative", "rebuild_views", "adjust_fuse", "halt"];
+      const cols = ["expansion", "consolidation", "stabilization", "reconstruction"];
+      const counts = {};
+      tl.forEach((x) => {
+        const key = `${x.policy_mode}|${x.strategy}`;
+        counts[key] = (counts[key] || 0) + 1;
+      });
+      const maxCount = Math.max(1, ...Object.values(counts));
+      const cw = w / cols.length;
+      const ch = h / rows.length;
+      rows.forEach((r, ri) => {
+        cols.forEach((c, ci) => {
+          const key = `${r}|${c}`;
+          const n = Number(counts[key] || 0);
+          const alpha = n / maxCount;
+          ctx.fillStyle = `rgba(37,99,235,${0.08 + alpha * 0.75})`;
+          ctx.fillRect(pad + ci * cw, pad + ri * ch, cw - 2, ch - 2);
+        });
+      });
+    }
+
+    function render(windowKey) {
+      const s = DATA[windowKey];
+      if (!s) return;
+      active = windowKey;
+      const tl = s.timeline || [];
+      document.getElementById("headline").textContent = `window_days: ${s.window_days} / sample_count: ${s.sample_count}`;
+      document.getElementById("kpi-strategy").textContent = String(s.latest_strategy || "stabilization");
+      document.getElementById("kpi-score").textContent = Number(s.avg_strategy_score || 0).toFixed(4);
+      document.getElementById("kpi-cfreq").textContent = Number(s.avg_correction_frequency || 0).toFixed(4);
+      document.getElementById("kpi-count").textContent = Number(s.sample_count || 0);
+
+      drawEvolutionStrategyTimeline(tl);
+      drawLongTrendView(tl);
+      drawPolicyEvolutionCorrelation(tl);
+
+      const body = document.getElementById("table-body");
+      body.innerHTML = "";
+      tl.forEach((r) => {
+        const tr = document.createElement("tr");
+        const lt = r.long_trend || {};
+        tr.innerHTML = `<td>${r.cycle_id}</td><td>${String(r.timestamp||"").slice(0,10)}</td><td>${r.strategy}</td><td>${Number(r.strategy_score||0).toFixed(4)}</td><td>${Number(lt.c_index||0).toFixed(4)} / ${Number(lt.variance||0).toFixed(4)}</td><td>${r.policy_mode}</td>`;
+        body.appendChild(tr);
+      });
+      document.querySelectorAll(".btn").forEach((b) => b.classList.remove("active"));
+      const activeBtn = document.getElementById("window-" + windowKey);
+      if (activeBtn) activeBtn.classList.add("active");
+    }
+
+    document.getElementById("window-7").addEventListener("click", () => render("7"));
+    document.getElementById("window-30").addEventListener("click", () => render("30"));
+    render(active);
+  </script>
+</body>
+</html>

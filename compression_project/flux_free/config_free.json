@@ -1,0 +1,7 @@
+﻿{
+  "max_tokens": 2000,
+  "max_files": 1,
+  "output_dir": "reports_free",
+  "default_format": "markdown",
+  "branding_tag": "#FluxFree"
+}

@@ -1,0 +1,38 @@
+{
+  "role_kernel_mode_heatmap": {
+    "explorer": {},
+    "stabilizer": {},
+    "evaluator": {},
+    "unknown": {}
+  },
+  "role_law_weight_heatmap": {
+    "explorer": {},
+    "stabilizer": {},
+    "evaluator": {},
+    "unknown": {}
+  },
+  "role_summary": {
+    "explorer": {
+      "count": 0,
+      "avg_drift": 0.0,
+      "match_rate": 0.0
+    },
+    "stabilizer": {
+      "count": 0,
+      "avg_drift": 0.0,
+      "match_rate": 0.0
+    },
+    "evaluator": {
+      "count": 0,
+      "avg_drift": 0.0,
+      "match_rate": 0.0
+    },
+    "unknown": {
+      "count": 0,
+      "avg_drift": 0.0,
+      "match_rate": 0.0
+    }
+  },
+  "top_contributors": [],
+  "total_records": 0
+}

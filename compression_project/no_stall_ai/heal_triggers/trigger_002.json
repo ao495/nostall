@@ -1,0 +1,18 @@
+{
+  "id": "trigger_002",
+  "type": "anomaly",
+  "status": "error",
+  "error": "問題設計ミス: 要求が曖昧で一度にやらせすぎ",
+  "severity": "medium",
+  "affected_components": [
+    "ShadowRunMini"
+  ],
+  "affected_files": [
+    "src/task_executor.py"
+  ],
+  "context": {
+    "task_type": "complex_analysis",
+    "estimated_time": 300,
+    "actual_time": 1200
+  }
+}

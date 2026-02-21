@@ -1,0 +1,15 @@
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\bin\Debug\net9.0\ClipboardPaster.exe
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\bin\Debug\net9.0\ClipboardPaster.deps.json
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\bin\Debug\net9.0\ClipboardPaster.runtimeconfig.json
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\bin\Debug\net9.0\ClipboardPaster.dll
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\bin\Debug\net9.0\ClipboardPaster.pdb
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ClipboardPaster.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ClipboardPaster.AssemblyInfoInputs.cache
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ClipboardPaster.AssemblyInfo.cs
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ClipboardPaster.csproj.CoreCompileInputs.cache
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ClipboardPaster.sourcelink.json
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ClipboardPaster.dll
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\refint\ClipboardPaster.dll
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ClipboardPaster.pdb
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ClipboardPaster.genruntimeconfig.cache
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\ClipboardPaster\obj\Debug\net9.0\ref\ClipboardPaster.dll

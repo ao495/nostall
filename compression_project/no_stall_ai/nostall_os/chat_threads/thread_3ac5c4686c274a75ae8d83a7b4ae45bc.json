@@ -1,0 +1,13 @@
+{
+  "thread_id": "3ac5c4686c274a75ae8d83a7b4ae45bc",
+  "messages": [
+    {
+      "role": "user",
+      "text": "v13 context sync test"
+    },
+    {
+      "role": "assistant",
+      "text": "質問:\n結果が空でした。入力を短くするか、目的を1つに絞って再実行してください。\n\n回答:\n結果が空でした。入力を短くするか、目的を1つに絞って再実行してください。"
+    }
+  ]
+}

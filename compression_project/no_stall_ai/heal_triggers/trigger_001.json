@@ -1,0 +1,18 @@
+{
+  "id": "trigger_001",
+  "type": "pattern_detected",
+  "status": "error",
+  "error": "モデル限界による推論破綻が検出されました",
+  "severity": "high",
+  "affected_components": [
+    "RedundancyScanMini"
+  ],
+  "affected_files": [
+    "src/pattern_detector.py"
+  ],
+  "context": {
+    "model_name": "gpt-3.5",
+    "task_complexity": "high",
+    "reasoning_steps": 15
+  }
+}

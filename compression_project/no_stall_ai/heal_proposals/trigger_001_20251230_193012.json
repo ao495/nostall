@@ -1,0 +1,30 @@
+{
+  "trigger_id": "trigger_001",
+  "trigger_type": "pattern_detected",
+  "proposal_type": "PATCH",
+  "description": "問題設計ミスが検出されました。タスク設計の見直しを推奨します。",
+  "impact_scope": {
+    "affected_components": [
+      "RedundancyScanMini"
+    ],
+    "affected_files": [
+      "src/pattern_detector.py"
+    ],
+    "severity": "high",
+    "scope": "タスク設計・粒度"
+  },
+  "risk_assessment": {
+    "level": "high",
+    "rollback_possible": true,
+    "data_loss_risk": false,
+    "downtime_risk": false,
+    "note": "タスク設計の変更は既存の動作に影響する可能性があります"
+  },
+  "reason_code": "heal_supervisor:TASK_MISFIT",
+  "context": {
+    "model_name": "gpt-3.5",
+    "task_complexity": "high",
+    "reasoning_steps": 15
+  },
+  "timestamp": "2025-12-30T19:30:11.982766"
+}

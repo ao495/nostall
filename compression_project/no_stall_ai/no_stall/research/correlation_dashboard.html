@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Correlation Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #f7f5fb;
+      --card: #ffffff;
+      --line: #ded8eb;
+      --ink: #201f28;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f2ecff 0%, var(--bg) 55%);
+      color: var(--ink);
+      font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1360px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+    }
+    .head {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      min-height: 320px;
+    }
+    @media (min-width: 980px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h2>NoStall Correlation Dashboard</h2>
+      <div>source: no_stall\research\correlation_report.json</div>
+      <div>merged_daily_rows: <span id="row_count"></span> / numeric_features: <span id="feat_count"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="pearson_heatmap"></div></div>
+      <div class="card"><div id="spearman_heatmap"></div></div>
+      <div class="card"><div id="top_pairs_bar"></div></div>
+      <div class="card"><div id="scatter_top_pair"></div></div>
+    </div>
+  </div>
+  <script>
+    const D = {"counts": {"api_rows": 3, "math_rows": 36, "behavior_rows": 60, "merged_daily_rows": 4, "numeric_features": 13}, "features": ["api_cost_reduction", "api_quality_delta", "api_rollback", "beh_drift_sensitivity", "beh_latency", "beh_outcome_variability", "beh_reasoning_depth", "beh_redundant_step_ratio", "beh_retry_count", "math_exploration_depth", "math_growth_exponential_rate", "math_halt_like_rate", "math_monotonic_increasing_rate"], "pearson_matrix": [[1.0, null, null, null, null, null, null, null, null, null, null, null, null], [null, 1.0, null, null, null, null, null, null, null, null, null, null, null], [null, null, 1.0, null, null, null, null, null, null, null, null, null, null], [null, null, null, 1.0, 0.09456742578072785, 0.9231645542408894, 0.09668044951208724, -0.13485578355922964, 0.6415651830009539, null, null, -0.9149137631417801, null], [null, null, null, 0.09456742578072785, 1.0, 0.46998357094398435, -0.9817121044963456, -0.9991775978762019, -0.7029597040919742, null, null, -0.48836142841743035, null], [null, null, null, 0.9231645542408894, 0.46998357094398435, 1.0, -0.29335228258865104, -0.5053876329748269, 0.297405259589345, null, null, -0.9997807895670573, null], [null, null, null, 0.09668044951208724, -0.9817121044963456, -0.29335228258865104, 1.0, 0.9731855840870214, 0.8255019780771844, null, null, 0.31330417999518295, null], [null, null, null, -0.13485578355922964, -0.9991775978762019, -0.5053876329748269, 0.9731855840870214, 1.0, 0.6735427563329768, null, null, 0.5233435313545604, null], [null, null, null, 0.6415651830009539, -0.7029597040919742, 0.297405259589345, 0.8255019780771844, 0.6735427563329768, 1.0, null, null, -0.2773500981126144, null], [null, null, null, null, null, null, null, null, null, 1.0, null, null, null], [null, null, null, null, null, null, null, null, null, null, 1.0, null, null], [null, null, null, -0.9149137631417801, -0.48836142841743035, -0.9997807895670573, 0.31330417999518295, 0.5233435313545604, -0.2773500981126144, null, null, 1.0, null], [null, null, null, null, null, null, null, null, null, null, null, null, 1.0]], "spearman_matrix": [[1.0, null, null, null, null, null, null, null, null, null, null, null, null], [null, 1.0, null, null, null, null, null, null, null, null, null, null, null], [null, null, 1.0, null, null, null, null, null, null, null, null, null, null], [null, null, null, 1.0, -0.5, 1.0, 0.5, -0.5, 0.5, null, null, -0.8660254037844387, null], [null, null, null, -0.5, 1.0, -0.5, -1.0, -0.5, -1.0, null, null, 0.0, null], [null, null, null, 1.0, -0.5, 1.0, 0.5, -0.5, 0.5, null, null, -0.8660254037844387, null], [null, null, null, 0.5, -1.0, 0.5, 1.0, 0.5, 1.0, null, null, 0.0, null], [null, null, null, -0.5, -0.5, -0.5, 0.5, 1.0, 0.5, null, null, 0.8660254037844387, null], [null, null, null, 0.5, -1.0, 0.5, 1.0, 0.5, 1.0, null, null, 0.0, null], [null, null, null, null, null, null, null, null, null, 1.0, null, null, null], [null, null, null, null, null, null, null, null, null, null, 1.0, null, null], [null, null, null, -0.8660254037844387, 0.0, -0.8660254037844387, 0.0, 0.8660254037844387, 0.0, null, null, 1.0, null], [null, null, null, null, null, null, null, null, null, null, null, null, 1.0]], "top_pair_labels": ["beh_outcome_variability <> math_halt_like_rate", "beh_latency <> beh_redundant_step_ratio", "beh_latency <> beh_reasoning_depth", "beh_reasoning_depth <> beh_redundant_step_ratio", "beh_drift_sensitivity <> beh_outcome_variability", "beh_drift_sensitivity <> math_halt_like_rate", "beh_reasoning_depth <> beh_retry_count", "beh_latency <> beh_retry_count", "beh_redundant_step_ratio <> beh_retry_count", "beh_drift_sensitivity <> beh_retry_count", "beh_redundant_step_ratio <> math_halt_like_rate", "beh_outcome_variability <> beh_redundant_step_ratio", "beh_latency <> math_halt_like_rate", "beh_latency <> beh_outcome_variability"], "top_pair_abs_pearson": [0.9997807895670573, 0.9991775978762019, 0.9817121044963456, 0.9731855840870214, 0.9231645542408894, 0.9149137631417801, 0.8255019780771844, 0.7029597040919742, 0.6735427563329768, 0.6415651830009539, 0.5233435313545604, 0.5053876329748269, 0.48836142841743035, 0.46998357094398435], "scatter": {"x": [0.1037255, 0.14012560000000002, 0.13925590000000002], "y": [0.4166666666666667, 0.25, 0.25], "labels": ["2026-02-19", "2026-02-20", "2026-02-21"], "x_name": "beh_outcome_variability", "y_name": "math_halt_like_rate"}};
+    document.getElementById("row_count").textContent = D.counts.merged_daily_rows;
+    document.getElementById("feat_count").textContent = D.features.length;
+    const base = {
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      margin: { l: 70, r: 16, t: 44, b: 70 },
+      font: { family: "Segoe UI, Yu Gothic UI, sans-serif", color: "#201f28" }
+    };
+
+    Plotly.newPlot("pearson_heatmap", [{
+      x: D.features, y: D.features, z: D.pearson_matrix, type: "heatmap",
+      zmin: -1, zmax: 1, colorscale: "RdBu"
+    }], { ...base, title: "pearson correlation heatmap" }, {responsive: true});
+
+    Plotly.newPlot("spearman_heatmap", [{
+      x: D.features, y: D.features, z: D.spearman_matrix, type: "heatmap",
+      zmin: -1, zmax: 1, colorscale: "RdBu"
+    }], { ...base, title: "spearman correlation heatmap" }, {responsive: true});
+
+    Plotly.newPlot("top_pairs_bar", [{
+      x: D.top_pair_labels,
+      y: D.top_pair_abs_pearson,
+      type: "bar",
+      marker: { color: "#6d4c9f" }
+    }], {
+      ...base,
+      title: "top correlation pairs (|pearson|)",
+      xaxis: { tickangle: -35 }
+    }, {responsive: true});
+
+    Plotly.newPlot("scatter_top_pair", [{
+      x: D.scatter.x,
+      y: D.scatter.y,
+      mode: "markers",
+      text: D.scatter.labels,
+      marker: { size: 8, color: "#1f5b8f" },
+      name: "daily points"
+    }], {
+      ...base,
+      title: "top pair scatter: " + D.scatter.x_name + " vs " + D.scatter.y_name,
+      xaxis: { title: D.scatter.x_name },
+      yaxis: { title: D.scatter.y_name }
+    }, {responsive: true});
+  </script>
+</body>
+</html>

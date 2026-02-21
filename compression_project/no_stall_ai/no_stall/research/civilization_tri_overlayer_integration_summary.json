@@ -1,0 +1,9 @@
+{
+  "tri_overlayer_phase": "weak_coupling",
+  "tri_coupling_index": 0.1344,
+  "field_norm": 0.2521,
+  "specialization_shift": 0.1708,
+  "mini_learning_bias": 0.1776,
+  "darwin_pressure_norm": 0.1465,
+  "top_action": "reinforce_field_alignment"
+}

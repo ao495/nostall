@@ -1,0 +1,18 @@
+{
+  "id": "OS-C",
+  "role": "experimental_variation",
+  "description": "破壊的な構造探索と新規 Mini 設計を担う非対称モード。",
+  "mutation_rate": 0.25,
+  "exploration_bias": 0.6,
+  "selection_weight": 0.2,
+  "drift_tolerance": 0.4,
+  "sigma_target": 0.2,
+  "factory": {
+    "alignment_threshold": 0.45,
+    "trim_lower_bound": 0.2,
+    "trim_upper_bound": 0.6,
+    "misalignment_lower_bound": 0.1,
+    "trim_aggressiveness": 0.65,
+    "drift_sensitivity": 0.6
+  }
+}

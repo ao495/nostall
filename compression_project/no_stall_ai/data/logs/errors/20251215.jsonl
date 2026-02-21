@@ -1,0 +1,17 @@
+{"ts_utc": "2025-12-15T12:35:26.640346+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T12:41:48.211729+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T12:48:13.694638+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T14:31:45.920163+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T14:32:27.306975+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T14:38:50.719572+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T14:44:53.086289+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:11:01.426314+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:17:25.676510+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:19:10.650726+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:21:24.028584+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:24:02.560093+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:30:26.219562+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:43:42.063463+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:44:23.774123+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:50:05.758922+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}
+{"ts_utc": "2025-12-15T23:50:47.538934+00:00", "event_type": "error", "category": "error", "source": "test_logger", "payload": {"message": "テストエラーです", "context": {"info": "just a test"}}}

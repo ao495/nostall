@@ -1,0 +1,46 @@
+{
+  "date": "2026-02-18",
+  "generated_at": "2026-02-18T23:31:08.934700+00:00",
+  "law_adjustments": {
+    "drift_correction_law": 0.0,
+    "consistency_law": -0.0,
+    "mode_selection_law": 0.02
+  },
+  "role_adjustments": {
+    "drift_correction_law": 0.0,
+    "consistency_law": 0.01,
+    "mode_selection_law": 0.0
+  },
+  "fused_adjustments": {
+    "drift_correction_law": 0.0,
+    "consistency_law": 0.005,
+    "mode_selection_law": 0.02
+  },
+  "fusion_metadata": {
+    "alpha": 0.5,
+    "clamp": 0.2
+  },
+  "rule_adjustments": [],
+  "exploration_signal": 0.0,
+  "novelty_bonus": 0.0,
+  "divergence_signals": {
+    "top_kernel_misfires": [],
+    "top_zero_api_misfires": [],
+    "zero_api_overrides": 0,
+    "kernel_hard_correct": 0
+  },
+  "context": {
+    "total": 0,
+    "match": 0,
+    "match_rate": 0.0,
+    "zero_api_avg_confidence": 0.0,
+    "fusion_context": {
+      "zero_api_match_rate": 0.0,
+      "reason": "role/zero-api fusion"
+    },
+    "role_mapping": {
+      "exploration_signal": 0.0,
+      "novelty_bonus": 0.0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+    "prompt": "Write a simple hello world program",
+    "request_id": "test-fix-20260215",
+    "preferred_model": "phi3:latest",
+    "timeout_seconds": 15
+}

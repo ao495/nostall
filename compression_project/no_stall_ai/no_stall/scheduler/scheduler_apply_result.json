@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-02-21T21:14:44.719461+00:00",
+  "decision": "hold",
+  "mode": "proposal_only",
+  "guard": {
+    "avg_confidence": 0.0,
+    "recent_failures": 4,
+    "conditions": {
+      "avg_confidence_gte_0_60": false,
+      "recent_failures_eq_0": false
+    }
+  },
+  "applied": [],
+  "skipped": [
+    {
+      "task": "NoStall_ZeroAPIDashboard",
+      "reason": "guard_not_satisfied"
+    },
+    {
+      "task": "NoStall_KernelRevision",
+      "reason": "guard_not_satisfied"
+    },
+    {
+      "task": "NoStall_KernelLongitudinal",
+      "reason": "guard_not_satisfied"
+    }
+  ],
+  "summary": {
+    "proposed_total": 3,
+    "applied_count": 0,
+    "skipped_count": 3,
+    "apply_errors": 0
+  },
+  "attempt_log": [],
+  "notes": "Auto-apply is guarded and limited to ±15min, once per task per day."
+}

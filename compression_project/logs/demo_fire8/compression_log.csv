@@ -1,0 +1,6 @@
+case_no,input_tokens,output_tokens,reduction,reduction_pass1,reduction_pass2,skip_reason,meaning_score,readability_score,error_type,comment
+1,11,8,27.27,,,,85.5,90.0,none,evaluation for compressed output
+2,9,6,33.33,,,,85.5,90.0,none,evaluation for compressed output
+3,13,11,15.38,,,,85.5,90.0,none,evaluation for compressed output
+4,11,9,18.18,,,,85.5,90.0,none,evaluation for compressed output
+5,14,12,14.29,,,,85.5,90.0,none,evaluation for compressed output

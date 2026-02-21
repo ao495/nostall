@@ -1,0 +1,43 @@
+Benchmark Summary
+=================
+
+Mode: standard
+  - Total Records: 1000
+  - Successes:     966
+  - Failures:      34
+  - Returns:       742
+  - Avg. Rate:     0.9442
+  - Throughput:    8117.83 records/sec
+
+Mode: extreme
+  - Total Records: 1000
+  - Successes:     750
+  - Failures:      250
+  - Returns:       512
+  - Avg. Rate:     0.7889
+  - Throughput:    6379.15 records/sec
+
+Mode: auto
+  - Total Records: 1000
+  - Successes:     743
+  - Failures:      257
+  - Returns:       514
+  - Avg. Rate:     0.8016
+  - Throughput:    3688.39 records/sec
+
+Mode: hybrid
+  - Total Records: 1000
+  - Successes:     1000
+  - Failures:      0
+  - Returns:       783
+  - Avg. Rate:     0.9271
+  - Throughput:    3718.75 records/sec
+
+Mode: hybrid_v2
+  - Total Records: 1000
+  - Successes:     966
+  - Failures:      34
+  - Returns:       966
+  - Avg. Rate:     0.9970
+  - Throughput:    2063.19 records/sec
+

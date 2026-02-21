@@ -1,0 +1,59 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Cycle Runner] Starting observation cycle...
+[Cycle] #1
+[DEBUG] ENTER run_parallel_phase
+[DEBUG] BEFORE CORE LOGIC
+[DEBUG] _call_local_model START prompt_len: 86
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_gateway prompt length: 104
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 86
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_gateway prompt length: 89
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 92
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[call_local_model] OK model=phi3 response_len=171 result_preview='To execute a ping command, you would use the following syntax depending on your operating system:\n\n-'
+[probe_model] SUCCESS model=phi3 elapsed=4.32s result_len=171
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=4.32s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.02s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.02s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[DEBUG] _call_local_model selected_model='phi3' findings=[{'model': 'phi3', 'available': True, 'response_time': 4.321058599976823, 'error': None}, {'model': 'gemma', 'available': False, 'response_time': 0.006223100004717708, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.017439099960029125, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model calling with model='phi3'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=168 result_preview='\n- **出力**:\n\n  1. スマートフォンがオフセッションである場合は、画面を見ないまで一定の時間を続ける。\n\n  2. 画面に目撃した場合は、「起動」と指示する。\n\n- **手順**:\n\n  '
+[DEBUG] _call_local_model result_len=168 result_repr='\n- **出力**:\n\n  1. スマートフォンがオフセッションである場合は、画面を見ないまで一定の時間を続ける。\n\n  2. 画面に目撃した場合は、「起動」と指示する。\n\n- **手順**:\n\n  '
+[DEBUG] results: {"draft_cloud": "[cloud_fallback] unavailable", "clarify": "[cloud_fallback] unavailable\n[cloud_fallback] unavailable\u3002", "draft": "[cloud_fallback] unavailable\u3002", "quality": "[cloud_fallback] unavailable\u3002", "improve": "[cloud_fallback] unavailable\u3002", "draft_local": "- **\u51fa\u529b**:\n\n  1. \u30b9\u30de\u30fc\u30c8\u30d5\u30a9\u30f3\u304c\u30aa\u30d5\u30bb\u30c3\u30b7\u30e7\u30f3\u3067\u3042\u308b\u5834\u5408\u306f\u3001\u753b\u9762\u3092\u898b\u306a\u3044\u307e\u3067\u4e00\u5b9a\u306e\u6642\u9593\u3092\u7d9a\u3051\u308b\u3002\n\n  2. \u753b\u9762\u306b\u76ee\u6483\u3057\u305f\u5834\u5408\u306f\u3001\u300c\u8d77\u52d5\u300d\u3068\u6307\u793a\u3059\u308b\u3002\n\n- **\u624b\u9806**:\n\n   1. \u30b9\u30de\u30fc\u30c8\u30d5\u30a9\u30f3\u3067\u300c\u30aa\u30d5\u30bb\u30c3\u30b7\u30e7\u30f3\u300d\u306e\u30a2\u30a4\u30b3\u30f3\u3092\u78ba\u8a8d\u3059\u308b\u3002\n\n   2. \u505c\u6b62\u3057\u3066\u3044\u306a\u3044\u5834\u5408\u306f\u3001\u753b\u9762\u306b\u76ee\u6483\u3057\u3001\u300c\u8d77\u52d5\u300d\u3068\u6307\u793a\u3059\u308b\u3002"}
+[DEBUG] candidates: {"draft": "[cloud_fallback] unavailable\u3002", "draft_local": "- **\u51fa\u529b**:\n\n  1. \u30b9\u30de\u30fc\u30c8\u30d5\u30a9\u30f3\u304c\u30aa\u30d5\u30bb\u30c3\u30b7\u30e7\u30f3\u3067\u3042\u308b\u5834\u5408\u306f\u3001\u753b\u9762\u3092\u898b\u306a\u3044\u307e\u3067\u4e00\u5b9a\u306e\u6642\u9593\u3092\u7d9a\u3051\u308b\u3002\n\n  2. \u753b\u9762\u306b\u76ee\u6483\u3057\u305f\u5834\u5408\u306f\u3001\u300c\u8d77\u52d5\u300d\u3068\u6307\u793a\u3059\u308b\u3002\n\n- **\u624b\u9806**:\n\n   1. \u30b9\u30de\u30fc\u30c8\u30d5\u30a9\u30f3\u3067\u300c\u30aa\u30d5\u30bb\u30c3\u30b7\u30e7\u30f3\u300d\u306e\u30a2\u30a4\u30b3\u30f3\u3092\u78ba\u8a8d\u3059\u308b\u3002\n\n   2. \u505c\u6b62\u3057\u3066\u3044\u306a\u3044\u5834\u5408\u306f\u3001\u753b\u9762\u306b\u76ee\u6483\u3057\u3001\u300c\u8d77\u52d5\u300d\u3068\u6307\u793a\u3059\u308b\u3002", "draft_cloud": "[cloud_fallback] unavailable", "improve": "[cloud_fallback] unavailable\u3002"}
+[DEBUG] scored: [(0.5400666666666666, 'draft_local', '- **出力**:\n\n  1. スマートフォンがオフセッションである場合は、画面を見ないまで一定の時間を続ける。\n\n  2. 画面に目撃した場合は、「起動」と指示する。\n\n- **手順**:\n\n   1. スマートフォンで「オフセッション」のアイコンを確認する。\n\n   2. 停止していない場合は、画面に目撃し、「起動」と指示する。'), (0.04869994871232726, 'draft', '[cloud_fallback] unavailable。'), (0.04864030271633722, 'draft_cloud', '[cloud_fallback] unavailable'), (0.0486138914553497, 'improve', '[cloud_fallback] unavailable。')]
+[DEBUG] EXIT inner core, result = '- **出力**:\n\n  1. - **手順**:\n\n   1. スマートフォンがオフセッションである場合は、画面を見ないまで一定の時間を続ける。'
+[DEBUG] BEFORE FINALIZE CALL with phase_state = '- **出力**:\n\n  1. - **手順**:\n\n   1. スマートフォンがオフセッションである場合は、画面を見ないまで一定の時間を続ける。'
+
+[Result] No answer returned (runner raised an error).
+
+[observation_cycle_count] 0
+[ultra_mini_history] Empty
+[mini_factory_history] Empty

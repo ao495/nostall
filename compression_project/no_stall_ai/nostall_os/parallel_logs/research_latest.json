@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-02-14T13:27:51.232351",
+  "evolution_mode": "OS-R",
+  "cluster_label": "normal",
+  "sync_sigma": 0.95,
+  "sync_sigma_avg8": 0.924204,
+  "depth_score": 0.3372,
+  "depth_score_avg8": 0.535725,
+  "no_op_rate8": 0.375,
+  "no_op_count8": 3,
+  "timeout_level": "high",
+  "timeout_sec": 40,
+  "r_deep_adaptive_applied": false,
+  "depth_floor_applied": false,
+  "gen7_elapsed_ms": 20028,
+  "gen7_timed_out": true,
+  "loop_ms": 41317.9,
+  "hard_window_count8": 2,
+  "hard_no_op_rate8": 0.0,
+  "hard_timeout40_rate8": 1.0,
+  "hard_sync_sigma_avg8": 0.95,
+  "avg_fitness": 0.8692,
+  "dominant_mode": "OS-C",
+  "suggested_action": "hold",
+  "suggestion_reason": "hard_window_stable",
+  "suggested_params": {
+    "hard_no_op_rate8": 0.0,
+    "hard_sync_sigma_avg8": 0.95
+  },
+  "phase5_recommend": false,
+  "phase5_reason": "hold_phase4_mild",
+  "phase5_window_seq": [
+    0
+  ]
+}

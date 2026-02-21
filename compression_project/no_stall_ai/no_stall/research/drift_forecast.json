@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-02-20T22:55:02.564415+00:00",
+  "risk_level": "green",
+  "risk_score": 0.135,
+  "forecast": {
+    "lineage_factor_next": 0.05,
+    "hyper_count_next": 47.0,
+    "rejected_recent_next": 0.0,
+    "fail_count_next": -0.5
+  },
+  "series_latest": {
+    "lineage_factor": 0.05,
+    "hyper_count": 47.0,
+    "rejected_recent": 0.0,
+    "fail_count": 2.0
+  },
+  "recommendation": [
+    "Keep current schedule and continue monitoring."
+  ]
+}

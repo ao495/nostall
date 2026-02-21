@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-02-21T03:40:03.201597+00:00",
+  "evolution_phase": "Contract",
+  "structural_pressure": 0.5864,
+  "weak_point_pressure": 0.6,
+  "evolution_vector": {
+    "signal": 0.2114,
+    "constraint": 0.4426,
+    "delta": 0.346
+  },
+  "rewire_actions": [],
+  "expand_actions": [],
+  "contract_actions": [
+    {
+      "action": "prune_redundant_nodes",
+      "weight": 1.0
+    },
+    {
+      "action": "compact_overdense_regions",
+      "weight": 0.6864
+    }
+  ],
+  "expected_ci_gain": 0.3685,
+  "risk_level": "High"
+}

@@ -1,0 +1,58 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Cycle Runner] Starting observation cycle...
+[Cycle] #1
+[DEBUG] ENTER run_parallel_phase
+[DEBUG] BEFORE CORE LOGIC
+[DEBUG] _call_local_model START prompt_len: 86
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_gateway prompt length: 104
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 86
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 89
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 92
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[call_local_model] OK model=phi3 response_len=519 result_preview='To execute a ping command, which tests the reachability of a host on an Internet Protocol (IP) netwo'
+[probe_model] SUCCESS model=phi3 elapsed=10.39s result_len=519
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=10.39s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.00s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.00s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[DEBUG] _call_local_model selected_model='phi3' findings=[{'model': 'phi3', 'available': True, 'response_time': 10.39003940008115, 'error': None}, {'model': 'gemma', 'available': False, 'response_time': 0.007545400061644614, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.004842999973334372, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model calling with model='phi3'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=748 result_preview='Observation cycle #1:\n\n1. Identify the subject to observe, e.g., a specific plant in your garden.\n2.'
+[DEBUG] _call_local_model result_len=748 result_repr='Observation cycle #1:\n\n1. Identify the subject to observe, e.g., a specific plant in your garden.\n2.'
+[DEBUG] results: {"draft_cloud": "[cloud_fallback] unavailable", "improve": "[cloud_fallback] unavailable\u3002", "clarify": "[cloud_fallback] unavailable\n[cloud_fallback] unavailable\u3002", "quality": "[cloud_fallback] unavailable\u3002", "draft": "[cloud_fallback] unavailable\u3002", "draft_local": "Observation cycle #1:\n\n1. Identify the subject to observe, e.g., a specific plant in your garden.\n2. Choose an appropriate time of day for observation when light conditions are optimal\u2014morning or late afternoon is often best.\n3. Visually inspect and note physical characteristics such as color, size, shape, texture, leaf arrangement (e.g., opposite, alternate), presence of flowers or fruits, etc. \n4. Record any interactions with the subject by other organisms like insects attracted to it or birds perching on its branches if applicable.\n5. Observe and note environmental conditions that may impact behavior\u2014like weather changes (sunny/cloudy), temperature fluctuations, availability of water sources nearby for drinking or bathing purposes etc."}
+[DEBUG] candidates: {"draft": "[cloud_fallback] unavailable\u3002", "draft_local": "Observation cycle #1:\n\n1. Identify the subject to observe, e.g., a specific plant in your garden.\n2. Choose an appropriate time of day for observation when light conditions are optimal\u2014morning or late afternoon is often best.\n3. Visually inspect and note physical characteristics such as color, size, shape, texture, leaf arrangement (e.g., opposite, alternate), presence of flowers or fruits, etc. \n4. Record any interactions with the subject by other organisms like insects attracted to it or birds perching on its branches if applicable.\n5. Observe and note environmental conditions that may impact behavior\u2014like weather changes (sunny/cloudy), temperature fluctuations, availability of water sources nearby for drinking or bathing purposes etc.", "draft_cloud": "[cloud_fallback] unavailable", "improve": "[cloud_fallback] unavailable\u3002"}
+[DEBUG] scored: [ERROR] UnicodeEncodeError: 'cp932' codec can't encode character '\u2014' in position 211: illegal multibyte sequence
+Traceback (most recent call last):
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\run_parallel_cycle.py", line 34, in main
+    answer = run_parallel_phase(text=prompt, history=None)
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\nostall_parallel_runner.py", line 2498, in run_parallel_phase
+    print("[DEBUG] scored:", scored)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'cp932' codec can't encode character '\u2014' in position 211: illegal multibyte sequence

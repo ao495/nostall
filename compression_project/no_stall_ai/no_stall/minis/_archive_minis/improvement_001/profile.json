@@ -1,0 +1,25 @@
+{
+  "mini_type": "improvement",
+  "role": "improvement",
+  "mini_id": "improvement_001",
+  "module": "no_stall_ai.no_stall.mini_services.improvement_mini:app",
+  "tags": [
+    "improvement",
+    "optimization",
+    "recommendation"
+  ],
+  "parameters": {
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  "description": "ボトルネック解析結果に基づいて具体的な改善提案を生成するMiniサービス"
+}
+
+
+
+
+
+
+
+
+

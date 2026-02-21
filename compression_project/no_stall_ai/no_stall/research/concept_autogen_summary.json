@@ -1,0 +1,19 @@
+{
+  "generated_utc": "2026-02-12T09:29:44.588968+00:00",
+  "refresh_base": true,
+  "inject_golden_triad": true,
+  "counts": {
+    "base": 2,
+    "from_laws": 8,
+    "from_causal": 0,
+    "from_dynamic": 0,
+    "seeded": 3,
+    "merged_total": 9
+  },
+  "by_view": {
+    "structure": 5,
+    "causal": 3,
+    "phenomenon": 1
+  },
+  "output": "no_stall/research/concept_units.jsonl"
+}

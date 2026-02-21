@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-02-20T23:00:02.237710+00:00",
+  "risk": {
+    "anomaly_risk": "green",
+    "drift_risk": "green",
+    "bucket": "low",
+    "anomaly_score": 0.3,
+    "drift_score": 0.135
+  },
+  "before": {
+    "lineage_factor": 0.05,
+    "mutation_rate": 0.1,
+    "selection_pressure": 0.5,
+    "population_cap_step": 500.0
+  },
+  "after": {
+    "lineage_factor": 0.05,
+    "mutation_rate": 0.1,
+    "selection_pressure": 0.5,
+    "population_cap_step": 500.0
+  },
+  "delta": {
+    "lineage_factor": 0.0,
+    "mutation_rate": 0.0,
+    "selection_pressure": 0.0,
+    "population_cap_step": 0.0
+  },
+  "recommendation": [
+    "Keep current schedule and continue monitoring."
+  ]
+}

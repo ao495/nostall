@@ -1,0 +1,78 @@
+{
+  "beta_mode": {
+    "structure_opt": {
+      "xp": -1.2410969659703284,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 124.0,
+      "success": 36.0,
+      "fail": 88.0
+    },
+    "research_opt": {
+      "xp": 0.6757503078582006,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 121.0,
+      "success": 62.0,
+      "fail": 59.0
+    },
+    "unknown": {
+      "xp": -1.4873202802165149,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 88.0,
+      "success": 18.0,
+      "fail": 70.0
+    },
+    "robust_opt": {
+      "xp": -0.0011999999999999997,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 2.0,
+      "success": 1.0,
+      "fail": 1.0
+    },
+    "creative_opt": {
+      "xp": 0.0011999999999999997,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 2.0,
+      "success": 1.0,
+      "fail": 1.0
+    },
+    "default": {
+      "xp": 0.8720347014580621,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 17.0,
+      "success": 17.0,
+      "fail": 0.0
+    }
+  },
+  "beta_cause": {
+    "sigma_drop": {
+      "xp": -0.1226708992048273,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 127.0,
+      "success": 57.0,
+      "fail": 70.0
+    },
+    "unknown": {
+      "xp": -0.5887570655542842,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 222.0,
+      "success": 75.0,
+      "fail": 147.0
+    },
+    "law_reject": {
+      "xp": 0.05529456960000001,
+      "alpha": 0.06,
+      "decay": 0.02,
+      "count": 5.0,
+      "success": 3.0,
+      "fail": 2.0
+    }
+  }
+}

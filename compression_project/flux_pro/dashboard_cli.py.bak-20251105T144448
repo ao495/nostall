@@ -1,0 +1,45 @@
+# flux_pro/dashboard_cli.py
+"""
+Flux Pro - Dashboard CLI
+グラフ生成とメトリクス集計のダミー版。
+Analyzerの出力を読み込み、summary_dashboard.csv と dashboard.png を出力。
+"""
+
+from datetime import datetime
+import csv
+from pathlib import Path
+import matplotlib.pyplot as plt
+import random
+
+def main():
+    print("[Dashboard] Generating metrics and charts...")
+
+    out_dir = Path("output/ai_review")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # ダミーデータ生成
+    metrics = [
+        ("compression_rate", round(random.uniform(0.4, 0.6), 3)),
+        ("recovery_rate", round(random.uniform(0.95, 1.0), 3)),
+        ("throughput", round(random.uniform(0.8, 1.2), 3))
+    ]
+
+    # CSV出力
+    csv_path = out_dir / "summary_dashboard.csv"
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["metric", "value"])
+        writer.writerows(metrics)
+
+    # グラフ出力
+    png_path = out_dir / "dashboard.png"
+    plt.bar([m[0] for m in metrics], [m[1] for m in metrics])
+    plt.title("Flux Dashboard Metrics")
+    plt.savefig(png_path)
+    plt.close()
+
+    print(f"[Dashboard] Dashboard generated: {csv_path} / {png_path}")
+    print("[Dashboard] Done at", datetime.utcnow().isoformat())
+
+if __name__ == "__main__":
+    main()

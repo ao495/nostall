@@ -1,0 +1,105 @@
+{
+  "timestamp": "2026-02-21T21:14:45.482968+00:00",
+  "profile": "balanced",
+  "mode": "slowdown",
+  "evolution_speed": "slowdown",
+  "evolution_speed_reason": "risk_slowdown|flip_freq_lv0",
+  "freeze": false,
+  "reason": "risk_slowdown",
+  "targets": {
+    "alpha": 0.03,
+    "beta": 0.0,
+    "rule_update_rate": 0.5
+  },
+  "current": {
+    "alpha": 0.1
+  },
+  "signals": {
+    "mini_feedback_applied_streak": 0,
+    "mini_health_green_streak": 0,
+    "mini_feedback_false_streak": 3,
+    "scheduler_drift_7d": 0.0,
+    "scheduler_drift_3d": 0.0,
+    "weight_delta_std_7d": 0.0,
+    "weight_delta_sum_3d": 0.0,
+    "mini_health_warnings": 2,
+    "mini_health_errors": 0,
+    "feedback_guard_reasons": [
+      "health_not_green",
+      "avg_policy_score_low",
+      "recent_failures_guard",
+      "beta_disabled"
+    ],
+    "law_template_source_latest": "internal",
+    "law_template_external_ratio_today": 0.0,
+    "law_template_external_ratio_7d_avg": 0.0,
+    "law_template_external_ratio_14d_avg": 0.0,
+    "reasoning_stability_latest": 1.0,
+    "reasoning_stability_avg_7d": 1.0,
+    "zero_drift_auto_count_30d": 0,
+    "safe_to_safe_ratio_30d": 0.0,
+    "safe_transition_total_30d": 0,
+    "zero_drift_defrost": false,
+    "zero_drift_defrost_mode": "stable",
+    "zero_drift_defrost_reason": "",
+    "rule_update_rate": 0.5,
+    "rule_update_rate_reason": "slowdown|variable_control|causal_control|causal_evolution",
+    "rule_update_rate_factors": {
+      "base_rate": 0.5,
+      "stability_factor": 1.0,
+      "drift_factor": 1.0,
+      "spike_factor": 1.0,
+      "law_template_external_spike": false,
+      "final_rate": 0.5,
+      "causal_rate_factor": 1.0,
+      "causal_speed_factor": 1.0
+    },
+    "lag_score_stability": 0.0,
+    "lag_delta_drift": 0.0,
+    "lag_stability_rate": 0.0,
+    "causal_confidence_latest": 1.0,
+    "causal_confidence_avg_7d": 0.877778,
+    "causal_effect_score_stability": 0.0,
+    "causal_effect_delta_drift": 0.0,
+    "causal_effect_stability_rate": 0.0,
+    "causal_rate_factor": 1.0,
+    "causal_rate_reason": "causal_within_epsilon",
+    "causal_vector": {
+      "score_stability": 0.0,
+      "delta_drift": 0.0,
+      "stability_rate": 0.0
+    },
+    "causal_evolution_bias": 0.0,
+    "causal_speed_factor": 1.0,
+    "causal_speed_reason": "causal_evolution_applied",
+    "causal_bias_run_length": 0,
+    "causal_bias_flip": "none",
+    "flip_negative_count_7d": 0,
+    "flip_negative_ratio_7d": 0.0,
+    "causal_flip_slowdown_level": 0,
+    "evolution_speed_reason_flip_level": "flip_freq_lv0",
+    "causal_speed_drop_streak": 0,
+    "causal_vector_inversion_count": 0,
+    "causal_flip_slowdown_applied": false,
+    "applied_schedule_changes": [],
+    "skipped_schedule_changes": [
+      {
+        "task": "NoStall_A",
+        "reason": "already_applied_today"
+      },
+      {
+        "task": "NoStall_B",
+        "reason": "shift_out_of_guard_range"
+      }
+    ],
+    "applied_heal_actions": []
+  },
+  "trend": {
+    "law_dependency": "internal-stable",
+    "reasoning_stability": "high",
+    "zero_drift_state": "normal"
+  },
+  "risk_flags": [],
+  "config_source": "no_stall\\scheduler\\evolution_config.json",
+  "profile_source": "no_stall\\scheduler\\evolution_profiles\\balanced.json"
+}

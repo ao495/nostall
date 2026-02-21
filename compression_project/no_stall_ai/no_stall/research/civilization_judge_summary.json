@@ -1,0 +1,55 @@
+{
+  "judge_level": {
+    "level": 1,
+    "name": "Warning"
+  },
+  "judge_score": 0.2421,
+  "nonlinear": false,
+  "phase_prediction": {
+    "distribution": {
+      "Growth": 0.0,
+      "Stability": 0.832,
+      "Recovery": 0.7842,
+      "Decline": 0.168,
+      "Nonlinear": 0.0
+    },
+    "next_3": {
+      "next_3_phases": [
+        "Recovery",
+        "Recovery",
+        "Recovery"
+      ],
+      "next_3_ci": [
+        0.0914,
+        0.0899,
+        0.0885
+      ],
+      "dominant_phase": "Recovery"
+    }
+  },
+  "feedback_vector": {
+    "mix_adjust": {
+      "priority_adjust": 0.1,
+      "novelty_adjust": 0.0,
+      "repair_adjust": 0.12
+    },
+    "steering_adjust": {
+      "signal_adjust": 0.05,
+      "constraint_adjust": 0.06,
+      "delta_adjust": 0.0
+    },
+    "generation_adjust": 0.0,
+    "override_mode": "none"
+  },
+  "risk_factors": [
+    "low_ci",
+    "high_tension",
+    "drift_instability"
+  ],
+  "improvement_factors": [
+    "increase_growth_bias",
+    "improve_cohesion",
+    "align_navigation_vector",
+    "keep_repair_heavy"
+  ]
+}

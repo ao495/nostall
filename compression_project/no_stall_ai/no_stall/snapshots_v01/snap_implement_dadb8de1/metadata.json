@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "snap_implement_dadb8de1",
+  "type": "implement",
+  "parent": "nostall_main",
+  "timestamp": "2026-02-19T23:57:56.946471+00:00",
+  "sandbox_path": "no_stall\\snapshots_v01\\snap_implement_dadb8de1\\sandbox",
+  "scope": {
+    "read_only": [
+      "no_stall"
+    ],
+    "write_only": [
+      "no_stall\\snapshots_v01\\snap_implement_dadb8de1\\sandbox"
+    ]
+  },
+  "version": "v0.1"
+}

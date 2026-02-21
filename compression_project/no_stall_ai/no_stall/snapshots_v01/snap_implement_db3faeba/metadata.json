@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "snap_implement_db3faeba",
+  "type": "implement",
+  "parent": "nostall_main",
+  "timestamp": "2026-02-20T10:30:25.676734+00:00",
+  "sandbox_path": "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260220_103025_012a2005\\work\\snapshots_v01\\snap_implement_db3faeba\\sandbox",
+  "scope": {
+    "read_only": [
+      "no_stall"
+    ],
+    "write_only": [
+      "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260220_103025_012a2005\\work\\snapshots_v01\\snap_implement_db3faeba\\sandbox"
+    ]
+  },
+  "version": "v0.1"
+}

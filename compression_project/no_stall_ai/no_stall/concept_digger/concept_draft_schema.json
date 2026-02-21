@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ConceptDraft",
+  "type": "object",
+  "required": [
+    "timestamp",
+    "mini_id",
+    "view",
+    "draft",
+    "metrics"
+  ],
+  "properties": {
+    "timestamp": {
+      "type": "string"
+    },
+    "mini_id": {
+      "type": "string"
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "structure",
+        "causal",
+        "phenomenon"
+      ]
+    },
+    "draft": {
+      "type": "object"
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "novelty",
+        "consistency",
+        "complexity",
+        "evidence_strength"
+      ],
+      "properties": {
+        "novelty": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "consistency": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "complexity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "evidence_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    }
+  }
+}

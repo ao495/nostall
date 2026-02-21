@@ -1,0 +1,895 @@
+{
+  "nodes": [
+    {
+      "id": "insight_concept_5f3c61ab4cfd",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.25,
+      "connections": [
+        "inslaw_77e8094f083a"
+      ],
+      "weights": {
+        "signal": 0.0988,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0034,
+        "novelty": 0.0034,
+        "repair": 0.0682
+      },
+      "density": 1.0,
+      "category": "risk_flags",
+      "avg_delta": -0.2
+    },
+    {
+      "id": "insight_concept_7e4f2a7faced",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.25,
+      "connections": [
+        "inslaw_e787a86b8835"
+      ],
+      "weights": {
+        "signal": 0.0988,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0034,
+        "novelty": 0.0034,
+        "repair": 0.0682
+      },
+      "density": 1.0,
+      "category": "risk_flags",
+      "avg_delta": -0.2
+    },
+    {
+      "id": "insight_concept_c3b9085b403f",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.25,
+      "connections": [
+        "inslaw_9a55f8a2eda4"
+      ],
+      "weights": {
+        "signal": 0.0988,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0034,
+        "novelty": 0.0034,
+        "repair": 0.0682
+      },
+      "density": 1.0,
+      "category": "risk_flags",
+      "avg_delta": -0.2
+    },
+    {
+      "id": "insight_concept_396da6829932",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.34,
+      "connections": [
+        "inslaw_f92549363e47"
+      ],
+      "weights": {
+        "signal": 0.1343,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0046,
+        "novelty": 0.0046,
+        "repair": 0.0927
+      },
+      "density": 1.0,
+      "category": "action_recommendation",
+      "avg_delta": -0.02
+    },
+    {
+      "id": "insight_concept_a7a4cfe22aae",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.34,
+      "connections": [
+        "inslaw_dadc97f54d57"
+      ],
+      "weights": {
+        "signal": 0.1343,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0046,
+        "novelty": 0.0046,
+        "repair": 0.0927
+      },
+      "density": 1.0,
+      "category": "action_recommendation",
+      "avg_delta": -0.02
+    },
+    {
+      "id": "insight_concept_7a7cee417e2b",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.34,
+      "connections": [
+        "inslaw_cac0f6cdc6c8"
+      ],
+      "weights": {
+        "signal": 0.1343,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0046,
+        "novelty": 0.0046,
+        "repair": 0.0927
+      },
+      "density": 1.0,
+      "category": "action_recommendation",
+      "avg_delta": -0.02
+    },
+    {
+      "id": "insight_concept_38aecc4ebe2e",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.5,
+      "connections": [
+        "inslaw_30bfdce22f38"
+      ],
+      "weights": {
+        "signal": 0.1975,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0068,
+        "novelty": 0.0068,
+        "repair": 0.1364
+      },
+      "density": 2.0,
+      "category": "trend_up",
+      "avg_delta": 0.1
+    },
+    {
+      "id": "insight_concept_a16b69c8a928",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.34,
+      "connections": [
+        "inslaw_dde5b4ba53e5"
+      ],
+      "weights": {
+        "signal": 0.1343,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0046,
+        "novelty": 0.0046,
+        "repair": 0.0927
+      },
+      "density": 1.0,
+      "category": "action_recommendation",
+      "avg_delta": -0.02
+    },
+    {
+      "id": "insight_concept_2813af592a14",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.3,
+      "connections": [
+        "inslaw_c7859a492bf8"
+      ],
+      "weights": {
+        "signal": 0.1185,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0041,
+        "novelty": 0.0041,
+        "repair": 0.0818
+      },
+      "density": 1.0,
+      "category": "trend_down",
+      "avg_delta": -0.1
+    },
+    {
+      "id": "insight_concept_e032a5584785",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.4,
+      "connections": [
+        "inslaw_0bfaa852f1c5"
+      ],
+      "weights": {
+        "signal": 0.158,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0055,
+        "novelty": 0.0055,
+        "repair": 0.1091
+      },
+      "density": 1.0,
+      "category": "trend_up",
+      "avg_delta": 0.1
+    },
+    {
+      "id": "insight_concept_302f45d095bd",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.34,
+      "connections": [
+        "inslaw_5ca35955dadc"
+      ],
+      "weights": {
+        "signal": 0.1343,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0046,
+        "novelty": 0.0046,
+        "repair": 0.0927
+      },
+      "density": 1.0,
+      "category": "action_recommendation",
+      "avg_delta": -0.02
+    },
+    {
+      "id": "insight_concept_1315e7e04231",
+      "type": "concept",
+      "cluster": "decline",
+      "strength": 0.34,
+      "connections": [
+        "inslaw_2e0cdeda9c52"
+      ],
+      "weights": {
+        "signal": 0.1343,
+        "constraint": 0.0651,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0046,
+        "novelty": 0.0046,
+        "repair": 0.0927
+      },
+      "density": 1.0,
+      "category": "action_recommendation",
+      "avg_delta": -0.02
+    },
+    {
+      "id": "inslaw_1b5ce0117a53",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.73,
+      "weights": {
+        "signal": 0.2884,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.01,
+        "novelty": 0.01,
+        "repair": 0.1991
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_640fa598acf1",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.46,
+      "weights": {
+        "signal": 0.1817,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0063,
+        "novelty": 0.0063,
+        "repair": 0.1255
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_bbbc705318ea",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.78,
+      "weights": {
+        "signal": 0.3081,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0106,
+        "novelty": 0.0106,
+        "repair": 0.2127
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_f936f720676c",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.58,
+      "weights": {
+        "signal": 0.2291,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0079,
+        "novelty": 0.0079,
+        "repair": 0.1582
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_7bd96fc58aa0",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.58,
+      "weights": {
+        "signal": 0.2291,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0079,
+        "novelty": 0.0079,
+        "repair": 0.1582
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_fda7ff2e6e31",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.49,
+      "weights": {
+        "signal": 0.1936,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0067,
+        "novelty": 0.0067,
+        "repair": 0.1336
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_77e8094f083a",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.73,
+      "weights": {
+        "signal": 0.2884,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.01,
+        "novelty": 0.01,
+        "repair": 0.1991
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_e787a86b8835",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.76,
+      "weights": {
+        "signal": 0.3002,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0104,
+        "novelty": 0.0104,
+        "repair": 0.2073
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_9a55f8a2eda4",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.76,
+      "weights": {
+        "signal": 0.3002,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0104,
+        "novelty": 0.0104,
+        "repair": 0.2073
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_f92549363e47",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.46,
+      "weights": {
+        "signal": 0.1817,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0063,
+        "novelty": 0.0063,
+        "repair": 0.1255
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_dadc97f54d57",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.46,
+      "weights": {
+        "signal": 0.1817,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0063,
+        "novelty": 0.0063,
+        "repair": 0.1255
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_cac0f6cdc6c8",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.46,
+      "weights": {
+        "signal": 0.1817,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0063,
+        "novelty": 0.0063,
+        "repair": 0.1255
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_30bfdce22f38",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.78,
+      "weights": {
+        "signal": 0.3081,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0106,
+        "novelty": 0.0106,
+        "repair": 0.2127
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_dde5b4ba53e5",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.46,
+      "weights": {
+        "signal": 0.1817,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0063,
+        "novelty": 0.0063,
+        "repair": 0.1255
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_c7859a492bf8",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.58,
+      "weights": {
+        "signal": 0.2291,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0079,
+        "novelty": 0.0079,
+        "repair": 0.1582
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_0bfaa852f1c5",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.58,
+      "weights": {
+        "signal": 0.2291,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0079,
+        "novelty": 0.0079,
+        "repair": 0.1582
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_5ca35955dadc",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.49,
+      "weights": {
+        "signal": 0.1936,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0067,
+        "novelty": 0.0067,
+        "repair": 0.1336
+      },
+      "connections": []
+    },
+    {
+      "id": "inslaw_2e0cdeda9c52",
+      "type": "law",
+      "drift": "DECLINE",
+      "adoption_rate": 0.0,
+      "delta_gain": 0.0,
+      "strength": 0.49,
+      "weights": {
+        "signal": 0.1936,
+        "constraint": 0.0,
+        "delta": 0.0883
+      },
+      "flow": {
+        "priority": 0.0067,
+        "novelty": 0.0067,
+        "repair": 0.1336
+      },
+      "connections": []
+    }
+  ],
+  "edges": [
+    {
+      "source": "insight_concept_5f3c61ab4cfd",
+      "target": "inslaw_77e8094f083a",
+      "relation": "supports",
+      "weight": 0.6272,
+      "similarity": 1.0,
+      "strength_gain": 0.23,
+      "priority_linkage": 0.291
+    },
+    {
+      "source": "insight_concept_7e4f2a7faced",
+      "target": "inslaw_e787a86b8835",
+      "relation": "supports",
+      "weight": 0.6296,
+      "similarity": 1.0,
+      "strength_gain": 0.26,
+      "priority_linkage": 0.258
+    },
+    {
+      "source": "insight_concept_c3b9085b403f",
+      "target": "inslaw_9a55f8a2eda4",
+      "relation": "supports",
+      "weight": 0.6296,
+      "similarity": 1.0,
+      "strength_gain": 0.26,
+      "priority_linkage": 0.258
+    },
+    {
+      "source": "insight_concept_396da6829932",
+      "target": "inslaw_f92549363e47",
+      "relation": "supports",
+      "weight": 0.5336,
+      "similarity": 1.0,
+      "strength_gain": 0.0,
+      "priority_linkage": 0.168
+    },
+    {
+      "source": "insight_concept_a7a4cfe22aae",
+      "target": "inslaw_dadc97f54d57",
+      "relation": "supports",
+      "weight": 0.5336,
+      "similarity": 1.0,
+      "strength_gain": 0.0,
+      "priority_linkage": 0.168
+    },
+    {
+      "source": "insight_concept_7a7cee417e2b",
+      "target": "inslaw_cac0f6cdc6c8",
+      "relation": "supports",
+      "weight": 0.5356,
+      "similarity": 1.0,
+      "strength_gain": 0.0,
+      "priority_linkage": 0.178
+    },
+    {
+      "source": "insight_concept_38aecc4ebe2e",
+      "target": "inslaw_30bfdce22f38",
+      "relation": "supports",
+      "weight": 0.6408,
+      "similarity": 1.0,
+      "strength_gain": 0.28,
+      "priority_linkage": 0.2838
+    },
+    {
+      "source": "insight_concept_a16b69c8a928",
+      "target": "inslaw_dde5b4ba53e5",
+      "relation": "supports",
+      "weight": 0.5356,
+      "similarity": 1.0,
+      "strength_gain": 0.0,
+      "priority_linkage": 0.178
+    },
+    {
+      "source": "insight_concept_2813af592a14",
+      "target": "inslaw_c7859a492bf8",
+      "relation": "supports",
+      "weight": 0.5684,
+      "similarity": 1.0,
+      "strength_gain": 0.08,
+      "priority_linkage": 0.2222
+    },
+    {
+      "source": "insight_concept_e032a5584785",
+      "target": "inslaw_0bfaa852f1c5",
+      "relation": "supports",
+      "weight": 0.5768,
+      "similarity": 1.0,
+      "strength_gain": 0.08,
+      "priority_linkage": 0.264
+    },
+    {
+      "source": "insight_concept_302f45d095bd",
+      "target": "inslaw_5ca35955dadc",
+      "relation": "supports",
+      "weight": 0.5354,
+      "similarity": 1.0,
+      "strength_gain": 0.0,
+      "priority_linkage": 0.177
+    },
+    {
+      "source": "insight_concept_1315e7e04231",
+      "target": "inslaw_2e0cdeda9c52",
+      "relation": "supports",
+      "weight": 0.5354,
+      "similarity": 1.0,
+      "strength_gain": 0.0,
+      "priority_linkage": 0.177
+    },
+    {
+      "source": "insight_concept_5f3c61ab4cfd",
+      "target": "insight_concept_7e4f2a7faced",
+      "relation": "similar",
+      "weight": 0.59
+    },
+    {
+      "source": "insight_concept_5f3c61ab4cfd",
+      "target": "insight_concept_c3b9085b403f",
+      "relation": "similar",
+      "weight": 0.59
+    },
+    {
+      "source": "insight_concept_7e4f2a7faced",
+      "target": "insight_concept_c3b9085b403f",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "insight_concept_7e4f2a7faced",
+      "target": "insight_concept_302f45d095bd",
+      "relation": "similar",
+      "weight": 0.554
+    },
+    {
+      "source": "insight_concept_7e4f2a7faced",
+      "target": "insight_concept_1315e7e04231",
+      "relation": "similar",
+      "weight": 0.554
+    },
+    {
+      "source": "insight_concept_c3b9085b403f",
+      "target": "insight_concept_396da6829932",
+      "relation": "similar",
+      "weight": 0.544
+    },
+    {
+      "source": "insight_concept_c3b9085b403f",
+      "target": "insight_concept_7a7cee417e2b",
+      "relation": "similar",
+      "weight": 0.544
+    },
+    {
+      "source": "insight_concept_c3b9085b403f",
+      "target": "insight_concept_a16b69c8a928",
+      "relation": "similar",
+      "weight": 0.544
+    },
+    {
+      "source": "insight_concept_c3b9085b403f",
+      "target": "insight_concept_302f45d095bd",
+      "relation": "similar",
+      "weight": 0.704
+    },
+    {
+      "source": "insight_concept_c3b9085b403f",
+      "target": "insight_concept_1315e7e04231",
+      "relation": "similar",
+      "weight": 0.554
+    },
+    {
+      "source": "insight_concept_396da6829932",
+      "target": "insight_concept_a7a4cfe22aae",
+      "relation": "similar",
+      "weight": 0.8
+    },
+    {
+      "source": "insight_concept_396da6829932",
+      "target": "insight_concept_7a7cee417e2b",
+      "relation": "similar",
+      "weight": 0.7
+    },
+    {
+      "source": "insight_concept_396da6829932",
+      "target": "insight_concept_a16b69c8a928",
+      "relation": "similar",
+      "weight": 0.7
+    },
+    {
+      "source": "insight_concept_396da6829932",
+      "target": "insight_concept_302f45d095bd",
+      "relation": "similar",
+      "weight": 0.74
+    },
+    {
+      "source": "insight_concept_a7a4cfe22aae",
+      "target": "insight_concept_7a7cee417e2b",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "insight_concept_a7a4cfe22aae",
+      "target": "insight_concept_a16b69c8a928",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "insight_concept_7a7cee417e2b",
+      "target": "insight_concept_38aecc4ebe2e",
+      "relation": "similar",
+      "weight": 0.701
+    },
+    {
+      "source": "insight_concept_7a7cee417e2b",
+      "target": "insight_concept_a16b69c8a928",
+      "relation": "similar",
+      "weight": 0.75
+    },
+    {
+      "source": "insight_concept_7a7cee417e2b",
+      "target": "insight_concept_302f45d095bd",
+      "relation": "similar",
+      "weight": 0.64
+    },
+    {
+      "source": "insight_concept_38aecc4ebe2e",
+      "target": "insight_concept_e032a5584785",
+      "relation": "similar",
+      "weight": 0.5
+    },
+    {
+      "source": "insight_concept_a16b69c8a928",
+      "target": "insight_concept_2813af592a14",
+      "relation": "similar",
+      "weight": 0.709
+    },
+    {
+      "source": "insight_concept_a16b69c8a928",
+      "target": "insight_concept_302f45d095bd",
+      "relation": "similar",
+      "weight": 0.64
+    },
+    {
+      "source": "insight_concept_302f45d095bd",
+      "target": "insight_concept_1315e7e04231",
+      "relation": "similar",
+      "weight": 0.8
+    }
+  ],
+  "lattice_metrics": {
+    "tension": 1.0,
+    "entropy": 0.1175,
+    "cohesion": 0.0615,
+    "critical_nodes": [
+      "inslaw_1b5ce0117a53",
+      "inslaw_640fa598acf1",
+      "inslaw_bbbc705318ea",
+      "inslaw_f936f720676c",
+      "inslaw_7bd96fc58aa0",
+      "inslaw_fda7ff2e6e31",
+      "inslaw_77e8094f083a",
+      "inslaw_e787a86b8835",
+      "inslaw_9a55f8a2eda4",
+      "inslaw_f92549363e47",
+      "inslaw_dadc97f54d57",
+      "inslaw_cac0f6cdc6c8",
+      "inslaw_30bfdce22f38",
+      "inslaw_dde5b4ba53e5",
+      "inslaw_c7859a492bf8",
+      "inslaw_0bfaa852f1c5",
+      "inslaw_5ca35955dadc",
+      "inslaw_2e0cdeda9c52"
+    ],
+    "center_of_mass": {
+      "signal": 0.1925,
+      "constraint": 0.026,
+      "delta": 0.0883
+    },
+    "counts": {
+      "node_count": 30,
+      "edge_count": 35,
+      "concept_count": 12,
+      "law_count": 18
+    }
+  },
+  "timestamp": "2026-02-21T01:00:03.000027+00:00"
+}

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoStall Prompt Optimizer (Mock)</title>
+    <style>
+        :root {
+            --bg-top: #f3f8ff;
+            --bg-bottom: #f6fff4;
+            --card: #ffffff;
+            --text: #1d2736;
+            --muted: #5f6f82;
+            --line: #dfe7f0;
+            --primary: #1b7cff;
+            --primary-hover: #1669d8;
+            --ok: #238f52;
+            --ok-hover: #1d7544;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Noto Sans", sans-serif;
+            color: var(--text);
+            background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0 0 16px;
+            font-size: 2rem;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin: 0 0 22px;
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(30, 49, 76, 0.08);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 148px;
+            resize: vertical;
+            border: 1px solid #ced8e5;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #8ab8ff;
+            box-shadow: 0 0 0 3px rgba(27, 124, 255, 0.15);
+        }
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        button, .link-btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #optBtn {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        #optBtn:hover {
+            background: var(--primary-hover);
+        }
+
+        #copyBtn {
+            background: var(--ok);
+            color: #fff;
+        }
+
+        #copyBtn:hover {
+            background: var(--ok-hover);
+        }
+
+        .link-btn {
+            background: #edf3fb;
+            color: #2d405a;
+            border: 1px solid #d7e1ef;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .block {
+            background: #fbfdff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px;
+            min-height: 200px;
+        }
+
+        .block h2 {
+            margin: 0 0 8px;
+            font-size: 1rem;
+        }
+
+        .text-surface {
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #213146;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .metric {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fafdff;
+            padding: 10px;
+        }
+
+        .metric-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .premium {
+            margin-top: 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fffdf8;
+            padding: 10px 12px;
+        }
+
+        .premium summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: #1f2d3e;
+        }
+
+        .premium-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .premium-row {
+            border: 1px dashed #d9e1eb;
+            border-radius: 8px;
+            padding: 8px 10px;
+            background: #fff;
+        }
+
+        .premium-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .premium-value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .premium-metric {
+            border: 1px dashed #d9e1eb;
+            border-radius: 8px;
+            background: #fff;
+            padding: 8px 10px;
+        }
+
+        .metric-title {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .density-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 4px 0;
+        }
+
+        .density-num {
+            min-width: 34px;
+            font-size: 12px;
+            color: #30445b;
+            font-weight: 700;
+        }
+
+        .density-bar {
+            width: 120px;
+            height: 8px;
+            background: #dfe6ee;
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6ad46a, #2f9e2f);
+            transition: width 0.4s ease;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #fff;
+            font-weight: 700;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .risk-low {
+            background-color: #28a745;
+        }
+
+        .risk-mid {
+            background-color: #e6a700;
+        }
+
+        .risk-high {
+            background-color: #d9534f;
+        }
+
+        .risk-unknown {
+            background-color: #6c757d;
+        }
+
+        .rstable-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #fff;
+            font-weight: 700;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .rstable-stable {
+            background-color: #007bff;
+        }
+
+        .rstable-mild {
+            background-color: #6c8ebf;
+        }
+
+        .rstable-unstable {
+            background-color: #343a40;
+        }
+
+        .rstable-unknown {
+            background-color: #6c757d;
+        }
+
+        .premium-diff-box {
+            min-height: 74px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.5;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #e7eef8;
+            border-radius: 8px;
+            background: #fafcff;
+            padding: 8px;
+        }
+
+        .diff-legend {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 11px;
+            color: #5f6f82;
+        }
+
+        .legend-item {
+            border-radius: 12px;
+            padding: 2px 8px;
+            border: 1px solid #d8e2ee;
+            background: #fff;
+        }
+
+        .diff-del {
+            background: #ffe3e3;
+            color: #9f1f1f;
+            text-decoration: line-through;
+            border-radius: 4px;
+            padding: 1px 3px;
+        }
+
+        .diff-add {
+            background: #e3fbe9;
+            color: #176a3a;
+            border: 1px solid #87d7a7;
+            border-radius: 4px;
+            padding: 1px 3px;
+        }
+
+        .diff-shift {
+            background: #e8f0ff;
+            color: #1f4f9f;
+            border-radius: 4px;
+            padding: 1px 3px;
+            font-weight: 600;
+        }
+
+        .diff-eq {
+            color: #2a3647;
+        }
+
+        #upgradeBtn {
+            margin-top: 10px;
+            background: #f39a1f;
+            color: #fff;
+        }
+
+        #upgradeBtn:hover {
+            background: #db8614;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 14px;
+            }
+
+            .results, .metrics, .premium-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: right; margin-bottom: 10px;">
+            <button id="langToggle" type="button" data-i18n="toggle_lang">JP / EN</button>
+        </div>
+        <h1 data-i18n="title">NoStall Prompt Optimizer</h1>
+        <p class="subtitle" data-i18n="subtitle">Mock UI with 4 core metrics (Reduction / Meaning / Stability / Speed)</p>
+
+        <div class="panel">
+            <textarea id="input" data-i18n="placeholder" placeholder="Paste your prompt here and press Enter..."></textarea>
+
+            <div class="button-row">
+                <button id="optBtn" type="button" data-i18n="btn_optimize">Optimize</button>
+                <a class="link-btn" href="/" data-i18n="nav_back">Back to NoStall OS</a>
+            </div>
+
+            <div class="results">
+                <div class="block">
+                    <h2 data-i18n="label_before">Before</h2>
+                    <div id="beforeText" class="text-surface"></div>
+                </div>
+                <div class="block">
+                    <h2 data-i18n="label_after">After</h2>
+                    <div id="afterText" class="text-surface"></div>
+                    <div class="button-row">
+                        <button id="copyBtn" type="button" data-i18n="btn_copy_after">Copy After</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-label" data-i18n="metric_reduction">Reduction</div>
+                    <div id="metricReduction" class="metric-value">-</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label" data-i18n="metric_meaning">Meaning Retention</div>
+                    <div id="metricMeaning" class="metric-value">-</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label" data-i18n="metric_stability">Stability</div>
+                    <div id="metricStability" class="metric-value">-</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label" data-i18n="metric_speed">Processing Time</div>
+                    <div id="metricSpeed" class="metric-value">-</div>
+                </div>
+            </div>
+
+            <div class="premium">
+                <details>
+                    <summary data-i18n="premium_summary">Premium Metrics</summary>
+                    <div class="premium-grid">
+                        <div class="premium-row">
+                            <div class="premium-label" data-i18n="premium_diff">Deep Meaning DIFF</div>
+                            <div id="premiumDiff" class="premium-diff-box premium-value" data-i18n="premium_diff_pro_only">Pro only</div>
+                            <div class="diff-legend">
+                                <span class="legend-item diff-del">Removed</span>
+                                <span class="legend-item diff-add">Important+</span>
+                                <span class="legend-item diff-shift">Structure</span>
+                            </div>
+                        </div>
+                        <div class="premium-row">
+                            <div class="premium-metric">
+                                <div class="metric-title" data-i18n="premium_semantic_density">Semantic Density</div>
+                                <div class="density-row">
+                                    <span id="densityBeforeValue" class="density-num">-</span>
+                                    <div class="density-bar">
+                                        <div id="densityBeforeBar" class="bar-fill"></div>
+                                    </div>
+                                </div>
+                                <div class="density-row">
+                                    <span id="densityAfterValue" class="density-num">-</span>
+                                    <div class="density-bar">
+                                        <div id="densityAfterBar" class="bar-fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="premium-row">
+                            <div class="premium-metric">
+                                <div class="metric-title" data-i18n="premium_drift_risk">Drift Risk</div>
+                                <div id="driftRiskBadge" class="risk-badge risk-unknown">-</div>
+                            </div>
+                        </div>
+                        <div class="premium-row">
+                            <div class="premium-metric">
+                                <div class="metric-title" data-i18n="premium_r_stable">R-Stable Score</div>
+                                <div id="rStableBadge" class="rstable-badge rstable-unknown">-</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="upgradeBtn" type="button" data-i18n="premium_upgrade_btn">Upgrade to Pro</button>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const isProUser = {{ "true" if is_pro else "false" }};
+        const initialPlanLookupKey = "{{ plan_lookup_key | default('') }}";
+        const inputEl = document.getElementById("input");
+        const beforeTextEl = document.getElementById("beforeText");
+        const afterTextEl = document.getElementById("afterText");
+        const metricReductionEl = document.getElementById("metricReduction");
+        const metricMeaningEl = document.getElementById("metricMeaning");
+        const metricStabilityEl = document.getElementById("metricStability");
+        const metricSpeedEl = document.getElementById("metricSpeed");
+        const copyBtnEl = document.getElementById("copyBtn");
+        const upgradeBtnEl = document.getElementById("upgradeBtn");
+        const premiumDiffEl = document.getElementById("premiumDiff");
+        const densityBeforeValueEl = document.getElementById("densityBeforeValue");
+        const densityAfterValueEl = document.getElementById("densityAfterValue");
+        const densityBeforeBarEl = document.getElementById("densityBeforeBar");
+        const densityAfterBarEl = document.getElementById("densityAfterBar");
+        const driftRiskBadgeEl = document.getElementById("driftRiskBadge");
+        const rStableBadgeEl = document.getElementById("rStableBadge");
+        const langToggleEl = document.getElementById("langToggle");
+        let currentLang = "en";
+        let langDict = {};
+
+        inputEl.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                optimize();
+            }
+        });
+
+        document.getElementById("optBtn").addEventListener("click", optimize);
+        copyBtnEl.addEventListener("click", async () => {
+            const text = afterTextEl.innerText;
+            if (!text) {
+                return;
+            }
+            try {
+                await navigator.clipboard.writeText(text);
+                copyBtnEl.textContent = langDict.btn_copied || "Copied";
+                setTimeout(() => {
+                    copyBtnEl.textContent = langDict.btn_copy_after || "Copy After";
+                }, 1000);
+            } catch (err) {
+                console.error("Clipboard error:", err);
+            }
+        });
+
+        langToggleEl.addEventListener("click", async () => {
+            currentLang = currentLang === "en" ? "ja" : "en";
+            await loadLang(currentLang);
+        });
+        upgradeBtnEl.addEventListener("click", async () => {
+            try {
+                const urlPlan = new URLSearchParams(window.location.search).get("plan") || "";
+                const lookupKey = urlPlan || initialPlanLookupKey || "";
+                const res = await fetch("/billing/create-checkout-session", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ lookup_key: lookupKey })
+                });
+                const data = await res.json();
+                if (data.url) {
+                    window.location.href = data.url;
+                    return;
+                }
+                alert(data.error || (langDict.premium_upgrade_failed || "Upgrade failed."));
+            } catch (err) {
+                console.error(err);
+                alert(langDict.premium_upgrade_failed || "Upgrade failed.");
+            }
+        });
+
+        async function loadLang(lang) {
+            try {
+                const res = await fetch("/static/i18n/" + lang + ".json");
+                const dict = await res.json();
+                langDict = dict;
+                document.querySelectorAll("[data-i18n]").forEach((el) => {
+                    const key = el.dataset.i18n;
+                    if (!dict[key]) {
+                        return;
+                    }
+                    if (el.tagName === "TEXTAREA") {
+                        el.placeholder = dict[key];
+                    } else {
+                        el.textContent = dict[key];
+                    }
+                });
+                renderPremiumState();
+            } catch (err) {
+                console.error("Failed to load i18n:", err);
+            }
+        }
+
+        function renderPremiumState() {
+            if (!isProUser) {
+                upgradeBtnEl.style.display = "inline-flex";
+                premiumDiffEl.textContent = langDict.premium_diff_pro_only || "Pro only";
+                densityBeforeValueEl.textContent = "-";
+                densityAfterValueEl.textContent = "-";
+                densityBeforeBarEl.style.width = "0%";
+                densityAfterBarEl.style.width = "0%";
+                driftRiskBadgeEl.className = "risk-badge risk-unknown";
+                driftRiskBadgeEl.textContent = "-";
+                rStableBadgeEl.className = "rstable-badge rstable-unknown";
+                rStableBadgeEl.textContent = "-";
+                return;
+            }
+            upgradeBtnEl.style.display = "none";
+            premiumDiffEl.textContent = "-";
+            densityBeforeValueEl.textContent = "-";
+            densityAfterValueEl.textContent = "-";
+            densityBeforeBarEl.style.width = "0%";
+            densityAfterBarEl.style.width = "0%";
+            driftRiskBadgeEl.className = "risk-badge risk-unknown";
+            driftRiskBadgeEl.textContent = "-";
+            rStableBadgeEl.className = "rstable-badge rstable-unknown";
+            rStableBadgeEl.textContent = "-";
+        }
+
+        async function optimize() {
+            const input = inputEl.value;
+            if (!input.trim()) {
+                return;
+            }
+
+            try {
+                const endpoint = isProUser ? "/api/optimize_pro" : "/api/optimize";
+                const res = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: input })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || ("HTTP " + res.status));
+                }
+
+                beforeTextEl.innerText = input;
+                afterTextEl.innerText = data.after;
+                metricReductionEl.innerText = "-" + data.reduction + "%";
+                metricMeaningEl.innerText = data.meaning + "%";
+                metricStabilityEl.innerText = "+" + data.stability;
+                metricSpeedEl.innerText = data.speed_ms + " ms";
+                if (isProUser && data.premium) {
+                    premiumDiffEl.innerHTML = data.premium.diff_html || "-";
+                    const beforeDensity = Number(data.premium.semantic_density_before ?? 0);
+                    const afterDensity = Number(data.premium.semantic_density_after ?? 0);
+                    densityBeforeValueEl.textContent = beforeDensity.toFixed(2);
+                    densityAfterValueEl.textContent = afterDensity.toFixed(2);
+                    densityBeforeBarEl.style.width = Math.max(0, Math.min(100, beforeDensity * 100)) + "%";
+                    densityAfterBarEl.style.width = Math.max(0, Math.min(100, afterDensity * 100)) + "%";
+                    const drift = Number(data.premium.drift_risk ?? 0);
+                    driftRiskBadgeEl.className = "risk-badge";
+                    if (drift < 0.25) {
+                        driftRiskBadgeEl.classList.add("risk-low");
+                        driftRiskBadgeEl.textContent = langDict.premium_risk_low || "Low";
+                    } else if (drift < 0.55) {
+                        driftRiskBadgeEl.classList.add("risk-mid");
+                        driftRiskBadgeEl.textContent = langDict.premium_risk_mid || "Medium";
+                    } else {
+                        driftRiskBadgeEl.classList.add("risk-high");
+                        driftRiskBadgeEl.textContent = langDict.premium_risk_high || "High";
+                    }
+                    const rs = Number(data.premium.r_stable ?? 0);
+                    rStableBadgeEl.className = "rstable-badge";
+                    if (rs >= 0.75) {
+                        rStableBadgeEl.classList.add("rstable-stable");
+                        rStableBadgeEl.textContent = langDict.premium_r_stable_stable || "Stable";
+                    } else if (rs >= 0.40) {
+                        rStableBadgeEl.classList.add("rstable-mild");
+                        rStableBadgeEl.textContent = langDict.premium_r_stable_mild || "Mild";
+                    } else {
+                        rStableBadgeEl.classList.add("rstable-unstable");
+                        rStableBadgeEl.textContent = langDict.premium_r_stable_unstable || "Unstable";
+                    }
+                } else {
+                    renderPremiumState();
+                }
+            } catch (err) {
+                console.error(err);
+                handleError();
+            }
+        }
+
+        function handleError() {
+            afterTextEl.innerText = langDict.error_optimization_failed || "Error: Optimization failed.";
+            metricReductionEl.innerText = "-";
+            metricMeaningEl.innerText = "-";
+            metricStabilityEl.innerText = "-";
+            metricSpeedEl.innerText = "-";
+            renderPremiumState();
+        }
+
+        loadLang(currentLang);
+    </script>
+</body>
+</html>

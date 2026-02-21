@@ -1,0 +1,426 @@
+/**
+ * NoStall UI Styles
+ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #007acc;
+    --color-success: #4ec9b0;
+    --color-warning: #dcdcaa;
+    --color-error: #f48771;
+    --color-bg: #1e1e1e;
+    --color-text: #e0e0e0;
+    --color-border: #3e3e42;
+    --color-hover: #2d2d30;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* ============================================================================
+   Header
+   ============================================================================ */
+
+header {
+    padding: 20px;
+    border-bottom: 1px solid var(--color-border);
+    background: linear-gradient(135deg, #007acc 0%, #0098ff 100%);
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* ============================================================================
+   Status Bar
+   ============================================================================ */
+
+.status-bar {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-health {
+    padding: 6px 12px;
+    background: var(--color-hover);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.btn-health:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.status-indicator {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status.healthy {
+    background: rgba(78, 201, 176, 0.2);
+    color: var(--color-success);
+}
+
+.status.unhealthy {
+    background: rgba(244, 135, 113, 0.2);
+    color: var(--color-error);
+}
+
+.status.degraded {
+    background: rgba(220, 220, 170, 0.2);
+    color: var(--color-warning);
+}
+
+.status.fallback {
+    background: rgba(0, 122, 204, 0.25);
+    color: #7ecbff;
+}
+
+.status.unknown {
+    background: rgba(220, 220, 170, 0.2);
+    color: var(--color-warning);
+}
+
+/* ============================================================================
+   Controls
+   ============================================================================ */
+
+.controls {
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-group label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.control-group select {
+    padding: 8px 12px;
+    background: var(--color-hover);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.control-group select:hover,
+.control-group select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+}
+
+/* ============================================================================
+   Input Section
+   ============================================================================ */
+
+.input-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.input-section label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+#prompt-input {
+    flex: 1;
+    padding: 12px;
+    background: var(--color-hover);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 13px;
+    resize: none;
+}
+
+#prompt-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.1);
+}
+
+/* ============================================================================
+   Action Buttons
+   ============================================================================ */
+
+.action-buttons {
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0078d4;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.4);
+}
+
+.btn-primary:disabled {
+    background: var(--color-border);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-secondary {
+    background: var(--color-hover);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+    background: var(--color-border);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================================================
+   Output Section
+   ============================================================================ */
+
+.output-section {
+    flex: 1;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border);
+    overflow-y: auto;
+}
+
+.output-section h3 {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.result-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.result-meta-item {
+    padding: 10px;
+    background: var(--color-hover);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.result-meta-item strong {
+    display: block;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.result-text {
+    padding: 12px;
+    background: var(--color-hover);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* ============================================================================
+   Parallel Results
+   ============================================================================ */
+
+.parallel-section {
+    flex: 1;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border);
+    overflow-y: auto;
+}
+
+.parallel-section h3 {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.parallel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.parallel-card {
+    padding: 12px;
+    background: var(--color-hover);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+.parallel-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.parallel-card-title {
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.parallel-card-badge {
+    padding: 2px 6px;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 3px;
+    font-size: 10px;
+}
+
+.parallel-card-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 10px;
+}
+
+.parallel-card-meta span {
+    display: flex;
+    flex-direction: column;
+}
+
+.parallel-card-text {
+    font-size: 11px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 3px;
+}
+
+/* ============================================================================
+   Footer
+   ============================================================================ */
+
+footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* ============================================================================
+   Loading Animation
+   ============================================================================ */
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.loading {
+    animation: pulse 1.5s infinite;
+}
+
+/* ============================================================================
+   Scrollbar Styling
+   ============================================================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+}

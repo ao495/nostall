@@ -1,0 +1,893 @@
+[
+  {
+    "timestamp": "2025-11-05T13:02:37.441126",
+    "phase": "Analyzer",
+    "status": "failure",
+    "metrics": {
+      "success_rate": 0.0,
+      "average_elapsed": 3.1409475666393214
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:02:37.441126",
+    "phase": "Dashboard",
+    "status": "failure",
+    "metrics": {
+      "success_rate": 0.0,
+      "average_elapsed": 3.1409475666393214
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:02:37.441126",
+    "phase": "Report",
+    "status": "failure",
+    "metrics": {
+      "success_rate": 0.0,
+      "average_elapsed": 3.1409475666393214
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:02:45.255992",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 0.3333333333333333,
+      "average_elapsed": 2.5873370666910582
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:02:45.255992",
+    "phase": "Dashboard",
+    "status": "failure",
+    "metrics": {
+      "success_rate": 0.3333333333333333,
+      "average_elapsed": 2.5873370666910582
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:02:45.255992",
+    "phase": "Report",
+    "status": "failure",
+    "metrics": {
+      "success_rate": 0.3333333333333333,
+      "average_elapsed": 2.5873370666910582
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:15:02.557581",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 0.3333333333333333,
+      "average_elapsed": 2.5873370666910582
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:15:02.557581",
+    "phase": "Dashboard",
+    "status": "failure",
+    "metrics": {
+      "success_rate": 0.3333333333333333,
+      "average_elapsed": 2.5873370666910582
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:15:02.557581",
+    "phase": "Report",
+    "status": "failure",
+    "metrics": {
+      "success_rate": 0.3333333333333333,
+      "average_elapsed": 2.5873370666910582
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:15:04.715186",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:15:04.715186",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:15:04.715186",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:29.950305",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:29.950305",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:29.950305",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:39.964922",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:39.964922",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:39.964922",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:49.980853",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:49.980853",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:49.980853",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:59.997506",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:59.997506",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:20:59.997506",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:10.014362",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:10.014362",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:10.014362",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:20.028849",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:20.028849",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:20.028849",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:30.043166",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:30.043166",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:30.043166",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:40.055854",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:40.055854",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:40.055854",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:50.069757",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:50.069757",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:21:50.069757",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:00.088144",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:00.088144",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:00.088144",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:10.101161",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:10.101161",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:10.101161",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:20.115802",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:20.115802",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:20.115802",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:30.128431",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:30.128431",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:30.128431",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:40.145574",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:40.145574",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:40.145574",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:50.160731",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:50.160731",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:22:50.160731",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:23:00.176764",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:23:00.176764",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:23:00.176764",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:23:10.193477",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:23:10.193477",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:23:10.193477",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:41.540021",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:41.540021",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:41.540021",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7021593333144361
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:43.991067",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:43.991067",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:43.991067",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:44.015852",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:44.015852",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:24:44.015852",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:44.225529",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:44.225529",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:44.225529",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.799019999957333
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:46.543068",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:46.543068",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:46.543068",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:46.564303",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:46.564303",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:34:46.564303",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:46.801983",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:46.801983",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:46.801983",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.75443639998169
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:49.521049",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:49.521049",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:49.521049",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:49.543953",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:49.543953",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:44:49.543953",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:49.768217",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:49.768217",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:49.768217",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.885968366676631
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:52.163342",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7790621999884024
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:52.163342",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7790621999884024
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:52.163342",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7790621999884024
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:52.186997",
+    "phase": "Analyzer",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7790621999884024
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:52.186997",
+    "phase": "Dashboard",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7790621999884024
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:54:52.186997",
+    "phase": "Report",
+    "status": "success",
+    "metrics": {
+      "success_rate": 1.0,
+      "average_elapsed": 0.7790621999884024
+    }
+  }
+]

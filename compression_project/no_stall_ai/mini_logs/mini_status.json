@@ -1,0 +1,9 @@
+{
+  "status": "active",
+  "timestamp": "2026-01-19T01:32:57.554282+00:00",
+  "last_heartbeat": "2026-01-19T01:32:57.554282+00:00",
+  "uptime": 4981,
+  "uptime_seconds": 4981,
+  "delay_sec": 5.02,
+  "source": "MiniAgent"
+}

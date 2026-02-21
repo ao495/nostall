@@ -1,0 +1,50 @@
+{
+  "AnswerMini": {
+    "sleeping": false,
+    "timeout_streak": 0,
+    "low_ema_streak": 0,
+    "ema": 0.3087206001975689,
+    "last_seen": "2026-02-03T03:19:20.583985+00:00",
+    "sleeping_since": null
+  },
+  "CodingMini": {
+    "sleeping": false,
+    "timeout_streak": 0,
+    "low_ema_streak": 0,
+    "ema": 10.657507387731805,
+    "last_seen": "2026-02-03T04:40:50.198488+00:00",
+    "sleeping_since": null
+  },
+  "TestMini": {
+    "sleeping": false,
+    "timeout_streak": 0,
+    "low_ema_streak": 0,
+    "ema": 2.1163844566649948,
+    "last_seen": "2026-02-03T04:40:50.207702+00:00",
+    "sleeping_since": null
+  },
+  "LintMini": {
+    "sleeping": false,
+    "timeout_streak": 0,
+    "low_ema_streak": 0,
+    "ema": 1.4361180315286575,
+    "last_seen": "2026-02-03T04:40:50.216467+00:00",
+    "sleeping_since": null
+  },
+  "DiffMini": {
+    "sleeping": false,
+    "timeout_streak": 0,
+    "low_ema_streak": 0,
+    "ema": 1.4361180376117564,
+    "last_seen": "2026-02-03T04:40:50.223781+00:00",
+    "sleeping_since": null
+  },
+  "DictionaryMini": {
+    "sleeping": false,
+    "timeout_streak": 0,
+    "low_ema_streak": 1,
+    "ema": 0.0,
+    "last_seen": "2026-02-03T04:40:50.231689+00:00",
+    "sleeping_since": null
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Policy-Orchestrator</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1280px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    ul { margin:8px 0 0 16px; }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Policy-Orchestrator</h2>
+      <div>source: <code>no_stall/research/civilization_policy_orchestrator.json</code> / <code>no_stall/research/civilization_policy_orchestrator_summary.json</code></div>
+      <div>phase: <b id="phase"></b> | window: <b id="window"></b> | risk: <b id="risk"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="mix_plot"></div></div>
+      <div class="card"><div id="steering_plot"></div></div>
+      <div class="card"><div id="generation_plot"></div></div>
+      <div class="card"><div id="impact_plot"></div></div>
+      <div class="card">
+        <h3>Warnings</h3>
+        <ul id="warnings"></ul>
+      </div>
+      <div class="card">
+        <h3>Propagation (Raw)</h3>
+        <pre id="propagation"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"policy_phase": "Exploration", "policy_window": 55, "global_directives": {"insight_mix": {"priority": 0.0369, "novelty": 0.1106, "repair": 0.8525}, "steering": {"signal": 0.145, "constraint": 0.2171, "delta": 0.2468}, "generation_target": 7, "risk_limit": 0.35, "cohesion_target": 0.12}, "propagated": {"insight_router": {"mix_before": {"priority": 0.0, "novelty": 0.0, "repair": 1.0}, "mix_after": {"priority": 0.0369, "novelty": 0.1106, "repair": 0.8525}, "policy_phase": "Exploration"}, "steering_engine": {"before": {"signal": 0.195, "constraint": 0.2671, "delta": 0.2968}, "after": {"signal": 0.145, "constraint": 0.2171, "delta": 0.2468}, "max_shift": 0.05}, "actuator_engine": {"generation_before": 6, "generation_after": 7, "risk_limit": 0.35, "cohesion_target": 0.12}, "autodrive_engine": {"policy_phase": "Exploration", "mix_target": {"priority": 0.0369, "novelty": 0.1106, "repair": 0.8525}, "steering_target": {"signal": 0.145, "constraint": 0.2171, "delta": 0.2468}, "window": 55}, "judge_engine": {"risk_weight": {"drift": 1.4, "entropy": 1.0, "nonlinear": 1.0}, "generation_window": 55, "feedback_hint": {"mix_adjust": {"priority_adjust": 0.1, "novelty_adjust": 0.0, "repair_adjust": 0.12}, "steering_adjust": {"signal_adjust": 0.05, "constraint_adjust": 0.06, "delta_adjust": 0.0}, "generation_adjust": 0.0, "override_mode": "none"}}, "lattice_weights": {"cohesion_target": 0.12, "signal_bias": 0.0}, "forecast_modifiers": {"policy_window": 55, "risk_limit": 0.35, "growth_probability": 0.0}}, "summary": {"expected_ci_shift": 0.0474, "expected_cohesion_gain": 0.024, "policy_risk_level": "Low", "warnings": [], "stability": {"policy_consistency": 0.9785, "ci_trend": -0.001433, "risk_margin": 0.182, "cohesion_trajectory": 0.024}}, "timestamp": "2026-02-21T02:10:02.982258+00:00"};
+const G = S.global_directives || {};
+const SUM = S.summary || {};
+document.getElementById("phase").textContent = S.policy_phase || "";
+document.getElementById("window").textContent = String(S.policy_window || 0);
+document.getElementById("risk").textContent = SUM.policy_risk_level || "";
+
+const mix = G.insight_mix || {};
+Plotly.newPlot("mix_plot", [{
+  labels:["priority","novelty","repair"],
+  values:[Number(mix.priority||0), Number(mix.novelty||0), Number(mix.repair||0)],
+  type:"pie"
+}], { title:"Global Insight Mix Directive" }, {responsive:true});
+
+const st = G.steering || {};
+Plotly.newPlot("steering_plot", [{
+  x:["signal","constraint","delta"],
+  y:[Number(st.signal||0), Number(st.constraint||0), Number(st.delta||0)],
+  type:"bar",
+  marker:{color:["#2563eb","#16a34a","#d97706"]}
+}], { title:"Global Steering Directive", yaxis:{range:[-1,1]} }, {responsive:true});
+
+Plotly.newPlot("generation_plot", [{
+  x:["generation_target","risk_limit","cohesion_target"],
+  y:[Number(G.generation_target||0), Number(G.risk_limit||0), Number(G.cohesion_target||0)],
+  type:"bar",
+  marker:{color:["#1f5b8f","#ef4444","#22c55e"]}
+}], { title:"Generation / Safety Targets" }, {responsive:true});
+
+Plotly.newPlot("impact_plot", [{
+  x:["expected_ci_shift","expected_cohesion_gain","policy_consistency","risk_margin"],
+  y:[
+    Number(SUM.expected_ci_shift||0),
+    Number(SUM.expected_cohesion_gain||0),
+    Number((SUM.stability||{}).policy_consistency||0),
+    Number((SUM.stability||{}).risk_margin||0)
+  ],
+  type:"bar",
+  marker:{color:["#6366f1","#22c55e","#3b82f6","#ef4444"]}
+}], { title:"Expected Impact / Stability", yaxis:{range:[-1,1]} }, {responsive:true});
+
+for (const w of (Array.isArray(SUM.warnings) ? SUM.warnings : [])) {
+  const li = document.createElement("li");
+  li.textContent = w;
+  document.getElementById("warnings").appendChild(li);
+}
+document.getElementById("propagation").textContent = JSON.stringify(S.propagated || {}, null, 2);
+</script>
+</body></html>

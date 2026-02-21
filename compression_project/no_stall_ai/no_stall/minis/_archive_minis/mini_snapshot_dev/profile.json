@@ -1,0 +1,29 @@
+{
+  "mini_type": "snapshot",
+  "role": "snapshot_dev",
+  "base_url": "http://127.0.0.1:8120",
+  "system_prompt": "NoStall開発の世界状態をスナップショットとして記録するMini。開発の流れを失わないように、定期的に世界状態を保存する。",
+  "style": "dev_snapshot",
+  "tags": [
+    "snapshot",
+    "dev",
+    "meta"
+  ],
+  "parameters": {
+    "temperature": 0.1,
+    "max_tokens": 4096
+  },
+  "mini_id": "mini_snapshot_dev",
+  "module": "no_stall_ai.no_stall.minis.mini_snapshot_dev.app:app",
+  "fitness": {
+    "effective_fitness": 0.0,
+    "future_growth_score": 0.0
+  }
+}
+
+
+
+
+
+
+

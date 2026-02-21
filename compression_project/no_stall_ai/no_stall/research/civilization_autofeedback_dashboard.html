@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Auto-Feedback</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Auto-Feedback</h2>
+      <div>source: <code>no_stall/research/civilization_autofeedback_output.json</code> / <code>no_stall/research/civilization_autofeedback_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | score: <b id="score"></b> | reset: <b id="reset"></b></div>
+      <div>kernel_passed: <b id="kernel"></b> | fail_streak: <b id="streak"></b> | expected_next_ci_shift: <b id="next_ci"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="score_gauge"></div></div>
+      <div class="card"><div id="weights_plot"></div></div>
+      <div class="card"><div id="correction_plot"></div></div>
+      <div class="card"><div id="history_plot"></div></div>
+      <div class="card">
+        <h3>Source Snapshot</h3>
+        <pre id="snapshot"></pre>
+      </div>
+      <div class="card">
+        <h3>Correction Vector</h3>
+        <pre id="correction_json"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T03:10:03.069403+00:00", "feedback_phase": "Reset", "score_overall": 0.4086, "feedback_weights": {"causality": 0.8202, "decision": 0.3178, "consensus": 0.1405, "execution": 0.0699}, "correction_vector": {"mix_adjust": {"priority": 0.0, "novelty": -0.08, "repair": 0.08}, "generation_adjust": 0.0, "steering_adjust": {"signal": 0.0, "constraint": 0.0, "delta": 0.0}}, "reinforcement_signal": 0.1623, "requires_reset": true, "expected_ci_shift_next": 0.0245, "kernel_passed": false, "kernel_fail_streak": 4, "source_snapshot": {"decision_strength": 0.3973, "conflict_level": 1.0, "synthesis_score": 0.4682, "executor_phase": "Recover", "expected_ci_gain": 0.0997}, "history_tail": [{"timestamp": "2026-02-12T23:32:05.791372+00:00", "feedback_phase": "Correct", "score_overall": 0.4042, "kernel_passed": false, "kernel_fail_streak": 1, "reinforcement_signal": 0.1532, "requires_reset": false, "expected_ci_shift_next": 0.1202, "conflict_level": 1.0}, {"timestamp": "2026-02-19T03:10:02.492663+00:00", "feedback_phase": "Reset", "score_overall": 0.4068, "kernel_passed": false, "kernel_fail_streak": 2, "reinforcement_signal": 0.1567, "requires_reset": true, "expected_ci_shift_next": 0.0223, "conflict_level": 1.0}, {"timestamp": "2026-02-20T03:10:03.884792+00:00", "feedback_phase": "Reset", "score_overall": 0.4135, "kernel_passed": false, "kernel_fail_streak": 3, "reinforcement_signal": 0.1696, "requires_reset": true, "expected_ci_shift_next": 0.0285, "conflict_level": 1.0}, {"timestamp": "2026-02-21T03:10:03.069403+00:00", "feedback_phase": "Reset", "score_overall": 0.4086, "kernel_passed": false, "kernel_fail_streak": 4, "reinforcement_signal": 0.1623, "requires_reset": true, "expected_ci_shift_next": 0.0245, "conflict_level": 1.0}]};
+const W = S.feedback_weights || {};
+const C = S.correction_vector || {};
+const M = C.mix_adjust || {};
+const ST = C.steering_adjust || {};
+document.getElementById("phase").textContent = S.feedback_phase || "";
+document.getElementById("score").textContent = Number(S.score_overall || 0).toFixed(4);
+document.getElementById("reset").textContent = String(Boolean(S.requires_reset));
+document.getElementById("kernel").textContent = String(Boolean(S.kernel_passed));
+document.getElementById("streak").textContent = String(S.kernel_fail_streak || 0);
+document.getElementById("next_ci").textContent = Number(S.expected_ci_shift_next || 0).toFixed(4);
+
+Plotly.newPlot("score_gauge", [{
+  type:"indicator",
+  mode:"gauge+number",
+  value:Number(S.score_overall||0),
+  number:{valueformat:".4f"},
+  gauge:{axis:{range:[0,1]}, bar:{color:"#2563eb"}},
+  title:{text:"Feedback Overall Score"}
+}], {margin:{l:20,r:20,t:40,b:20}}, {responsive:true});
+
+Plotly.newPlot("weights_plot", [{
+  x:["causality","decision","consensus","execution"],
+  y:[Number(W.causality||0),Number(W.decision||0),Number(W.consensus||0),Number(W.execution||0)],
+  type:"bar",
+  marker:{color:"#0ea5e9"}
+}], {title:"Feedback Weights", yaxis:{range:[0,1]}}, {responsive:true});
+
+Plotly.newPlot("correction_plot", [
+  {x:["mix_priority","mix_novelty","mix_repair"], y:[Number(M.priority||0),Number(M.novelty||0),Number(M.repair||0)], type:"bar", name:"mix_adjust"},
+  {x:["steer_signal","steer_constraint","steer_delta"], y:[Number(ST.signal||0),Number(ST.constraint||0),Number(ST.delta||0)], type:"bar", name:"steering_adjust"},
+  {x:["generation_adjust","reinforcement_signal"], y:[Number(C.generation_adjust||0),Number(S.reinforcement_signal||0)], type:"bar", name:"other"}
+], {title:"Correction / Reinforcement"}, {responsive:true});
+
+const H = Array.isArray(S.history_tail) ? S.history_tail : [];
+Plotly.newPlot("history_plot", [
+  {x:H.map((_,i)=>i+1), y:H.map(h=>Number(h.score_overall||0)), type:"scatter", mode:"lines+markers", name:"score_overall"},
+  {x:H.map((_,i)=>i+1), y:H.map(h=>Number(h.expected_ci_shift_next||0)), type:"scatter", mode:"lines+markers", name:"expected_ci_shift_next"}
+], {title:"Auto-Feedback Trend"}, {responsive:true});
+
+document.getElementById("snapshot").textContent = JSON.stringify(S.source_snapshot || {}, null, 2);
+document.getElementById("correction_json").textContent = JSON.stringify(C, null, 2);
+</script>
+</body></html>

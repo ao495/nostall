@@ -1,0 +1,187 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ConceptUnit",
+  "type": "object",
+  "required": ["id", "view", "concept", "constraints", "evidence", "confidence", "source"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "UUID or unique concept ID"
+    },
+    "view": {
+      "type": "string",
+      "enum": [
+        "structure",
+        "causal",
+        "phenomenon"
+      ],
+      "description": "The perspective that generated this concept."
+    },
+    "concept": {
+      "type": "object",
+      "description": "Core conceptual statement",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "vector": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Optional semantic vector for clustering."
+        }
+      },
+      "required": [
+        "name",
+        "summary"
+      ]
+    },
+    "constraints": {
+      "type": "object",
+      "description": "Logical and empirical limits under which the concept holds.",
+      "properties": {
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Which operational domains the concept applies to."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "List of prerequisite conditions for validity."
+        },
+        "excludes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Cases where the concept does not hold."
+        },
+        "boundary": {
+          "type": "string",
+          "description": "Boundary condition or threshold that defines applicability."
+        },
+        "links": {
+          "type": "object",
+          "description": "Per-constraint provenance links.",
+          "properties": {
+            "domain": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/ConstraintLink" }
+            },
+            "requires": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/ConstraintLink" }
+            },
+            "excludes": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/ConstraintLink" }
+            },
+            "boundary": {
+              "type": "array",
+              "items": { "$ref": "#/definitions/ConstraintLink" }
+            }
+          }
+        }
+      },
+      "required": [
+        "domain"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Empirical backing from logs.",
+      "properties": {
+        "samples": {
+          "type": "integer",
+          "description": "Number of supporting log entries."
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Representative evidence strings or IDs."
+        },
+        "metrics": {
+          "type": "object",
+          "description": "Aggregated metrics supporting the concept.",
+          "properties": {
+            "effect_size": {
+              "type": "number"
+            },
+            "correlation": {
+              "type": "number"
+            },
+            "delta_mean": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "required": [
+        "samples"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "System-level certainty."
+    },
+    "contradictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Detected contradictions or counter-evidence IDs."
+    },
+    "constraint_sources": {
+      "type": "array",
+      "description": "Coarse-grained provenance of constraints.",
+      "items": { "type": "string" }
+    },
+    "source": {
+      "type": "object",
+      "description": "Origin of the concept unit.",
+      "properties": {
+        "generator": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        },
+        "pipeline": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "generator"
+      ]
+    }
+  },
+  "definitions": {
+    "ConstraintLink": {
+      "type": "object",
+      "required": ["from", "expr"],
+      "properties": {
+        "from": {
+          "type": "string",
+          "description": "Source ID, file, or pipeline name."
+        },
+        "expr": {
+          "type": "string",
+          "description": "Constraint expression or normalized token."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Multi-Agent</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    ul { margin:8px 0 0 16px; }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Multi-Agent Synthesizer</h2>
+      <div>source: <code>no_stall/research/civilization_multiagent_output.json</code> / <code>no_stall/research/civilization_multiagent_consensus.json</code> / <code>no_stall/research/civilization_multiagent_history.jsonl</code></div>
+      <div>synthesis_score: <b id="score"></b> | conflict_level: <b id="conflict"></b> | kernel_passed: <b id="kernel"></b></div>
+      <div>dominant_agent: <b id="dominant"></b> | consensus_factor: <b id="consensus"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="agent_mix_plot"></div></div>
+      <div class="card"><div id="agent_steer_plot"></div></div>
+      <div class="card"><div id="synth_plot"></div></div>
+      <div class="card"><div id="history_plot"></div></div>
+      <div class="card"><div id="conflict_heatmap"></div></div>
+      <div class="card">
+        <h3>Reasoning / Resolution</h3>
+        <pre id="reasoning"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T02:50:02.979054+00:00", "agents": {"insight_agent": {"mix_delta": {"priority": 0.0, "novelty": 0.02, "repair": -0.02}, "steering_delta": {"signal": 0.0, "constraint": 0.0, "delta": 0.0}, "generation_step": 0, "confidence": 0.55}, "drift_agent": {"mix_delta": {"priority": 0.0, "novelty": 0.0, "repair": 0.05}, "steering_delta": {"signal": 0.0, "constraint": 0.0, "delta": -0.01}, "generation_step": 0, "confidence": 0.7}, "navigation_agent": {"mix_delta": {"priority": 0.0, "novelty": 0.0, "repair": 0.0}, "steering_delta": {"signal": 0.0, "constraint": 0.0, "delta": 0.0012200000000000002}, "generation_step": 0, "confidence": 0.65}, "risk_agent": {"mix_delta": {"priority": 0.0, "novelty": -0.03, "repair": 0.05}, "steering_delta": {"signal": 0.0, "constraint": 0.0, "delta": 0.0}, "generation_step": 0, "confidence": 0.768}, "policy_agent": {"mix_delta": {"priority": 0.036896310368963105, "novelty": 0.05, "repair": -0.05}, "steering_delta": {"signal": 0.0, "constraint": 0.0, "delta": 0.0}, "generation_step": 1, "confidence": 0.62}, "structure_agent": {"mix_delta": {"priority": 0.0, "novelty": 0.0, "repair": 0.0}, "steering_delta": {"signal": 0.0, "constraint": 0.0, "delta": 0.0}, "generation_step": 0, "confidence": 0.68}, "causality_agent": {"mix_delta": {"priority": 0.08, "novelty": 0.02, "repair": -0.1}, "steering_delta": {"signal": -0.1749, "constraint": -0.2443, "delta": -0.2697}, "generation_step": 1, "confidence": 0.90674}}, "weights": {"causality_agent": 0.22, "risk_agent": 0.18, "drift_agent": 0.16, "structure_agent": 0.14, "navigation_agent": 0.12, "policy_agent": 0.1, "insight_agent": 0.08}, "synthesized_action": {"mix_before": {"priority": 0.0, "novelty": 0.0, "repair": 1.0}, "mix_delta": {"priority": 0.0207, "novelty": 0.0197, "repair": -0.0404}, "mix_after": {"priority": 0.0207, "novelty": 0.0197, "repair": 0.9596}, "steering_before": {"signal": 0.195, "constraint": 0.2671, "delta": 0.2968}, "steering_delta": {"signal": -0.1769, "constraint": -0.2425, "delta": -0.2695}, "steering_after": {"signal": 0.0181, "constraint": 0.0246, "delta": 0.0273}, "generation_before": 6, "generation_step": 0, "generation_after": 6, "risk_modulation": -0.1176}, "synthesis_score": 0.4682, "conflict_level": 1.0, "kernel_passed": false, "reasoning": ["dominant_factor=generation", "top_causal_strength=0.8558", "conflict_level=1.0000", "novelty_min clamp applied", "steering_cap clamp applied"], "consensus_factor": 0.0, "dominant_agent": "causality_agent", "suggested_resolution": "risk_agent と causality_agent の重みを優先し、novelty を抑制", "conflict_matrix": {"insight_agent": {"insight_agent": 0.0, "drift_agent": 0.21, "navigation_agent": 0.0809, "risk_agent": 0.2458, "policy_agent": 1.0, "structure_agent": 0.0808, "causality_agent": 1.0}, "drift_agent": {"insight_agent": 0.21, "drift_agent": 0.0, "navigation_agent": 0.1464, "risk_agent": 0.0904, "policy_agent": 1.0, "structure_agent": 0.1457, "causality_agent": 1.0}, "navigation_agent": {"insight_agent": 0.0809, "drift_agent": 0.1464, "navigation_agent": 0.0, "risk_agent": 0.1666, "policy_agent": 1.0, "structure_agent": 0.0035, "causality_agent": 1.0}, "risk_agent": {"insight_agent": 0.2458, "drift_agent": 0.0904, "navigation_agent": 0.1666, "risk_agent": 0.0, "policy_agent": 1.0, "structure_agent": 0.1666, "causality_agent": 1.0}, "policy_agent": {"insight_agent": 1.0, "drift_agent": 1.0, "navigation_agent": 1.0, "risk_agent": 1.0, "policy_agent": 0.0, "structure_agent": 1.0, "causality_agent": 1.0}, "structure_agent": {"insight_agent": 0.0808, "drift_agent": 0.1457, "navigation_agent": 0.0035, "risk_agent": 0.1666, "policy_agent": 1.0, "structure_agent": 0.0, "causality_agent": 1.0}, "causality_agent": {"insight_agent": 1.0, "drift_agent": 1.0, "navigation_agent": 1.0, "risk_agent": 1.0, "policy_agent": 1.0, "structure_agent": 1.0, "causality_agent": 0.0}}, "history_tail": [{"timestamp": "2026-02-12T15:04:00.759304+00:00", "synthesis_score": 0.4669, "conflict_level": 1.0, "kernel_passed": false, "dominant_agent": "causality_agent", "generation_step": 0, "mix_delta": {"priority": 0.0215, "novelty": 0.0197, "repair": -0.0412}, "steering_delta": {"signal": -0.204, "constraint": -0.2164, "delta": -0.2736}}, {"timestamp": "2026-02-12T23:25:24.140235+00:00", "synthesis_score": 0.4669, "conflict_level": 1.0, "kernel_passed": false, "dominant_agent": "causality_agent", "generation_step": 0, "mix_delta": {"priority": 0.0215, "novelty": 0.0197, "repair": -0.0412}, "steering_delta": {"signal": -0.204, "constraint": -0.2164, "delta": -0.2736}}, {"timestamp": "2026-02-19T02:50:02.518472+00:00", "synthesis_score": 0.467, "conflict_level": 1.0, "kernel_passed": false, "dominant_agent": "causality_agent", "generation_step": 0, "mix_delta": {"priority": 0.0119, "novelty": -0.0011, "repair": -0.0108}, "steering_delta": {"signal": -0.2209, "constraint": -0.4123, "delta": -0.3666}}, {"timestamp": "2026-02-20T02:50:04.597023+00:00", "synthesis_score": 0.4684, "conflict_level": 1.0, "kernel_passed": false, "dominant_agent": "causality_agent", "generation_step": 0, "mix_delta": {"priority": 0.0213, "novelty": 0.0198, "repair": -0.0411}, "steering_delta": {"signal": -0.2154, "constraint": -0.4062, "delta": -0.2678}}, {"timestamp": "2026-02-21T02:50:02.979054+00:00", "synthesis_score": 0.4682, "conflict_level": 1.0, "kernel_passed": false, "dominant_agent": "causality_agent", "generation_step": 0, "mix_delta": {"priority": 0.0207, "novelty": 0.0197, "repair": -0.0404}, "steering_delta": {"signal": -0.1769, "constraint": -0.2425, "delta": -0.2695}}]};
+document.getElementById("score").textContent = Number(S.synthesis_score || 0).toFixed(4);
+document.getElementById("conflict").textContent = Number(S.conflict_level || 0).toFixed(4);
+document.getElementById("kernel").textContent = String(Boolean(S.kernel_passed));
+document.getElementById("dominant").textContent = S.dominant_agent || "";
+document.getElementById("consensus").textContent = Number(S.consensus_factor || 0).toFixed(4);
+
+const agents = S.agents || {};
+const names = Object.keys(agents);
+const mixRepair = names.map(n => Number((((agents[n]||{}).mix_delta||{}).repair)||0));
+const mixNov = names.map(n => Number((((agents[n]||{}).mix_delta||{}).novelty)||0));
+const mixPri = names.map(n => Number((((agents[n]||{}).mix_delta||{}).priority)||0));
+Plotly.newPlot("agent_mix_plot", [
+  {x:names, y:mixPri, type:"bar", name:"priority"},
+  {x:names, y:mixNov, type:"bar", name:"novelty"},
+  {x:names, y:mixRepair, type:"bar", name:"repair"}
+], {title:"Agent Mix Deltas", barmode:"group"}, {responsive:true});
+
+const stSignal = names.map(n => Number((((agents[n]||{}).steering_delta||{}).signal)||0));
+const stConstraint = names.map(n => Number((((agents[n]||{}).steering_delta||{}).constraint)||0));
+const stDelta = names.map(n => Number((((agents[n]||{}).steering_delta||{}).delta)||0));
+Plotly.newPlot("agent_steer_plot", [
+  {x:names, y:stSignal, type:"bar", name:"signal"},
+  {x:names, y:stConstraint, type:"bar", name:"constraint"},
+  {x:names, y:stDelta, type:"bar", name:"delta"}
+], {title:"Agent Steering Deltas", barmode:"group"}, {responsive:true});
+
+const A = S.synthesized_action || {};
+const md = A.mix_delta || {};
+const sd = A.steering_delta || {};
+Plotly.newPlot("synth_plot", [
+  {x:["mix_priority","mix_novelty","mix_repair"], y:[Number(md.priority||0),Number(md.novelty||0),Number(md.repair||0)], type:"bar", name:"mix_delta"},
+  {x:["steer_signal","steer_constraint","steer_delta"], y:[Number(sd.signal||0),Number(sd.constraint||0),Number(sd.delta||0)], type:"bar", name:"steering_delta"},
+  {x:["generation_step","risk_modulation"], y:[Number(A.generation_step||0),Number(A.risk_modulation||0)], type:"bar", name:"other"}
+], {title:"Synthesized Action"}, {responsive:true});
+
+const H = Array.isArray(S.history_tail) ? S.history_tail : [];
+Plotly.newPlot("history_plot", [
+  {x:H.map((_,i)=>i+1), y:H.map(h=>Number(h.synthesis_score||0)), type:"scatter", mode:"lines+markers", name:"synthesis_score"},
+  {x:H.map((_,i)=>i+1), y:H.map(h=>Number(h.conflict_level||0)), type:"scatter", mode:"lines+markers", name:"conflict_level"}
+], {title:"Multi-Agent Trend"}, {responsive:true});
+
+const CM = S.conflict_matrix || {};
+const hmNames = Object.keys(CM);
+const z = hmNames.map(r => hmNames.map(c => Number(((CM[r]||{})[c]) || 0)));
+Plotly.newPlot("conflict_heatmap", [{
+  z, x:hmNames, y:hmNames, type:"heatmap", colorscale:"YlOrRd", zmin:0, zmax:1
+}], {title:"Conflict Matrix"}, {responsive:true});
+
+const reason = Array.isArray(S.reasoning) ? S.reasoning : [];
+document.getElementById("reasoning").textContent = JSON.stringify({
+  reasoning: reason,
+  suggested_resolution: S.suggested_resolution || ""
+}, null, 2);
+</script>
+</body></html>

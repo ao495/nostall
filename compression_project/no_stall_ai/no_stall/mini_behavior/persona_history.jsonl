@@ -1,0 +1,12 @@
+{"timestamp": "2026-02-19T19:30:02.516898+00:00", "mini_id": "mini_alpha", "primary_persona": "Robust", "Stable": 0.840828, "Deep": 0.483333, "Fast": 0.426396, "Robust": 0.872497}
+{"timestamp": "2026-02-19T19:30:02.516898+00:00", "mini_id": "mini_beta", "primary_persona": "Stable", "Stable": 0.937608, "Deep": 0.5, "Fast": 0.566668, "Robust": 0.875216}
+{"timestamp": "2026-02-19T19:30:02.516898+00:00", "mini_id": "mini_delta", "primary_persona": "Stable", "Stable": 0.85188, "Deep": 0.791667, "Fast": 0.756498, "Robust": 0.834496}
+{"timestamp": "2026-02-19T19:30:02.516898+00:00", "mini_id": "mini_gamma", "primary_persona": "Stable", "Stable": 0.909055, "Deep": 0.625, "Fast": 0.525497, "Robust": 0.877263}
+{"timestamp": "2026-02-20T19:30:02.848577+00:00", "mini_id": "mini_alpha", "primary_persona": "Stable", "Stable": 0.841933, "Deep": 0.555556, "Fast": 0.48196, "Robust": 0.841582}
+{"timestamp": "2026-02-20T19:30:02.848577+00:00", "mini_id": "mini_beta", "primary_persona": "Stable", "Stable": 0.924819, "Deep": 0.525641, "Fast": 0.574964, "Robust": 0.849378}
+{"timestamp": "2026-02-20T19:30:02.848577+00:00", "mini_id": "mini_delta", "primary_persona": "Robust", "Stable": 0.838834, "Deep": 0.583333, "Fast": 0.452104, "Robust": 0.88318}
+{"timestamp": "2026-02-20T19:30:02.848577+00:00", "mini_id": "mini_gamma", "primary_persona": "Stable", "Stable": 0.880297, "Deep": 0.658333, "Fast": 0.601785, "Robust": 0.840042}
+{"timestamp": "2026-02-21T19:30:03.329650+00:00", "mini_id": "mini_alpha", "primary_persona": "Stable", "Stable": 0.854254, "Deep": 0.54902, "Fast": 0.480538, "Robust": 0.844573}
+{"timestamp": "2026-02-21T19:30:03.329650+00:00", "mini_id": "mini_beta", "primary_persona": "Stable", "Stable": 0.898015, "Deep": 0.529412, "Fast": 0.521604, "Robust": 0.83918}
+{"timestamp": "2026-02-21T19:30:03.329650+00:00", "mini_id": "mini_delta", "primary_persona": "Robust", "Stable": 0.850964, "Deep": 0.488889, "Fast": 0.544588, "Robust": 0.857311}
+{"timestamp": "2026-02-21T19:30:03.329650+00:00", "mini_id": "mini_gamma", "primary_persona": "Stable", "Stable": 0.889529, "Deep": 0.613636, "Fast": 0.603355, "Robust": 0.851735}

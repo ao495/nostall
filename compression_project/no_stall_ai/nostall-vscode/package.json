@@ -1,0 +1,72 @@
+{
+    "name": "nostall-vscode",
+    "displayName": "NoStall AI",
+    "description": "NoStall OS − Integration with VSCode for stable local LLM inference",
+    "version": "0.1.0",
+    "publisher": "nostall",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/nostall/nostall-vscode"
+    },
+    "engines": {
+        "vscode": "^1.75.0"
+    },
+    "categories": [
+        "Other",
+        "Machine Learning"
+    ],
+    "keywords": [
+        "ai",
+        "llm",
+        "local",
+        "inference",
+        "code-generation",
+        "ollama"
+    ],
+    "activationEvents": [
+        "onCommand:nostall.openPanel",
+        "onCommand:nostall.runInline"
+    ],
+    "main": "./extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "nostall.openPanel",
+                "title": "Open NoStall Panel",
+                "category": "NoStall"
+            },
+            {
+                "command": "nostall.runInline",
+                "title": "Run NoStall (Inline)",
+                "category": "NoStall"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "nostall.openPanel",
+                "key": "ctrl+shift+n",
+                "mac": "cmd+shift+n"
+            }
+        ],
+        "menus": {
+            "commandPalette": [
+                {
+                    "command": "nostall.openPanel",
+                    "when": "viewItem == document"
+                }
+            ]
+        }
+    },
+    "scripts": {
+        "test": "node ./test/runTest.js",
+        "vscode:prepublish": "npm run compile",
+        "compile": "echo 'No compilation needed'"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.75.0",
+        "@types/node": "^16.0.0"
+    },
+    "dependencies": {
+        "node-fetch": "^2.6.7"
+    }
+}

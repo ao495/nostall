@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-02-13T03:18:29.424862+00:00",
+  "co_evolution_field_phase": "field_alignment",
+  "field_stability": 0.5476,
+  "attractor_strength": 0.4719,
+  "field_vector": {
+    "resource_axis": 0.2363,
+    "exploration_axis": 0.198,
+    "stability_axis": 0.2294,
+    "diversification_axis": 0.282
+  },
+  "source": {
+    "co_evolution_coupling": 0.472,
+    "evolution_drift": 0.358,
+    "specialization_index": 0.3807,
+    "adaptive_evolution_boost": 0.3962,
+    "internal_adaptation_shift": 0.6888,
+    "environment_evolution_shift": 0.4947,
+    "civilization_pressure": 0.4476,
+    "mini_pressure": 0.5107,
+    "dual_pressure_vector": 0.4792
+  },
+  "actions": [
+    {
+      "action": "reinforce_field_alignment",
+      "strength": 0.4719,
+      "reason": "field_alignment"
+    },
+    {
+      "action": "preserve_field_stability",
+      "strength": 0.5476,
+      "reason": "field_stability"
+    }
+  ],
+  "top_action": "reinforce_field_alignment"
+}

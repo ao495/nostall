@@ -1,0 +1,5 @@
+{"event": "llm_call", "time": "2025-12-02T12:21:22", "data": {"mode": "SAFE", "mini_name": "clarify_mini", "model": "mock-gpt", "temperature": 0.2, "success": true, "latency_ms": 42.0, "cost_score": 0.0, "policy_score": 1.0}}
+{"event": "llm_call", "time": "2025-12-02T12:44:51", "data": {"mode": "ADAPTIVE", "mini_name": "clarify_mini", "model": "mock-gpt", "temperature": 0.7, "success": true, "latency_ms": 42.0, "cost_score": 0.0, "policy_score": 1.0}}
+{"event": "llm_call", "time": "2025-12-02T15:27:24", "data": {"mode": "ADAPTIVE", "mini_name": "clarify_mini", "model": "mock-gpt", "temperature": 0.7, "success": true, "latency_ms": 42.0, "cost_score": 0.0, "policy_score": 1.0}}
+{"event": "llm_call", "time": "2026-01-25T22:59:36", "data": {"mode": "ADAPTIVE", "mini_name": "llm_client", "model": "phi-2", "temperature": 0.2, "latency_ms": 4005.6, "success": true, "stop_forced": true}}
+{"event": "llm_call", "time": "2026-01-25T23:07:32", "data": {"mode": "ADAPTIVE", "mini_name": "llm_client", "model": "phi-2", "temperature": 0.2, "latency_ms": 117877.8, "success": true, "stop_forced": true}}

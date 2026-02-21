@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-02-21T02:00:02.643485+00:00",
+  "policy_phase": "Exploration",
+  "policy_window": 55,
+  "policy_targets": {
+    "ci_target": 0.2711,
+    "drift_target": 0.9816,
+    "insight_mix_target": {
+      "priority": 0.0369,
+      "novelty": 0.1106,
+      "repair": 0.8526
+    },
+    "steering_target": {
+      "signal": 0.03,
+      "constraint": -0.02,
+      "delta": 0.01
+    },
+    "generation_plan": {
+      "target_generation": 7,
+      "reason": "upgrade after stabilization window"
+    }
+  },
+  "policy_rationale": "meta_phase=Exploration, confidence=0.3686, ci_current=0.2158, drift_current=1.0000",
+  "policy_constraints": {
+    "max_mix_shift": 0.15,
+    "max_steering_shift": 0.05,
+    "max_generation_shift": 1,
+    "risk_weight": {
+      "drift": 1.4,
+      "entropy": 1.0,
+      "nonlinear": 1.0
+    }
+  },
+  "policy_directives": [
+    "novelty と priority の比率を段階的に引き上げよ。",
+    "steering の delta を +signal 方向に誘導せよ。",
+    "generation の成長は 1 以内に抑えよ。",
+    "drift が 0.15 を超えた場合、強制 Stabilizer を発動せよ。",
+    "CI target=0.2711, drift target=0.9816 を目標とせよ。"
+  ],
+  "meta_confidence_score": 0.3686,
+  "warnings": [
+    "drift_instability_high",
+    "low_ci",
+    "high_tension",
+    "drift_instability"
+  ]
+}

@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Research Center</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --ink: #1d2128;
+      --card: #ffffff;
+      --line: #d8dce4;
+      --accent: #1f5b8f;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eef3fb 0%, var(--bg) 45%);
+      color: var(--ink);
+      font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 16px 20px;
+    }
+    .head {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .meta {
+      font-size: 12px;
+      color: #4b5563;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .tabbtn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tabbtn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .panel {
+      display: none;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      min-height: 760px;
+    }
+    .panel.active {
+      display: block;
+    }
+    iframe {
+      width: 100%;
+      height: 760px;
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h2>NoStall Research Center</h2>
+      <div class="meta">API dashboard: exists=false, updated_utc=</div>
+      <div class="meta">Math dashboard: exists=true, updated_utc=2026-02-21T18:40:04.898490+00:00</div>
+      <div class="meta">Behavior dashboard: exists=true, updated_utc=2026-02-21T19:10:03.893436+00:00</div>
+      <div class="meta">Correlation dashboard: exists=true, updated_utc=2026-02-21T20:00:04.399328+00:00</div>
+      <div class="meta">Persona dashboard: exists=true, updated_utc=2026-02-21T19:30:03.516945+00:00</div>
+      <div class="meta">Concept dashboard: exists=true, updated_utc=2026-02-21T20:40:04.099106+00:00</div>
+      <div class="meta">Causal Adoption dashboard: exists=false, updated_utc=</div>
+      <div class="meta">Hyper dashboard: exists=true, updated_utc=2026-02-20T04:44:26.342515+00:00</div>
+      <div class="meta">Law Lifecycle dashboard: exists=true, updated_utc=2026-02-21T21:50:04.954985+00:00</div>
+      <div class="meta">Evolution Tree dashboard: exists=true, updated_utc=2026-02-21T22:10:04.345527+00:00</div>
+      <div class="meta">Health dashboard: exists=true, updated_utc=2026-02-20T22:50:02.672453+00:00</div>
+      <div class="meta">Anomaly dashboard: exists=true, updated_utc=2026-02-20T22:55:02.876648+00:00</div>
+      <div class="meta">Stabilizer dashboard: exists=true, updated_utc=2026-02-20T23:00:02.553259+00:00</div>
+      <div class="meta">Daily report: exists=true, updated_utc=2026-02-20T23:10:02.320525+00:00</div>
+      <div class="meta">Reasoner metrics: exists=false, updated_utc=</div>
+      <div class="meta">Rule candidates: exists=false, updated_utc=</div>
+      <div class="meta">Rule evolution: exists=false, updated_utc=</div>
+      <div class="meta">Map viewer: exists=true, updated_utc=2026-02-20T04:44:26.640511+00:00</div>
+      <div class="meta">Civilization dashboard: exists=false, updated_utc=</div>
+      <div class="meta">Attractor dashboard: exists=false, updated_utc=</div>
+      <div class="meta">Zero-API dashboard: exists=false, updated_utc=</div>
+      <div class="meta">Mini Role Impact dashboard: exists=true, updated_utc=2026-02-20T04:44:25.532295+00:00</div>
+      <div class="meta">Kernel Revision dashboard: exists=true, updated_utc=2026-02-20T04:44:25.523600+00:00</div>
+      <div class="meta">Kernel Evolution dashboard: exists=true, updated_utc=2026-02-20T04:44:25.519928+00:00</div>
+      <div class="meta">Scheduler OS dashboard: exists=true, updated_utc=2026-02-21T21:14:56.575658+00:00</div>
+      <div class="meta">Parallel Mini Reinforcement dashboard: exists=true, updated_utc=2026-02-21T21:14:43.389586+00:00</div>
+      <div class="meta">Civilization Policy dashboard: exists=true, updated_utc=2026-02-21T21:14:57.221783+00:00</div>
+      <div class="meta">Civilization Correction dashboard: exists=true, updated_utc=2026-02-21T21:14:57.965983+00:00</div>
+      <div class="meta">Civilization Evolution dashboard: exists=true, updated_utc=2026-02-21T21:14:58.742835+00:00</div>
+      <div class="meta">Civilization Meta-Policy dashboard: exists=true, updated_utc=2026-02-21T21:15:00.343801+00:00</div>
+      <div class="meta">Civilization Knowledge-Evolution dashboard: exists=true, updated_utc=2026-02-21T21:15:02.641176+00:00</div>
+      <div class="meta">Insight dashboard: exists=true, updated_utc=2026-02-20T23:20:02.582452+00:00</div>
+      <div class="meta">Insight law strength: exists=true, updated_utc=2026-02-20T23:40:02.574730+00:00</div>
+      <div class="meta">Insight law drift: exists=true, updated_utc=2026-02-20T23:50:03.080174+00:00</div>
+      <div class="meta">Concept StarMap: exists=true, updated_utc=2026-02-21T00:00:02.562313+00:00</div>
+      <div class="meta">Insight Priority: exists=true, updated_utc=2026-02-21T00:10:03.412925+00:00</div>
+      <div class="meta">Insight Injection: exists=true, updated_utc=2026-02-21T00:20:03.216043+00:00</div>
+      <div class="meta">Insight Flow: exists=true, updated_utc=2026-02-21T00:30:03.269278+00:00</div>
+      <div class="meta">Insight Steering: exists=true, updated_utc=2026-02-21T00:40:03.278317+00:00</div>
+      <div class="meta">Structure Strategy: exists=true, updated_utc=2026-02-20T04:44:25.435014+00:00</div>
+      <div class="meta">Step Learning: exists=true, updated_utc=2026-02-20T04:44:25.432158+00:00</div>
+      <div class="meta">Civilization Index: exists=true, updated_utc=2026-02-21T00:50:03.077678+00:00</div>
+      <div class="meta">Civilization Auto-Stabilizer: exists=true, updated_utc=2026-02-21T00:55:03.287932+00:00</div>
+      <div class="meta">Civilization Lattice: exists=true, updated_utc=2026-02-21T01:00:03.313901+00:00</div>
+      <div class="meta">Civilization Forecast: exists=true, updated_utc=2026-02-21T01:10:03.277597+00:00</div>
+      <div class="meta">Civilization Navigation: exists=true, updated_utc=2026-02-21T01:20:02.967163+00:00</div>
+      <div class="meta">Civilization Actuator: exists=true, updated_utc=2026-02-21T01:30:03.414762+00:00</div>
+      <div class="meta">Civilization Auto-Drive: exists=true, updated_utc=2026-02-21T01:40:03.333625+00:00</div>
+      <div class="meta">Civilization Judge: exists=true, updated_utc=2026-02-21T01:50:03.309492+00:00</div>
+      <div class="meta">Civilization Meta-Supervisor: exists=true, updated_utc=2026-02-21T01:55:03.276458+00:00</div>
+      <div class="meta">Civilization Meta-Policy: exists=true, updated_utc=2026-02-21T02:00:02.962061+00:00</div>
+      <div class="meta">Civilization Policy-Orchestrator: exists=true, updated_utc=2026-02-21T02:10:03.321080+00:00</div>
+      <div class="meta">Civilization Alignment Kernel: exists=true, updated_utc=2026-02-21T02:20:03.372910+00:00</div>
+      <div class="meta">Civilization Meta-Causality: exists=true, updated_utc=2026-02-21T02:30:03.332960+00:00</div>
+      <div class="meta">Civilization Causal-Decision: exists=true, updated_utc=2026-02-21T02:40:02.605980+00:00</div>
+      <div class="meta">Civilization Multi-Agent: exists=true, updated_utc=2026-02-21T02:50:03.313881+00:00</div>
+      <div class="meta">Civilization Auto-Executor: exists=true, updated_utc=2026-02-21T03:00:03.384677+00:00</div>
+      <div class="meta">Civilization Auto-Feedback: exists=true, updated_utc=2026-02-21T03:10:03.391374+00:00</div>
+      <div class="meta">Civilization Adaptive-Loop: exists=true, updated_utc=2026-02-21T03:20:02.592801+00:00</div>
+      <div class="meta">Civilization Structural-Intelligence: exists=true, updated_utc=2026-02-21T03:30:03.446666+00:00</div>
+      <div class="meta">Civilization Structural-Evolution: exists=true, updated_utc=2026-02-21T21:15:01.093493+00:00</div>
+      <div class="meta">Civilization Structural-Coherence: exists=true, updated_utc=2026-02-21T03:50:02.615023+00:00</div>
+      <div class="meta">Civilization Structural-Field: exists=true, updated_utc=2026-02-21T03:55:02.628759+00:00</div>
+      <div class="meta">Civilization Behavioral-Dynamics: exists=true, updated_utc=2026-02-21T04:00:02.597411+00:00</div>
+      <div class="meta">Civilization Behavior-Evolution Feedback: exists=true, updated_utc=2026-02-21T04:10:02.609314+00:00</div>
+      <div class="meta">Civilization Mini Adapter: exists=true, updated_utc=2026-02-21T04:20:02.880975+00:00</div>
+      <div class="meta">Civilization ⇆ Mini ⇆ Darwin: exists=true, updated_utc=2026-02-21T04:30:03.493062+00:00</div>
+      <div class="meta">Parallel Civilizations: exists=true, updated_utc=2026-02-21T04:40:03.338525+00:00</div>
+      <div class="meta">Civilization Diversity & Coherence: exists=true, updated_utc=2026-02-21T04:50:02.618595+00:00</div>
+      <div class="meta">Civilization External Constraints: exists=true, updated_utc=2026-02-21T05:00:02.795671+00:00</div>
+      <div class="meta">Civilization Internal Adaptation: exists=true, updated_utc=2026-02-21T05:10:03.141348+00:00</div>
+      <div class="meta">Civilization Mini/Darwin Adaptive Evolution: exists=true, updated_utc=2026-02-21T05:20:02.795660+00:00</div>
+      <div class="meta">Civilization Multi-Environment Simulation: exists=true, updated_utc=2026-02-21T05:30:03.144364+00:00</div>
+      <div class="meta">Civilization Environment Branching: exists=true, updated_utc=2026-02-21T05:40:03.459663+00:00</div>
+      <div class="meta">Civilization Environment Evolution: exists=true, updated_utc=2026-02-21T05:50:03.212774+00:00</div>
+      <div class="meta">Civilization Environment Speciation: exists=true, updated_utc=2026-02-21T05:55:02.603704+00:00</div>
+      <div class="meta">Clade-Level Civilization Adaptation: exists=true, updated_utc=2026-02-21T06:00:03.147505+00:00</div>
+      <div class="meta">Clade Specialization: exists=true, updated_utc=2026-02-21T06:10:03.102346+00:00</div>
+      <div class="meta">Clade Interaction: exists=true, updated_utc=2026-02-21T06:20:03.183907+00:00</div>
+      <div class="meta">Clade Interaction -> Evolution: exists=true, updated_utc=2026-02-21T06:30:03.205423+00:00</div>
+      <div class="meta">Co-Evolution: exists=true, updated_utc=2026-02-21T06:40:03.385409+00:00</div>
+      <div class="meta">Co-Evolution Field: exists=true, updated_utc=2026-02-20T04:44:26.148261+00:00</div>
+      <div class="meta">Field Consolidation: exists=true, updated_utc=2026-02-20T04:44:26.182300+00:00</div>
+      <div class="meta">Tri-Layer Overlayer Integration: exists=true, updated_utc=2026-02-20T04:44:26.298605+00:00</div>
+    </div>
+    <div class="tabs">
+      <button class="tabbtn active" data-target="api_panel">API Law</button>
+      <button class="tabbtn" data-target="math_panel">Mini Math</button>
+      <button class="tabbtn" data-target="behavior_panel">Mini Behavior</button>
+      <button class="tabbtn" data-target="correlation_panel">Correlation</button>
+      <button class="tabbtn" data-target="persona_panel">Persona</button>
+      <button class="tabbtn" data-target="concept_panel">Concept</button>
+      <button class="tabbtn" data-target="causal_adoption_panel">Causal Adoption</button>
+      <button class="tabbtn" data-target="hyper_panel">Hyper Concept</button>
+      <button class="tabbtn" data-target="lifecycle_panel">Law Lifecycle</button>
+      <button class="tabbtn" data-target="evolution_tree_panel">Evolution Tree</button>
+      <button class="tabbtn" data-target="health_panel">Health</button>
+      <button class="tabbtn" data-target="anomaly_panel">Anomaly</button>
+      <button class="tabbtn" data-target="stabilizer_panel">Stabilizer</button>
+      <button class="tabbtn" data-target="daily_report_panel">Daily Report</button>
+      <button class="tabbtn" data-target="reasoner_panel">Reasoner Metrics</button>
+      <button class="tabbtn" data-target="rule_candidate_panel">Rule Candidates</button>
+      <button class="tabbtn" data-target="rule_evolution_panel">Rule Evolution</button>
+      <button class="tabbtn" data-target="map_viewer_panel">Map</button>
+      <button class="tabbtn" data-target="civilization_dashboard_panel">Civilization</button>
+      <button class="tabbtn" data-target="attractor_dashboard_panel">Kernel Attractor</button>
+      <button class="tabbtn" data-target="zero_api_dashboard_panel">Zero-API</button>
+      <button class="tabbtn" data-target="mini_role_impact_dashboard_panel">Mini Role Impact</button>
+      <button class="tabbtn" data-target="kernel_revision_dashboard_panel">Kernel Revision</button>
+      <button class="tabbtn" data-target="kernel_longitudinal_dashboard_panel">Kernel Evolution</button>
+      <button class="tabbtn" data-target="scheduler_dashboard_panel">Scheduler OS</button>
+      <button class="tabbtn" data-target="parallel_mini_reinforcement_panel">Mini Reinforcement</button>
+      <button class="tabbtn" data-target="civilization_policy_panel">Civilization Policy</button>
+      <button class="tabbtn" data-target="civilization_correction_panel">Civilization Correction</button>
+      <button class="tabbtn" data-target="civilization_evolution_panel">Civilization Evolution</button>
+      <button class="tabbtn" data-target="civilization_meta_policy_panel">Civilization Meta-Policy</button>
+      <button class="tabbtn" data-target="civilization_knowledge_evolution_panel">Civilization Knowledge-Evolution</button>
+      <button class="tabbtn" data-target="insight_panel">Insight</button>
+      <button class="tabbtn" data-target="insight_law_strength_panel">Insight Law Strength</button>
+      <button class="tabbtn" data-target="insight_law_drift_panel">Law Drift Monitor</button>
+      <button class="tabbtn" data-target="concept_starmap_panel">Concept StarMap</button>
+      <button class="tabbtn" data-target="insight_priority_panel">Insight Priority</button>
+      <button class="tabbtn" data-target="insight_injection_panel">Insight Injection</button>
+      <button class="tabbtn" data-target="insight_flow_panel">Insight Flow</button>
+      <button class="tabbtn" data-target="insight_steering_panel">Insight Steering</button>
+      <button class="tabbtn" data-target="structure_strategy_panel">Structure Strategy</button>
+      <button class="tabbtn" data-target="step_learning_panel">Step Learning</button>
+      <button class="tabbtn" data-target="civilization_index_panel">Civilization Index</button>
+      <button class="tabbtn" data-target="civilization_stabilizer_panel">Civilization Auto-Stabilizer</button>
+      <button class="tabbtn" data-target="civilization_lattice_panel">Civilization Lattice</button>
+      <button class="tabbtn" data-target="civilization_forecast_panel">Civilization Forecast</button>
+      <button class="tabbtn" data-target="civilization_navigation_panel">Civilization Navigation</button>
+      <button class="tabbtn" data-target="civilization_actuator_panel">Civilization Actuator</button>
+      <button class="tabbtn" data-target="civilization_autodrive_panel">Civilization Auto-Drive</button>
+      <button class="tabbtn" data-target="civilization_judge_panel">Civilization Judge</button>
+      <button class="tabbtn" data-target="civilization_metasupervisor_panel">Civilization Meta-Supervisor</button>
+      <button class="tabbtn" data-target="civilization_metapolicy_panel">Civilization Meta-Policy</button>
+      <button class="tabbtn" data-target="civilization_policy_orchestrator_panel">Civilization Policy-Orchestrator</button>
+      <button class="tabbtn" data-target="civilization_alignment_kernel_panel">Civilization Alignment Kernel</button>
+      <button class="tabbtn" data-target="civilization_meta_causality_panel">Civilization Meta-Causality</button>
+      <button class="tabbtn" data-target="civilization_causal_decision_panel">Civilization Causal-Decision</button>
+      <button class="tabbtn" data-target="civilization_multiagent_panel">Civilization Multi-Agent</button>
+      <button class="tabbtn" data-target="civilization_autoexecutor_panel">Civilization Auto-Executor</button>
+      <button class="tabbtn" data-target="civilization_autofeedback_panel">Civilization Auto-Feedback</button>
+      <button class="tabbtn" data-target="civilization_adaptive_loop_panel">Civilization Adaptive-Loop</button>
+      <button class="tabbtn" data-target="civilization_structural_intelligence_panel">Civilization Structural-Intelligence</button>
+      <button class="tabbtn" data-target="civilization_structural_evolution_panel">Civilization Structural-Evolution</button>
+      <button class="tabbtn" data-target="civilization_structural_coherence_panel">Civilization Structural-Coherence</button>
+      <button class="tabbtn" data-target="civilization_structural_field_panel">Civilization Structural-Field</button>
+      <button class="tabbtn" data-target="civilization_behavioral_dynamics_panel">Civilization Behavioral-Dynamics</button>
+      <button class="tabbtn" data-target="civilization_behavior_evolution_feedback_panel">Behavior-Evolution Feedback</button>
+      <button class="tabbtn" data-target="civilization_mini_adapter_panel">Civilization → Mini Adapter</button>
+      <button class="tabbtn" data-target="civilization_mini_darwin_multifeedback_panel">Civilization ⇆ Mini ⇆ Darwin</button>
+      <button class="tabbtn" data-target="parallel_civilizations_panel">Parallel Civilizations</button>
+      <button class="tabbtn" data-target="civilization_diversity_coherence_panel">Civilization Diversity & Coherence</button>
+      <button class="tabbtn" data-target="civilization_external_constraints_panel">Civilization External Constraints</button>
+      <button class="tabbtn" data-target="civilization_internal_adaptation_panel">Civilization Internal Adaptation</button>
+      <button class="tabbtn" data-target="civilization_mini_darwin_adaptive_panel">Civilization Mini/Darwin Adaptive Evolution</button>
+      <button class="tabbtn" data-target="civilization_multi_environment_panel">Civilization Multi-Environment Simulation</button>
+      <button class="tabbtn" data-target="civilization_environment_branching_panel">Civilization Environment Branching</button>
+      <button class="tabbtn" data-target="civilization_environment_evolution_panel">Civilization Environment Evolution</button>
+      <button class="tabbtn" data-target="civilization_environment_speciation_panel">Civilization Environment Speciation</button>
+      <button class="tabbtn" data-target="civilization_clade_adaptation_panel">Clade-Level Civilization Adaptation</button>
+      <button class="tabbtn" data-target="civilization_clade_specialization_panel">Clade Specialization</button>
+      <button class="tabbtn" data-target="civilization_clade_interaction_panel">Clade Interaction</button>
+      <button class="tabbtn" data-target="civilization_clade_interaction_evolution_panel">Clade Interaction → Evolution</button>
+      <button class="tabbtn" data-target="civilization_co_evolution_panel">Co-Evolution</button>
+      <button class="tabbtn" data-target="civilization_co_evolution_field_panel">Co-Evolution Field</button>
+      <button class="tabbtn" data-target="civilization_field_consolidation_panel">Field Consolidation</button>
+      <button class="tabbtn" data-target="civilization_tri_overlayer_integration_panel">Tri-Layer Overlayer Integration</button>
+    </div>
+    <div id="api_panel" class="panel active">
+      <iframe src="../ab_test/dashboard/api_law_dashboard.html"></iframe>
+    </div>
+    <div id="math_panel" class="panel">
+      <iframe src="../mini_math/dashboard/math_research_dashboard.html"></iframe>
+    </div>
+    <div id="behavior_panel" class="panel">
+      <iframe src="../mini_behavior/dashboard/behavior_dashboard.html"></iframe>
+    </div>
+    <div id="correlation_panel" class="panel">
+      <iframe src="../research/correlation_dashboard.html"></iframe>
+    </div>
+    <div id="persona_panel" class="panel">
+      <iframe src="../mini_behavior/dashboard/persona_dashboard.html"></iframe>
+    </div>
+    <div id="concept_panel" class="panel">
+      <iframe src="../concept_digger/dashboard/concept_digger_dashboard.html"></iframe>
+    </div>
+    <div id="causal_adoption_panel" class="panel">
+      <iframe src="../research/causal_adoption_dashboard.html"></iframe>
+    </div>
+    <div id="hyper_panel" class="panel">
+      <iframe src="../research/hyper_dashboard.html"></iframe>
+    </div>
+    <div id="lifecycle_panel" class="panel">
+      <iframe src="../research/law_lifecycle_dashboard.html"></iframe>
+    </div>
+    <div id="evolution_tree_panel" class="panel">
+      <iframe src="../research/evolution_tree_dashboard.html"></iframe>
+    </div>
+    <div id="health_panel" class="panel">
+      <iframe src="../research/health_dashboard.html"></iframe>
+    </div>
+    <div id="anomaly_panel" class="panel">
+      <iframe src="../research/anomaly_dashboard.html"></iframe>
+    </div>
+    <div id="stabilizer_panel" class="panel">
+      <iframe src="../research/stabilizer_dashboard.html"></iframe>
+    </div>
+    <div id="daily_report_panel" class="panel">
+      <iframe src="../research/daily_research_report.html"></iframe>
+    </div>
+    <div id="reasoner_panel" class="panel">
+      <iframe src="../research/reasoner_daily_report.html"></iframe>
+    </div>
+    <div id="rule_candidate_panel" class="panel">
+      <iframe src="../research/rule_candidate_v1.html"></iframe>
+    </div>
+    <div id="rule_evolution_panel" class="panel">
+      <iframe src="../research/rule_evolution_monitor.html"></iframe>
+    </div>
+    <div id="map_viewer_panel" class="panel">
+      <iframe src="../../nostall_os/map_layer/map_viewer.html"></iframe>
+    </div>
+    <div id="civilization_dashboard_panel" class="panel">
+      <iframe src="../research/civilization_dashboard.html"></iframe>
+    </div>
+    <div id="attractor_dashboard_panel" class="panel">
+      <iframe src="../map_kernel/attractor_dashboard.html"></iframe>
+    </div>
+    <div id="zero_api_dashboard_panel" class="panel">
+      <iframe src="../map_kernel/zero_api_dashboard.html"></iframe>
+    </div>
+    <div id="mini_role_impact_dashboard_panel" class="panel">
+      <iframe src="../map_kernel/mini_role_impact_dashboard.html"></iframe>
+    </div>
+    <div id="kernel_revision_dashboard_panel" class="panel">
+      <iframe src="../map_kernel/kernel_revision_dashboard.html"></iframe>
+    </div>
+    <div id="kernel_longitudinal_dashboard_panel" class="panel">
+      <iframe src="../map_kernel/kernel_longitudinal_dashboard.html"></iframe>
+    </div>
+    <div id="scheduler_dashboard_panel" class="panel">
+      <iframe src="../scheduler/scheduler_dashboard.html"></iframe>
+    </div>
+    <div id="parallel_mini_reinforcement_panel" class="panel">
+      <iframe src="parallel_mini_reinforcement_dashboard_v02.html"></iframe>
+    </div>
+    <div id="civilization_policy_panel" class="panel">
+      <iframe src="civilization_policy_dashboard_v01.html"></iframe>
+    </div>
+    <div id="civilization_correction_panel" class="panel">
+      <iframe src="civilization_correction_dashboard_v01.html"></iframe>
+    </div>
+    <div id="civilization_evolution_panel" class="panel">
+      <iframe src="civilization_evolution_dashboard_v01.html"></iframe>
+    </div>
+    <div id="civilization_meta_policy_panel" class="panel">
+      <iframe src="civilization_meta_policy_dashboard_v01.html"></iframe>
+    </div>
+    <div id="civilization_knowledge_evolution_panel" class="panel">
+      <iframe src="civilization_knowledge_evolution_dashboard_v01.html"></iframe>
+    </div>
+    <div id="insight_panel" class="panel">
+      <iframe src="../research/insight_dashboard.html"></iframe>
+    </div>
+    <div id="insight_law_strength_panel" class="panel">
+      <iframe src="../research/insight_law_strength_dashboard.html"></iframe>
+    </div>
+    <div id="insight_law_drift_panel" class="panel">
+      <iframe src="../research/insight_law_drift_dashboard.html"></iframe>
+    </div>
+    <div id="concept_starmap_panel" class="panel">
+      <iframe src="../research/concept_starmap_dashboard.html"></iframe>
+    </div>
+    <div id="insight_priority_panel" class="panel">
+      <iframe src="../research/insight_priority_dashboard.html"></iframe>
+    </div>
+    <div id="insight_injection_panel" class="panel">
+      <iframe src="../research/insight_injection_dashboard.html"></iframe>
+    </div>
+    <div id="insight_flow_panel" class="panel">
+      <iframe src="../research/insight_flow_dashboard.html"></iframe>
+    </div>
+    <div id="insight_steering_panel" class="panel">
+      <iframe src="../research/insight_steering_dashboard.html"></iframe>
+    </div>
+    <div id="structure_strategy_panel" class="panel">
+      <iframe src="structure_strategy_dashboard.html"></iframe>
+    </div>
+    <div id="step_learning_panel" class="panel">
+      <iframe src="step_learning_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_index_panel" class="panel">
+      <iframe src="../research/civilization_index_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_stabilizer_panel" class="panel">
+      <iframe src="../research/civilization_stabilizer_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_lattice_panel" class="panel">
+      <iframe src="../research/civilization_lattice_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_forecast_panel" class="panel">
+      <iframe src="../research/civilization_forecast_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_navigation_panel" class="panel">
+      <iframe src="../research/civilization_navigation_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_actuator_panel" class="panel">
+      <iframe src="../research/civilization_actuator_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_autodrive_panel" class="panel">
+      <iframe src="../research/civilization_autodrive_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_judge_panel" class="panel">
+      <iframe src="../research/civilization_judge_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_metasupervisor_panel" class="panel">
+      <iframe src="../research/civilization_metasupervisor_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_metapolicy_panel" class="panel">
+      <iframe src="../research/civilization_metapolicy_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_policy_orchestrator_panel" class="panel">
+      <iframe src="../research/civilization_policy_orchestrator_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_alignment_kernel_panel" class="panel">
+      <iframe src="../research/civilization_alignment_kernel_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_meta_causality_panel" class="panel">
+      <iframe src="../research/civilization_meta_causality_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_causal_decision_panel" class="panel">
+      <iframe src="../research/civilization_causal_decision_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_multiagent_panel" class="panel">
+      <iframe src="../research/civilization_multiagent_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_autoexecutor_panel" class="panel">
+      <iframe src="../research/civilization_autoexecutor_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_autofeedback_panel" class="panel">
+      <iframe src="../research/civilization_autofeedback_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_adaptive_loop_panel" class="panel">
+      <iframe src="../research/civilization_adaptive_loop_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_structural_intelligence_panel" class="panel">
+      <iframe src="../research/civilization_structural_intelligence_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_structural_evolution_panel" class="panel">
+      <iframe src="../research/civilization_structural_evolution_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_structural_coherence_panel" class="panel">
+      <iframe src="../research/civilization_structural_coherence_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_structural_field_panel" class="panel">
+      <iframe src="../research/civilization_structural_field_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_behavioral_dynamics_panel" class="panel">
+      <iframe src="../research/civilization_behavioral_dynamics_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_behavior_evolution_feedback_panel" class="panel">
+      <iframe src="../research/civilization_behavior_evolution_feedback_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_mini_adapter_panel" class="panel">
+      <iframe src="../research/civilization_mini_adapter_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_mini_darwin_multifeedback_panel" class="panel">
+      <iframe src="../research/civilization_mini_darwin_multifeedback_dashboard.html"></iframe>
+    </div>
+    <div id="parallel_civilizations_panel" class="panel">
+      <iframe src="../research/parallel_civilizations_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_diversity_coherence_panel" class="panel">
+      <iframe src="../research/civilization_diversity_coherence_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_external_constraints_panel" class="panel">
+      <iframe src="../research/civilization_external_constraints_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_internal_adaptation_panel" class="panel">
+      <iframe src="../research/civilization_internal_adaptation_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_mini_darwin_adaptive_panel" class="panel">
+      <iframe src="../research/civilization_mini_darwin_adaptive_evolution_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_multi_environment_panel" class="panel">
+      <iframe src="../research/civilization_multi_environment_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_environment_branching_panel" class="panel">
+      <iframe src="../research/civilization_environment_branching_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_environment_evolution_panel" class="panel">
+      <iframe src="../research/civilization_environment_evolution_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_environment_speciation_panel" class="panel">
+      <iframe src="../research/civilization_environment_speciation_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_clade_adaptation_panel" class="panel">
+      <iframe src="../research/civilization_clade_adaptation_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_clade_specialization_panel" class="panel">
+      <iframe src="../research/civilization_clade_specialization_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_clade_interaction_panel" class="panel">
+      <iframe src="../research/civilization_clade_interaction_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_clade_interaction_evolution_panel" class="panel">
+      <iframe src="../research/civilization_clade_interaction_evolution_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_co_evolution_panel" class="panel">
+      <iframe src="../research/civilization_co_evolution_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_co_evolution_field_panel" class="panel">
+      <iframe src="../research/civilization_co_evolution_field_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_field_consolidation_panel" class="panel">
+      <iframe src="../research/civilization_field_consolidation_dashboard.html"></iframe>
+    </div>
+    <div id="civilization_tri_overlayer_integration_panel" class="panel">
+      <iframe src="../research/civilization_tri_overlayer_integration_dashboard.html"></iframe>
+    </div>
+  </div>
+  <script>
+    const buttons = Array.from(document.querySelectorAll(".tabbtn"));
+    const panels = Array.from(document.querySelectorAll(".panel"));
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-target");
+        for (const b of buttons) b.classList.remove("active");
+        for (const p of panels) p.classList.remove("active");
+        btn.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    }
+  </script>
+</body>
+</html>

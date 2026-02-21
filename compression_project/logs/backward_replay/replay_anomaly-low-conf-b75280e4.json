@@ -1,0 +1,27 @@
+{
+  "task_id": "anomaly-low-conf-b75280e4",
+  "anomaly_points": [
+    {
+      "step_index": 0,
+      "timestamp": "2025-12-11T14:32:00.432349+00:00",
+      "mini_name": "PatternDetectMini",
+      "residual": 0.08,
+      "confidence": 0.45,
+      "type": "low_confidence",
+      "context": {
+        "task": "異常テスト: PatternDetectMiniで低confidence発生",
+        "selected": true
+      },
+      "response": {
+        "status": "ok",
+        "result": "異常テスト: confidenceが低すぎます"
+      }
+    }
+  ],
+  "residual_spikes": [],
+  "decision_divergence": [],
+  "root_cause": "異常点が 1 個検出。Miniの返答品質に問題",
+  "recommendations": [
+    "低信頼度異常が 1 個検出。Miniの信頼度計算またはタスクの難易度設定を見直し"
+  ]
+}

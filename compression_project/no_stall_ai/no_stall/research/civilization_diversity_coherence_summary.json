@@ -1,0 +1,11 @@
+{
+  "regulator_phase": "diversify",
+  "diversity_index": 0.0291,
+  "coherence_index": 0.6665,
+  "divergence_score": 0.0457,
+  "interaction_strength": 0.9555,
+  "merged_count": 3,
+  "forked_count": 0,
+  "eliminated_count": 0,
+  "top_action": "inject_structural_noise"
+}

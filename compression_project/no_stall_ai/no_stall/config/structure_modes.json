@@ -1,0 +1,25 @@
+{
+  "default_mode": "structure_opt",
+  "modes": {
+    "structure_opt": {
+      "cost": 0.7,
+      "sigma": 0.2,
+      "law": 0.1
+    },
+    "research_opt": {
+      "cost": 0.2,
+      "sigma": 0.4,
+      "law": 0.4
+    },
+    "robust_opt": {
+      "cost": 0.4,
+      "sigma": 0.5,
+      "law": 0.1
+    },
+    "creative_opt": {
+      "cost": 0.3,
+      "sigma": 0.2,
+      "law": 0.5
+    }
+  }
+}

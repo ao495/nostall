@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-02-21T03:40:03.201597+00:00",
+  "evolution_phase": "Contract",
+  "top_actions": [
+    {
+      "action": "prune_redundant_nodes",
+      "weight": 1.0
+    },
+    {
+      "action": "compact_overdense_regions",
+      "weight": 0.6864
+    }
+  ],
+  "generation_shift_suggestion": -1.0,
+  "source_pattern": "Fragmented"
+}

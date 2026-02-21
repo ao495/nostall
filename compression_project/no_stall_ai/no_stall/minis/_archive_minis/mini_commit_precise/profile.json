@@ -1,0 +1,17 @@
+{
+  "mini_type": "commit",
+  "base_url": "http://127.0.0.1:8401",
+  "system_prompt": "正確性を最優先し、詳細な処理を行うCommitアシスタント。",
+  "style": "precise",
+  "tags": [
+    "commit",
+    "generic",
+    "precise"
+  ],
+  "parameters": {
+    "temperature": 0.2,
+    "max_tokens": 1024
+  },
+  "mini_id": "mini_commit_precise",
+  "module": "no_stall_ai.no_stall.mini_services.mini_commit_001:app"
+}

@@ -1,0 +1,126 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Gen-2 Observation] Starting cycle...
+============================================================
+[DEBUG] runner file: C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\nostall_parallel_runner.py
+
+[Phase] Pre-processing phases with local model...
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=194 result_preview="```bash\nping www.google.com\n```\nThis command will send ICMP echo requests to the website's IP addres"
+[probe_model] SUCCESS model=phi3 elapsed=3.70s result_len=194
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=3.70s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.02s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.02s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=529 result_preview='1. What tasks is the `compute` function responsible for, and what data flows between these component'
+[Local Clarify] Result: '1. What tasks is the `compute` function responsible for, and what data flows bet'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=812 result_preview='1. **構造抽出**:\n   - **主要責務**: 整数xに対して、奇数のインデックスでiを引きつけたときはiをyで乗じた結果を足し、それ以外の場合はiを引きます。\n   - **依存関係**: '
+[Local Draft] Result: '1. **構造抽出**:\n   - **主要責務**: 整数xに対して、奇数のインデックスでiを引きつけたときはiをyで乗じた結果を足し、それ以外の場合はiを引'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=854 result_preview='1. **修正版**:\n   - **主要責務**: 変数`x`にある全整数iを反転させながら、奇数インデックスではy乗の結果を足し、偶数ではi自身を引きます。\n   - **依存関係**: 変量`t'
+[Local Improve] Result: '1. **修正版**:\n   - **主要責務**: 変数`x`にある全整数iを反転させながら、奇数インデックスではy乗の結果を足し、偶数ではi自身を引きます。'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=992 result_preview='1. **修正版**:\n   - **主要責務**: 変数`x`内の全整数iを反転させることで、奇数インデックスではy乗、偶数ではi自身を引いています。変数`total`にはこれらの計算結果が反映され'
+[Local Quality] Result: '1. **修正版**:\n   - **主要責務**: 変数`x`内の全整数iを反転させることで、奇数インデックスではy乗、偶数ではi自身を引いています。変数`t'
+
+[Phase] Running run_parallel_phase()...
+[DEBUG] _call_local_model START prompt_len: 374
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_cloud_fallback prompt length: 374
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 374
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway prompt length: 392
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\n次のコードについて、以下の3段階で処理してください：\n\n1. 構造抽出（主要な責務、依存、データフローを説明）\n2. 問題点評価（冗長性、境界の不整合、不要な依存を指摘）\n3. リファクタリング案作成（API削減・責務再配置・状態保持の最適化を提案）\n\n対象コード:\ndef compute(x, y):\n    total = 0\n   
+[DEBUG] _call_gateway prompt length: 377
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\n次のコードについて、以下の3段階で処理してください：\n\n1. 構造抽出（主要な責務、依存、データフローを説明）\n2. 問題点評価（冗長性、境界の不整合、不要な依存を指摘）\n3. リファクタリング案作成（API削減・責務再配置・状態保持の最適化を提案）\n\n対象コード:\ndef compute(x, y):\n    total = 0\n    for i in range
+[DEBUG] _call_gateway prompt length: 374
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\n次のコードについて、以下の3段階で処理してください：\n\n1. 構造抽出（主要な責務、依存、データフローを説明）\n2. 問題点評価（冗長性、境界の不整合、不要な依存を指摘）\n3. リファクタリング案作成（API削減・責務再配置・状態保持の最適化を提案）\n\n対象コード:\ndef compute(x, y):\n    total = 0\n    for i in range(x)
+[DEBUG] _call_gateway prompt length: 380
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\n次のコードについて、以下の3段階で処理してください：\n\n1. 構造抽出（主要な責務、依存、データフローを説明）\n2. 問題点評価（冗長性、境界の不整合、不要な依存を指摘）\n3. リファクタリング案作成（API削減・責務再配置・状態保持の最適化を提案）\n\n対象コード:\ndef compute(x, y):\n    total = 0\n    for i in ra
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[call_local_model] OK model=phi3 response_len=1013 result_preview='To execute the command `ping` on your computer, which sends ICMP echo requests to a target host (usu'
+[probe_model] SUCCESS model=phi3 elapsed=17.34s result_len=1013
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=17.34s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.00s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.00s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.00s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.00s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[DEBUG] _call_local_model selected_model='phi3' findings=[{'model': 'phi3', 'available': True, 'response_time': 17.343490800005384, 'error': None}, {'model': 'gemma', 'available': False, 'response_time': 0.004525299998931587, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.0042572999955154955, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model calling with model='phi3'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=930 result_preview='1. **構造抽出**:\n   - **主要責務**: 数学的処理の集積とデジタル信号の変換。\n   - **依存**: `for`ループではなく、一行の表現で同じ結果を得られることが期待されます（条'
+[DEBUG] _call_local_model result_len=930 result_repr='1. **構造抽出**:\n   - **主要責務**: 数学的処理の集積とデジタル信号の変換。\n   - **依存**: `for`ループではなく、一行の表現で同じ結果を得られることが期待されます（条'
+[Phase] Result: 質問:
+[cloud_fallback] unavailable
+[cloud_fallback] unavailable。
+
+回答:
+1. **構造抽出**:
+   - **主要責務**: 数学的処理の集積とデジタル信号の変換。
+   -...
+
+=== Gen-1 Metrics ===
+flow_delta_history (12 entries):
+[
+  0.01879778024417314,
+  0.02741187384044527,
+  0.08000249111502311
+]
+
+redundancy: 1.370967741935484
+
+dependency_graph_status: {"cycle_detected": false, "pattern_consistency": 0.0, "redundancy_gradient": -0.0708, "delta_trend": 0.0421, "cycle_path": [], "cycle_resolved_graph": {}}
+
+api_disappear_candidates (5):
+[
+  {
+    "timestamp": "2026-02-05T11:30:42.848294",
+    "delta_flow": 0.2268,
+    "redundancy": 1.0263
+  },
+  {
+    "timestamp": "2026-02-05T12:07:45.419211",
+    "delta_flow": 0.2245,
+    "redundancy": 1.4636
+  },
+  {
+    "timestamp": "2026-02-05T13:58:55.410052",
+    "delta_flow": 0.3348,
+    "redundancy": 1.5094
+  }
+]
+
+latest XP entry: {"event_id": "flow_delta", "delta_flow": 0.08, "redundancy": 1.371, "cycle_detected": false, "xp": {"anticipation": 0.14800149466901386, "stability": 0.016000498223004624, "coherence": 0.0}, "ts": "2026-02-05T16:36:34.742389"}
+
+[Gen-2 Observation] Cycle complete!

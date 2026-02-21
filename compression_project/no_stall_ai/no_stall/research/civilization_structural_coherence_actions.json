@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-02-21T03:50:02.290664+00:00",
+  "coherence_phase": "Rebalance",
+  "top_actions": [
+    {
+      "action": "redistribute_navigation_axes",
+      "target": "signal_constraint_delta",
+      "strength": 0.997,
+      "reason": "axis_skew"
+    },
+    {
+      "action": "rebalance_weight_distribution",
+      "target": "cluster_weights",
+      "strength": 0.2,
+      "reason": "weight_imbalance"
+    },
+    {
+      "action": "shift_causal_center",
+      "target": "causal_core",
+      "strength": 0.0393,
+      "reason": "causal_mismatch"
+    }
+  ],
+  "action_count": 3,
+  "source_evolution_phase": "Contract"
+}

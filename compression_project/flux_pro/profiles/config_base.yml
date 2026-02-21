@@ -1,0 +1,13 @@
+﻿# === Flux Pro Base Configuration ===
+mode: auto        # auto / human / ai / hybrid / extreme
+compression:
+  level: balanced
+  retry_limit: 3
+  safe_mode: true
+paths:
+  input: ../../inputs/
+  output: ../../outputs/
+  logs: ../../logs/
+logging:
+  enable: true
+  format: jsonl

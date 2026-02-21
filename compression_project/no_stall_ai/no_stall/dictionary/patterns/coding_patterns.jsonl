@@ -1,0 +1,2 @@
+{"timestamp": "2026-02-20T08:46:57.015511+00:00", "domain": "coding", "claim": "エラー処理は例外型ごとに分離すると保守性が上がる", "pattern": {"name": "exception-split", "structure": ["try", "except", "specific-handler"], "example": "Pythonの例外型別ハンドリング"}}
+{"timestamp": "2026-02-20T09:42:04.968273+00:00", "domain": "coding", "claim": "例外処理を関数分割すると保守性が向上する", "pattern": {"name": "exception-split", "structure": ["try", "except", "specific-handler"], "example": "py"}}

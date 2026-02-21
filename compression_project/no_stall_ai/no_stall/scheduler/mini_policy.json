@@ -1,0 +1,18 @@
+{
+  "version": "v1.8-mini-policy",
+  "generated_at": "2026-02-19T08:22:16.583010+00:00",
+  "scheduler_weights": {
+    "drift_variance": 0.42,
+    "match_rate": 0.18,
+    "role_ratio_diff": 0.12,
+    "revision_recent": 0.16,
+    "failure_count_recent": 0.12
+  },
+  "alpha": 0.05,
+  "context": {
+    "match_rate": 0.0,
+    "role_ratio_diff": 0.0,
+    "revision_recent": 0.0,
+    "failure_count_recent": 0.0
+  }
+}

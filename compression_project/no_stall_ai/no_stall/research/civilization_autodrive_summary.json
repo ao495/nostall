@@ -1,0 +1,30 @@
+{
+  "mode": "Recovery",
+  "phase": "Stabilize",
+  "mix_after": {
+    "priority": 0.0,
+    "novelty": 0.0,
+    "repair": 1.0
+  },
+  "steering_after": {
+    "signal_target": 0.195,
+    "constraint_target": 0.2671,
+    "delta_target": 0.2968
+  },
+  "generation_after": 6,
+  "stabilizer_adjustment": {
+    "repair_boost": 0.0252,
+    "signal_boost": 0.0,
+    "constraint_boost": -0.1,
+    "delta_adjust": 0.0
+  },
+  "expected_ci_gain": 0.0923,
+  "expected_phase_next": "Stabilize",
+  "safety_guard": {
+    "novelty_locked": false,
+    "steering_sum_limited": true,
+    "mix_delta_limited": true,
+    "generation_limited": true,
+    "spike_override": false
+  }
+}

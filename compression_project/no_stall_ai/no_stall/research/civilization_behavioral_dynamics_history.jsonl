@@ -1,0 +1,4 @@
+{"timestamp": "2026-02-13T00:18:15.857738+00:00", "behavior_phase": "Stabilize", "behavior_strength": 0.6863, "expected_ci_gain": 0.3322, "top_action": "damp_tension_oscillation"}
+{"timestamp": "2026-02-19T04:00:02.181136+00:00", "behavior_phase": "Stabilize", "behavior_strength": 0.7092, "expected_ci_gain": 0.3137, "top_action": "damp_tension_oscillation"}
+{"timestamp": "2026-02-20T04:00:04.184624+00:00", "behavior_phase": "Stabilize", "behavior_strength": 0.6886, "expected_ci_gain": 0.33, "top_action": "damp_tension_oscillation"}
+{"timestamp": "2026-02-21T04:00:02.261969+00:00", "behavior_phase": "Stabilize", "behavior_strength": 0.8353, "expected_ci_gain": 0.3519, "top_action": "damp_tension_oscillation"}

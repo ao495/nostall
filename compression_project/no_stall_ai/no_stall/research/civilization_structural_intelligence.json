@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-02-21T03:30:03.068890+00:00",
+  "structural_score": 0.4136,
+  "structure_pattern": "Fragmented",
+  "mesh_density": 0.0805,
+  "causal_entropy": 0.9889,
+  "causal_integrity": 0.0111,
+  "alignment_consistency": 0.75,
+  "dynamical_balance": 0.8065,
+  "decision_stability": 0.7946,
+  "weak_points": [
+    "low_mesh_density",
+    "causal_entropy_high",
+    "loop_overload"
+  ],
+  "expected_ci_gain": 0.2819,
+  "generation_shift_suggestion": -1.0
+}

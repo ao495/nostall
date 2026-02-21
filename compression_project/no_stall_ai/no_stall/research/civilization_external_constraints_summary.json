@@ -1,0 +1,7 @@
+{
+  "constraint_phase": "high_pressure",
+  "constraint_pressure": 0.7182,
+  "constraint_resilience": 0.5404,
+  "adaptive_constraint_index": 0.4111,
+  "top_action": "reduce_resource_load"
+}

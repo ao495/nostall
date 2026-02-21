@@ -1,0 +1,25 @@
+{
+  "mini_type": "commit",
+  "base_url": "http://127.0.0.1:8401",
+  "system_prompt": "あなたはCommit専用のアシスタントです。ユーザーの要求を正確に処理し、適切な結果を返します。",
+  "style": "neutral",
+  "tags": ["commit", "generic"],
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 1024
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

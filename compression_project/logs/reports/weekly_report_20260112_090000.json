@@ -1,0 +1,27 @@
+{
+  "period": "weekly",
+  "start_date": "2026-01-05T09:00:00.015423+00:00",
+  "end_date": "2026-01-12T09:00:00.015423+00:00",
+  "generated_at": "2026-01-12T09:00:00.032038+00:00",
+  "operations": {
+    "total": 0,
+    "successful": 0,
+    "failed": 0,
+    "success_rate": 0.0,
+    "by_type": {}
+  },
+  "sales": {
+    "total_sales": 0,
+    "transaction_count": 0,
+    "average_amount": 0
+  },
+  "reinvestment": {
+    "reinvest_dev": 0,
+    "reserve_fund": 0,
+    "experiment_budget": 0,
+    "total_reinvested": 0
+  },
+  "learning": {
+    "good_patterns_added": 0
+  }
+}

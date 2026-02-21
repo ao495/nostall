@@ -1,0 +1,60 @@
+{
+  "timestamp": "2025-11-17 18:48:53",
+  "score": 86,
+  "summary": {
+    "total": 5,
+    "passed": 4,
+    "failed": 1
+  },
+  "results": {
+    "hub_health": {
+      "status": 200,
+      "raw": "{\"status\": \"ok\", \"service\": \"hub\", \"timestamp\": \"2025-11-17T18:48:48.826830\"}",
+      "parsed": {
+        "status": "ok",
+        "service": "hub",
+        "timestamp": "2025-11-17T18:48:48.826830"
+      },
+      "elapsed": 0.009251594543457031
+    },
+    "commander_health": {
+      "status": 200,
+      "raw": "{\"status\":\"ok\",\"service\":\"commander\"}",
+      "parsed": {
+        "status": "ok",
+        "service": "commander"
+      },
+      "elapsed": 0.9214978218078613
+    },
+    "commander_run": {
+      "status": 500,
+      "raw": "{\"detail\":\"503: No Clarify Mini with depth 0 available\"}",
+      "parsed": {
+        "detail": "503: No Clarify Mini with depth 0 available"
+      },
+      "elapsed": 4.084437131881714
+    },
+    "projectmap_health": {
+      "status": 200,
+      "raw": "{\"status\":\"ok\",\"mini\":\"project_map\",\"root\":\"C:\\\\Users\\\\kuron\\\\Desktop\\\\gemini_test\\\\compression_project\",\"cache_exists\":true}",
+      "parsed": {
+        "status": "ok",
+        "mini": "project_map",
+        "root": "C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project",
+        "cache_exists": true
+      },
+      "elapsed": 0.003504514694213867
+    },
+    "clarify_health": {
+      "status": 200,
+      "raw": "{\"status\":\"ok\",\"service\":\"mini_clarify_001\",\"role\":\"clarification_specialist\",\"version\":\"1.0.0\"}",
+      "parsed": {
+        "status": "ok",
+        "service": "mini_clarify_001",
+        "role": "clarification_specialist",
+        "version": "1.0.0"
+      },
+      "elapsed": 0.0025823116302490234
+    }
+  }
+}

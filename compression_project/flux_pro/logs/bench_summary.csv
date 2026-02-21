@@ -1,0 +1,6 @@
+mode,total_records,success_rate,failure_rate,return_rate,avg_compression_rate,throughput_records_per_sec
+standard,1000,96.60%,3.40%,74.20%,0.9442,8117.83
+extreme,1000,75.00%,25.00%,51.20%,0.7889,6379.15
+auto,1000,74.30%,25.70%,51.40%,0.8016,3688.39
+hybrid,1000,100.00%,0.00%,78.30%,0.9271,3718.75
+hybrid_v2,1000,96.60%,3.40%,96.60%,0.9970,2063.19

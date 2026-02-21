@@ -1,0 +1,4 @@
+{"domain":"coding","claim":"例外処理を関数化すると保守性が向上する","patterns":[{"name":"func","structure":["extract","handler"]}],"rationale":["..."],"drift_score":0.14,"confidence":0.82}
+{"domain":"coding","claim":"エラー処理を外出しにすることでコードの保守性が増す","patterns":[{"name":"func","structure":["extract","handler"]}],"rationale":["..."],"drift_score":0.19,"confidence":0.76}
+{"domain":"coding","claim":"例外ハンドリングを切り出すとコードが整理される","patterns":[{"name":"func","structure":["extract","handler"]}],"rationale":["..."],"drift_score":0.21,"confidence":0.80}
+{"domain":"coding","claim":"関数で例外処理をまとめれば読みやすさが上がる","patterns":[{"name":"func","structure":["extract","handler"]}],"rationale":["..."],"drift_score":0.18,"confidence":0.78}

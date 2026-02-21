@@ -1,0 +1,4 @@
+{"timestamp": "2026-02-13T00:12:11.261633+00:00", "field_strength": 0.6121, "field_phase": "Tension", "tension_tensor_norm": 1.2161, "top_action": "stabilize_field"}
+{"timestamp": "2026-02-19T03:55:02.510297+00:00", "field_strength": 0.6676, "field_phase": "Tension", "tension_tensor_norm": 1.5019, "top_action": "stabilize_field"}
+{"timestamp": "2026-02-20T03:55:04.735876+00:00", "field_strength": 0.6112, "field_phase": "Tension", "tension_tensor_norm": 1.2458, "top_action": "stabilize_field"}
+{"timestamp": "2026-02-21T03:55:02.290762+00:00", "field_strength": 0.6325, "field_phase": "Tension", "tension_tensor_norm": 1.2318, "top_action": "stabilize_field"}

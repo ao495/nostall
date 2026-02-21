@@ -1,0 +1,16 @@
+{
+  "decision": "reject",
+  "reason": "match_rate 0.0000 < 0.7500",
+  "stage": "threshold_gate",
+  "thresholds": {
+    "min_match_rate": 0.75,
+    "min_top_divergence": 4,
+    "min_avg_confidence": 0.55
+  },
+  "observed": {
+    "match_rate": 0.0,
+    "top_divergence": 0.0,
+    "avg_confidence": 0.0
+  },
+  "generated_at": "2026-02-18T23:31:09.261921+00:00"
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Multi-Environment Simulation</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Multi-Environment Simulation</h2>
+      <div>source: <code>no_stall/research/civilization_multi_environment.json</code> / <code>no_stall/research/civilization_multi_environment_summary.json</code> / <code>no_stall/research/civilization_multi_environment_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | EDI: <b id="edi"></b> | stability: <b id="stb"></b> | avg_pressure: <b id="ap"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="main_plot"></div></div>
+      <div class="card"><div id="env_plot"></div></div>
+      <div class="card"><div id="score_heat"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card"><h3>Actions</h3><pre id="actions"></pre></div>
+      <div class="card"><h3>Summary</h3><pre id="summary"></pre></div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T05:30:02.801857+00:00", "multi_environment_phase": "adaptive_balancing", "environment_count": 4, "environment_rows": [{"environment": "resource_scarcity", "constraint_profile": {"physical": 0.52, "resource": 0.8, "communication": 0.55, "cognitive": 0.42, "social": 0.42, "noise": 0.35}, "constraint_pressure": 0.51, "avg_civilization_fitness": 0.4315, "best_civilization": "civilization_B", "worst_civilization": "civilization_A", "fitness_spread": 0.0062}, {"environment": "communication_delay", "constraint_profile": {"physical": 0.47, "resource": 0.61, "communication": 0.71, "cognitive": 0.45, "social": 0.43, "noise": 0.4}, "constraint_pressure": 0.5117, "avg_civilization_fitness": 0.4312, "best_civilization": "civilization_B", "worst_civilization": "civilization_A", "fitness_spread": 0.0062}, {"environment": "high_noise_flux", "constraint_profile": {"physical": 0.46, "resource": 0.63, "communication": 0.55, "cognitive": 0.46, "social": 0.41, "noise": 0.59}, "constraint_pressure": 0.5167, "avg_civilization_fitness": 0.4302, "best_civilization": "civilization_B", "worst_civilization": "civilization_A", "fitness_spread": 0.0062}, {"environment": "balanced_baseline", "constraint_profile": {"physical": 0.38, "resource": 0.52, "communication": 0.42, "cognitive": 0.37, "social": 0.33, "noise": 0.24}, "constraint_pressure": 0.3767, "avg_civilization_fitness": 0.4582, "best_civilization": "civilization_B", "worst_civilization": "civilization_A", "fitness_spread": 0.0062}], "civilization_scores_by_environment": {"resource_scarcity": {"civilization_A": 0.4292, "civilization_B": 0.4354, "civilization_C": 0.43}, "communication_delay": {"civilization_A": 0.4289, "civilization_B": 0.4351, "civilization_C": 0.4297}, "high_noise_flux": {"civilization_A": 0.4279, "civilization_B": 0.4341, "civilization_C": 0.4287}, "balanced_baseline": {"civilization_A": 0.4559, "civilization_B": 0.4621, "civilization_C": 0.4567}}, "environment_differentiation_index": 0.0062, "multi_environment_stability": 0.6874, "average_environment_pressure": 0.4788, "actions": [{"action": "maintain_adaptive_environment_balance", "strength": 0.6874, "reason": "balanced_multi_env_state"}], "summary": {"multi_environment_phase": "adaptive_balancing", "environment_count": 4, "environment_differentiation_index": 0.0062, "multi_environment_stability": 0.6874, "average_environment_pressure": 0.4788, "top_action": "maintain_adaptive_environment_balance"}, "history": [{"timestamp": "2026-02-13T01:52:36.373501+00:00", "multi_environment_phase": "adaptive_balancing", "environment_differentiation_index": 0.0062, "multi_environment_stability": 0.6867, "average_environment_pressure": 0.4788, "top_action": "maintain_adaptive_environment_balance"}, {"timestamp": "2026-02-19T05:30:02.432970+00:00", "multi_environment_phase": "adaptive_balancing", "environment_differentiation_index": 0.0062, "multi_environment_stability": 0.6792, "average_environment_pressure": 0.4788, "top_action": "maintain_adaptive_environment_balance"}, {"timestamp": "2026-02-20T05:30:03.646563+00:00", "multi_environment_phase": "adaptive_balancing", "environment_differentiation_index": 0.0062, "multi_environment_stability": 0.6865, "average_environment_pressure": 0.4788, "top_action": "maintain_adaptive_environment_balance"}, {"timestamp": "2026-02-21T05:30:02.801857+00:00", "multi_environment_phase": "adaptive_balancing", "environment_differentiation_index": 0.0062, "multi_environment_stability": 0.6874, "average_environment_pressure": 0.4788, "top_action": "maintain_adaptive_environment_balance"}]};
+document.getElementById("phase").textContent = S.multi_environment_phase || "";
+document.getElementById("edi").textContent = Number(S.environment_differentiation_index||0).toFixed(4);
+document.getElementById("stb").textContent = Number(S.multi_environment_stability||0).toFixed(4);
+document.getElementById("ap").textContent = Number(S.average_environment_pressure||0).toFixed(4);
+
+Plotly.newPlot("main_plot", [
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.environment_differentiation_index||0),
+    domain:{x:[0,0.48], y:[0,1]},
+    title:{text:"Env Differentiation"},
+    gauge:{axis:{range:[0,1]}}
+  },
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.multi_environment_stability||0),
+    domain:{x:[0.52,1], y:[0,1]},
+    title:{text:"Multi-Env Stability"},
+    gauge:{axis:{range:[0,1]}}
+  }
+], {title:"Multi-Environment Overview"}, {responsive:true});
+
+const rows = Array.isArray(S.environment_rows) ? S.environment_rows : [];
+Plotly.newPlot("env_plot", [
+  {x:rows.map(r=>String(r.environment||"")), y:rows.map(r=>Number(r.constraint_pressure||0)), type:"bar", name:"constraint_pressure"},
+  {x:rows.map(r=>String(r.environment||"")), y:rows.map(r=>Number(r.avg_civilization_fitness||0)), type:"bar", name:"avg_fitness"}
+], {title:"Environment Pressure vs Fitness", barmode:"group", yaxis:{range:[0,1]}}, {responsive:true});
+
+const scoreMap = S.civilization_scores_by_environment || {};
+const envs = Object.keys(scoreMap);
+const civSet = new Set();
+envs.forEach(e => Object.keys(scoreMap[e]||{}).forEach(c => civSet.add(c)));
+const civs = Array.from(civSet);
+const z = envs.map(e => civs.map(c => Number((scoreMap[e]||{})[c]||0)));
+Plotly.newPlot("score_heat", [{z:z, x:civs, y:envs, type:"heatmap", colorscale:"Viridis", zmin:0, zmax:1}], {title:"Civilization Fitness by Environment"}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.environment_differentiation_index||0)), type:"scatter", mode:"lines+markers", name:"EDI"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.multi_environment_stability||0)), type:"scatter", mode:"lines+markers", name:"stability"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.average_environment_pressure||0)), type:"scatter", mode:"lines+markers", name:"avg_pressure"}
+], {title:"Multi-Environment Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

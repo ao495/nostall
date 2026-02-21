@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "snap_implement_0515981f",
+  "type": "implement",
+  "parent": "nostall_main",
+  "timestamp": "2026-02-21T09:20:04.082178+00:00",
+  "sandbox_path": "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260221_092004_114f905a\\work\\snapshots_v01\\snap_implement_0515981f\\sandbox",
+  "scope": {
+    "read_only": [
+      "no_stall"
+    ],
+    "write_only": [
+      "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260221_092004_114f905a\\work\\snapshots_v01\\snap_implement_0515981f\\sandbox"
+    ]
+  },
+  "version": "v0.1"
+}

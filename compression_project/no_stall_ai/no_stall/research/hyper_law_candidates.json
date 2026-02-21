@@ -1,0 +1,171 @@
+{
+  "generated_utc": "2026-02-12T09:48:21.955458+00:00",
+  "source_hyper_jsonl": "no_stall\\research\\hyper_concepts.jsonl",
+  "min_hyper_score": 0.58,
+  "top_k": 10,
+  "candidate_count": 6,
+  "hyper_law_candidates": [
+    {
+      "id": "hyperlaw_0d6eff7c4170",
+      "concept_signature": "cu_1f80eb41da0cf7aa|cu_40e0e5c1104f5110|cu_c9536603a162d609",
+      "triad_ids": [
+        "cu_1f80eb41da0cf7aa",
+        "cu_40e0e5c1104f5110",
+        "cu_c9536603a162d609"
+      ],
+      "if": "domain_overlap=api_law AND align_domain>=0.250 AND align_causal>=0.667 AND align_boundary>=1.000",
+      "then": "prefer_internal_with_guard",
+      "confidence": 0.617775,
+      "evidence_strength": 0.375,
+      "impact_score": 0.617775,
+      "source": "hyper",
+      "active": false,
+      "metadata": {
+        "hyper_score": 0.617775,
+        "pair_scores": {
+          "ab": 0.853329,
+          "bc": 0.627335,
+          "ac": 0.625209
+        },
+        "common_constraint_sources": [
+          "law:law_candidate.json"
+        ]
+      }
+    },
+    {
+      "id": "hyperlaw_706907a32f74",
+      "concept_signature": "cu_31800b62a198254a|cu_c887ea5fc3d9ba5b|cu_e169d77e4260f201",
+      "triad_ids": [
+        "cu_31800b62a198254a",
+        "cu_c887ea5fc3d9ba5b",
+        "cu_e169d77e4260f201"
+      ],
+      "if": "domain_overlap=api_law AND align_domain>=0.250 AND align_causal>=0.500 AND align_boundary>=1.000",
+      "then": "prefer_internal_with_guard",
+      "confidence": 0.609409,
+      "evidence_strength": 0.32312,
+      "impact_score": 0.609409,
+      "source": "hyper",
+      "active": false,
+      "metadata": {
+        "hyper_score": 0.609409,
+        "pair_scores": {
+          "ab": 0.675265,
+          "bc": 0.635937,
+          "ac": 0.703855
+        },
+        "common_constraint_sources": [
+          "law:law_candidate.next.json"
+        ]
+      }
+    },
+    {
+      "id": "hyperlaw_72be63cc6bbc",
+      "concept_signature": "cu_31800b62a198254a|cu_9ea25b6d2a68c75a|cu_c887ea5fc3d9ba5b",
+      "triad_ids": [
+        "cu_31800b62a198254a",
+        "cu_9ea25b6d2a68c75a",
+        "cu_c887ea5fc3d9ba5b"
+      ],
+      "if": "domain_overlap=api_law,routing AND align_domain>=0.500 AND align_causal>=0.500 AND align_boundary>=1.000",
+      "then": "prefer_internal_with_guard",
+      "confidence": 0.586786,
+      "evidence_strength": 0.32312,
+      "impact_score": 0.586786,
+      "source": "hyper",
+      "active": false,
+      "metadata": {
+        "hyper_score": 0.586786,
+        "pair_scores": {
+          "ab": 0.641189,
+          "bc": 0.62758,
+          "ac": 0.675265
+        },
+        "common_constraint_sources": [
+          "law:law_candidate.next.json"
+        ]
+      }
+    },
+    {
+      "id": "hyperlaw_d5b1367e6fea",
+      "concept_signature": "cu_31800b62a198254a|cu_9ea25b6d2a68c75a|cu_e169d77e4260f201",
+      "triad_ids": [
+        "cu_31800b62a198254a",
+        "cu_9ea25b6d2a68c75a",
+        "cu_e169d77e4260f201"
+      ],
+      "if": "domain_overlap=api_law AND align_domain>=0.250 AND align_causal>=0.500 AND align_boundary>=1.000",
+      "then": "prefer_internal_with_guard",
+      "confidence": 0.586721,
+      "evidence_strength": 0.32312,
+      "impact_score": 0.586721,
+      "source": "hyper",
+      "active": false,
+      "metadata": {
+        "hyper_score": 0.586721,
+        "pair_scores": {
+          "ab": 0.641189,
+          "bc": 0.601889,
+          "ac": 0.703855
+        },
+        "common_constraint_sources": [
+          "law:law_candidate.next.json"
+        ]
+      }
+    },
+    {
+      "id": "hyperlaw_077292cffc1d",
+      "concept_signature": "cu_c887ea5fc3d9ba5b|cu_c9536603a162d609|cu_e169d77e4260f201",
+      "triad_ids": [
+        "cu_c887ea5fc3d9ba5b",
+        "cu_c9536603a162d609",
+        "cu_e169d77e4260f201"
+      ],
+      "if": "domain_overlap=api_law AND align_domain>=0.250 AND align_causal>=0.500 AND align_boundary>=1.000",
+      "then": "prefer_internal_with_guard",
+      "confidence": 0.58495,
+      "evidence_strength": 0.32312,
+      "impact_score": 0.58495,
+      "source": "hyper",
+      "active": false,
+      "metadata": {
+        "hyper_score": 0.58495,
+        "pair_scores": {
+          "ab": 0.670232,
+          "bc": 0.666606,
+          "ac": 0.635937
+        },
+        "common_constraint_sources": [
+          "law:law_candidate.json"
+        ]
+      }
+    },
+    {
+      "id": "hyperlaw_6cfe49031ac1",
+      "concept_signature": "cu_1f80eb41da0cf7aa|cu_40e0e5c1104f5110|cu_e169d77e4260f201",
+      "triad_ids": [
+        "cu_1f80eb41da0cf7aa",
+        "cu_40e0e5c1104f5110",
+        "cu_e169d77e4260f201"
+      ],
+      "if": "domain_overlap=api_law AND align_domain>=0.250 AND align_causal>=0.667 AND align_boundary>=1.000",
+      "then": "prefer_internal_with_guard",
+      "confidence": 0.584759,
+      "evidence_strength": 0.396241,
+      "impact_score": 0.584759,
+      "source": "hyper",
+      "active": false,
+      "metadata": {
+        "hyper_score": 0.584759,
+        "pair_scores": {
+          "ab": 0.853329,
+          "bc": 0.635613,
+          "ac": 0.633537
+        },
+        "common_constraint_sources": [
+          "law:law_candidate.json"
+        ]
+      }
+    }
+  ]
+}

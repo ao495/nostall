@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-02-21T04:10:02.280353+00:00",
+  "predicted_phase": "Tension",
+  "actions": [
+    {
+      "action": "increase_dampening",
+      "strength": 0.2969
+    },
+    {
+      "action": "reduce_delta_actuation",
+      "strength": 0.4392
+    }
+  ],
+  "top_action": "increase_dampening"
+}

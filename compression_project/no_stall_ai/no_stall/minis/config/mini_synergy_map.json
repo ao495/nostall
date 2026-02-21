@@ -1,0 +1,14 @@
+{
+  "messenger_mini_001": {
+    "metaprompt_mini_001": 0.8,
+    "rules_manager_mini_001": 0.8
+  },
+  "metaprompt_mini_001": {
+    "messenger_mini_001": 0.8,
+    "rules_manager_mini_001": 0.8
+  },
+  "rules_manager_mini_001": {
+    "messenger_mini_001": 0.8,
+    "metaprompt_mini_001": 0.8
+  }
+}

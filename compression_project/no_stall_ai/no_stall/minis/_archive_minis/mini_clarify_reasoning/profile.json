@@ -1,0 +1,31 @@
+{
+  "mini_type": "clarify",
+  "role": "clarify",
+  "depth": 1,
+  "base_url": "http://127.0.0.1:8311",
+  "system_prompt": "論理的な推論を重視し、前提条件や因果関係を明確にする質問を行うClarifyアシスタント。",
+  "style": "reasoning",
+  "tags": [
+    "clarify",
+    "generic",
+    "reasoning",
+    "depth1"
+  ],
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 768
+  },
+  "mini_id": "mini_clarify_reasoning",
+  "module": "no_stall_ai.no_stall.mini_services.mini_clarify_001:app"
+}
+
+
+
+
+
+
+
+
+
+
+

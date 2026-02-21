@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-02-21T21:14:48.895695+00:00",
+  "version": "v0.3",
+  "window_days": 7,
+  "sample_count": 7,
+  "latest_stability": 0.794822619047619,
+  "avg_stability": 0.794822619047619,
+  "latest_final_quality": 0.80425,
+  "instant_drop": false,
+  "downward_trend": false,
+  "component_anomaly": {
+    "variance": false,
+    "monotonicity": false,
+    "contradiction": false
+  },
+  "status": "OK",
+  "reasons": [],
+  "stability_values": [
+    0.794822619047619,
+    0.794822619047619,
+    0.794822619047619,
+    0.794822619047619,
+    0.794822619047619,
+    0.794822619047619,
+    0.794822619047619
+  ]
+}

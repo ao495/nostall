@@ -1,0 +1,458 @@
+{
+  "timestamp": "2026-02-20T12:11:18.227855+00:00",
+  "tasks": [
+    {
+      "name": "NoStall_AnomalyDriftCheck",
+      "last_result": 0,
+      "last_run_time": "/Date(1771541701000)/",
+      "next_run_time": "/Date(1771628100000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_APILaw",
+      "last_result": 1,
+      "last_run_time": "/Date(1771546173000)/",
+      "next_run_time": "/Date(1771610400000)/",
+      "status": "failed"
+    },
+    {
+      "name": "NoStall_CausalAdoption",
+      "last_result": 1,
+      "last_run_time": "/Date(1771546174000)/",
+      "next_run_time": "/Date(1771621200000)/",
+      "status": "failed"
+    },
+    {
+      "name": "NoStall_CivilizationActuator",
+      "last_result": 0,
+      "last_run_time": "/Date(1771551001000)/",
+      "next_run_time": "/Date(1771637400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationAdaptiveLoop",
+      "last_result": 0,
+      "last_run_time": "/Date(1771557601000)/",
+      "next_run_time": "/Date(1771644000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationAlignmentKernel",
+      "last_result": 0,
+      "last_run_time": "/Date(1771554001000)/",
+      "next_run_time": "/Date(1771640400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationAutoDrive",
+      "last_result": 0,
+      "last_run_time": "/Date(1771551601000)/",
+      "next_run_time": "/Date(1771638000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationAutoExecutor",
+      "last_result": 0,
+      "last_run_time": "/Date(1771556401000)/",
+      "next_run_time": "/Date(1771642800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationAutoFeedback",
+      "last_result": 0,
+      "last_run_time": "/Date(1771557001000)/",
+      "next_run_time": "/Date(1771643400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationBehavioralDynamics",
+      "last_result": 0,
+      "last_run_time": "/Date(1771560001000)/",
+      "next_run_time": "/Date(1771646400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationBehaviorEvolutionFeedback",
+      "last_result": 0,
+      "last_run_time": "/Date(1771560601000)/",
+      "next_run_time": "/Date(1771647000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationCausalDecision",
+      "last_result": 0,
+      "last_run_time": "/Date(1771555201000)/",
+      "next_run_time": "/Date(1771641600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationCladeAdaptation",
+      "last_result": 0,
+      "last_run_time": "/Date(1771567201000)/",
+      "next_run_time": "/Date(1771653600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationCladeInteraction",
+      "last_result": 0,
+      "last_run_time": "/Date(1771568401000)/",
+      "next_run_time": "/Date(1771654800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationCladeInteractionEvolution",
+      "last_result": 0,
+      "last_run_time": "/Date(1771569001000)/",
+      "next_run_time": "/Date(1771655400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationCladeSpecialization",
+      "last_result": 0,
+      "last_run_time": "/Date(1771567802000)/",
+      "next_run_time": "/Date(1771654200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationCoEvolution",
+      "last_result": 0,
+      "last_run_time": "/Date(1771569601000)/",
+      "next_run_time": "/Date(1771656000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationDiversityCoherence",
+      "last_result": 0,
+      "last_run_time": "/Date(1771563001000)/",
+      "next_run_time": "/Date(1771649400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationEnvironmentBranching",
+      "last_result": 0,
+      "last_run_time": "/Date(1771566001000)/",
+      "next_run_time": "/Date(1771652400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationEnvironmentEvolution",
+      "last_result": 0,
+      "last_run_time": "/Date(1771566601000)/",
+      "next_run_time": "/Date(1771653000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationEnvironmentSpeciation",
+      "last_result": 0,
+      "last_run_time": "/Date(1771566901000)/",
+      "next_run_time": "/Date(1771653300000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationExternalConstraints",
+      "last_result": 0,
+      "last_run_time": "/Date(1771563601000)/",
+      "next_run_time": "/Date(1771650000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationForecast",
+      "last_result": 0,
+      "last_run_time": "/Date(1771549801000)/",
+      "next_run_time": "/Date(1771636200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationIndex",
+      "last_result": 0,
+      "last_run_time": "/Date(1771548601000)/",
+      "next_run_time": "/Date(1771635000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationInternalAdaptation",
+      "last_result": 0,
+      "last_run_time": "/Date(1771564201000)/",
+      "next_run_time": "/Date(1771650600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationJudge",
+      "last_result": 0,
+      "last_run_time": "/Date(1771552201000)/",
+      "next_run_time": "/Date(1771638600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationLattice",
+      "last_result": 0,
+      "last_run_time": "/Date(1771549201000)/",
+      "next_run_time": "/Date(1771635600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationMetaCausality",
+      "last_result": 0,
+      "last_run_time": "/Date(1771554601000)/",
+      "next_run_time": "/Date(1771641000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationMetaPolicy",
+      "last_result": 0,
+      "last_run_time": "/Date(1771552801000)/",
+      "next_run_time": "/Date(1771639200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationMetaSupervisor",
+      "last_result": 0,
+      "last_run_time": "/Date(1771552501000)/",
+      "next_run_time": "/Date(1771638900000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationMiniAdapter",
+      "last_result": 0,
+      "last_run_time": "/Date(1771561201000)/",
+      "next_run_time": "/Date(1771647600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationMiniDarwinAdaptiveEvolution",
+      "last_result": 0,
+      "last_run_time": "/Date(1771564801000)/",
+      "next_run_time": "/Date(1771651200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationMultiAgent",
+      "last_result": 0,
+      "last_run_time": "/Date(1771555801000)/",
+      "next_run_time": "/Date(1771642200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationMultiEnvironment",
+      "last_result": 0,
+      "last_run_time": "/Date(1771565401000)/",
+      "next_run_time": "/Date(1771651800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationMultiFeedback",
+      "last_result": 0,
+      "last_run_time": "/Date(1771561801000)/",
+      "next_run_time": "/Date(1771648200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationNavigation",
+      "last_result": 0,
+      "last_run_time": "/Date(1771550401000)/",
+      "next_run_time": "/Date(1771636800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationPolicyOrchestrator",
+      "last_result": 0,
+      "last_run_time": "/Date(1771553401000)/",
+      "next_run_time": "/Date(1771639800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationStabilizer",
+      "last_result": 0,
+      "last_run_time": "/Date(1771548901000)/",
+      "next_run_time": "/Date(1771635300000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationStructuralCoherence",
+      "last_result": 0,
+      "last_run_time": "/Date(1771559401000)/",
+      "next_run_time": "/Date(1771645800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationStructuralEvolution",
+      "last_result": 0,
+      "last_run_time": "/Date(1771558801000)/",
+      "next_run_time": "/Date(1771645200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationStructuralField",
+      "last_result": 0,
+      "last_run_time": "/Date(1771559701000)/",
+      "next_run_time": "/Date(1771646100000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_CivilizationStructuralIntelligence",
+      "last_result": 0,
+      "last_run_time": "/Date(1771558201000)/",
+      "next_run_time": "/Date(1771644600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_ConceptDigger",
+      "last_result": 0,
+      "last_run_time": "/Date(1771533601000)/",
+      "next_run_time": "/Date(1771620000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_ConceptStarMap",
+      "last_result": 0,
+      "last_run_time": "/Date(1771545601000)/",
+      "next_run_time": "/Date(1771632000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_Correlation",
+      "last_result": 0,
+      "last_run_time": "/Date(1771531201000)/",
+      "next_run_time": "/Date(1771617600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_DailyReport",
+      "last_result": 0,
+      "last_run_time": "/Date(1771542601000)/",
+      "next_run_time": "/Date(1771629000000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_EvolutionTree",
+      "last_result": 0,
+      "last_run_time": "/Date(1771539001000)/",
+      "next_run_time": "/Date(1771625400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_HealthCheck",
+      "last_result": 0,
+      "last_run_time": "/Date(1771541401000)/",
+      "next_run_time": "/Date(1771627800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_HyperLaw",
+      "last_result": 1,
+      "last_run_time": "/Date(1771546176000)/",
+      "next_run_time": "/Date(1771623000000)/",
+      "status": "failed"
+    },
+    {
+      "name": "NoStall_InsightFeedback",
+      "last_result": 0,
+      "last_run_time": "/Date(1771543801000)/",
+      "next_run_time": "/Date(1771630200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_InsightFlow",
+      "last_result": 0,
+      "last_run_time": "/Date(1771547401000)/",
+      "next_run_time": "/Date(1771633800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_InsightInjection",
+      "last_result": 0,
+      "last_run_time": "/Date(1771546801000)/",
+      "next_run_time": "/Date(1771633200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_InsightLawDrift",
+      "last_result": 0,
+      "last_run_time": "/Date(1771545001000)/",
+      "next_run_time": "/Date(1771631400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_InsightLawStrength",
+      "last_result": 0,
+      "last_run_time": "/Date(1771544401000)/",
+      "next_run_time": "/Date(1771630800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_InsightPriority",
+      "last_result": 0,
+      "last_run_time": "/Date(1771546201000)/",
+      "next_run_time": "/Date(1771632600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_InsightSteering",
+      "last_result": 0,
+      "last_run_time": "/Date(1771548001000)/",
+      "next_run_time": "/Date(1771634400000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_InsightSynthesizer",
+      "last_result": 0,
+      "last_run_time": "/Date(1771543201000)/",
+      "next_run_time": "/Date(1771629600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_LawLifecycle",
+      "last_result": 0,
+      "last_run_time": "/Date(1771537801000)/",
+      "next_run_time": "/Date(1771624200000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_LineageFactorTuning",
+      "last_result": 1,
+      "last_run_time": "/Date(1771546177000)/",
+      "next_run_time": "/Date(1771627200000)/",
+      "status": "failed"
+    },
+    {
+      "name": "NoStall_MiniBehavior",
+      "last_result": 0,
+      "last_run_time": "/Date(1771528201000)/",
+      "next_run_time": "/Date(1771614600000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_MiniMath",
+      "last_result": 0,
+      "last_run_time": "/Date(1771526401000)/",
+      "next_run_time": "/Date(1771612800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_ParallelCivilizations",
+      "last_result": 0,
+      "last_run_time": "/Date(1771562401000)/",
+      "next_run_time": "/Date(1771648800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_Persona",
+      "last_result": 0,
+      "last_run_time": "/Date(1771529401000)/",
+      "next_run_time": "/Date(1771615800000)/",
+      "status": "success"
+    },
+    {
+      "name": "NoStall_SelfStabilizer",
+      "last_result": 0,
+      "last_run_time": "/Date(1771542001000)/",
+      "next_run_time": "/Date(1771628400000)/",
+      "status": "success"
+    }
+  ],
+  "summary": {
+    "total": 64,
+    "success": 60,
+    "failed": 4
+  }
+}

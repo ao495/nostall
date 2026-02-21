@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "nodes": {
+    "start": {},
+    "spec_complete": {},
+    "draft_ok": {},
+    "build_code": {},
+    "test_run": {},
+    "done": {}
+  },
+  "paths": {
+    "start -> spec_complete": {
+      "xp": 0,
+      "success": 0,
+      "fail": 0
+    },
+    "spec_complete -> draft_ok": {
+      "xp": 0,
+      "success": 0,
+      "fail": 0
+    },
+    "draft_ok -> build_code": {
+      "xp": 0,
+      "success": 0,
+      "fail": 0
+    },
+    "build_code -> test_run": {
+      "xp": 0,
+      "success": 0,
+      "fail": 0
+    },
+    "test_run -> done": {
+      "xp": 0,
+      "success": 0,
+      "fail": 0
+    }
+  },
+  "danger_zones": {},
+  "fallback": {
+    "test_run_fail": "draft_ok",
+    "build_fail": "spec_complete"
+  },
+  "stable_points": [
+    "spec_complete",
+    "draft_ok"
+  ],
+  "weights": {
+    "importance": 1.0,
+    "goal": 0.5,
+    "danger": 0.8
+  },
+  "goal": "done"
+}

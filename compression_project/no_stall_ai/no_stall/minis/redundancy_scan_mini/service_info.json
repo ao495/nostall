@@ -1,0 +1,19 @@
+{
+  "mini_id": "redundancy_scan_mini",
+  "name": "RedundancyScan Mini",
+  "description": "冗長表現の候補を出すMini。削らない。候補だけ出す",
+  "version": "1.0.0",
+  "skill": "analysis",
+  "capabilities": [
+    "redundancy_detection",
+    "candidate_generation"
+  ],
+  "endpoints": {
+    "health": "/health",
+    "scan": "/redundancy_scan/scan"
+  },
+  "port": 8311
+}
+
+
+

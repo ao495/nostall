@@ -1,0 +1,183 @@
+{
+  "version": "v2.0",
+  "generation": 32,
+  "population_size": 10,
+  "branches": {
+    "B016": {
+      "traits": {
+        "name": "conservative_m2_m1",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 1.0,
+      "runs": 30,
+      "selected": 30,
+      "avg_score": 0.9684686433254301
+    },
+    "B022": {
+      "traits": {
+        "name": "conservative_m2_m1",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.9268960985339425,
+      "runs": 29,
+      "selected": 0,
+      "avg_score": 0.9492195552167711
+    },
+    "B028": {
+      "traits": {
+        "name": "conservative_m2_m1",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.9261578432699572,
+      "runs": 28,
+      "selected": 0,
+      "avg_score": 0.9478771636833713
+    },
+    "B034": {
+      "traits": {
+        "name": "conservative_m2_m1",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.9254194527811612,
+      "runs": 27,
+      "selected": 0,
+      "avg_score": 0.9466539933498211
+    },
+    "B055": {
+      "traits": {
+        "name": "conservative_m2_m1_m1_m1",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.9246792669917048,
+      "runs": 23,
+      "selected": 0,
+      "avg_score": 0.9459255779907239
+    },
+    "B166": {
+      "traits": {
+        "name": "conservative_m2_m1_m1",
+        "depth_heavy": false,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.95,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B167": {
+      "traits": {
+        "name": "conservative_m2_m1_m2",
+        "depth_heavy": true,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "weight": 0.8805512936072454,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B168": {
+      "traits": {
+        "name": "conservative_m2_m1_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": false
+      },
+      "weight": 0.8798499511064592,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B169": {
+      "traits": {
+        "name": "conservative_m2_m1_m1",
+        "depth_heavy": false,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.8791484801421031,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B170": {
+      "traits": {
+        "name": "conservative_m2_m1_m1_m1_m2",
+        "depth_heavy": true,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "weight": 0.8784453036421195,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    }
+  },
+  "driver_affinity": {
+    "contradiction_drop": {
+      "B001": {
+        "weight": 0.5875890416666667,
+        "hits": 1,
+        "success": 0
+      },
+      "B002": {
+        "weight": 0.5997126916666666,
+        "hits": 1,
+        "success": 0
+      },
+      "B003": {
+        "weight": 0.6067744666666667,
+        "hits": 1,
+        "success": 0
+      },
+      "B004": {
+        "weight": 0.6117021166666666,
+        "hits": 1,
+        "success": 0
+      },
+      "B005": {
+        "weight": 0.6998772666666666,
+        "hits": 1,
+        "success": 1
+      },
+      "B006": {
+        "weight": 0.5875890416666667,
+        "hits": 1,
+        "success": 0
+      },
+      "B007": {
+        "weight": 0.5997126916666666,
+        "hits": 1,
+        "success": 0
+      },
+      "B008": {
+        "weight": 0.6067744666666667,
+        "hits": 1,
+        "success": 0
+      },
+      "B009": {
+        "weight": 0.6117021166666666,
+        "hits": 1,
+        "success": 0
+      },
+      "B010": {
+        "weight": 0.6298772666666667,
+        "hits": 1,
+        "success": 0
+      }
+    }
+  },
+  "next_branch_index": 171,
+  "updated_at": "2026-02-21T21:14:55.093791+00:00"
+}

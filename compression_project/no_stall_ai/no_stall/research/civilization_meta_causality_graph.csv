@@ -1,0 +1,137 @@
+source,target,causality,sign,confidence,corr,impact,counterfactual,recommendation
+generation,priority_strength,0.8558,negative,0.7668,-0.9447,0.9447,0.5,generation を調整して priority_strength を最適化
+nav_signal,nav_constraint,0.7385,positive,0.84,1.0,0.395,0.6,nav_signal を調整して nav_constraint を最適化
+nav_signal,nav_delta,0.7385,positive,0.84,1.0,0.395,0.6,nav_signal を調整して nav_delta を最適化
+nav_delta,nav_signal,0.7065,positive,0.84,1.0,0.2883,0.6,nav_delta を調整して nav_signal を最適化
+nav_delta,nav_constraint,0.7065,positive,0.84,1.0,0.2883,0.6,nav_delta を調整して nav_constraint を最適化
+priority_strength,ci,0.6888,positive,0.9579,0.9966,0.035,0.9,priority_strength を 増加して CI を改善
+priority_strength,judge_score,0.6871,positive,0.9559,0.9932,0.0349,0.9,priority_strength を調整して judge_score を最適化
+nav_constraint,nav_signal,0.6851,positive,0.84,1.0,0.2171,0.6,nav_constraint を調整して nav_signal を最適化
+nav_constraint,nav_delta,0.6851,positive,0.84,1.0,0.2171,0.6,nav_constraint を調整して nav_delta を最適化
+ci,judge_score,0.6814,positive,0.9597,0.9994,0.0057,0.9,ci を調整して judge_score を最適化
+judge_score,ci,0.6801,positive,0.9597,0.9994,0.0013,0.9,judge_score を 増加して CI を改善
+ci,priority_strength,0.68,positive,0.9579,0.9966,0.0057,0.9,ci を調整して priority_strength を最適化
+judge_score,priority_strength,0.677,positive,0.9559,0.9932,0.0013,0.9,judge_score を調整して priority_strength を最適化
+decline_pressure,generation,0.6533,positive,0.9067,1.0,0.0,0.7667,decline_pressure を調整して generation を最適化
+generation,decline_pressure,0.6533,positive,0.9067,1.0,0.0,0.7667,generation を調整して decline_pressure を最適化
+diversity,novelty_mix,0.6524,positive,0.9056,0.9982,0.0,0.7667,diversity を調整して novelty_mix を最適化
+diversity,judge_score,0.6379,positive,0.8882,0.9692,0.0,0.7667,diversity を調整して judge_score を最適化
+diversity,ci,0.6335,positive,0.8829,0.9604,0.0,0.7667,diversity を 増加して CI を改善
+nav_signal,stability,0.6331,negative,0.6861,-0.8101,0.4267,0.5,nav_signal を調整して stability を最適化
+novelty_mix,judge_score,0.6316,positive,0.8782,0.9526,0.0067,0.7667,novelty_mix を調整して judge_score を最適化
+judge_score,novelty_mix,0.63,positive,0.8782,0.9526,0.0013,0.7667,judge_score を調整して novelty_mix を最適化
+novelty_mix,diversity,0.6279,positive,0.8522,0.9982,0.0071,0.6333,novelty_mix を調整して diversity を最適化
+novelty_mix,ci,0.6262,positive,0.8717,0.9418,0.0067,0.7667,novelty_mix を 増加して CI を改善
+ci,novelty_mix,0.6258,positive,0.8717,0.9418,0.0054,0.7667,ci を調整して novelty_mix を最適化
+diversity,priority_strength,0.6203,positive,0.867,0.9339,0.0,0.7667,diversity を調整して priority_strength を最適化
+repair_mix,flow_efficiency,0.6177,positive,0.8339,0.9803,0.0156,0.6143,repair_mix を調整して flow_efficiency を最適化
+novelty_rate,priority_mix,0.6147,positive,0.8359,0.9836,0.0,0.6143,novelty_rate を調整して priority_mix を最適化
+flow_efficiency,repair_mix,0.6146,positive,0.8339,0.9803,0.0054,0.6143,flow_efficiency を調整して repair_mix を最適化
+judge_score,diversity,0.6117,positive,0.8349,0.9692,0.0013,0.6333,judge_score を調整して diversity を最適化
+priority_mix,novelty_rate,0.6109,positive,0.813,0.9836,0.0255,0.5571,priority_mix を調整して novelty_rate を最適化
+ci,diversity,0.6085,positive,0.8295,0.9604,0.0055,0.6333,ci を調整して diversity を最適化
+priority_strength,stability,0.6074,positive,0.8623,0.8371,0.0294,0.9,priority_strength を調整して stability を最適化
+stability,priority_strength,0.6049,positive,0.8623,0.8371,0.021,0.9,stability を調整して priority_strength を最適化
+priority_strength,diversity,0.6035,positive,0.8137,0.9339,0.0328,0.6333,priority_strength を調整して diversity を最適化
+diversity,decline_pressure,0.6,negative,0.8,-1.0,0.0,0.5,diversity を調整して decline_pressure を最適化
+diversity,generation,0.6,negative,0.8,-1.0,0.0,0.5,diversity を調整して generation を最適化
+decline_pressure,diversity,0.6,negative,0.8,-1.0,0.0,0.5,decline_pressure を調整して diversity を最適化
+generation,diversity,0.6,negative,0.8,-1.0,0.0,0.5,generation を調整して diversity を最適化
+novelty_rate,repair_mix,0.5994,negative,0.7993,-0.9988,0.0,0.5,novelty_rate を調整して repair_mix を最適化
+decline_pressure,novelty_mix,0.5991,negative,0.7989,-0.9982,0.0,0.5,decline_pressure を調整して novelty_mix を最適化
+nav_delta,stability,0.5985,negative,0.6861,-0.8101,0.3114,0.5,nav_delta を調整して stability を最適化
+priority_mix,repair_mix,0.5973,negative,0.8027,-0.9561,0.0158,0.5727,priority_mix を調整して repair_mix を最適化
+priority_mix,flow_efficiency,0.5963,negative,0.7864,-0.9773,0.0254,0.5,priority_mix を調整して flow_efficiency を最適化
+repair_mix,priority_mix,0.5948,negative,0.7882,-0.9561,0.0316,0.5364,repair_mix を調整して priority_mix を最適化
+novelty_rate,flow_efficiency,0.5928,negative,0.7913,-0.9855,0.0,0.5,novelty_rate を調整して flow_efficiency を最適化
+repair_mix,novelty_rate,0.5927,negative,0.7764,-0.9988,0.0159,0.4429,repair_mix を調整して novelty_rate を最適化
+flow_efficiency,priority_mix,0.5903,negative,0.7864,-0.9773,0.0054,0.5,flow_efficiency を調整して priority_mix を最適化
+priority_strength,generation,0.5856,negative,0.7268,-0.9447,0.1107,0.4,priority_strength を調整して generation を最適化
+decline_pressure,judge_score,0.5846,negative,0.7815,-0.9692,0.0,0.5,decline_pressure を調整して judge_score を最適化
+generation,judge_score,0.5846,negative,0.7815,-0.9692,0.0,0.5,generation を調整して judge_score を最適化
+flow_efficiency,novelty_rate,0.5829,negative,0.7684,-0.9855,0.0054,0.4429,flow_efficiency を調整して novelty_rate を最適化
+stability,ci,0.5804,positive,0.8333,0.7889,0.0198,0.9,stability を 増加して CI を改善
+decline_pressure,ci,0.5802,negative,0.7762,-0.9604,0.0,0.5,decline_pressure を 抑制して CI を改善
+generation,ci,0.5802,negative,0.7762,-0.9604,0.0,0.5,generation を 抑制して CI を改善
+ci,stability,0.5758,positive,0.8333,0.7889,0.0045,0.9,ci を調整して stability を最適化
+nav_constraint,stability,0.5754,negative,0.6861,-0.8101,0.2345,0.5,nav_constraint を調整して stability を最適化
+novelty_mix,decline_pressure,0.5745,negative,0.7456,-0.9982,0.0071,0.3667,novelty_mix を調整して decline_pressure を最適化
+stability,judge_score,0.5696,positive,0.8206,0.7677,0.0192,0.9,stability を調整して judge_score を最適化
+decline_pressure,priority_strength,0.567,negative,0.7604,-0.9339,0.0,0.5,decline_pressure を調整して priority_strength を最適化
+judge_score,stability,0.5642,positive,0.8206,0.7677,0.001,0.9,judge_score を調整して stability を最適化
+judge_score,decline_pressure,0.5583,negative,0.7282,-0.9692,0.0013,0.3667,judge_score を調整して decline_pressure を最適化
+judge_score,generation,0.5583,negative,0.7282,-0.9692,0.0013,0.3667,judge_score を調整して generation を最適化
+generation,novelty_mix,0.557,negative,0.621,-0.6636,0.3792,0.5571,generation を調整して novelty_mix を最適化
+ci,decline_pressure,0.5552,negative,0.7229,-0.9604,0.0055,0.3667,ci を調整して decline_pressure を最適化
+ci,generation,0.5552,negative,0.7229,-0.9604,0.0055,0.3667,ci を調整して generation を最適化
+generation,repair_mix,0.5543,positive,0.6186,0.6595,0.3769,0.5571,generation を調整して repair_mix を最適化
+priority_strength,decline_pressure,0.5501,negative,0.707,-0.9339,0.0328,0.3667,priority_strength を調整して decline_pressure を最適化
+generation,flow_efficiency,0.5164,positive,0.5721,0.6202,0.3544,0.5,generation を調整して flow_efficiency を最適化
+generation,novelty_rate,0.508,negative,0.5393,-0.6417,0.3667,0.3857,generation を調整して novelty_rate を最適化
+generation,priority_mix,0.4618,negative,0.5107,-0.5559,0.3176,0.4429,generation を調整して priority_mix を最適化
+stability,nav_signal,0.4578,negative,0.5794,-0.8101,0.0203,0.2333,stability を調整して nav_signal を最適化
+stability,nav_constraint,0.4578,negative,0.5794,-0.8101,0.0203,0.2333,stability を調整して nav_constraint を最適化
+stability,nav_delta,0.4578,negative,0.5794,-0.8101,0.0203,0.2333,stability を調整して nav_delta を最適化
+repair_mix,generation,0.4558,positive,0.6414,0.6595,0.0105,0.6143,repair_mix を調整して generation を最適化
+diversity,stability,0.4465,positive,0.6584,0.5863,0.0,0.7667,diversity を調整して stability を最適化
+novelty_mix,generation,0.4447,negative,0.5982,-0.6636,0.043,0.5,novelty_mix を調整して generation を最適化
+priority_strength,novelty_mix,0.4371,positive,0.6131,0.5551,0.065,0.7,priority_strength を調整して novelty_mix を最適化
+novelty_mix,priority_strength,0.4365,positive,0.6131,0.5551,0.063,0.7,novelty_mix を調整して priority_strength を最適化
+stability,novelty_mix,0.4255,positive,0.6285,0.5363,0.0134,0.7667,stability を調整して novelty_mix を最適化
+stability,diversity,0.4242,positive,0.6051,0.5863,0.0147,0.6333,stability を調整して diversity を最適化
+novelty_mix,stability,0.4226,positive,0.6285,0.5363,0.0038,0.7667,novelty_mix を調整して stability を最適化
+flow_efficiency,generation,0.4226,positive,0.595,0.6202,0.0034,0.5571,flow_efficiency を調整して generation を最適化
+novelty_rate,generation,0.4209,negative,0.585,-0.6417,0.0,0.5,novelty_rate を調整して generation を最適化
+priority_mix,novelty_mix,0.4174,positive,0.5937,0.5801,0.0151,0.6143,priority_mix を調整して novelty_mix を最適化
+novelty_mix,priority_mix,0.4013,positive,0.548,0.5801,0.0376,0.5,novelty_mix を調整して priority_mix を最適化
+decline_pressure,stability,0.3931,negative,0.5518,-0.5863,0.0,0.5,decline_pressure を調整して stability を最適化
+generation,stability,0.3931,negative,0.5518,-0.5863,0.0,0.5,generation を調整して stability を最適化
+novelty_rate,novelty_mix,0.383,positive,0.5579,0.5203,0.0,0.6143,novelty_rate を調整して novelty_mix を最適化
+priority_mix,generation,0.3823,negative,0.5335,-0.5559,0.0144,0.5,priority_mix を調整して generation を最適化
+stability,decline_pressure,0.3709,negative,0.4984,-0.5863,0.0147,0.3667,stability を調整して decline_pressure を最適化
+stability,generation,0.3709,negative,0.4984,-0.5863,0.0147,0.3667,stability を調整して generation を最適化
+novelty_mix,novelty_rate,0.3588,positive,0.4893,0.5203,0.0337,0.4429,novelty_mix を調整して novelty_rate を最適化
+repair_mix,novelty_mix,0.3538,negative,0.5017,-0.5028,0.008,0.5,repair_mix を調整して novelty_mix を最適化
+flow_efficiency,novelty_mix,0.3511,negative,0.4911,-0.5232,0.0029,0.4429,flow_efficiency を調整して novelty_mix を最適化
+generation,decline_risk,0.3478,positive,0.3835,0.4201,0.24,0.3286,generation を 抑制して decline_risk を低減
+decline_risk,priority_strength,0.341,negative,0.4627,-0.4379,0.0736,0.5,decline_risk を調整して priority_strength を最適化
+flow_efficiency,priority_strength,0.339,positive,0.5027,0.4379,0.0,0.6,flow_efficiency を調整して priority_strength を最適化
+novelty_rate,priority_strength,0.339,positive,0.5027,0.4379,0.0,0.6,novelty_rate を調整して priority_strength を最適化
+novelty_mix,repair_mix,0.3383,negative,0.456,-0.5028,0.0326,0.3857,novelty_mix を調整して repair_mix を最適化
+novelty_mix,flow_efficiency,0.3375,negative,0.4454,-0.5232,0.0339,0.3286,novelty_mix を調整して flow_efficiency を最適化
+decline_risk,generation,0.3336,positive,0.4749,0.4201,0.0403,0.5571,decline_risk を調整して generation を最適化
+priority_mix,priority_strength,0.3249,negative,0.4627,-0.4379,0.0199,0.5,priority_mix を調整して priority_strength を最適化
+repair_mix,priority_strength,0.3219,negative,0.4627,-0.4379,0.0099,0.5,repair_mix を調整して priority_strength を最適化
+decline_risk,novelty_mix,0.3127,positive,0.4513,0.3807,0.0365,0.5571,decline_risk を調整して novelty_mix を最適化
+priority_strength,flow_efficiency,0.2943,positive,0.3827,0.4379,0.0513,0.3,priority_strength を調整して flow_efficiency を最適化
+priority_strength,novelty_rate,0.2943,positive,0.3827,0.4379,0.0513,0.3,priority_strength を調整して novelty_rate を最適化
+nav_signal,flow_efficiency,0.2862,positive,0.36,0.3333,0.1317,0.4,nav_signal を調整して flow_efficiency を最適化
+nav_signal,novelty_rate,0.2862,positive,0.36,0.3333,0.1317,0.4,nav_signal を調整して novelty_rate を最適化
+nav_signal,repair_mix,0.2862,negative,0.36,-0.3333,0.1317,0.4,nav_signal を調整して repair_mix を最適化
+nav_signal,priority_mix,0.2862,negative,0.36,-0.3333,0.1317,0.4,nav_signal を調整して priority_mix を最適化
+nav_signal,decline_risk,0.2862,negative,0.36,-0.3333,0.1317,0.4,nav_signal を 増加して decline_risk を低減
+nav_signal,ci,0.2834,negative,0.3673,-0.2788,0.1468,0.5,nav_signal を 抑制して CI を改善
+nav_delta,flow_efficiency,0.2755,positive,0.36,0.3333,0.0961,0.4,nav_delta を調整して flow_efficiency を最適化
+nav_delta,novelty_rate,0.2755,positive,0.36,0.3333,0.0961,0.4,nav_delta を調整して novelty_rate を最適化
+nav_delta,repair_mix,0.2755,negative,0.36,-0.3333,0.0961,0.4,nav_delta を調整して repair_mix を最適化
+nav_delta,priority_mix,0.2755,negative,0.36,-0.3333,0.0961,0.4,nav_delta を調整して priority_mix を最適化
+nav_delta,decline_risk,0.2755,negative,0.36,-0.3333,0.0961,0.4,nav_delta を 増加して decline_risk を低減
+priority_strength,repair_mix,0.2743,negative,0.3427,-0.4379,0.0513,0.2,priority_strength を調整して repair_mix を最適化
+priority_strength,priority_mix,0.2743,negative,0.3427,-0.4379,0.0513,0.2,priority_strength を調整して priority_mix を最適化
+priority_strength,decline_risk,0.2743,negative,0.3427,-0.4379,0.0513,0.2,priority_strength を 増加して decline_risk を低減
+nav_delta,ci,0.2715,negative,0.3673,-0.2788,0.1072,0.5,nav_delta を 抑制して CI を改善
+nav_constraint,flow_efficiency,0.2684,positive,0.36,0.3333,0.0724,0.4,nav_constraint を調整して flow_efficiency を最適化
+nav_constraint,novelty_rate,0.2684,positive,0.36,0.3333,0.0724,0.4,nav_constraint を調整して novelty_rate を最適化
+nav_constraint,repair_mix,0.2684,negative,0.36,-0.3333,0.0724,0.4,nav_constraint を調整して repair_mix を最適化
+nav_constraint,priority_mix,0.2684,negative,0.36,-0.3333,0.0724,0.4,nav_constraint を調整して priority_mix を最適化
+nav_constraint,decline_risk,0.2684,negative,0.36,-0.3333,0.0724,0.4,nav_constraint を 増加して decline_risk を低減
+nav_constraint,ci,0.2636,negative,0.3673,-0.2788,0.0807,0.5,nav_constraint を 抑制して CI を改善
+decline_risk,nav_signal,0.2635,negative,0.36,-0.3333,0.056,0.4,decline_risk を調整して nav_signal を最適化
+decline_risk,nav_constraint,0.2635,negative,0.36,-0.3333,0.056,0.4,decline_risk を調整して nav_constraint を最適化
+decline_risk,nav_delta,0.2635,negative,0.36,-0.3333,0.056,0.4,decline_risk を調整して nav_delta を最適化
+nav_signal,judge_score,0.262,negative,0.3478,-0.2463,0.1297,0.5,nav_signal を調整して judge_score を最適化
+novelty_mix,decline_risk,0.252,positive,0.337,0.3807,0.0247,0.2714,novelty_mix を 抑制して decline_risk を低減
+nav_delta,judge_score,0.2515,negative,0.3478,-0.2463,0.0947,0.5,nav_delta を調整して judge_score を最適化
+priority_mix,nav_signal,0.2512,negative,0.36,-0.3333,0.0152,0.4,priority_mix を調整して nav_signal を最適化
+priority_mix,nav_constraint,0.2512,negative,0.36,-0.3333,0.0152,0.4,priority_mix を調整して nav_constraint を最適化
+priority_mix,nav_delta,0.2512,negative,0.36,-0.3333,0.0152,0.4,priority_mix を調整して nav_delta を最適化

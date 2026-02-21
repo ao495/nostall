@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-02-21T21:14:55.056137+00:00",
+  "version": "v2.1",
+  "status": "critical",
+  "flags": [
+    "over_specialized",
+    "dominance_risk"
+  ],
+  "recommendation": "force_diversity_reset_and_reduce_dominance",
+  "metrics": {
+    "generation": 32,
+    "population_size": 10,
+    "survivor_count": 4,
+    "diversity_ratio": 0.9,
+    "depth_heavy_ratio": 0.3,
+    "reset_heavy_ratio": 0.7,
+    "conservative_ratio": 0.8,
+    "newborn_ratio": 0.6,
+    "dominance_gap": 0.049516242883646755,
+    "selection_concentration": 1.0,
+    "driver_affinity_count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "profiles": {
+    "default": {
+      "clarify_threshold": 1.0,
+      "retry_limit": 3,
+      "mini_weights": {
+        "mini_clarify_001": 1.0,
+        "mini_commit_001": 1.0,
+        "clarify_depth0": {
+          "mini_clarify_001": 1.0,
+          "mini_clarify_fast_0_9a7c28d7": 0.0,
+          "mini_clarify_friendly": 0.0,
+          "mini_clarify_aggressive": 0.0,
+          "mini_clarify_precise": 0.0
+        },
+        "commit": {
+          "mini_commit_001": 1.0,
+          "mini_commit_creative": 0.0,
+          "mini_commit_fast": 0.0
+        },
+        "clarify_depth1": {}
+      }
+    }
+  }
+}

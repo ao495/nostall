@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Structure Strategy Dashboard</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --line: #d8e1ee;
+      --ink: #172033;
+      --muted: #64748b;
+      --accent: #1b6ca8;
+      --ok: #0f766e;
+      --warn: #b45309;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+      background: radial-gradient(1200px 600px at 15% -20%, #dbeafe 0%, transparent 60%), var(--bg);
+      color: var(--ink);
+    }
+    .wrap { max-width: 1400px; margin: 20px auto; padding: 0 16px 24px; }
+    .title { margin-bottom: 8px; }
+    .meta { color: var(--muted); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .metric { font-size: 24px; font-weight: 700; }
+    .section { margin-top: 14px; }
+    h1,h2,h3 { margin: 0 0 8px; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .chart-box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+    svg { width: 100%; height: 280px; display: block; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; font-size: 12px; text-align: left; }
+    th { background: #f8fafc; position: sticky; top: 0; }
+    .table-wrap { max-height: 320px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+    .ok { background: #ccfbf1; color: #115e59; }
+    .warn { background: #ffedd5; color: #9a3412; }
+    .legend { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">
+      <h1>Structure Strategy Dashboard</h1>
+      <div class="meta">generated_utc=<span id="generated"></span> | source_records=<span id="recordCount"></span></div>
+    </div>
+
+    <div class="grid" id="summaryGrid"></div>
+
+    <div class="section">
+      <h2>Mode Trend Charts</h2>
+      <div class="charts-grid">
+        <div class="chart-box"><h3>success_rate(t)</h3><svg id="chartSuccess"></svg></div>
+        <div class="chart-box"><h3>avg_sigma(t)</h3><svg id="chartSigma"></svg></div>
+        <div class="chart-box"><h3>avg_law_score(t)</h3><svg id="chartLaw"></svg></div>
+        <div class="chart-box"><h3>avg_cost(t)</h3><svg id="chartCost"></svg></div>
+      </div>
+    </div>
+
+    <div class="section charts-grid">
+      <div class="chart-box">
+        <h2>Scatter: cost vs avg_sigma (color=law_score)</h2>
+        <svg id="scatter"></svg>
+        <div class="legend">点数: <span id="scatterCount"></span></div>
+      </div>
+      <div class="chart-box">
+        <h2>Selected Mode Heatmap</h2>
+        <div class="table-wrap"><table id="heatmapTable"></table></div>
+      </div>
+    </div>
+
+    <div class="section chart-box">
+      <h2>Recommended Weights vs Current</h2>
+      <div class="table-wrap"><table id="weightsTable"></table></div>
+    </div>
+
+    <div class="section chart-box">
+      <h2>Raw Mode Stats</h2>
+      <div class="table-wrap"><table id="rawStatsTable"></table></div>
+    </div>
+
+    <div class="section charts-grid">
+      <div class="chart-box">
+        <h2>Failure Attribution Breakdown</h2>
+        <div class="table-wrap"><table id="failureBreakdownTable"></table></div>
+      </div>
+      <div class="chart-box">
+        <h2>Failure Cause x Mode Matrix</h2>
+        <div class="table-wrap"><table id="failureModeMatrixTable"></table></div>
+      </div>
+    </div>
+
+    <div class="section chart-box">
+      <h2>Top Failing Laws</h2>
+      <div class="table-wrap"><table id="topFailingLawsTable"></table></div>
+    </div>
+
+    <div class="section charts-grid">
+      <div class="chart-box">
+        <h2>Structure Router: Mode Timeline</h2>
+        <div class="table-wrap"><table id="routerModeTimelineTable"></table></div>
+      </div>
+      <div class="chart-box">
+        <h2>Structure Router: Dominant Cause Heatmap</h2>
+        <div class="table-wrap"><table id="routerCauseHeatmapTable"></table></div>
+      </div>
+    </div>
+
+    <div class="section charts-grid">
+      <div class="chart-box">
+        <h2>Structure Router: Confidence</h2>
+        <div class="table-wrap"><table id="routerConfidenceTable"></table></div>
+      </div>
+      <div class="chart-box">
+        <h2>Structure Router: Mode Success Rate</h2>
+        <div class="table-wrap"><table id="routerSuccessRateTable"></table></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const payload = {"generated_utc": "2026-02-14T03:42:39.055535+00:00", "record_count": 0, "summary": {"success_rate": null, "avg_drift_after": null, "mode_count": 0}, "summary_by_mode": {}, "recommended_weights": {}, "current_weights": {"structure_opt": {"cost": 0.7, "sigma": 0.2, "law": 0.1}, "research_opt": {"cost": 0.2, "sigma": 0.4, "law": 0.4}, "robust_opt": {"cost": 0.4, "sigma": 0.5, "law": 0.1}, "creative_opt": {"cost": 0.3, "sigma": 0.2, "law": 0.5}}, "weight_comparison": {"creative_opt": {"current": {"cost": 0.3, "sigma": 0.2, "law": 0.5}, "recommended": {"cost": null, "sigma": null, "law": null}, "delta": {"cost": null, "sigma": null, "law": null}}, "research_opt": {"current": {"cost": 0.2, "sigma": 0.4, "law": 0.4}, "recommended": {"cost": null, "sigma": null, "law": null}, "delta": {"cost": null, "sigma": null, "law": null}}, "robust_opt": {"current": {"cost": 0.4, "sigma": 0.5, "law": 0.1}, "recommended": {"cost": null, "sigma": null, "law": null}, "delta": {"cost": null, "sigma": null, "law": null}}, "structure_opt": {"current": {"cost": 0.7, "sigma": 0.2, "law": 0.1}, "recommended": {"cost": null, "sigma": null, "law": null}, "delta": {"cost": null, "sigma": null, "law": null}}}, "time_series": {"bucket_type": "day", "buckets": [], "per_mode": {}}, "scatter_points": [], "heatmap": {"bucket_type": "day", "modes": [], "buckets": [], "count_matrix": [], "success_rate_matrix": []}, "failure_attribution": {"causes": ["law_reject", "sigma_drop", "cost_spike", "mini_bias", "structure_mismatch"], "cause_totals": {}, "modes": [], "mode_cause_matrix": [], "top_failing_laws": []}, "router": {"bucket_type": "day", "buckets": [], "router_modes": [], "mode_timeline_matrix": [], "causes": [], "cause_heatmap_matrix": [], "confidence_series": [], "mode_success_rate": {}}};
+
+    const colors = ["#1d4ed8", "#0f766e", "#b45309", "#9333ea", "#be123c", "#0369a1", "#4d7c0f"];
+
+    const fmt = (v) => (v === null || v === undefined || Number.isNaN(v)) ? "n/a" : Number(v).toFixed(4);
+
+    function summaryCards() {
+      const summary = payload.summary_by_mode || {};
+      const records = payload.record_count || 0;
+      document.getElementById("generated").textContent = payload.generated_utc || "";
+      document.getElementById("recordCount").textContent = String(records);
+      const el = document.getElementById("summaryGrid");
+      const modes = Object.keys(summary);
+      if (!modes.length) {
+        el.innerHTML = '<div class="card">データがありません。`structure_metrics_*.jsonl` を蓄積して再生成してください。</div>';
+        return;
+      }
+      el.innerHTML = modes.map((mode) => {
+        const row = summary[mode] || {};
+        return `
+          <div class="card">
+            <h3>${mode}</h3>
+            <div class="metric">${fmt(row.success_rate)}</div>
+            <div class="meta">success_rate</div>
+            <div class="meta">samples=${row.samples || 0} | sigma=${fmt(row.avg_sigma)} | law=${fmt(row.avg_law_score)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function drawLineChart(svgId, metric) {
+      const svg = document.getElementById(svgId);
+      const width = 600;
+      const height = 280;
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      const series = (payload.time_series && payload.time_series.per_mode) || {};
+      const buckets = (payload.time_series && payload.time_series.buckets) || [];
+      const modes = Object.keys(series);
+      if (!modes.length || !buckets.length) {
+        svg.innerHTML = '<text x="10" y="30" fill="#64748b">データなし</text>';
+        return;
+      }
+
+      const values = [];
+      for (const mode of modes) {
+        for (const p of (series[mode].points || [])) {
+          const v = p[metric];
+          if (v !== null && v !== undefined) values.push(Number(v));
+        }
+      }
+      if (!values.length) {
+        svg.innerHTML = '<text x="10" y="30" fill="#64748b">有効な値がありません</text>';
+        return;
+      }
+      let min = Math.min(...values);
+      let max = Math.max(...values);
+      if (Math.abs(max - min) < 1e-9) { max += 1; min -= 1; }
+
+      const padding = { left: 42, right: 8, top: 12, bottom: 30 };
+      const plotW = width - padding.left - padding.right;
+      const plotH = height - padding.top - padding.bottom;
+      const xOf = (idx) => padding.left + (idx / Math.max(1, buckets.length - 1)) * plotW;
+      const yOf = (v) => padding.top + (1 - ((v - min) / (max - min))) * plotH;
+
+      const grid = [0, 0.25, 0.5, 0.75, 1].map((r) => {
+        const y = padding.top + r * plotH;
+        return `<line x1="${padding.left}" y1="${y}" x2="${padding.left+plotW}" y2="${y}" stroke="#e2e8f0"/>`;
+      }).join("");
+      const axis = `<line x1="${padding.left}" y1="${padding.top+plotH}" x2="${padding.left+plotW}" y2="${padding.top+plotH}" stroke="#94a3b8"/>` +
+        `<line x1="${padding.left}" y1="${padding.top}" x2="${padding.left}" y2="${padding.top+plotH}" stroke="#94a3b8"/>`;
+
+      const lines = modes.map((mode, idx) => {
+        const pts = (series[mode].points || []).map((p, i) => {
+          const v = p[metric];
+          return (v === null || v === undefined) ? null : `${xOf(i)},${yOf(Number(v))}`;
+        }).filter(Boolean);
+        if (!pts.length) return "";
+        return `<polyline fill="none" stroke="${colors[idx % colors.length]}" stroke-width="2" points="${pts.join(" ")}"/>`;
+      }).join("");
+
+      const labels = modes.map((mode, idx) => `<text x="${padding.left + 8 + idx * 90}" y="${height - 8}" fill="${colors[idx % colors.length]}" font-size="11">${mode}</text>`).join("");
+      svg.innerHTML = grid + axis + lines + labels;
+    }
+
+    function drawScatter() {
+      const svg = document.getElementById("scatter");
+      const points = payload.scatter_points || [];
+      document.getElementById("scatterCount").textContent = String(points.length);
+      const width = 600;
+      const height = 280;
+      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      if (!points.length) {
+        svg.innerHTML = '<text x="10" y="30" fill="#64748b">データなし</text>';
+        return;
+      }
+
+      const costs = points.map(p => Number(p.cost));
+      const sigmas = points.map(p => Number(p.avg_sigma));
+      const laws = points.map(p => Number(p.law_score));
+      let minCost = Math.min(...costs), maxCost = Math.max(...costs);
+      let minSigma = Math.min(...sigmas), maxSigma = Math.max(...sigmas);
+      let minLaw = Math.min(...laws), maxLaw = Math.max(...laws);
+      if (Math.abs(maxCost - minCost) < 1e-9) { maxCost += 1; minCost -= 1; }
+      if (Math.abs(maxSigma - minSigma) < 1e-9) { maxSigma += 1; minSigma -= 1; }
+      if (Math.abs(maxLaw - minLaw) < 1e-9) { maxLaw += 1; minLaw -= 1; }
+
+      const padding = { left: 44, right: 10, top: 10, bottom: 28 };
+      const plotW = width - padding.left - padding.right;
+      const plotH = height - padding.top - padding.bottom;
+      const xOf = (v) => padding.left + ((v - minCost) / (maxCost - minCost)) * plotW;
+      const yOf = (v) => padding.top + (1 - ((v - minSigma) / (maxSigma - minSigma))) * plotH;
+
+      const axis = `<line x1="${padding.left}" y1="${padding.top+plotH}" x2="${padding.left+plotW}" y2="${padding.top+plotH}" stroke="#94a3b8"/>` +
+        `<line x1="${padding.left}" y1="${padding.top}" x2="${padding.left}" y2="${padding.top+plotH}" stroke="#94a3b8"/>`;
+
+      const circles = points.map((p) => {
+        const law = Number(p.law_score);
+        const ratio = (law - minLaw) / (maxLaw - minLaw);
+        const hue = 210 - ratio * 140;
+        const fill = `hsl(${hue}, 75%, 48%)`;
+        return `<circle cx="${xOf(Number(p.cost))}" cy="${yOf(Number(p.avg_sigma))}" r="4" fill="${fill}" opacity="0.8"><title>mode=${p.mode} cost=${fmt(p.cost)} sigma=${fmt(p.avg_sigma)} law=${fmt(p.law_score)}</title></circle>`;
+      }).join("");
+
+      svg.innerHTML = axis + circles;
+    }
+
+    function renderHeatmap() {
+      const table = document.getElementById("heatmapTable");
+      const hm = payload.heatmap || {};
+      const buckets = hm.buckets || [];
+      const modes = hm.modes || [];
+      const matrix = hm.count_matrix || [];
+      if (!modes.length || !buckets.length) {
+        table.innerHTML = "<tr><td>データなし</td></tr>";
+        return;
+      }
+      let maxVal = 0;
+      matrix.forEach((r) => r.forEach((v) => { if (v > maxVal) maxVal = v; }));
+      const head = `<thead><tr><th>selected_mode</th>${buckets.map((b) => `<th>${b}</th>`).join("")}</tr></thead>`;
+      const bodyRows = modes.map((mode, i) => {
+        const cells = matrix[i].map((v) => {
+          const ratio = maxVal > 0 ? (v / maxVal) : 0;
+          const alpha = 0.08 + ratio * 0.6;
+          return `<td style="background: rgba(27,108,168,${alpha});">${v}</td>`;
+        }).join("");
+        return `<tr><td>${mode}</td>${cells}</tr>`;
+      }).join("");
+      table.innerHTML = head + `<tbody>${bodyRows}</tbody>`;
+    }
+
+    function renderWeights() {
+      const table = document.getElementById("weightsTable");
+      const w = payload.weight_comparison || {};
+      const modes = Object.keys(w);
+      if (!modes.length) {
+        table.innerHTML = "<tr><td>重み比較データなし</td></tr>";
+        return;
+      }
+      const head = "<thead><tr><th>mode</th><th>current(cost/sigma/law)</th><th>recommended</th><th>delta</th></tr></thead>";
+      const rows = modes.map((mode) => {
+        const row = w[mode] || {};
+        const cur = row.current || {};
+        const rec = row.recommended || {};
+        const d = row.delta || {};
+        const deltaClass = (d.sigma || 0) >= 0 ? "ok" : "warn";
+        return `<tr>
+          <td>${mode}</td>
+          <td>${fmt(cur.cost)} / ${fmt(cur.sigma)} / ${fmt(cur.law)}</td>
+          <td>${fmt(rec.cost)} / ${fmt(rec.sigma)} / ${fmt(rec.law)}</td>
+          <td><span class="pill ${deltaClass}">${fmt(d.cost)} / ${fmt(d.sigma)} / ${fmt(d.law)}</span></td>
+        </tr>`;
+      }).join("");
+      table.innerHTML = head + `<tbody>${rows}</tbody>`;
+    }
+
+    function renderRawStats() {
+      const table = document.getElementById("rawStatsTable");
+      const s = payload.summary_by_mode || {};
+      const modes = Object.keys(s);
+      if (!modes.length) {
+        table.innerHTML = "<tr><td>統計データなし</td></tr>";
+        return;
+      }
+      const head = "<thead><tr><th>mode</th><th>samples</th><th>success_rate</th><th>avg_sigma</th><th>avg_law</th><th>avg_cost</th><th>avg_drift_after</th></tr></thead>";
+      const rows = modes.map((mode) => {
+        const row = s[mode] || {};
+        return `<tr>
+          <td>${mode}</td>
+          <td>${row.samples || 0}</td>
+          <td>${fmt(row.success_rate)}</td>
+          <td>${fmt(row.avg_sigma)}</td>
+          <td>${fmt(row.avg_law_score)}</td>
+          <td>${fmt(row.avg_cost)}</td>
+          <td>${fmt(row.avg_drift_after)}</td>
+        </tr>`;
+      }).join("");
+      table.innerHTML = head + `<tbody>${rows}</tbody>`;
+    }
+
+    function renderFailureAttribution() {
+      const fa = payload.failure_attribution || {};
+      const causes = fa.causes || [];
+      const totals = fa.cause_totals || {};
+      const breakdown = document.getElementById("failureBreakdownTable");
+      const modeMatrix = document.getElementById("failureModeMatrixTable");
+      const topLaws = document.getElementById("topFailingLawsTable");
+
+      if (!causes.length) {
+        breakdown.innerHTML = "<tr><td>失敗要因データなし</td></tr>";
+        modeMatrix.innerHTML = "<tr><td>失敗要因データなし</td></tr>";
+        topLaws.innerHTML = "<tr><td>失敗要因データなし</td></tr>";
+        return;
+      }
+
+      const totalSum = causes.reduce((acc, c) => acc + Number(totals[c] || 0), 0);
+      const bHead = "<thead><tr><th>cause</th><th>score</th><th>ratio</th></tr></thead>";
+      const bRows = causes.map((c) => {
+        const v = Number(totals[c] || 0);
+        const ratio = totalSum > 0 ? (v / totalSum) : 0;
+        return `<tr><td>${c}</td><td>${fmt(v)}</td><td>${fmt(ratio)}</td></tr>`;
+      }).join("");
+      breakdown.innerHTML = bHead + `<tbody>${bRows}</tbody>`;
+
+      const modes = fa.modes || [];
+      const matrix = fa.mode_cause_matrix || [];
+      if (!modes.length) {
+        modeMatrix.innerHTML = "<tr><td>mode別データなし</td></tr>";
+      } else {
+        let maxVal = 0;
+        matrix.forEach((r) => r.forEach((v) => { if (Number(v) > maxVal) maxVal = Number(v); }));
+        const mHead = `<thead><tr><th>mode</th>${causes.map((c) => `<th>${c}</th>`).join("")}</tr></thead>`;
+        const mRows = modes.map((mode, idx) => {
+          const row = matrix[idx] || [];
+          const cells = row.map((v) => {
+            const n = Number(v || 0);
+            const ratio = maxVal > 0 ? (n / maxVal) : 0;
+            const alpha = 0.08 + ratio * 0.6;
+            return `<td style="background: rgba(180,83,9,${alpha});">${fmt(n)}</td>`;
+          }).join("");
+          return `<tr><td>${mode}</td>${cells}</tr>`;
+        }).join("");
+        modeMatrix.innerHTML = mHead + `<tbody>${mRows}</tbody>`;
+      }
+
+      const laws = fa.top_failing_laws || [];
+      if (!laws.length) {
+        topLaws.innerHTML = "<tr><td>law reject データなし</td></tr>";
+      } else {
+        const lHead = "<thead><tr><th>law_id</th><th>count</th></tr></thead>";
+        const lRows = laws.map((item) => `<tr><td>${item.law_id}</td><td>${item.count}</td></tr>`).join("");
+        topLaws.innerHTML = lHead + `<tbody>${lRows}</tbody>`;
+      }
+    }
+
+    function renderRouterTables() {
+      const router = payload.router || {};
+      const buckets = router.buckets || [];
+      const modes = router.router_modes || [];
+      const causes = router.causes || [];
+      const modeMatrix = router.mode_timeline_matrix || [];
+      const causeMatrix = router.cause_heatmap_matrix || [];
+      const confidence = router.confidence_series || [];
+      const successRate = router.mode_success_rate || {};
+
+      const modeTable = document.getElementById("routerModeTimelineTable");
+      const causeTable = document.getElementById("routerCauseHeatmapTable");
+      const confTable = document.getElementById("routerConfidenceTable");
+      const srTable = document.getElementById("routerSuccessRateTable");
+
+      if (!buckets.length || (!modes.length && !causes.length)) {
+        modeTable.innerHTML = "<tr><td>routerデータなし</td></tr>";
+        causeTable.innerHTML = "<tr><td>routerデータなし</td></tr>";
+      } else {
+        const mHead = `<thead><tr><th>mode</th>${buckets.map((b) => `<th>${b}</th>`).join("")}</tr></thead>`;
+        const mRows = modes.map((mode, idx) => {
+          const row = modeMatrix[idx] || [];
+          const cells = row.map((v) => `<td>${Number(v || 0)}</td>`).join("");
+          return `<tr><td>${mode}</td>${cells}</tr>`;
+        }).join("");
+        modeTable.innerHTML = mHead + `<tbody>${mRows || '<tr><td colspan="99">modeデータなし</td></tr>'}</tbody>`;
+
+        let maxCause = 0;
+        causeMatrix.forEach((r) => r.forEach((v) => { if (Number(v) > maxCause) maxCause = Number(v); }));
+        const cHead = `<thead><tr><th>cause</th>${buckets.map((b) => `<th>${b}</th>`).join("")}</tr></thead>`;
+        const cRows = causes.map((cause, idx) => {
+          const row = causeMatrix[idx] || [];
+          const cells = row.map((v) => {
+            const n = Number(v || 0);
+            const ratio = maxCause > 0 ? (n / maxCause) : 0;
+            const alpha = 0.08 + ratio * 0.6;
+            return `<td style="background: rgba(15,118,110,${alpha});">${n}</td>`;
+          }).join("");
+          return `<tr><td>${cause}</td>${cells}</tr>`;
+        }).join("");
+        causeTable.innerHTML = cHead + `<tbody>${cRows || '<tr><td colspan="99">causeデータなし</td></tr>'}</tbody>`;
+      }
+
+      if (!confidence.length) {
+        confTable.innerHTML = "<tr><td>confidenceデータなし</td></tr>";
+      } else {
+        const head = "<thead><tr><th>bucket</th><th>avg_confidence</th></tr></thead>";
+        const rows = confidence.map((r) => `<tr><td>${r.bucket}</td><td>${fmt(r.avg_confidence)}</td></tr>`).join("");
+        confTable.innerHTML = head + `<tbody>${rows}</tbody>`;
+      }
+
+      const srModes = Object.keys(successRate);
+      if (!srModes.length) {
+        srTable.innerHTML = "<tr><td>success_rateデータなし</td></tr>";
+      } else {
+        const head = "<thead><tr><th>router_selected_mode</th><th>success_rate</th></tr></thead>";
+        const rows = srModes
+          .sort()
+          .map((m) => `<tr><td>${m}</td><td>${fmt(successRate[m])}</td></tr>`)
+          .join("");
+        srTable.innerHTML = head + `<tbody>${rows}</tbody>`;
+      }
+    }
+
+    summaryCards();
+    drawLineChart("chartSuccess", "success_rate");
+    drawLineChart("chartSigma", "avg_sigma");
+    drawLineChart("chartLaw", "avg_law_score");
+    drawLineChart("chartCost", "avg_cost");
+    drawScatter();
+    renderHeatmap();
+    renderWeights();
+    renderRawStats();
+    renderFailureAttribution();
+    renderRouterTables();
+  </script>
+</body>
+</html>

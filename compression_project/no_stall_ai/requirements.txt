@@ -1,0 +1,11 @@
+﻿fastapi>=0.112,<0.113
+uvicorn[standard]>=0.30,<0.31
+streamlit>=1.37,<1.38
+pandas>=2.2,<2.3
+plotly>=5.24,<6.0
+requests>=2.32,<2.33
+pydantic>=2.9,<2.10
+cryptography>=43,<44
+apscheduler>=3.10,<4.0
+sqlalchemy>=2.0,<3.0  # APScheduler Job Store永続化用
+pyyaml>=6.0,<7.0  # Config Manager用（YAML設定ファイルサポート）

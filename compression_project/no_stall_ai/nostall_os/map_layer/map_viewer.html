@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>NoStall Map Viewer</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 12px; }
+  .top-wrap { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
+  .panel {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px 10px;
+    background: #fafafa;
+    min-width: 230px;
+  }
+  .panel h3 { margin: 0 0 6px; font-size: 14px; }
+  .w-line { font-size: 13px; margin: 2px 0; }
+  .w-danger-high { color: #c1121f; font-weight: 700; }
+  #weightChart { border: 1px solid #ddd; border-radius: 8px; background: #fff; }
+  .trendline {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    margin: 2px 0 8px;
+  }
+  #rewardTimelinePanel { margin: 8px 0 10px; }
+  #reward_timeline {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    min-height: 14px;
+    padding: 4px 0;
+    overflow-x: auto;
+  }
+  .reward-bar {
+    height: 10px;
+    min-width: 6px;
+    display: flex;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+  }
+  .seg { height: 100%; min-width: 1px; }
+  .seg.success { background: #4caf50; }
+  .seg.goal_progress { background: #2196f3; }
+  .seg.goal_reached { background: #ffca28; }
+  .seg.runtime_eff { background: #80deea; }
+  .seg.drift_penalty { background: #ef5350; }
+  .seg.failure_penalty { background: #b71c1c; }
+  #negative_timeline {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    min-height: 14px;
+    padding: 4px 0;
+    overflow-x: auto;
+  }
+  .neg-bar {
+    height: 10px;
+    min-width: 6px;
+    display: flex;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+  }
+  .neg-seg { height: 100%; min-width: 1px; opacity: 0.9; }
+  .neg-drift { background: #f44336; }
+  .neg-failure { background: #b71c1c; }
+  .edge { stroke-width: 2px; marker-end: url(#arrow); }
+  .node { stroke: #333; stroke-width: 2px; }
+  .node.stable { stroke: #ffd700; stroke-width: 4px; }
+  #tooltip {
+    position: absolute;
+    padding: 6px 10px;
+    background: rgba(0,0,0,0.75);
+    color: white;
+    border-radius: 6px;
+    pointer-events: none;
+    opacity: 0;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<h2>NoStall Map Viewer</h2>
+<div class="top-wrap">
+  <div class="panel" id="weightsPanel">
+    <h3>Weights</h3>
+    <div id="wImportance" class="w-line">importance: -</div>
+    <div id="wGoal" class="w-line">goal: -</div>
+    <div id="wDanger" class="w-line">danger: -</div>
+    <div id="wReward" class="w-line">reward: -</div>
+    <h3 style="margin-top:8px;">Reward Breakdown (last)</h3>
+    <div id="rdSuccess" class="w-line">success: -</div>
+    <div id="rdGoalProgress" class="w-line">goal_progress: -</div>
+    <div id="rdGoalReached" class="w-line">goal_reached: -</div>
+    <div id="rdRuntime" class="w-line">runtime_eff: -</div>
+    <div id="rdDrift" class="w-line">drift_penalty: -</div>
+    <div id="rdFailure" class="w-line">failure_penalty: -</div>
+  </div>
+  <svg id="weightChart" width="240" height="90"></svg>
+</div>
+<div id="rewardTimelinePanel">
+  <h3 style="margin: 0 0 4px; font-size: 14px;">Reward Breakdown Timeline</h3>
+  <div style="margin-bottom: 8px; font-size: 13px;">
+    <label><input type="checkbox" id="ema_toggle" checked> EMA smoothing</label>
+    <label style="margin-left:12px;">alpha:
+      <input type="range" id="ema_alpha" min="0.05" max="0.60" step="0.01" value="0.25">
+    </label>
+    <span id="ema_alpha_value">0.25</span>
+  </div>
+  <canvas id="reward_trendline" class="trendline" width="800" height="40"></canvas>
+  <div id="reward_timeline"></div>
+</div>
+<div id="negativeTimelinePanel" style="margin: 2px 0 10px;">
+  <h3 style="margin: 0 0 4px; font-size: 14px;">Negative Reward Timeline</h3>
+  <canvas id="negative_trendline" class="trendline" width="800" height="40"></canvas>
+  <div id="negative_timeline"></div>
+</div>
+
+<svg id="map" width="900" height="600"></svg>
+<div id="tooltip"></div>
+
+<script>
+fetch("map_viewer_data.json")
+  .then(r => r.json())
+  .then(data => {
+    const svg = d3.select("#map");
+    const width = +svg.attr("width");
+    const height = +svg.attr("height");
+    const tooltip = d3.select("#tooltip");
+
+    const nodes = data.nodes || [];
+    const edges = data.edges || [];
+    const weights = data.weights || {};
+    const weightsHistory = Array.isArray(data.weights_history) ? data.weights_history : [];
+    const reward = Number(data.reward || 0);
+    const rewardDetail = data.reward_detail_latest || {};
+    const rewardDetailHistory = Array.isArray(data.reward_detail_history) ? data.reward_detail_history : [];
+
+    function fmt(v, d = 3) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n.toFixed(d) : "0.000";
+    }
+
+    d3.select("#wImportance").text(`importance: ${fmt(weights.importance || 0, 3)}`);
+    d3.select("#wGoal").text(`goal: ${fmt(weights.goal || 0, 3)}`);
+    const dangerLine = d3.select("#wDanger").text(`danger: ${fmt(weights.danger || 0, 3)}`);
+    d3.select("#wReward").text(`reward: ${fmt(reward, 3)}`);
+    d3.select("#rdSuccess").text(`success: ${fmt(rewardDetail.success || 0, 3)}`);
+    d3.select("#rdGoalProgress").text(`goal_progress: ${fmt(rewardDetail.goal_progress || 0, 3)}`);
+    d3.select("#rdGoalReached").text(`goal_reached: ${fmt(rewardDetail.goal_reached || 0, 3)}`);
+    d3.select("#rdRuntime").text(`runtime_eff: ${fmt(rewardDetail.runtime_eff || 0, 3)}`);
+    d3.select("#rdDrift").text(`drift_penalty: ${fmt(rewardDetail.drift_penalty || 0, 3)}`);
+    d3.select("#rdFailure").text(`failure_penalty: ${fmt(rewardDetail.failure_penalty || 0, 3)}`);
+    if ((weights.danger || 0) >= 1.0) {
+      dangerLine.classed("w-danger-high", true);
+    }
+
+    function drawRewardTimeline(series) {
+      const container = d3.select("#reward_timeline");
+      container.selectAll("*").remove();
+      if (!series.length) {
+        container.append("div").style("font-size", "12px").style("color", "#666").text("no reward_detail history");
+        return;
+      }
+      const keys = [
+        "success",
+        "goal_progress",
+        "goal_reached",
+        "runtime_eff",
+        "drift_penalty",
+        "failure_penalty",
+      ];
+      const scale = 28;
+      series.forEach((row) => {
+        const bar = container.append("div").attr("class", "reward-bar");
+        keys.forEach((k) => {
+          const v = Number((row && row[k]) || 0);
+          if (v === 0) return;
+          bar.append("div")
+            .attr("class", `seg ${k}`)
+            .style("width", `${Math.max(1, Math.abs(v) * scale)}px`)
+            .style("opacity", v < 0 ? 0.45 : 1.0);
+        });
+      });
+    }
+    drawRewardTimeline(rewardDetailHistory);
+
+    function drawTrend(canvasId, values, color) {
+      const c = document.getElementById(canvasId);
+      if (!c) return;
+      const ctx = c.getContext("2d");
+      const w = c.width;
+      const h = c.height;
+      ctx.clearRect(0, 0, w, h);
+      if (!Array.isArray(values) || values.length < 2) return;
+
+      const minV = Math.min(...values);
+      const maxV = Math.max(...values);
+      const span = (maxV - minV) || 1;
+      const step = w / (values.length - 1);
+
+      // baseline
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(120,120,120,0.25)";
+      ctx.lineWidth = 1;
+      ctx.moveTo(0, h - 0.5);
+      ctx.lineTo(w, h - 0.5);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.4;
+      values.forEach((v, i) => {
+        const x = i * step;
+        const y = h - ((v - minV) / span) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function computeEMA(values, alpha) {
+      if (!Array.isArray(values) || values.length === 0) return [];
+      const out = [Number(values[0] || 0)];
+      for (let i = 1; i < values.length; i++) {
+        const v = Number(values[i] || 0);
+        out.push(alpha * v + (1 - alpha) * out[i - 1]);
+      }
+      return out;
+    }
+
+    const totalRewardSeries = rewardDetailHistory.map((d) =>
+      Number(d.success || 0) +
+      Number(d.goal_progress || 0) +
+      Number(d.goal_reached || 0) +
+      Number(d.runtime_eff || 0) +
+      Number(d.drift_penalty || 0) +
+      Number(d.failure_penalty || 0)
+    );
+    const negativeSeries = rewardDetailHistory.map((d) =>
+      Number(d.drift_penalty || 0) + Number(d.failure_penalty || 0)
+    );
+    let currentTotalTrend = totalRewardSeries.slice();
+    let currentNegativeTrend = negativeSeries.slice();
+    function renderTrends() {
+      const toggle = document.getElementById("ema_toggle");
+      const alphaSlider = document.getElementById("ema_alpha");
+      const alphaLabel = document.getElementById("ema_alpha_value");
+      const emaOn = !!(toggle && toggle.checked);
+      const alpha = Math.max(0.01, Math.min(0.99, Number(alphaSlider ? alphaSlider.value : 0.25)));
+      if (alphaLabel) alphaLabel.textContent = alpha.toFixed(2);
+
+      const total = emaOn ? computeEMA(totalRewardSeries, alpha) : totalRewardSeries;
+      const neg = emaOn ? computeEMA(negativeSeries, alpha) : negativeSeries;
+      currentTotalTrend = total;
+      currentNegativeTrend = neg;
+
+      drawTrend("reward_trendline", total, "rgba(76,175,80,0.8)");
+      drawTrend("negative_trendline", neg, "rgba(229,57,53,0.8)");
+    }
+    const emaToggle = document.getElementById("ema_toggle");
+    const emaAlpha = document.getElementById("ema_alpha");
+    if (emaToggle) emaToggle.addEventListener("change", renderTrends);
+    if (emaAlpha) emaAlpha.addEventListener("input", renderTrends);
+    renderTrends();
+
+    function indexFromX(canvas, clientX, length) {
+      if (!canvas || length <= 1) return 0;
+      const rect = canvas.getBoundingClientRect();
+      const relXCss = clientX - rect.left;
+      const scaleX = canvas.width / Math.max(1, rect.width);
+      const relX = relXCss * scaleX;
+      const step = canvas.width / (length - 1);
+      let idx = Math.round(relX / step);
+      idx = Math.max(0, Math.min(idx, length - 1));
+      return idx;
+    }
+
+    function hideTooltip() {
+      tooltip.style("opacity", 0);
+    }
+
+    function showTooltipAt(event, html) {
+      tooltip
+        .style("opacity", 1)
+        .style("left", (event.pageX + 12) + "px")
+        .style("top", (event.pageY + 12) + "px")
+        .html(html);
+    }
+
+    function attachTrendHover(canvasId, mode) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      canvas.addEventListener("mousemove", (e) => {
+        if (!rewardDetailHistory.length) return;
+        const idx = indexFromX(canvas, e.clientX, rewardDetailHistory.length);
+        const rd = rewardDetailHistory[idx] || {};
+        const emaOn = !!(emaToggle && emaToggle.checked);
+
+        if (mode === "reward") {
+          const totalRaw = totalRewardSeries[idx] || 0;
+          const totalEma = currentTotalTrend[idx] || 0;
+          showTooltipAt(
+            e,
+            `<b>Cycle ${idx}</b><br>` +
+            `Total: ${fmt(totalRaw, 3)}<br>` +
+            (emaOn ? `EMA: ${fmt(totalEma, 3)}<br>` : "") +
+            `<hr style="border:0;border-top:1px solid #666;">` +
+            `success: ${fmt(rd.success || 0, 3)}<br>` +
+            `goal_progress: ${fmt(rd.goal_progress || 0, 3)}<br>` +
+            `goal_reached: ${fmt(rd.goal_reached || 0, 3)}<br>` +
+            `runtime_eff: ${fmt(rd.runtime_eff || 0, 3)}<br>` +
+            `drift_penalty: ${fmt(rd.drift_penalty || 0, 3)}<br>` +
+            `failure_penalty: ${fmt(rd.failure_penalty || 0, 3)}`
+          );
+          return;
+        }
+
+        const negRaw = negativeSeries[idx] || 0;
+        const negEma = currentNegativeTrend[idx] || 0;
+        showTooltipAt(
+          e,
+          `<b>Cycle ${idx}</b><br>` +
+          `Negative: ${fmt(negRaw, 3)}<br>` +
+          (emaOn ? `EMA: ${fmt(negEma, 3)}<br>` : "") +
+          `<hr style="border:0;border-top:1px solid #666;">` +
+          `drift_penalty: ${fmt(rd.drift_penalty || 0, 3)}<br>` +
+          `failure_penalty: ${fmt(rd.failure_penalty || 0, 3)}`
+        );
+      });
+      canvas.addEventListener("mouseleave", hideTooltip);
+    }
+
+    attachTrendHover("reward_trendline", "reward");
+    attachTrendHover("negative_trendline", "negative");
+
+    function drawNegativeTimeline(series) {
+      const container = d3.select("#negative_timeline");
+      container.selectAll("*").remove();
+      if (!series.length) {
+        container.append("div").style("font-size", "12px").style("color", "#666").text("no negative history");
+        return;
+      }
+      const scale = 28;
+      series.forEach((row) => {
+        const bar = container.append("div").attr("class", "neg-bar");
+        const drift = Math.max(0, -Number((row && row.drift_penalty) || 0));
+        const failure = Math.max(0, -Number((row && row.failure_penalty) || 0));
+        if (drift > 0) {
+          bar.append("div")
+            .attr("class", "neg-seg neg-drift")
+            .style("width", `${Math.max(1, drift * scale)}px`);
+        }
+        if (failure > 0) {
+          bar.append("div")
+            .attr("class", "neg-seg neg-failure")
+            .style("width", `${Math.max(1, failure * scale)}px`);
+        }
+      });
+    }
+    drawNegativeTimeline(rewardDetailHistory);
+
+    function drawWeightChart(series) {
+      const chart = d3.select("#weightChart");
+      chart.selectAll("*").remove();
+      const cw = +chart.attr("width");
+      const ch = +chart.attr("height");
+      const margin = { top: 8, right: 8, bottom: 16, left: 24 };
+      const iw = cw - margin.left - margin.right;
+      const ih = ch - margin.top - margin.bottom;
+
+      const g = chart.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+      if (!series.length) {
+        g.append("text").attr("x", 4).attr("y", 14).attr("font-size", 11).text("no history");
+        return;
+      }
+
+      const x = d3.scaleLinear().domain([0, Math.max(1, series.length - 1)]).range([0, iw]);
+      const y = d3.scaleLinear().domain([0, 2.0]).range([ih, 0]);
+      const yReward = d3.scaleLinear().domain([-1.0, 1.0]).range([ih, 0]);
+
+      g.append("g").attr("transform", `translate(0,${ih})`).call(d3.axisBottom(x).ticks(3).tickSizeOuter(0));
+      g.append("g").call(d3.axisLeft(y).ticks(3).tickSizeOuter(0));
+
+      const line = key => d3.line()
+        .x((d, i) => x(i))
+        .y(d => y(Number(d[key] || 0)));
+
+      g.append("path").datum(series)
+        .attr("fill", "none").attr("stroke", "#1d4ed8").attr("stroke-width", 1.8)
+        .attr("d", line("importance"));
+      g.append("path").datum(series)
+        .attr("fill", "none").attr("stroke", "#16a34a").attr("stroke-width", 1.8)
+        .attr("d", line("goal"));
+      g.append("path").datum(series)
+        .attr("fill", "none").attr("stroke", "#dc2626").attr("stroke-width", 1.8)
+        .attr("d", line("danger"));
+      const rewardLine = d3.line()
+        .x((d, i) => x(i))
+        .y(d => yReward(Number(d.reward || 0)));
+      g.append("path").datum(series)
+        .attr("fill", "none")
+        .attr("stroke", "#7c3aed")
+        .attr("stroke-width", 1.6)
+        .attr("stroke-dasharray", "3,2")
+        .attr("d", rewardLine);
+
+      const latestDanger = Number(series[series.length - 1].danger || 0);
+      if (latestDanger >= 1.0) {
+        g.append("circle")
+          .attr("cx", x(series.length - 1))
+          .attr("cy", y(latestDanger))
+          .attr("r", 3.2)
+          .attr("fill", "#dc2626");
+      }
+    }
+    drawWeightChart(weightsHistory);
+
+    nodes.forEach(n => {
+      const imp = n.node_importance || n.node_importance_final || 0;
+      const spread = 200 - imp * 120;
+      n.x = width / 2 + (Math.random() - 0.5) * spread;
+      n.y = height / 2 + (Math.random() - 0.5) * spread;
+    });
+
+    function edgeColor(score, danger) {
+      if (danger && score < 0.4) return "#e63946";
+      if (score >= 0.75) return "#ffd700";
+      if (score >= 0.4)  return "#5fa8ff";
+      if (score >= 0.0)  return "#999999";
+      return "#555555";
+    }
+
+    function nodeFill(d) {
+      const p = d.pass_count || 0;
+      if (p === 0) return "#ffffff";
+      if (p <= 5)  return "#a3c9ff";
+      if (p <= 12) return "#5fa8ff";
+      if (p <= 20) return "#2e86ff";
+      return "#ffd700";
+    }
+
+    function nodeRadius(d) {
+      const imp = d.node_importance || d.node_importance_final || 0;
+      return 12 + imp * 18;
+    }
+
+    const linkForce = d3.forceLink(edges)
+      .id(d => d.id)
+      .distance(d => {
+        const impA = d.source.node_importance || d.source.node_importance_final || 0;
+        const impB = d.target.node_importance || d.target.node_importance_final || 0;
+        const avg = (impA + impB) / 2;
+        const dist = 200 - avg * 80;
+        return Math.max(120, Math.min(200, dist));
+      });
+
+    const chargeForce = d3.forceManyBody()
+      .strength(d => {
+        const imp = d.node_importance || d.node_importance_final || 0;
+        return -250 - imp * 150;
+      });
+
+    const dangerRepel = d3.forceManyBody()
+      .strength(d => {
+        const dg = d.danger_level || 0;
+        return dg > 0.3 ? dg * 300 : 0;
+      });
+
+    const simulation = d3.forceSimulation(nodes)
+      .force("link", linkForce)
+      .force("charge", chargeForce)
+      .force("danger", dangerRepel)
+      .force("center", d3.forceCenter(width / 2, height / 2));
+
+    svg.append("defs").append("marker")
+      .attr("id", "arrow")
+      .attr("viewBox", "0 -5 10 10")
+      .attr("refX", 20)
+      .attr("refY", 0)
+      .attr("markerWidth", 6)
+      .attr("markerHeight", 6)
+      .attr("orient", "auto")
+      .append("path")
+      .attr("d", "M0,-5L10,0L0,5")
+      .attr("fill", "#444");
+
+    const edgeElements = svg.append("g")
+      .selectAll("line")
+      .data(edges)
+      .enter()
+      .append("line")
+      .attr("class", "edge")
+      .attr("stroke", d => edgeColor(d.visual_score, d.danger_level > 0.3));
+
+    const nodeElements = svg.append("g")
+      .selectAll("circle")
+      .data(nodes)
+      .enter()
+      .append("circle")
+      .attr("class", d => "node" + (d.stable ? " stable" : ""))
+      .attr("r", d => nodeRadius(d))
+      .attr("fill", d => nodeFill(d))
+      .style("filter", d => {
+        if ((d.danger_level || 0) > 0.6) {
+          return "drop-shadow(0px 0px 7px #ff3b30)";
+        }
+        if ((d.node_quality_score || 0) > 0.75) {
+          return "drop-shadow(0px 0px 6px #00ff00)";
+        }
+        return "none";
+      })
+      .on("mouseover", (event, d) => {
+        const hops = (d.goal_distance_hops === null || d.goal_distance_hops === undefined) ? "-" : d.goal_distance_hops;
+        tooltip.style("opacity", 1)
+          .html(
+            `Node: ${d.id}<br>` +
+            `Pass: ${d.pass_count}<br>` +
+            `XP: ${d.node_xp}<br>` +
+            `Quality: ${fmt(d.node_quality_score, 2)}<br>` +
+            `Danger: ${fmt(d.danger_level, 2)}<br>` +
+            `Importance: ${fmt(d.node_importance_final || d.node_importance, 3)}<br>` +
+            `Goal Proximity: ${fmt(d.goal_proximity_score, 3)}<br>` +
+            `Goal Hops: ${hops}`
+          );
+      })
+      .on("mousemove", (event) => {
+        tooltip.style("left", (event.pageX + 10) + "px")
+               .style("top",  (event.pageY + 10) + "px");
+      })
+      .on("mouseout", () => {
+        tooltip.style("opacity", 0);
+      });
+
+    const label = svg.append("g")
+      .selectAll("text")
+      .data(nodes)
+      .enter()
+      .append("text")
+      .text(d => d.id)
+      .attr("font-size", "12px")
+      .attr("dy", 4);
+
+    simulation.on("tick", () => {
+      edgeElements
+        .attr("x1", d => d.source.x)
+        .attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x)
+        .attr("y2", d => d.target.y);
+
+      nodeElements
+        .attr("cx", d => d.x)
+        .attr("cy", d => d.y);
+
+      label
+        .attr("x", d => d.x)
+        .attr("y", d => d.y);
+    });
+  });
+</script>
+
+</body>
+</html>

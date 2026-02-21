@@ -1,0 +1,21 @@
+{
+  "mini_type": "clarify",
+  "role": "clarify",
+  "depth": 0,
+  "base_url": "http://127.0.0.1:8309",
+  "system_prompt": "瞬発的に誤飲を排除し、最短で明確化を完了するClarifyアシスタント。",
+  "style": "fast",
+  "tags": [
+    "clarify",
+    "generic",
+    "fast",
+    "depth0",
+    "mutated"
+  ],
+  "parameters": {
+    "temperature": 0.1,
+    "max_tokens": 512
+  },
+  "mini_id": "mini_clarify_fast_0_9a7c28d7",
+  "module": "no_stall_ai.no_stall.mini_services.mini_clarify_001:app"
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "hub",
+    "role": "hub",
+    "script": "scripts\\run_hub.ps1",
+    "priority": 0
+  },
+  {
+    "id": "router_mini",
+    "role": "router",
+    "script": "scripts\\run_router_mini.ps1",
+    "priority": 10
+  },
+  {
+    "id": "commander",
+    "role": "commander",
+    "script": "scripts\\run_commander.ps1",
+    "priority": 20
+  },
+  {
+    "id": "project_map_mini",
+    "role": "projectmap",
+    "script": "scripts\\run_project_map_mini.ps1",
+    "priority": 30
+  },
+  {
+    "id": "clarify_001",
+    "role": "clarify",
+    "script": "scripts\\run_mini_clarify_001.ps1",
+    "priority": 40
+  },
+  {
+    "id": "commit_001",
+    "role": "commit",
+    "script": "scripts\\run_mini_commit_001.ps1",
+    "priority": 50
+  },
+  {
+    "id": "commit_002",
+    "role": "commit",
+    "script": "scripts\\run_mini_commit_002.ps1",
+    "priority": 50
+  },
+  {
+    "id": "commit_003",
+    "role": "commit",
+    "script": "scripts\\run_mini_commit_003.ps1",
+    "priority": 50
+  },
+  {
+    "id": "commit_004",
+    "role": "commit",
+    "script": "scripts\\run_mini_commit_004.ps1",
+    "priority": 50
+  },
+  {
+    "id": "commit_005",
+    "role": "commit",
+    "script": "scripts\\run_mini_commit_005.ps1",
+    "priority": 50
+  },
+  {
+    "id": "generate_test_metrics",
+    "role": "other",
+    "script": "scripts\\generate_test_metrics.ps1",
+    "priority": 60
+  },
+  {
+    "id": "auto_clean_mini",
+    "role": "other",
+    "script": "scripts\\run_auto_clean_mini.ps1",
+    "priority": 60
+  },
+  {
+    "id": "dependency_graph_mini",
+    "role": "other",
+    "script": "scripts\\run_dependency_graph_mini.ps1",
+    "priority": 60
+  },
+  {
+    "id": "ecosystem_report_mini",
+    "role": "other",
+    "script": "scripts\\run_ecosystem_report_mini.ps1",
+    "priority": 60
+  },
+  {
+    "id": "selftest_daemon",
+    "role": "other",
+    "script": "scripts\\run_selftest_daemon.ps1",
+    "priority": 60
+  },
+  {
+    "id": "start_autotuner_daemon",
+    "role": "other",
+    "script": "scripts\\start_autotuner_daemon.ps1",
+    "priority": 60
+  }
+]

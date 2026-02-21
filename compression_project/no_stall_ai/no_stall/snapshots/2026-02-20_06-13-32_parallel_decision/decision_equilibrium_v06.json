@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-02-20T06:13:32.739916+00:00",
+  "version": "v0.6",
+  "equilibrium": {
+    "alpha": {
+      "delta_lr": 0.01,
+      "var_lr": 0.005,
+      "delta_weight": 0.00756,
+      "score": 0.0
+    },
+    "beta": {
+      "delta_lr": 0.01,
+      "var_lr": 0.005,
+      "delta_weight": 0.00756,
+      "score": 0.0
+    },
+    "gamma": {
+      "delta_lr": 0.01,
+      "var_lr": 0.005,
+      "delta_weight": 0.00189,
+      "score": 0.0
+    },
+    "equilibrium_score": 0.0,
+    "phase": "exploring"
+  },
+  "meta": {
+    "window_days": 7,
+    "thresholds": {
+      "delta_lr": 0.01,
+      "var_lr": 0.005,
+      "delta_weight": 0.02
+    }
+  }
+}

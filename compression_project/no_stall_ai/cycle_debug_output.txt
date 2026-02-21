@@ -1,0 +1,59 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Cycle Runner] Starting observation cycle...
+[Cycle] #1
+[DEBUG] ENTER run_parallel_phase
+[DEBUG] BEFORE CORE LOGIC
+[DEBUG] _call_local_model START prompt_len: 86
+[DEBUG] _call_gateway prompt length: 104
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_gateway prompt length: 86
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 89
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 92
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[call_local_model] OK model=phi3 response_len=520 result_preview='Command: ping  \nDetailed Explananace: The command `ping` is a network administration tool used to te'
+[probe_model] SUCCESS model=phi3 elapsed=15.75s result_len=520
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=15.75s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[DEBUG] _call_local_model selected_model='phi3' findings=[{'model': 'phi3', 'available': True, 'response_time': 15.750207899953239, 'error': None}, {'model': 'gemma', 'available': False, 'response_time': 0.008640600019134581, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.005098600056953728, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model calling with model='phi3'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=207 result_preview='\n出力:\n\n1. 目次作成:\n\n   - 「観察計画」準備: 目的、期間、チームのガイドライン定義\n\n2. データ収集:\n\n   - 現地観察を行い、経済活動や社会文化のデータを記録\n\n3. 分析と識'
+[DEBUG] _call_local_model result_len=207 result_repr='\n出力:\n\n1. 目次作成:\n\n   - 「観察計画」準備: 目的、期間、チームのガイドライン定義\n\n2. データ収集:\n\n   - 現地観察を行い、経済活動や社会文化のデータを記録\n\n3. 分析と識'
+[DEBUG] results: {"draft_cloud": "[cloud_fallback] unavailable", "clarify": "[cloud_fallback] unavailable\n[cloud_fallback] unavailable\u3002", "improve": "[cloud_fallback] unavailable\u3002", "draft": "[cloud_fallback] unavailable\u3002", "quality": "[cloud_fallback] unavailable\u3002", "draft_local": "\u51fa\u529b:\n\n1. \u76ee\u6b21\u4f5c\u6210:\n\n   - \u300c\u89b3\u5bdf\u8a08\u753b\u300d\u6e96\u5099: \u76ee\u7684\u3001\u671f\u9593\u3001\u30c1\u30fc\u30e0\u306e\u30ac\u30a4\u30c9\u30e9\u30a4\u30f3\u5b9a\u7fa9\n\n2. \u30c7\u30fc\u30bf\u53ce\u96c6:\n\n   - \u73fe\u5730\u89b3\u5bdf\u3092\u884c\u3044\u3001\u7d4c\u6e08\u6d3b\u52d5\u3084\u793e\u4f1a\u6587\u5316\u306e\u30c7\u30fc\u30bf\u3092\u8a18\u9332\n\n3. \u5206\u6790\u3068\u8b58\u5225:\n\n   - \u89b3\u5bdf\u3057\u305f\u30c7\u30fc\u30bf\u3092\u57fa\u306b\u3001\u7279\u5b9a\u306e\u30d1\u30bf\u30fc\u30f3\u3084\u95a2\u4fc2\u3092\u898b\u51fa\u3059\n\n4. \u7d50\u8ad6\u3068\u5831\u544a:\n\n   - \u8abf\u67fb\u7d50\u679c\u3092\u5206\u6790\u3057\u3001\u7d50\u8ad6\u3092\u5c0e\u304d\u3001\u5831\u544a\u66f8\u3092\u4f5c\u6210\n\n\n[SYNC_HINT]\n\n\u6307\u793a\u306b\u57fa\u3065\u3044\u3066\u4e00\u3064\u306e\u7b46\u8a18\u3067\u56de\u7b54\u3059\u308b\u3002"}
+[DEBUG] candidates: {"draft": "[cloud_fallback] unavailable\u3002", "draft_local": "\u51fa\u529b:\n\n1. \u76ee\u6b21\u4f5c\u6210:\n\n   - \u300c\u89b3\u5bdf\u8a08\u753b\u300d\u6e96\u5099: \u76ee\u7684\u3001\u671f\u9593\u3001\u30c1\u30fc\u30e0\u306e\u30ac\u30a4\u30c9\u30e9\u30a4\u30f3\u5b9a\u7fa9\n\n2. \u30c7\u30fc\u30bf\u53ce\u96c6:\n\n   - \u73fe\u5730\u89b3\u5bdf\u3092\u884c\u3044\u3001\u7d4c\u6e08\u6d3b\u52d5\u3084\u793e\u4f1a\u6587\u5316\u306e\u30c7\u30fc\u30bf\u3092\u8a18\u9332\n\n3. \u5206\u6790\u3068\u8b58\u5225:\n\n   - \u89b3\u5bdf\u3057\u305f\u30c7\u30fc\u30bf\u3092\u57fa\u306b\u3001\u7279\u5b9a\u306e\u30d1\u30bf\u30fc\u30f3\u3084\u95a2\u4fc2\u3092\u898b\u51fa\u3059\n\n4. \u7d50\u8ad6\u3068\u5831\u544a:\n\n   - \u8abf\u67fb\u7d50\u679c\u3092\u5206\u6790\u3057\u3001\u7d50\u8ad6\u3092\u5c0e\u304d\u3001\u5831\u544a\u66f8\u3092\u4f5c\u6210\n\n\n[SYNC_HINT]\n\n\u6307\u793a\u306b\u57fa\u3065\u3044\u3066\u4e00\u3064\u306e\u7b46\u8a18\u3067\u56de\u7b54\u3059\u308b\u3002", "draft_cloud": "[cloud_fallback] unavailable", "improve": "[cloud_fallback] unavailable\u3002"}
+[DEBUG] scored: [(0.5145333333333334, 'draft_local', '出力:\n\n1. 目次作成:\n\n   - 「観察計画」準備: 目的、期間、チームのガイドライン定義\n\n2. データ収集:\n\n   - 現地観察を行い、経済活動や社会文化のデータを記録\n\n3. 分析と識別:\n\n   - 観察したデータを基に、特定のパターンや関係を見出す\n\n4. 結論と報告:\n\n   - 調査結果を分析し、結論を導き、報告書を作成\n\n\n[SYNC_HINT]\n\n指示に基づいて一つの筆記で回答する。'), (0.048717810021747326, 'improve', '[cloud_fallback] unavailable。'), (0.048715388035354405, 'draft', '[cloud_fallback] unavailable。'), (0.04865030310837513, 'draft_cloud', '[cloud_fallback] unavailable')]
+[DEBUG] EXIT inner core, result = '出力:\n\n1. 目次作成:\n\n   - 「観察計画」準備: 目的、期間、チームのガイドライン定義\n\n2. データ収集:\n\n   - 現地観察を行い、経済活動や社会文化のデータを記録\n\n3.'
+[DEBUG] BEFORE FINALIZE CALL with phase_state = '出力:\n\n1. 目次作成:\n\n   - 「観察計画」準備: 目的、期間、チームのガイドライン定義\n\n2. データ収集:\n\n   - 現地観察を行い、経済活動や社会文化のデータを記録\n\n3.'
+
+[Result] No answer returned (runner raised an error).
+
+[observation_cycle_count] 0
+[ultra_mini_history] Empty
+[mini_factory_history] Empty

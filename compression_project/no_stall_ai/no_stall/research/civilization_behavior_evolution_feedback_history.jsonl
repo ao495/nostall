@@ -1,0 +1,5 @@
+{"timestamp": "2026-02-13T00:22:55.684028+00:00", "field_phase_current": "Tension", "field_phase_next": "Tension", "feedback_confidence": 0.7275, "expected_ci_shift": 0.4594, "top_action": "increase_dampening"}
+{"timestamp": "2026-02-13T00:28:36.273293+00:00", "field_phase_current": "Tension", "field_phase_next": "Tension", "feedback_confidence": 0.7275, "expected_ci_shift": 0.4594, "top_action": "increase_dampening"}
+{"timestamp": "2026-02-19T04:10:02.540781+00:00", "field_phase_current": "Tension", "field_phase_next": "Tension", "feedback_confidence": 0.7064, "expected_ci_shift": 0.4251, "top_action": "increase_dampening"}
+{"timestamp": "2026-02-20T04:10:02.814495+00:00", "field_phase_current": "Tension", "field_phase_next": "Tension", "feedback_confidence": 0.7276, "expected_ci_shift": 0.4596, "top_action": "increase_dampening"}
+{"timestamp": "2026-02-21T04:10:02.280353+00:00", "field_phase_current": "Tension", "field_phase_next": "Tension", "feedback_confidence": 0.7581, "expected_ci_shift": 0.488, "top_action": "increase_dampening"}

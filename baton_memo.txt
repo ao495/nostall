@@ -1,0 +1,37 @@
+まとめメモ
+==========
+
+## 現状
+
+* プロジェクト構成：
+  - デスクトップ管理 WPF アプリ (`VirtualDesktopManager`) と CLI (`VirtualDesktopCli`) の 2 プロジェクト。
+  - 仮想デスクトップ制御は CLI 経由で行う設計。
+* `VirtualDesktopCli/Program.cs` → CLI のエントリポイント。
+  - `create` / `next` / `prev` / `remove` の 4 サブコマンドを残し、操作結果を `Console.WriteLine` で簡潔に通知。
+  - `System.CommandLine` RC 用に `CommandHandler.Create` と `root.Invoke(args)` を模したラッパを自前で定義。
+* `VirtualDesktop11.cs` → Windows 11 向け VirtualDesktop COM ラッパーをコピペ済み。
+  - 末尾の `namespace VDeskTool` 以下のサンプル CLI が残っており、ビルド時はエラーになる。
+* 対応したこと：
+  1. `VirtualDesktop11.cs` に含まれていたサンプル用 `static class Program` を削除（`namespace VDeskTool` 以下以外）。
+  2. CLI 側の `Program.cs` は現行の実装を維持。
+  3. `dotnet build VirtualDesktopCli` は成功する状態（Debug 出力あり）。
+  4. `System.CommandLine` RC でコマンドハンドラを扱えるようにラッパを用意。
+
+## 未対応／要注意
+
+* `VirtualDesktop11.cs` の末尾 (`namespace VDeskTool`) のサンプル CLI を除去していないため、`dotnet run` で構文エラーになる。
+* `dotnet publish -c Release -r win-x64 --self-contained true` をまだ実施していない。
+* CLI を WPF アプリから呼び出した際の連携確認（JSON 出力の確認など）が未実施。
+* CLI の README や `--version` サブコマンド等は未整備。
+
+## 次にやること案
+
+1. `VirtualDesktop11.cs` の `namespace VDeskTool` 以下を削除するか、プロジェクトから除外する。
+2. CLI (`create`, `next`, `prev`, `remove`) を実機でテスト。
+3. `dotnet publish -c Release -r win-x64 --self-contained true` を実行し、生成された `VirtualDesktopCli.exe` を `virtual-desktop-cli.exe` として WPF 側に配置、または `VIRTUAL_DESKTOP_CLI_PATH` に設定。
+4. WPF アプリから CLI 呼び出しが成功するか確認。
+
+補足：
+* `VirtualDesktop11.cs` は大規模（2000 行超）で `namespace VDeskTool` 以外は VirtualDesktop ラッパーとして使える状態。
+* CLI のサブコマンドは現在要件どおり最小限。必要なら後で拡張可能。
+

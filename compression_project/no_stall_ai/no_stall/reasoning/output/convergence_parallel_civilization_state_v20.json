@@ -1,0 +1,333 @@
+{
+  "version": "v2.0",
+  "generation": 37,
+  "population_size": 10,
+  "branches": {
+    "B015": {
+      "traits": {
+        "name": "aggressive_depth_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 1.0,
+      "runs": 36,
+      "selected": 36,
+      "avg_score": 0.9373226958627501
+    },
+    "B012": {
+      "traits": {
+        "name": "aggressive_depth_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.8753912767861955,
+      "runs": 36,
+      "selected": 0,
+      "avg_score": 0.908288423624038
+    },
+    "B221": {
+      "traits": {
+        "name": "aggressive_depth_m0_m2",
+        "depth_heavy": true,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "weight": 0.9076225580553892,
+      "runs": 1,
+      "selected": 0,
+      "avg_score": 0.8780501290119761
+    },
+    "B223": {
+      "traits": {
+        "name": "aggressive_depth_m0_m2_m1",
+        "depth_heavy": false,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "weight": 0.855266354517352,
+      "runs": 1,
+      "selected": 0,
+      "avg_score": 0.8689634861674339
+    },
+    "B227": {
+      "traits": {
+        "name": "aggressive_depth_m0_m2",
+        "depth_heavy": true,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "weight": 0.95,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B228": {
+      "traits": {
+        "name": "aggressive_depth_m0_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": false
+      },
+      "weight": 0.8316217129468857,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B229": {
+      "traits": {
+        "name": "aggressive_depth_m0_m2_m1",
+        "depth_heavy": false,
+        "reset_heavy": false,
+        "conservative": true
+      },
+      "weight": 0.8622414301526197,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B230": {
+      "traits": {
+        "name": "aggressive_depth_m0_m2_m1_m2",
+        "depth_heavy": false,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.8125030367914844,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B231": {
+      "traits": {
+        "name": "aggressive_depth_m0_m0",
+        "depth_heavy": true,
+        "reset_heavy": true,
+        "conservative": false
+      },
+      "weight": 0.95,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    },
+    "B232": {
+      "traits": {
+        "name": "aggressive_depth_m0_m1",
+        "depth_heavy": false,
+        "reset_heavy": true,
+        "conservative": true
+      },
+      "weight": 0.8316217129468857,
+      "runs": 0,
+      "selected": 0,
+      "avg_score": 0.0
+    }
+  },
+  "driver_affinity": {
+    "contradiction_drop": {
+      "B004": {
+        "weight": 0.8439960046844259,
+        "hits": 6,
+        "success": 0
+      },
+      "B009": {
+        "weight": 0.8388517504998774,
+        "hits": 6,
+        "success": 0
+      },
+      "B001": {
+        "weight": 0.5830458390385417,
+        "hits": 1,
+        "success": 0
+      },
+      "B006": {
+        "weight": 0.5828521140385416,
+        "hits": 1,
+        "success": 0
+      },
+      "B011": {
+        "weight": 0.5880574730697916,
+        "hits": 1,
+        "success": 0
+      },
+      "B012": {
+        "weight": 0.8998981696097192,
+        "hits": 6,
+        "success": 0
+      },
+      "B013": {
+        "weight": 0.5655760631791666,
+        "hits": 1,
+        "success": 0
+      },
+      "B014": {
+        "weight": 0.6176592131791666,
+        "hits": 1,
+        "success": 0
+      },
+      "B015": {
+        "weight": 1.0,
+        "hits": 6,
+        "success": 6
+      },
+      "B016": {
+        "weight": 0.5712740980697917,
+        "hits": 1,
+        "success": 0
+      },
+      "B017": {
+        "weight": 0.6013092640014968,
+        "hits": 1,
+        "success": 0
+      },
+      "B018": {
+        "weight": 0.6075226872358718,
+        "hits": 1,
+        "success": 0
+      },
+      "B019": {
+        "weight": 0.568161212463743,
+        "hits": 1,
+        "success": 0
+      },
+      "B020": {
+        "weight": 0.5778203924793679,
+        "hits": 1,
+        "success": 0
+      },
+      "B021": {
+        "weight": 0.6136514890014968,
+        "hits": 1,
+        "success": 0
+      },
+      "B022": {
+        "weight": 0.5819721622358718,
+        "hits": 1,
+        "success": 0
+      },
+      "B023": {
+        "weight": 0.6188005774193445,
+        "hits": 1,
+        "success": 0
+      },
+      "B024": {
+        "weight": 0.6400512299228992,
+        "hits": 1,
+        "success": 0
+      },
+      "B025": {
+        "weight": 0.5897118822105938,
+        "hits": 1,
+        "success": 0
+      },
+      "B026": {
+        "weight": 0.6002524773376641,
+        "hits": 1,
+        "success": 0
+      },
+      "B027": {
+        "weight": 0.6486428024193445,
+        "hits": 1,
+        "success": 0
+      },
+      "B028": {
+        "weight": 0.5970007049228991,
+        "hits": 1,
+        "success": 0
+      },
+      "B029": {
+        "weight": 0.6232022826922332,
+        "hits": 1,
+        "success": 0
+      },
+      "B030": {
+        "weight": 0.630594529987269,
+        "hits": 1,
+        "success": 0
+      },
+      "B031": {
+        "weight": 0.5935581494355825,
+        "hits": 1,
+        "success": 0
+      },
+      "B032": {
+        "weight": 0.590668956123146,
+        "hits": 1,
+        "success": 0
+      },
+      "B033": {
+        "weight": 0.6390445076922332,
+        "hits": 1,
+        "success": 0
+      },
+      "B034": {
+        "weight": 0.608544004987269,
+        "hits": 1,
+        "success": 0
+      },
+      "B035": {
+        "weight": 0.6093147659789354,
+        "hits": 1,
+        "success": 0
+      },
+      "B036": {
+        "weight": 0.5954397819912052,
+        "hits": 1,
+        "success": 0
+      },
+      "B037": {
+        "weight": 0.5869995631252845,
+        "hits": 1,
+        "success": 0
+      },
+      "B038": {
+        "weight": 0.5760851934310727,
+        "hits": 1,
+        "success": 0
+      },
+      "B039": {
+        "weight": 0.6006569909789354,
+        "hits": 1,
+        "success": 0
+      },
+      "B040": {
+        "weight": 0.6062892569912051,
+        "hits": 1,
+        "success": 0
+      },
+      "B041": {
+        "weight": 0.6100375313989208,
+        "hits": 1,
+        "success": 0
+      },
+      "B042": {
+        "weight": 0.595994673383314,
+        "hits": 1,
+        "success": 0
+      },
+      "B043": {
+        "weight": 0.5856125155919347,
+        "hits": 1,
+        "success": 0
+      },
+      "B044": {
+        "weight": 0.5749488390516027,
+        "hits": 1,
+        "success": 0
+      },
+      "B045": {
+        "weight": 0.6013797563989208,
+        "hits": 1,
+        "success": 0
+      },
+      "B046": {
+        "weight": 0.606844148383314,
+        "hits": 1,
+        "success": 0
+      }
+    }
+  },
+  "next_branch_index": 233,
+  "updated_at": "2026-02-21T21:14:48.428694+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "mini_type": "commit",
+  "base_url": "http://127.0.0.1:8403",
+  "system_prompt": "速度を最優先し、簡潔な処理を行うCommitアシスタント。",
+  "style": "fast",
+  "tags": [
+    "commit",
+    "generic",
+    "precise",
+    "creative",
+    "fast"
+  ],
+  "parameters": {
+    "temperature": 0.3,
+    "max_tokens": 1024
+  },
+  "mini_id": "mini_commit_fast",
+  "module": "no_stall_ai.no_stall.mini_services.mini_commit_001:app"
+}

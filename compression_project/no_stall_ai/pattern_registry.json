@@ -1,0 +1,960 @@
+{
+  "patterns": [
+    {
+      "pattern_hash": "eb68719d82a2f701",
+      "step_sequence": [
+        "factory:package_check"
+      ],
+      "success_rate": 0.0,
+      "avg_duration_ms": 13.961553573608398,
+      "avg_confidence": 0.8,
+      "execution_count": 1,
+      "is_good_pattern": false,
+      "created_at": "2025-12-14T01:48:23.365787+00:00",
+      "last_updated": "2025-12-14T01:48:23.365799+00:00",
+      "metadata": {
+        "factory_operation": "package_check",
+        "package_path": "C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\test_packages\\test_mini",
+        "score": 0.71,
+        "passed": 3,
+        "failed": 1
+      },
+      "decay_score": 0.0
+    },
+    {
+      "category": "factory_integration_test",
+      "timestamp": "2025-12-14T01:48:27.477093+00:00",
+      "metadata": {
+        "total_tests": 6,
+        "passed": 4,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "success_rate": 66.67,
+        "stability_index": 0.5,
+        "total_duration_ms": 13032.3
+      },
+      "test_results": [
+        {
+          "test_name": "Dashboard API",
+          "status": "passed",
+          "duration_ms": 2068.77,
+          "result": {
+            "status": "ok",
+            "timestamp": "2025-12-14T01:48:16.512760+00:00",
+            "statistics": {
+              "total_operations": 0,
+              "successful_operations": 0,
+              "failed_operations": 0,
+              "success_rate": 0.0,
+              "operations_by_type": {},
+              "average_execution_time_ms": 0.0
+            },
+            "minis_status": {
+              "testpypi": true,
+              "github_release": true,
+              "test_runner": true,
+              "package_checker": true,
+              "auto_version": true,
+              "stripe": true,
+              "sales_tracker": true,
+              "auto_reinvest": true
+            },
+            "recent_history": [],
+            "reports": {
+              "latest_sales_report": null,
+              "latest_reinvest_report": null
+            }
+          },
+          "timestamp": "2025-12-14T01:48:16.514100+00:00"
+        },
+        {
+          "test_name": "Weekly Report API",
+          "status": "passed",
+          "duration_ms": 2742.72,
+          "result": {
+            "status": "ok",
+            "report": {
+              "period": "weekly",
+              "start_date": "2025-12-07T01:48:18.542995+00:00",
+              "end_date": "2025-12-14T01:48:18.542995+00:00",
+              "generated_at": "2025-12-14T01:48:18.543352+00:00",
+              "operations": {
+                "total": 0,
+                "successful": 0,
+                "failed": 0,
+                "success_rate": 0.0,
+                "by_type": {}
+              },
+              "sales": {
+                "total_sales": 0,
+                "transaction_count": 0,
+                "average_amount": 0
+              },
+              "reinvestment": {
+                "reinvest_dev": 0,
+                "reserve_fund": 0,
+                "experiment_budget": 0,
+                "total_reinvested": 0
+              },
+              "learning": {
+                "good_patterns_added": 0
+              }
+            },
+            "report_path": "C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\logs\\reports\\weekly_report_20251214_014818.json",
+            "slack_message": "📊 *NoStall 週次経営レポート*\n\n*⚙️ 操作統計*\n総操作数: 0件\n成功率: 0.0%\n成功: 0件 / 失敗: 0件\n\n*💰 売上*\n総売上: ¥0\n取引数: 0件\n\n*🔄 再投資*\n開発再投資: ¥0\n貯蓄: ¥0\n実験予算: ¥0\n合計: ¥0\n\n*🧠 学習*\nGoodPattern追加: +0件\n\n*期間:* 2025-12-07 ～ 2025-12-14\n"
+          },
+          "timestamp": "2025-12-14T01:48:19.257075+00:00"
+        },
+        {
+          "test_name": "Scheduler Jobs API",
+          "status": "passed",
+          "duration_ms": 2034.04,
+          "result": {
+            "status": "ok",
+            "jobs": [],
+            "count": 0
+          },
+          "timestamp": "2025-12-14T01:48:21.291467+00:00"
+        },
+        {
+          "test_name": "Package Check",
+          "status": "failed",
+          "duration_ms": 2076.6,
+          "result": {
+            "status": "error",
+            "message": "Package check completed: error",
+            "score": 0.71,
+            "results": [
+              {
+                "check": "readme",
+                "status": "ok",
+                "message": "README.md is valid",
+                "length": 279,
+                "section_score": 0.8,
+                "score": 0.94
+              },
+              {
+                "check": "dependencies",
+                "status": "missing",
+                "message": "No dependencies file found (requirements.txt or pyproject.toml)",
+                "score": 0
+              },
+              {
+                "check": "metadata",
+                "status": "ok",
+                "message": "Metadata is valid",
+                "missing_optional": [
+                  "license"
+                ],
+                "source": "setup.cfg",
+                "score": 0.8999999999999999
+              },
+              {
+                "check": "license",
+                "status": "ok",
+                "message": "License file found: LICENSE",
+                "file": "LICENSE",
+                "score": 1.0
+              }
+            ],
+            "passed": 3,
+            "failed": 1,
+            "total": 4,
+            "execution_time_ms": 13.961553573608398
+          },
+          "timestamp": "2025-12-14T01:48:23.368279+00:00"
+        },
+        {
+          "test_name": "Auto Version",
+          "status": "failed",
+          "duration_ms": 2043.72,
+          "result": {
+            "status": "no_change",
+            "message": "No version change needed",
+            "current_version": "0.1.0",
+            "detection": {
+              "change_type": "none",
+              "message": "Not a git repository",
+              "reason": "no_git_repo"
+            },
+            "execution_time_ms": 2.129793167114258
+          },
+          "timestamp": "2025-12-14T01:48:25.412205+00:00"
+        },
+        {
+          "test_name": "Status API",
+          "status": "passed",
+          "duration_ms": 2064.56,
+          "result": {
+            "status": "ok",
+            "packages": [],
+            "releases": []
+          },
+          "timestamp": "2025-12-14T01:48:27.476985+00:00"
+        }
+      ]
+    },
+    {
+      "category": "factory_integration_test",
+      "timestamp": "2025-12-14T01:52:10.231368+00:00",
+      "metadata": {
+        "total_tests": 6,
+        "passed": 5,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "success_rate": 83.33,
+        "stability_index": 0.75,
+        "total_duration_ms": 13110.3
+      },
+      "test_results": [
+        {
+          "test_name": "Dashboard API",
+          "status": "passed",
+          "duration_ms": 2089.45,
+          "result": {
+            "status": "ok",
+            "timestamp": "2025-12-14T01:51:59.209421+00:00",
+            "statistics": {
+              "total_operations": 0,
+              "successful_operations": 0,
+              "failed_operations": 0,
+              "success_rate": 0.0,
+              "operations_by_type": {},
+              "average_execution_time_ms": 0.0
+            },
+            "minis_status": {
+              "testpypi": true,
+              "github_release": true,
+              "test_runner": true,
+              "package_checker": true,
+              "auto_version": true,
+              "stripe": true,
+              "sales_tracker": true,
+              "auto_reinvest": true
+            },
+            "recent_history": [],
+            "reports": {
+              "latest_sales_report": null,
+              "latest_reinvest_report": null
+            }
+          },
+          "timestamp": "2025-12-14T01:51:59.210777+00:00"
+        },
+        {
+          "test_name": "Weekly Report API",
+          "status": "passed",
+          "duration_ms": 2801.64,
+          "result": {
+            "status": "ok",
+            "report": {
+              "period": "weekly",
+              "start_date": "2025-12-07T01:52:01.289985+00:00",
+              "end_date": "2025-12-14T01:52:01.289985+00:00",
+              "generated_at": "2025-12-14T01:52:01.290384+00:00",
+              "operations": {
+                "total": 0,
+                "successful": 0,
+                "failed": 0,
+                "success_rate": 0.0,
+                "by_type": {}
+              },
+              "sales": {
+                "total_sales": 0,
+                "transaction_count": 0,
+                "average_amount": 0
+              },
+              "reinvestment": {
+                "reinvest_dev": 0,
+                "reserve_fund": 0,
+                "experiment_budget": 0,
+                "total_reinvested": 0
+              },
+              "learning": {
+                "good_patterns_added": 0
+              }
+            },
+            "report_path": "C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\logs\\reports\\weekly_report_20251214_015201.json",
+            "slack_message": "📊 *NoStall 週次経営レポート*\n\n*⚙️ 操作統計*\n総操作数: 0件\n成功率: 0.0%\n成功: 0件 / 失敗: 0件\n\n*💰 売上*\n総売上: ¥0\n取引数: 0件\n\n*🔄 再投資*\n開発再投資: ¥0\n貯蓄: ¥0\n実験予算: ¥0\n合計: ¥0\n\n*🧠 学習*\nGoodPattern追加: +0件\n\n*期間:* 2025-12-07 ～ 2025-12-14\n"
+          },
+          "timestamp": "2025-12-14T01:52:02.012651+00:00"
+        },
+        {
+          "test_name": "Scheduler Jobs API",
+          "status": "passed",
+          "duration_ms": 2023.68,
+          "result": {
+            "status": "ok",
+            "jobs": [],
+            "count": 0
+          },
+          "timestamp": "2025-12-14T01:52:04.036642+00:00"
+        },
+        {
+          "test_name": "Package Check",
+          "status": "failed",
+          "duration_ms": 2084.5,
+          "result": {
+            "status": "error",
+            "message": "Package check completed: error",
+            "score": 0.71,
+            "results": [
+              {
+                "check": "readme",
+                "status": "ok",
+                "message": "README.md is valid",
+                "length": 279,
+                "section_score": 0.8,
+                "score": 0.94
+              },
+              {
+                "check": "dependencies",
+                "status": "missing",
+                "message": "No dependencies file found (requirements.txt or pyproject.toml)",
+                "score": 0
+              },
+              {
+                "check": "metadata",
+                "status": "ok",
+                "message": "Metadata is valid",
+                "missing_optional": [
+                  "license"
+                ],
+                "source": "setup.cfg",
+                "score": 0.8999999999999999
+              },
+              {
+                "check": "license",
+                "status": "ok",
+                "message": "License file found: LICENSE",
+                "file": "LICENSE",
+                "score": 1.0
+              }
+            ],
+            "passed": 3,
+            "failed": 1,
+            "total": 4,
+            "execution_time_ms": 3.354310989379883
+          },
+          "timestamp": "2025-12-14T01:52:06.121322+00:00"
+        },
+        {
+          "test_name": "Auto Version",
+          "status": "passed",
+          "duration_ms": 2058.21,
+          "result": {
+            "status": "ok",
+            "message": "No version change needed",
+            "current_version": "0.1.0",
+            "detection": {
+              "change_type": "none",
+              "message": "Not a git repository",
+              "reason": "no_git_repo"
+            },
+            "execution_time_ms": 2.2499561309814453
+          },
+          "timestamp": "2025-12-14T01:52:08.179903+00:00"
+        },
+        {
+          "test_name": "Status API",
+          "status": "passed",
+          "duration_ms": 2051.15,
+          "result": {
+            "status": "ok",
+            "packages": [],
+            "releases": []
+          },
+          "timestamp": "2025-12-14T01:52:10.231245+00:00"
+        }
+      ]
+    },
+    {
+      "category": "factory_integration_test",
+      "timestamp": "2025-12-14T01:55:10.341996+00:00",
+      "metadata": {
+        "total_tests": 6,
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "success_rate": 100.0,
+        "stability_index": 1.0,
+        "total_duration_ms": 13023.69
+      },
+      "test_results": [
+        {
+          "test_name": "Dashboard API",
+          "status": "passed",
+          "duration_ms": 2059.93,
+          "result": {
+            "status": "ok",
+            "timestamp": "2025-12-14T01:54:59.377190+00:00",
+            "statistics": {
+              "total_operations": 0,
+              "successful_operations": 0,
+              "failed_operations": 0,
+              "success_rate": 0.0,
+              "operations_by_type": {},
+              "average_execution_time_ms": 0.0
+            },
+            "minis_status": {
+              "testpypi": true,
+              "github_release": true,
+              "test_runner": true,
+              "package_checker": true,
+              "auto_version": true,
+              "stripe": true,
+              "sales_tracker": true,
+              "auto_reinvest": true
+            },
+            "recent_history": [],
+            "reports": {
+              "latest_sales_report": null,
+              "latest_reinvest_report": null
+            }
+          },
+          "timestamp": "2025-12-14T01:54:59.378486+00:00"
+        },
+        {
+          "test_name": "Weekly Report API",
+          "status": "passed",
+          "duration_ms": 2731.46,
+          "result": {
+            "status": "ok",
+            "report": {
+              "period": "weekly",
+              "start_date": "2025-12-07T01:55:01.429613+00:00",
+              "end_date": "2025-12-14T01:55:01.429613+00:00",
+              "generated_at": "2025-12-14T01:55:01.430301+00:00",
+              "operations": {
+                "total": 0,
+                "successful": 0,
+                "failed": 0,
+                "success_rate": 0.0,
+                "by_type": {}
+              },
+              "sales": {
+                "total_sales": 0,
+                "transaction_count": 0,
+                "average_amount": 0
+              },
+              "reinvestment": {
+                "reinvest_dev": 0,
+                "reserve_fund": 0,
+                "experiment_budget": 0,
+                "total_reinvested": 0
+              },
+              "learning": {
+                "good_patterns_added": 0
+              }
+            },
+            "report_path": "C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\logs\\reports\\weekly_report_20251214_015501.json",
+            "slack_message": "📊 *NoStall 週次経営レポート*\n\n*⚙️ 操作統計*\n総操作数: 0件\n成功率: 0.0%\n成功: 0件 / 失敗: 0件\n\n*💰 売上*\n総売上: ¥0\n取引数: 0件\n\n*🔄 再投資*\n開発再投資: ¥0\n貯蓄: ¥0\n実験予算: ¥0\n合計: ¥0\n\n*🧠 学習*\nGoodPattern追加: +0件\n\n*期間:* 2025-12-07 ～ 2025-12-14\n"
+          },
+          "timestamp": "2025-12-14T01:55:02.110242+00:00"
+        },
+        {
+          "test_name": "Scheduler Jobs API",
+          "status": "passed",
+          "duration_ms": 2040.58,
+          "result": {
+            "status": "ok",
+            "jobs": [],
+            "count": 0
+          },
+          "timestamp": "2025-12-14T01:55:04.151193+00:00"
+        },
+        {
+          "test_name": "Package Check",
+          "status": "passed",
+          "duration_ms": 2068.68,
+          "result": {
+            "status": "ok",
+            "message": "Package check completed: ok (non-critical issues only)",
+            "score": 0.71,
+            "results": [
+              {
+                "check": "readme",
+                "status": "ok",
+                "message": "README.md is valid",
+                "length": 279,
+                "section_score": 0.8,
+                "score": 0.94
+              },
+              {
+                "check": "dependencies",
+                "status": "missing",
+                "message": "No dependencies file found (requirements.txt or pyproject.toml)",
+                "score": 0
+              },
+              {
+                "check": "metadata",
+                "status": "ok",
+                "message": "Metadata is valid",
+                "missing_optional": [
+                  "license"
+                ],
+                "source": "setup.cfg",
+                "score": 0.8999999999999999
+              },
+              {
+                "check": "license",
+                "status": "ok",
+                "message": "License file found: LICENSE",
+                "file": "LICENSE",
+                "score": 1.0
+              }
+            ],
+            "passed": 3,
+            "failed": 1,
+            "total": 4,
+            "execution_time_ms": 3.497600555419922
+          },
+          "timestamp": "2025-12-14T01:55:06.220255+00:00"
+        },
+        {
+          "test_name": "Auto Version",
+          "status": "passed",
+          "duration_ms": 2060.68,
+          "result": {
+            "status": "ok",
+            "message": "No version change needed",
+            "current_version": "0.1.0",
+            "detection": {
+              "change_type": "none",
+              "message": "Not a git repository",
+              "reason": "no_git_repo"
+            },
+            "execution_time_ms": 2.4836063385009766
+          },
+          "timestamp": "2025-12-14T01:55:08.281168+00:00"
+        },
+        {
+          "test_name": "Status API",
+          "status": "passed",
+          "duration_ms": 2060.34,
+          "result": {
+            "status": "ok",
+            "packages": [],
+            "releases": []
+          },
+          "timestamp": "2025-12-14T01:55:10.341831+00:00"
+        }
+      ]
+    },
+    {
+      "category": "factory_integration_test",
+      "timestamp": "2025-12-14T13:13:19.445643+00:00",
+      "metadata": {
+        "total_tests": 6,
+        "passed": 3,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "success_rate": 50.0,
+        "stability_index": 0.25,
+        "total_duration_ms": 12224.57
+      },
+      "test_results": [
+        {
+          "test_name": "Dashboard API",
+          "status": "passed",
+          "duration_ms": 2036.91,
+          "result": {
+            "status": "ok",
+            "timestamp": "2025-12-14T13:13:09.256620+00:00",
+            "statistics": {
+              "total_operations": 0,
+              "successful_operations": 0,
+              "failed_operations": 0,
+              "success_rate": 0.0,
+              "operations_by_type": {},
+              "average_execution_time_ms": 0.0
+            },
+            "minis_status": {
+              "testpypi": true,
+              "github_release": true,
+              "test_runner": true,
+              "package_checker": true,
+              "auto_version": true,
+              "stripe": true,
+              "sales_tracker": true,
+              "auto_reinvest": true
+            },
+            "recent_history": [],
+            "reports": {
+              "latest_sales_report": null,
+              "latest_reinvest_report": null
+            }
+          },
+          "timestamp": "2025-12-14T13:13:09.258018+00:00"
+        },
+        {
+          "test_name": "Weekly Report API",
+          "status": "failed",
+          "duration_ms": 2025.88,
+          "result": {
+            "status": "error",
+            "message": "Weekly report generation not implemented in minimal mode"
+          },
+          "timestamp": "2025-12-14T13:13:11.283945+00:00"
+        },
+        {
+          "test_name": "Scheduler Jobs API",
+          "status": "passed",
+          "duration_ms": 2039.83,
+          "result": {
+            "status": "ok",
+            "jobs": [],
+            "count": 0
+          },
+          "timestamp": "2025-12-14T13:13:13.323812+00:00"
+        },
+        {
+          "test_name": "Package Check",
+          "status": "failed",
+          "duration_ms": 2025.75,
+          "result": {
+            "status": "error",
+            "message": "Package check not implemented in minimal mode"
+          },
+          "timestamp": "2025-12-14T13:13:15.349591+00:00"
+        },
+        {
+          "test_name": "Auto Version",
+          "status": "failed",
+          "duration_ms": 2038.82,
+          "result": {
+            "status": "error",
+            "message": "Auto version not implemented in minimal mode"
+          },
+          "timestamp": "2025-12-14T13:13:17.388448+00:00"
+        },
+        {
+          "test_name": "Status API",
+          "status": "passed",
+          "duration_ms": 2057.13,
+          "result": {
+            "status": "ok",
+            "packages": [],
+            "releases": []
+          },
+          "timestamp": "2025-12-14T13:13:19.445613+00:00"
+        }
+      ]
+    },
+    {
+      "category": "factory_integration_test",
+      "timestamp": "2025-12-15T14:31:45.091597+00:00",
+      "metadata": {
+        "total_tests": 6,
+        "passed": 3,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "success_rate": 50.0,
+        "stability_index": 0.25,
+        "total_duration_ms": 12303.63
+      },
+      "test_results": [
+        {
+          "test_name": "Dashboard API",
+          "status": "passed",
+          "duration_ms": 2060.98,
+          "result": {
+            "status": "ok",
+            "timestamp": "2025-12-15T14:31:34.847447+00:00",
+            "statistics": {
+              "total_operations": 0,
+              "successful_operations": 0,
+              "failed_operations": 0,
+              "success_rate": 0.0,
+              "operations_by_type": {},
+              "average_execution_time_ms": 0.0
+            },
+            "minis_status": {
+              "testpypi": true,
+              "github_release": true,
+              "test_runner": true,
+              "package_checker": true,
+              "auto_version": true,
+              "stripe": true,
+              "sales_tracker": true,
+              "auto_reinvest": true
+            },
+            "recent_history": [],
+            "reports": {
+              "latest_sales_report": null,
+              "latest_reinvest_report": null
+            }
+          },
+          "timestamp": "2025-12-15T14:31:34.848980+00:00"
+        },
+        {
+          "test_name": "Weekly Report API",
+          "status": "failed",
+          "duration_ms": 2047.15,
+          "result": {
+            "status": "error",
+            "message": "Weekly report generation not implemented in minimal mode"
+          },
+          "timestamp": "2025-12-15T14:31:36.896169+00:00"
+        },
+        {
+          "test_name": "Scheduler Jobs API",
+          "status": "passed",
+          "duration_ms": 2028.92,
+          "result": {
+            "status": "ok",
+            "jobs": [],
+            "count": 0
+          },
+          "timestamp": "2025-12-15T14:31:38.925166+00:00"
+        },
+        {
+          "test_name": "Package Check",
+          "status": "failed",
+          "duration_ms": 2063.65,
+          "result": {
+            "status": "error",
+            "message": "Package check not implemented in minimal mode"
+          },
+          "timestamp": "2025-12-15T14:31:40.988855+00:00"
+        },
+        {
+          "test_name": "Auto Version",
+          "status": "failed",
+          "duration_ms": 2037.05,
+          "result": {
+            "status": "error",
+            "message": "Auto version not implemented in minimal mode"
+          },
+          "timestamp": "2025-12-15T14:31:43.025943+00:00"
+        },
+        {
+          "test_name": "Status API",
+          "status": "passed",
+          "duration_ms": 2065.58,
+          "result": {
+            "status": "ok",
+            "packages": [],
+            "releases": []
+          },
+          "timestamp": "2025-12-15T14:31:45.091565+00:00"
+        }
+      ]
+    }
+  ],
+  "good_patterns": [
+    {
+      "pattern_id": "factory_test_20251214_015210",
+      "category": "factory_integration_test",
+      "timestamp": "2025-12-14T01:52:10.231368+00:00",
+      "metadata": {
+        "total_tests": 6,
+        "passed": 5,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "success_rate": 83.33,
+        "stability_index": 0.75,
+        "total_duration_ms": 13110.3
+      }
+    },
+    {
+      "pattern_id": "factory_test_20251214_015510",
+      "category": "factory_integration_test",
+      "timestamp": "2025-12-14T01:55:10.341996+00:00",
+      "metadata": {
+        "total_tests": 6,
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "success_rate": 100.0,
+        "stability_index": 1.0,
+        "total_duration_ms": 13023.69
+      }
+    }
+  ],
+  "metadata": {
+    "created_at": "2025-12-14T01:48:27.488699+00:00",
+    "version": "1.0"
+  },
+  "eb68719d82a2f701": {
+    "pattern_hash": "eb68719d82a2f701",
+    "step_sequence": [
+      "factory:package_check"
+    ],
+    "success_rate": 0.5,
+    "avg_duration_ms": 3.4259557723999023,
+    "avg_confidence": 0.8,
+    "execution_count": 2,
+    "is_good_pattern": false,
+    "created_at": "2025-12-14T01:52:06.118141+00:00",
+    "last_updated": "2025-12-14T01:52:06.118150+00:00",
+    "metadata": {
+      "factory_operation": "package_check",
+      "package_path": "C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\test_packages\\test_mini",
+      "score": 0.71,
+      "passed": 3,
+      "failed": 1
+    },
+    "decay_score": 0.0,
+    "success_count": 1,
+    "last_executed": "2025-12-14T01:55:06.216864+00:00"
+  },
+  "cb9254415a4eed9e": {
+    "pattern_hash": "cb9254415a4eed9e",
+    "step_sequence": [
+      "factory:auto_version"
+    ],
+    "success_rate": 0.5,
+    "avg_duration_ms": 2.366781234741211,
+    "avg_confidence": 0.8,
+    "execution_count": 2,
+    "is_good_pattern": true,
+    "created_at": "2025-12-14T01:52:08.177070+00:00",
+    "last_updated": "2025-12-14T01:52:08.177079+00:00",
+    "metadata": {
+      "factory_operation": "auto_version",
+      "package_path": "C:\\Users\\kuron\\Desktop\\gemini_test\\compression_project\\no_stall_ai\\test_packages\\test_mini",
+      "old_version": null,
+      "new_version": null,
+      "change_type": null
+    },
+    "decay_score": 0.0,
+    "success_count": 1,
+    "last_executed": "2025-12-14T01:55:08.278139+00:00"
+  },
+  "e8dc228a444a16eb": {
+    "pattern_hash": "e8dc228a444a16eb",
+    "step_sequence": [
+      "factory:auto_heal"
+    ],
+    "success_rate": 0.8888888888888888,
+    "avg_duration_ms": 1.0688834720187717,
+    "avg_confidence": 0.8,
+    "execution_count": 9,
+    "is_good_pattern": true,
+    "created_at": "2025-12-14T02:05:09.588536+00:00",
+    "last_updated": "2025-12-14T02:05:09.588540+00:00",
+    "metadata": {
+      "factory_operation": "auto_heal",
+      "recovered": true,
+      "issue_count": 1
+    },
+    "decay_score": 0.0,
+    "success_count": 8,
+    "last_executed": "2025-12-14T02:15:21.942319+00:00"
+  },
+  "f7877a37259360bd": {
+    "pattern_hash": "f7877a37259360bd",
+    "step_sequence": [
+      "factory:meta_recovery"
+    ],
+    "success_rate": 1.0,
+    "avg_duration_ms": 13.078927993774414,
+    "avg_confidence": 0.8,
+    "execution_count": 1,
+    "is_good_pattern": true,
+    "created_at": "2025-12-14T03:24:34.884828+00:00",
+    "last_updated": "2025-12-14T03:24:34.884831+00:00",
+    "metadata": {
+      "factory_operation": "meta_recovery",
+      "anomalies_detected": 0,
+      "commands_issued": 0,
+      "recovery_rate": 0
+    },
+    "decay_score": 0.0
+  },
+  "012456607fd41b2a": {
+    "pattern_hash": "012456607fd41b2a",
+    "step_sequence": [
+      "meta_recovery"
+    ],
+    "success_rate": 1.0,
+    "avg_duration_ms": 1.9220678429854543,
+    "avg_confidence": 0.8000000000000004,
+    "execution_count": 19,
+    "is_good_pattern": true,
+    "created_at": "2025-12-14T07:20:23.259935+00:00",
+    "last_updated": "2025-12-15T12:53:58.423397+00:00",
+    "metadata": {
+      "factory_operation": "meta_recovery",
+      "anomalies_detected": 0,
+      "commands_issued": 0,
+      "recovery_rate": 0
+    },
+    "decay_score": 0.0
+  },
+  "6cd9f98bd6ac4c58": {
+    "pattern_hash": "6cd9f98bd6ac4c58",
+    "step_sequence": [
+      "detect",
+      "analyze",
+      "fix_run_diagnostics",
+      "fix_retry_operation",
+      "verify"
+    ],
+    "success_rate": 0.5,
+    "avg_duration_ms": 0.4736900329589844,
+    "avg_confidence": 0.5,
+    "execution_count": 4,
+    "is_good_pattern": true,
+    "created_at": "2025-12-15T23:16:44.715511+00:00",
+    "last_updated": "2025-12-15T23:50:06.706697+00:00",
+    "metadata": {
+      "operation": "auto_heal",
+      "error_type": "timeout_error",
+      "fix_actions": [
+        "run_diagnostics",
+        "retry_operation"
+      ],
+      "recovered": false,
+      "recovery_count": 0,
+      "severity": "medium",
+      "affected_components": [
+        "execution_layer"
+      ],
+      "last_recovered": false,
+      "last_error_type": "timeout_error"
+    },
+    "decay_score": 0.0
+  },
+  "963dc6cf60209274": {
+    "pattern_hash": "963dc6cf60209274",
+    "step_sequence": [
+      "detect",
+      "analyze",
+      "fix_retry_operation",
+      "fix_run_diagnostics",
+      "verify"
+    ],
+    "success_rate": 0.5,
+    "avg_duration_ms": 1.1782646179199219,
+    "avg_confidence": 0.5,
+    "execution_count": 3,
+    "is_good_pattern": true,
+    "created_at": "2025-12-17T04:34:10.972063+00:00",
+    "last_updated": "2025-12-17T04:47:09.576461+00:00",
+    "metadata": {
+      "operation": "auto_heal",
+      "error_type": "timeout_error",
+      "fix_actions": [
+        "retry_operation",
+        "run_diagnostics"
+      ],
+      "recovered": false,
+      "recovery_count": 0,
+      "severity": "medium",
+      "affected_components": [
+        "execution_layer"
+      ],
+      "last_recovered": false,
+      "last_error_type": "timeout_error"
+    },
+    "decay_score": 0.0
+  }
+}

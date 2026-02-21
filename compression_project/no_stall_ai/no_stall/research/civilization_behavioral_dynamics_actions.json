@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-02-21T04:00:02.261969+00:00",
+  "behavior_phase": "Stabilize",
+  "top_actions": [
+    {
+      "action": "damp_tension_oscillation",
+      "strength": 0.6159
+    },
+    {
+      "action": "increase_repair_bias",
+      "strength": 0.553
+    },
+    {
+      "action": "limit_delta_spike",
+      "strength": 0.3271
+    }
+  ],
+  "action_count": 3,
+  "dominant_axis": "signal"
+}

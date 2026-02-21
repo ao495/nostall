@@ -1,0 +1,8 @@
+It is important to note that this feature may cause issues.
+At this point in time, we cannot confirm the results.
+This result is not uncommon in stress testing.
+It is not impossible to improve the system.
+There is a need to analyze the logs carefully.
+There are many cases where errors occur repeatedly.
+The system was absolutely critical for operations.
+The task was really, really difficult.

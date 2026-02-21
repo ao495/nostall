@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization ⇆ Mini ⇆ Darwin</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization ⇆ Mini ⇆ Darwin Multi-Feedback</h2>
+      <div>source: <code>no_stall/research/civilization_multifeedback.json</code> / <code>no_stall/research/civilization_multifeedback_summary.json</code> / <code>no_stall/research/civilization_multifeedback_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | ECI: <b id="eci"></b> | stability: <b id="stb"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="eci_plot"></div></div>
+      <div class="card"><div id="tensor_plot"></div></div>
+      <div class="card"><div id="delta_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card">
+        <h3>Actions</h3>
+        <pre id="actions"></pre>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <pre id="summary"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T04:30:03.153272+00:00", "field_phase": "Tension", "mini_metrics": {"mini_action_effectiveness": 0.5358, "mini_coherence_score": 0.6423, "mini_count": 8}, "darwin_metrics": {"survival_rate": 0.479, "mutation_pressure": 0.3221, "diversity_index": 0.5, "drift_delta": -0.2286}, "darwin_adaptive_pressure": 0.373, "multifeedback_tensor": {"civ_to_civ": 0.6641, "civ_to_mini": 0.6417, "civ_to_darwin": 0.5083, "mini_to_civ": 0.6423, "mini_to_mini": 0.5358, "mini_to_darwin": 0.5315, "darwin_to_civ": 0.4895, "darwin_to_mini": 0.5784, "darwin_to_darwin": 0.6357}, "civilization_influence_delta": {"coherence": 0.3659, "evolution_velocity": 0.3626, "ci": 0.2979, "entropy": -0.2782}, "evolution_coupling_index": 0.5815, "cycle_stability_score": 0.7056, "actions": [{"action": "maintain_balanced_feedback", "strength": 0.7056}, {"action": "monitor_darwin_variance", "strength": 0.373}], "summary": {"field_phase": "Tension", "evolution_coupling_index": 0.5815, "cycle_stability_score": 0.7056, "darwin_adaptive_pressure": 0.373, "mini_coherence_score": 0.6423, "top_action": "maintain_balanced_feedback"}, "history": [{"timestamp": "2026-02-13T00:46:16.466891+00:00", "evolution_coupling_index": 0.556, "cycle_stability_score": 0.701, "darwin_adaptive_pressure": 0.3224, "mini_coherence_score": 0.6193, "top_action": "maintain_balanced_feedback"}, {"timestamp": "2026-02-19T04:30:02.581006+00:00", "evolution_coupling_index": 0.5372, "cycle_stability_score": 0.6883, "darwin_adaptive_pressure": 0.3308, "mini_coherence_score": 0.6027, "top_action": "maintain_balanced_feedback"}, {"timestamp": "2026-02-20T04:30:04.281664+00:00", "evolution_coupling_index": 0.5562, "cycle_stability_score": 0.7007, "darwin_adaptive_pressure": 0.3238, "mini_coherence_score": 0.6195, "top_action": "maintain_balanced_feedback"}, {"timestamp": "2026-02-21T04:30:03.153272+00:00", "evolution_coupling_index": 0.5815, "cycle_stability_score": 0.7056, "darwin_adaptive_pressure": 0.373, "mini_coherence_score": 0.6423, "top_action": "maintain_balanced_feedback"}]};
+document.getElementById("phase").textContent = S.field_phase || "";
+document.getElementById("eci").textContent = Number(S.evolution_coupling_index||0).toFixed(4);
+document.getElementById("stb").textContent = Number(S.cycle_stability_score||0).toFixed(4);
+
+Plotly.newPlot("eci_plot", [
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.evolution_coupling_index||0),
+    domain:{x:[0,0.48], y:[0,1]},
+    title:{text:"ECI"},
+    gauge:{axis:{range:[0,1]}}
+  },
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.cycle_stability_score||0),
+    domain:{x:[0.52,1], y:[0,1]},
+    title:{text:"Cycle Stability"},
+    gauge:{axis:{range:[0,1]}}
+  }
+], {title:"Coupling / Stability"}, {responsive:true});
+
+const T = S.multifeedback_tensor || {};
+const z = [
+  [Number(T.civ_to_civ||0), Number(T.civ_to_mini||0), Number(T.civ_to_darwin||0)],
+  [Number(T.mini_to_civ||0), Number(T.mini_to_mini||0), Number(T.mini_to_darwin||0)],
+  [Number(T.darwin_to_civ||0), Number(T.darwin_to_mini||0), Number(T.darwin_to_darwin||0)]
+];
+Plotly.newPlot("tensor_plot", [{
+  z:z, x:["to_civ","to_mini","to_darwin"], y:["civ","mini","darwin"],
+  type:"heatmap", colorscale:"Viridis", zmin:0, zmax:1
+}], {title:"Multi-Feedback Tensor"}, {responsive:true});
+
+const D = S.civilization_influence_delta || {};
+Plotly.newPlot("delta_plot", [{
+  x:["coherence","evolution_velocity","ci","entropy"],
+  y:[Number(D.coherence||0), Number(D.evolution_velocity||0), Number(D.ci||0), Number(D.entropy||0)],
+  type:"bar",
+  marker:{color:["#16a34a","#2563eb","#f59e0b","#ef4444"]}
+}], {title:"Civilization Influence Delta", yaxis:{range:[-1,1]}}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.evolution_coupling_index||0)), type:"scatter", mode:"lines+markers", name:"ECI"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.cycle_stability_score||0)), type:"scatter", mode:"lines+markers", name:"stability"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.mini_coherence_score||0)), type:"scatter", mode:"lines+markers", name:"mini_coherence"}
+], {title:"Multi-Feedback Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

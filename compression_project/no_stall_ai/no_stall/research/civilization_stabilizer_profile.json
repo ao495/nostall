@@ -1,0 +1,51 @@
+{
+  "stabilizer_mode": "Stabilize",
+  "repair_vector": {
+    "repair_boost": 0.2,
+    "signal_boost": 0.05,
+    "constraint_boost": 0.02,
+    "delta_adjust": 0.0
+  },
+  "concept_targets": [
+    "insight_concept_38aecc4ebe2e",
+    "insight_concept_5f3c61ab4cfd",
+    "insight_concept_7e4f2a7faced",
+    "insight_concept_c3b9085b403f",
+    "insight_concept_396da6829932",
+    "insight_concept_a7a4cfe22aae",
+    "insight_concept_7a7cee417e2b",
+    "insight_concept_a16b69c8a928",
+    "insight_concept_2813af592a14",
+    "insight_concept_e032a5584785"
+  ],
+  "law_targets": [
+    "inslaw_1b5ce0117a53",
+    "inslaw_640fa598acf1",
+    "inslaw_bbbc705318ea",
+    "inslaw_f936f720676c",
+    "inslaw_7bd96fc58aa0",
+    "inslaw_fda7ff2e6e31",
+    "inslaw_77e8094f083a",
+    "inslaw_e787a86b8835",
+    "inslaw_9a55f8a2eda4",
+    "inslaw_f92549363e47"
+  ],
+  "reason": "phase=Stabilize, ci=0.2158, decline_ratio=1.0000, growing_law_ratio=0.0000",
+  "timestamp": "2026-02-21T00:55:02.968756+00:00",
+  "state": {
+    "ci": 0.2158,
+    "phase": "Stabilize",
+    "decline_ratio": 1.0,
+    "growing_law_ratio": 0.0,
+    "flow_ratio": {
+      "priority": 0.0455,
+      "novelty": 0.0455,
+      "repair": 0.9091
+    },
+    "stability_score": 0.4125,
+    "signal_strength": 0.395,
+    "constraint_strength": 0.2171,
+    "delta_strength": 0.2944,
+    "priority_avg": 0.2236
+  }
+}

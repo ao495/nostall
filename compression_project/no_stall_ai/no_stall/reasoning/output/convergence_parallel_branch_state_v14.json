@@ -1,0 +1,26 @@
+{
+  "version": "v1.4",
+  "updated_at": "2026-02-20T06:36:07.186550+00:00",
+  "branches": {
+    "1": {
+      "weight": 0.600355,
+      "runs": 1,
+      "selected": 0,
+      "avg_score": 0.7452333333333333
+    },
+    "2": {
+      "weight": 0.6401177499999999,
+      "runs": 1,
+      "selected": 0,
+      "avg_score": 0.833595
+    },
+    "3": {
+      "weight": 0.7125782500000001,
+      "runs": 1,
+      "selected": 1,
+      "avg_score": 0.861285
+    }
+  },
+  "driver_affinity": {},
+  "last_selected_branch": 3
+}

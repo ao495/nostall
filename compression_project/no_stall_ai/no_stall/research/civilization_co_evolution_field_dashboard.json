@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-02-13T03:18:29.424862+00:00",
+  "co_evolution_field_phase": "field_alignment",
+  "field_stability": 0.5476,
+  "attractor_strength": 0.4719,
+  "field_vector": {
+    "resource_axis": 0.2363,
+    "exploration_axis": 0.198,
+    "stability_axis": 0.2294,
+    "diversification_axis": 0.282
+  },
+  "top_action": "reinforce_field_alignment",
+  "actions": [
+    {
+      "action": "reinforce_field_alignment",
+      "strength": 0.4719,
+      "reason": "field_alignment"
+    },
+    {
+      "action": "preserve_field_stability",
+      "strength": 0.5476,
+      "reason": "field_stability"
+    }
+  ],
+  "summary": {
+    "co_evolution_field_phase": "field_alignment",
+    "field_stability": 0.5476,
+    "attractor_strength": 0.4719,
+    "field_vector_top_axis": "diversification_axis",
+    "top_action": "reinforce_field_alignment"
+  },
+  "history": [
+    {
+      "timestamp": "2026-02-13T03:18:29.424862+00:00",
+      "field_stability": 0.5476,
+      "attractor_strength": 0.4719,
+      "evolution_drift": 0.358,
+      "co_evolution_coupling": 0.472,
+      "co_evolution_field_phase": "field_alignment",
+      "top_action": "reinforce_field_alignment"
+    }
+  ]
+}

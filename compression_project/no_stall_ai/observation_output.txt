@@ -1,0 +1,93 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Gen-2 Observation] Starting cycle...
+============================================================
+[DEBUG] runner file: C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\nostall_parallel_runner.py
+
+[Phase] Pre-processing phases with local model...
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=502 result_preview='To execute a ping command, you would typically open your terminal or run it through the Command Prom'
+[probe_model] SUCCESS model=phi3 elapsed=16.92s result_len=502
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=16.92s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=592 result_preview='1. 構造抽出：\n   - 責務: `compute` は x の要素に関する操作を行い、最終的な `total` を返します。\n   - 依存: 全部で `i * y` と `i` が両方を決定して'
+[Local Clarify] Result: '1. 構造抽出：\n   - 責務: `compute` は x の要素に関する操作を行い、最終的な `total` を返します。\n   - 依存: 全部で `i'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=674 result_preview='1. **構造抽出**:\n   - 主要責務：計算する総和。\n   - 依存関係：`x`はコードの長さに直接影グを与えます。また、各ステップで`y`と`i`がどのように関連しているかを理解する必要があ'
+[Local Draft] Result: '1. **構造抽出**:\n   - 主要責務：計算する総和。\n   - 依存関係：`x`はコードの長さに直接影グを与えます。また、各ステップで`y`と`i`がど'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=453 result_preview='1. **構造抽出**:\n   - 主要責務：総和を計算する。\n   - 依存関係：コードの長さに影響しない`x`、`i`が各ステップでどのように関連付けられているかを理解する。\n   - データフロ'
+[Local Improve] Result: '1. **構造抽出**:\n   - 主要責務：総和を計算する。\n   - 依存関係：コードの長さに影響しない`x`、`i`が各ステップでどのように関連付けられて'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=1648 result_preview='1. **構造抽出**:\n   - 主要責務：計算したい総和を実現する。このプログラムは、`x`が奇数である場合にのみ終了を求めるものです。\n   - 依存関係：プログラムの流れを調査しました。`i`'
+[Local Quality] Result: '1. **構造抽出**:\n   - 主要責務：計算したい総和を実現する。このプログラムは、`x`が奇数である場合にのみ終了を求めるものです。\n   - 依存関係'
+
+[Phase] Running run_parallel_phase()...
+[DEBUG] _call_local_model START prompt_len: 341
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_cloud_fallback prompt length: 341
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 341
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway prompt length: 359
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\n次のコードについて、以下の3段階で処理してください：\n\n1. 構造抽出（主要な責務、依存、データフローを説明）\n2. 問題点評価（冗長性、境界の不整合、不要な依存を指摘）\n3. リファクタリング案作成（API削減・責務再配置・状態保持の最適化を提案）\n\n対象コード:\ndef compute(x, y):\n    total = 0\n   
+[DEBUG] _call_gateway prompt length: 344
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\n次のコードについて、以下の3段階で処理してください：\n\n1. 構造抽出（主要な責務、依存、データフローを説明）\n2. 問題点評価（冗長性、境界の不整合、不要な依存を指摘）\n3. リファクタリング案作成（API削減・責務再配置・状態保持の最適化を提案）\n\n対象コード:\ndef compute(x, y):\n    total = 0\n    for i in range
+[DEBUG] _call_gateway prompt length: 341
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\n次のコードについて、以下の3段階で処理してください：\n\n1. 構造抽出（主要な責務、依存、データフローを説明）\n2. 問題点評価（冗長性、境界の不整合、不要な依存を指摘）\n3. リファクタリング案作成（API削減・責務再配置・状態保持の最適化を提案）\n\n対象コード:\ndef compute(x, y):\n    total = 0\n    for i in range(x)
+[DEBUG] _call_gateway prompt length: 347
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\n次のコードについて、以下の3段階で処理してください：\n\n1. 構造抽出（主要な責務、依存、データフローを説明）\n2. 問題点評価（冗長性、境界の不整合、不要な依存を指摘）\n3. リファクタリング案作成（API削減・責務再配置・状態保持の最適化を提案）\n\n対象コード:\ndef compute(x, y):\n    total = 0\n    for i in ra
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[call_local_model] OK model=phi3 response_len=714 result_preview="To execute a ping command, you would open your terminal or command prompt on Windows. Here's how you"
+[probe_model] SUCCESS model=phi3 elapsed=13.30s result_len=714
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=13.30s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.03s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.03s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[DEBUG] _call_local_model selected_model='phi3' findings=[{'model': 'phi3', 'available': True, 'response_time': 13.299665199941956, 'error': None}, {'model': 'gemma', 'available': False, 'response_time': 0.008393600000999868, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.025628600036725402, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model calling with model='phi3'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=1494 result_preview='1. **構造抽出**:\n   - 主要責務: 数学的計算（i）が行われている。特に、「x」の個数分のiの冪で、2番目の引数（y）を用いて加算・減算を繰り返す。\n   - 依存: `total`全体的'
+[DEBUG] _call_local_model result_len=1494 result_repr='1. **構造抽出**:\n   - 主要責務: 数学的計算（i）が行われている。特に、「x」の個数分のiの冪で、2番目の引数（y）を用いて加算・減算を繰り返す。\n   - 依存: `total`全体的'
+Traceback (most recent call last):
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\run_observation_cycle.py", line 158, in <module>
+    run_observation()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\run_observation_cycle.py", line 113, in run_observation
+    result = run_parallel_phase(prompt_to_test.strip())
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\nostall_parallel_runner.py", line 2477, in run_parallel_phase
+    ultra_payload["adaptive"] = adaptive_outputs
+    ^^^^^^^^^^^^^
+NameError: name 'ultra_payload' is not defined. Did you mean: 'policy_payload'?

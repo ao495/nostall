@@ -1,0 +1,74 @@
+{
+  "global": {
+    "alert_threshold": 60.0,
+    "panic_threshold": 40.0,
+    "check_interval": 5,
+    "analyzer_poll_interval": 60,
+    "proactive_cleanup_rate": 0.1,
+    "preventive_restart_cooldown": 300,
+    "trend_sensitivity": "medium"
+  },
+  "mini_specific": {
+    "ClarifyMini": {
+      "alert_threshold": 65.0,
+      "panic_threshold": 45.0,
+      "check_interval": 5,
+      "proactive_cleanup_rate": 0.15,
+      "preventive_restart_aggressive": true,
+      "note": "高負荷時間帯に落ちやすい"
+    },
+    "GitHubMini": {
+      "alert_threshold": 70.0,
+      "panic_threshold": 50.0,
+      "check_interval": 5,
+      "proactive_cleanup_rate": 0.2,
+      "preventive_restart_aggressive": false,
+      "note": "早朝のポート衝突が多い"
+    },
+    "PortWatchMini": {
+      "alert_threshold": 80.0,
+      "panic_threshold": 60.0,
+      "check_interval": 10,
+      "proactive_cleanup_rate": 0.05,
+      "preventive_restart_aggressive": false,
+      "note": "監視システムなので安定性重視"
+    },
+    "ErrorDetectMini": {
+      "alert_threshold": 75.0,
+      "panic_threshold": 55.0,
+      "check_interval": 5,
+      "proactive_cleanup_rate": 0.1,
+      "preventive_restart_aggressive": false,
+      "note": "ダウンは少ないが細かい警告が多い"
+    }
+  },
+  "time_based": {
+    "aggressive_mode_hours": [0, 1, 2, 3, 4, 5, 6],
+    "aggressive_mode_settings": {
+      "check_interval": 3,
+      "proactive_cleanup_rate": 0.2,
+      "preventive_restart_aggressive": true,
+      "note": "業務前の時間帯は積極的に掃除・再起動"
+    },
+    "normal_mode_hours": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+    "normal_mode_settings": {
+      "check_interval": 5,
+      "proactive_cleanup_rate": 0.1,
+      "preventive_restart_aggressive": false,
+      "note": "通常時間帯は標準設定"
+    }
+  },
+  "port_cleanup": {
+    "batch_cleanup_threshold": 2,
+    "batch_cleanup_hours": [0, 1, 2, 3, 4, 5, 6],
+    "proactive_cleanup_interval": 10,
+    "note": "ポート掃除の頻度とタイミング"
+  },
+  "post_restart": {
+    "error_threshold": 3,
+    "monitoring_window": 300,
+    "auto_intensive_on_error_spike": true,
+    "note": "再起動直後のエラー増加検出設定"
+  }
+}
+

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Persona Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #f8f5ff;
+      --card: #ffffff;
+      --line: #e4dbf0;
+      --ink: #1f1c28;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f2ebff 0%, var(--bg) 55%);
+      color: var(--ink);
+      font-family: "Segoe UI", "Yu Gothic UI", sans-serif;
+    }
+    .wrap {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 16px 24px;
+    }
+    .head {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      min-height: 300px;
+    }
+    @media (min-width: 980px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h2>NoStall Mini Persona Dashboard</h2>
+      <div>source: no_stall/mini_behavior/persona_profiles.json</div>
+      <div>mini_count: <span id="mini_count"></span> / source_rows: <span id="source_rows"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="dist_plot"></div></div>
+      <div class="card"><div id="scores_plot"></div></div>
+      <div class="card"><div id="radar_plot"></div></div>
+      <div class="card"><div id="history_plot"></div></div>
+    </div>
+  </div>
+  <script>
+    const D = {"generated_utc": "2026-02-21T19:30:03.329650+00:00", "source_rows": 60, "mini_ids": ["mini_alpha", "mini_beta", "mini_delta", "mini_gamma"], "primary_persona": ["Stable", "Stable", "Robust", "Stable"], "scores": {"Stable": [0.854254, 0.898015, 0.850964, 0.889529], "Deep": [0.54902, 0.529412, 0.488889, 0.613636], "Fast": [0.480538, 0.521604, 0.544588, 0.603355], "Robust": [0.844573, 0.83918, 0.857311, 0.851735]}, "distribution": {"x": ["Stable", "Robust"], "y": [3, 1]}, "history": {"timestamp": ["2026-02-19T19:30:02.516898+00:00", "2026-02-19T19:30:02.516898+00:00", "2026-02-19T19:30:02.516898+00:00", "2026-02-19T19:30:02.516898+00:00", "2026-02-20T19:30:02.848577+00:00", "2026-02-20T19:30:02.848577+00:00", "2026-02-20T19:30:02.848577+00:00", "2026-02-20T19:30:02.848577+00:00", "2026-02-21T19:30:03.329650+00:00", "2026-02-21T19:30:03.329650+00:00", "2026-02-21T19:30:03.329650+00:00", "2026-02-21T19:30:03.329650+00:00"], "mini_id": ["mini_alpha", "mini_beta", "mini_delta", "mini_gamma", "mini_alpha", "mini_beta", "mini_delta", "mini_gamma", "mini_alpha", "mini_beta", "mini_delta", "mini_gamma"], "Stable": [0.840828, 0.937608, 0.85188, 0.909055, 0.841933, 0.924819, 0.838834, 0.880297, 0.854254, 0.898015, 0.850964, 0.889529], "Deep": [0.483333, 0.5, 0.791667, 0.625, 0.555556, 0.525641, 0.583333, 0.658333, 0.54902, 0.529412, 0.488889, 0.613636], "Fast": [0.426396, 0.566668, 0.756498, 0.525497, 0.48196, 0.574964, 0.452104, 0.601785, 0.480538, 0.521604, 0.544588, 0.603355], "Robust": [0.872497, 0.875216, 0.834496, 0.877263, 0.841582, 0.849378, 0.88318, 0.840042, 0.844573, 0.83918, 0.857311, 0.851735]}};
+    document.getElementById("mini_count").textContent = D.mini_ids.length;
+    document.getElementById("source_rows").textContent = D.source_rows;
+    const base = {
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      margin: { l: 50, r: 16, t: 44, b: 48 },
+      xaxis: { tickangle: -20, gridcolor: "#efe8f7" },
+      yaxis: { gridcolor: "#efe8f7" },
+      font: { family: "Segoe UI, Yu Gothic UI, sans-serif", color: "#1f1c28" }
+    };
+
+    Plotly.newPlot("dist_plot", [{
+      x: D.distribution.x, y: D.distribution.y, type: "bar",
+      marker: { color: "#6f4a8e" }
+    }], { ...base, title: "persona distribution" }, {responsive: true});
+
+    Plotly.newPlot("scores_plot", [
+      { x: D.mini_ids, y: D.scores.Stable, type: "bar", name: "Stable" },
+      { x: D.mini_ids, y: D.scores.Deep, type: "bar", name: "Deep" },
+      { x: D.mini_ids, y: D.scores.Fast, type: "bar", name: "Fast" },
+      { x: D.mini_ids, y: D.scores.Robust, type: "bar", name: "Robust" }
+    ], { ...base, barmode: "group", title: "mini persona scores" }, {responsive: true});
+
+    const radarTraces = D.mini_ids.map((mini, i) => ({
+      type: "scatterpolar",
+      r: [D.scores.Stable[i], D.scores.Deep[i], D.scores.Fast[i], D.scores.Robust[i], D.scores.Stable[i]],
+      theta: ["Stable", "Deep", "Fast", "Robust", "Stable"],
+      fill: "toself",
+      name: mini
+    }));
+    Plotly.newPlot("radar_plot", radarTraces, {
+      ...base,
+      title: "persona radar by mini",
+      polar: { radialaxis: { visible: true, range: [0, 1] } }
+    }, {responsive: true});
+
+    Plotly.newPlot("history_plot", [
+      { x: D.history.timestamp, y: D.history.Stable, mode: "lines+markers", name: "Stable" },
+      { x: D.history.timestamp, y: D.history.Deep, mode: "lines+markers", name: "Deep" },
+      { x: D.history.timestamp, y: D.history.Fast, mode: "lines+markers", name: "Fast" },
+      { x: D.history.timestamp, y: D.history.Robust, mode: "lines+markers", name: "Robust" }
+    ], { ...base, title: "persona score history" }, {responsive: true});
+  </script>
+</body>
+</html>

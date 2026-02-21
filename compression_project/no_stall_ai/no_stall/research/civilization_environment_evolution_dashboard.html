@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Environment Evolution</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Environment Evolution</h2>
+      <div>source: <code>no_stall/research/civilization_environment_evolution.json</code> / <code>no_stall/research/civilization_environment_evolution_summary.json</code> / <code>no_stall/research/civilization_environment_evolution_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | EEI: <b id="eei"></b> | speciation: <b id="sp"></b> | extinction: <b id="er"></b> | resilience: <b id="mr"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="main_plot"></div></div>
+      <div class="card"><div id="vector_plot"></div></div>
+      <div class="card"><div id="trait_heat"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card"><h3>Actions</h3><pre id="actions"></pre></div>
+      <div class="card"><h3>Summary</h3><pre id="summary"></pre></div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T05:50:02.862191+00:00", "environment_evolution_phase": "delta_amplification", "environment_count": 4, "delta_amplification": 0.3529, "environment_evolution_index": 0.3951, "environment_speciation_score": 0.248, "environment_extinction_risk": 0.5012, "multiworld_resilience": 0.5719, "evolution_energy": 0.3087, "environment_rows": [{"environment": "resource_scarcity", "evolved_traits": {"physical": 0.5271, "resource": 0.8141, "communication": 0.5643, "cognitive": 0.4271, "social": 0.4253, "noise": 0.3738}, "constraint_pressure": 0.51, "avg_civilization_fitness": 0.4315, "evolution_vector": {"signal": 0.3625, "constraint": 0.2693, "delta": 0.2852}, "environment_attractor_strength": 0.6357, "speciation_score": 0.2437, "extinction_risk": 0.5153}, {"environment": "communication_delay", "evolved_traits": {"physical": 0.4629, "resource": 0.5959, "communication": 0.6957, "cognitive": 0.4429, "social": 0.4247, "noise": 0.3762}, "constraint_pressure": 0.5117, "avg_civilization_fitness": 0.4312, "evolution_vector": {"signal": 0.362, "constraint": 0.2693, "delta": 0.2852}, "environment_attractor_strength": 0.6352, "speciation_score": 0.2435, "extinction_risk": 0.516}, {"environment": "high_noise_flux", "evolved_traits": {"physical": 0.4671, "resource": 0.6441, "communication": 0.5643, "cognitive": 0.4671, "social": 0.4153, "noise": 0.6138}, "constraint_pressure": 0.5167, "avg_civilization_fitness": 0.4302, "evolution_vector": {"signal": 0.3605, "constraint": 0.2693, "delta": 0.2852}, "environment_attractor_strength": 0.6337, "speciation_score": 0.2428, "extinction_risk": 0.5183}, {"environment": "balanced_baseline", "evolved_traits": {"physical": 0.3729, "resource": 0.5059, "communication": 0.4057, "cognitive": 0.3629, "social": 0.3247, "noise": 0.2162}, "constraint_pressure": 0.3767, "avg_civilization_fitness": 0.4582, "evolution_vector": {"signal": 0.4011, "constraint": 0.2693, "delta": 0.2852}, "environment_attractor_strength": 0.6757, "speciation_score": 0.2622, "extinction_risk": 0.4553}], "actions": [{"action": "amplify_environment_delta", "strength": 0.3529, "reason": "low_environment_differentiation"}, {"action": "seed_trait_variations", "strength": 0.9938, "reason": "bootstrap_branching"}], "summary": {"environment_evolution_phase": "delta_amplification", "environment_count": 4, "environment_evolution_index": 0.3951, "environment_speciation_score": 0.248, "environment_extinction_risk": 0.5012, "multiworld_resilience": 0.5719, "top_action": "amplify_environment_delta"}, "history": [{"timestamp": "2026-02-13T02:10:43.684149+00:00", "environment_evolution_phase": "delta_amplification", "environment_evolution_index": 0.3949, "environment_speciation_score": 0.2478, "environment_extinction_risk": 0.5038, "multiworld_resilience": 0.5711, "top_action": "amplify_environment_delta"}, {"timestamp": "2026-02-13T02:10:48.819427+00:00", "environment_evolution_phase": "delta_amplification", "environment_evolution_index": 0.3949, "environment_speciation_score": 0.2478, "environment_extinction_risk": 0.5038, "multiworld_resilience": 0.5711, "top_action": "amplify_environment_delta"}, {"timestamp": "2026-02-19T05:50:02.683698+00:00", "environment_evolution_phase": "delta_amplification", "environment_evolution_index": 0.3892, "environment_speciation_score": 0.2474, "environment_extinction_risk": 0.5128, "multiworld_resilience": 0.5576, "top_action": "amplify_environment_delta"}, {"timestamp": "2026-02-20T05:50:15.675532+00:00", "environment_evolution_phase": "delta_amplification", "environment_evolution_index": 0.3947, "environment_speciation_score": 0.2478, "environment_extinction_risk": 0.5041, "multiworld_resilience": 0.5707, "top_action": "amplify_environment_delta"}, {"timestamp": "2026-02-21T05:50:02.862191+00:00", "environment_evolution_phase": "delta_amplification", "environment_evolution_index": 0.3951, "environment_speciation_score": 0.248, "environment_extinction_risk": 0.5012, "multiworld_resilience": 0.5719, "top_action": "amplify_environment_delta"}]};
+document.getElementById("phase").textContent = S.environment_evolution_phase || "";
+document.getElementById("eei").textContent = Number(S.environment_evolution_index||0).toFixed(4);
+document.getElementById("sp").textContent = Number(S.environment_speciation_score||0).toFixed(4);
+document.getElementById("er").textContent = Number(S.environment_extinction_risk||0).toFixed(4);
+document.getElementById("mr").textContent = Number(S.multiworld_resilience||0).toFixed(4);
+
+Plotly.newPlot("main_plot", [
+  {type:"indicator", mode:"gauge+number", value:Number(S.environment_evolution_index||0), domain:{x:[0,0.24], y:[0,1]}, title:{text:"EEI"}, gauge:{axis:{range:[0,1]}}},
+  {type:"indicator", mode:"gauge+number", value:Number(S.environment_speciation_score||0), domain:{x:[0.26,0.49], y:[0,1]}, title:{text:"Speciation"}, gauge:{axis:{range:[0,1]}}},
+  {type:"indicator", mode:"gauge+number", value:Number(S.environment_extinction_risk||0), domain:{x:[0.51,0.74], y:[0,1]}, title:{text:"Extinction Risk"}, gauge:{axis:{range:[0,1]}}},
+  {type:"indicator", mode:"gauge+number", value:Number(S.multiworld_resilience||0), domain:{x:[0.76,1], y:[0,1]}, title:{text:"Resilience"}, gauge:{axis:{range:[0,1]}}}
+], {title:"Environment Evolution Overview"}, {responsive:true});
+
+const rows = Array.isArray(S.environment_rows) ? S.environment_rows : [];
+Plotly.newPlot("vector_plot", [
+  {x:rows.map(r=>String(r.environment||"")), y:rows.map(r=>Number((r.evolution_vector||{}).signal||0)), type:"bar", name:"signal"},
+  {x:rows.map(r=>String(r.environment||"")), y:rows.map(r=>Number((r.evolution_vector||{}).constraint||0)), type:"bar", name:"constraint"},
+  {x:rows.map(r=>String(r.environment||"")), y:rows.map(r=>Number((r.evolution_vector||{}).delta||0)), type:"bar", name:"delta"}
+], {title:"Evolution Vectors by Environment", barmode:"group", yaxis:{range:[-1,1]}}, {responsive:true});
+
+const keys = ["physical","resource","communication","cognitive","social","noise"];
+const z = rows.map(r => keys.map(k => Number(((r.evolved_traits||{})[k])||0)));
+Plotly.newPlot("trait_heat", [{z:z, x:keys, y:rows.map(r=>String(r.environment||"")), type:"heatmap", colorscale:"Turbo", zmin:0, zmax:1}], {title:"Evolved Trait Heatmap"}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.environment_evolution_index||0)), type:"scatter", mode:"lines+markers", name:"EEI"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.environment_speciation_score||0)), type:"scatter", mode:"lines+markers", name:"speciation"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.environment_extinction_risk||0)), type:"scatter", mode:"lines+markers", name:"extinction"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.multiworld_resilience||0)), type:"scatter", mode:"lines+markers", name:"resilience"}
+], {title:"Environment Evolution Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

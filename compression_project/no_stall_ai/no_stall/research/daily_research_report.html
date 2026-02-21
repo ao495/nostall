@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Daily Research Report</title>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f7f9fc; color:#1f2937; }
+    .wrap { max-width:1100px; margin:18px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dee9; border-radius:10px; padding:12px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media (min-width:880px) { .grid { grid-template-columns:1fr 1fr; } }
+    .k { color:#4b5563; font-size:13px; }
+    .v { font-size:20px; font-weight:700; margin-top:4px; }
+    ul { margin:8px 0 0 18px; }
+    code { background:#eef2f7; padding:1px 4px; border-radius:4px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>NoStall Daily Research Report</h2>
+      <div>generated_utc: 2026-02-20T23:10:02.319321+00:00</div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="k">Hyper Count</div><div class="v">0</div></div>
+      <div class="card"><div class="k">Hyper Top Score</div><div class="v">0.0000</div></div>
+      <div class="card"><div class="k">Law Stable / Deprecated</div><div class="v">0 / 0</div></div>
+      <div class="card"><div class="k">Evolution Nodes</div><div class="v">25</div></div>
+      <div class="card"><div class="k">Anomaly / Drift Risk</div><div class="v">green / green</div></div>
+      <div class="card"><div class="k">Health Status</div><div class="v">warning</div></div>
+      <div class="card"><div class="k">Stabilizer Bucket</div><div class="v">low</div></div>
+      <div class="card"><div class="k">Lineage Factor (after / next)</div><div class="v">0.0500 / 0.0000</div></div>
+      <div class="card"><div class="k">Reasoner Runs / Retry</div><div class="v">0 / 0</div></div>
+      <div class="card"><div class="k">Reasoner CoreScore (before / after)</div><div class="v">None / None</div></div>
+      <div class="card"><div class="k">Reasoner Failure→Success</div><div class="v">0.0000</div></div>
+      <div class="card"><div class="k">Reasoner Drift Reduction Avg</div><div class="v">None</div></div>
+    </div>
+    <div class="card">
+      <h3>Daily Summary</h3>
+      <ul>
+        <li>異常検知は安定域。現在の夜間運転を継続できます。</li><li>Hyper候補が未生成です。concept供給またはmix閾値を見直してください。</li><li>法則ライフサイクルは概ね健全です。</li><li>Healthで失敗ライン 2 件を検出。対象ラインのログ確認を推奨。</li><li>Reasoner日次: 実行ログが未収集です。Reasoner Daily Report パイプラインを確認してください。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Reasoner Daily Snapshot</h3>
+      <pre><code>{
+  "policy_counts": {},
+  "rule_hits": {}
+}</code></pre>
+    </div>
+    <div class="card">
+      <h3>Raw Metrics Snapshot</h3>
+      <pre><code>{
+  "hyper_count": 0,
+  "hyper_top_score": 0.0,
+  "law_stable_count": 0,
+  "law_deprecated_count": 0,
+  "evolution_nodes": 25,
+  "lineage_mean_score": 0.0,
+  "anomaly_risk_level": "green",
+  "anomaly_score": 0.3,
+  "drift_risk_level": "green",
+  "drift_risk_score": 0.135,
+  "stabilizer_bucket": "low",
+  "lineage_factor_after": 0.05,
+  "lineage_factor_next": 0.0,
+  "health_status": "warning",
+  "health_fail_count": 2,
+  "lineage_effect_mean_delta": 0.0,
+  "lineage_effect_mean_shift": 0.0,
+  "reasoner_daily": {
+    "policy_counts": {},
+    "policy_source_counts": {},
+    "success_rate": 0.0,
+    "core_score_before_avg": null,
+    "core_score_after_avg": null,
+    "core_score_after_by_source": {},
+    "failure_to_success": 0.0,
+    "drift_reduction_avg": null,
+    "rule_hits": {},
+    "total_runs": 0,
+    "retry_triggered_runs": 0
+  }
+}</code></pre>
+    </div>
+  </div>
+</body></html>

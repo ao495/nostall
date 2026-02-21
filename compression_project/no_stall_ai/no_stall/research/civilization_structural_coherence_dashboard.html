@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Structural-Coherence</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Structural-Coherence</h2>
+      <div>source: <code>no_stall/research/civilization_structural_coherence.json</code> / <code>no_stall/research/civilization_structural_coherence_actions.json</code> / <code>no_stall/research/civilization_structural_coherence_summary.json</code></div>
+      <div>phase: <b id="phase"></b> | coherence_index: <b id="idx"></b> | chaos: <b id="chaos"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="index_plot"></div></div>
+      <div class="card"><div id="metrics_plot"></div></div>
+      <div class="card"><div id="actions_plot"></div></div>
+      <div class="card"><div id="snapshot_plot"></div></div>
+      <div class="card">
+        <h3>Top Actions</h3>
+        <pre id="top_actions"></pre>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <pre id="summary"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T03:50:02.290664+00:00", "coherence_index": 0.4727, "fracture_score": 0.48, "redundancy_score": 0.8667, "entropy_score": 0.997, "cluster_harmony": 0.8, "causal_alignment": 0.9607, "chaos_level": "High", "coherence_phase": "Rebalance", "actions": [{"action": "redistribute_navigation_axes", "target": "signal_constraint_delta", "strength": 0.997, "reason": "axis_skew"}, {"action": "rebalance_weight_distribution", "target": "cluster_weights", "strength": 0.2, "reason": "weight_imbalance"}, {"action": "shift_causal_center", "target": "causal_core", "strength": 0.0393, "reason": "causal_mismatch"}], "top_actions": [{"action": "redistribute_navigation_axes", "target": "signal_constraint_delta", "strength": 0.997, "reason": "axis_skew"}, {"action": "rebalance_weight_distribution", "target": "cluster_weights", "strength": 0.2, "reason": "weight_imbalance"}, {"action": "shift_causal_center", "target": "causal_core", "strength": 0.0393, "reason": "causal_mismatch"}], "summary": {"coherence_index": 0.4727, "chaos_level": "High", "coherence_phase": "Rebalance", "top_action": "redistribute_navigation_axes", "fracture_score": 0.48, "entropy_score": 0.997, "cluster_harmony": 0.8}};
+document.getElementById("phase").textContent = S.coherence_phase || "";
+document.getElementById("idx").textContent = Number(S.coherence_index||0).toFixed(4);
+document.getElementById("chaos").textContent = S.chaos_level || "";
+
+Plotly.newPlot("index_plot", [{
+  type:"indicator",
+  mode:"gauge+number",
+  value:Number(S.coherence_index||0),
+  gauge:{
+    axis:{range:[0,1]},
+    bar:{color:"#1f5b8f"},
+    steps:[
+      {range:[0,0.35], color:"#fde2e2"},
+      {range:[0.35,0.65], color:"#fff3bf"},
+      {range:[0.65,1], color:"#d3f9d8"}
+    ]
+  }
+}], {title:"Coherence Index"}, {responsive:true});
+
+Plotly.newPlot("metrics_plot", [{
+  x:["fracture","entropy","redundancy","harmony","causal_alignment"],
+  y:[
+    Number(S.fracture_score||0),
+    Number(S.entropy_score||0),
+    Number(S.redundancy_score||0),
+    Number(S.cluster_harmony||0),
+    Number(S.causal_alignment||0)
+  ],
+  type:"bar",
+  marker:{color:["#ef4444","#f59e0b","#6b7280","#16a34a","#2563eb"]}
+}], {title:"Structural Metrics", yaxis:{range:[0,1]}}, {responsive:true});
+
+const allActions = Array.isArray(S.actions) ? S.actions : [];
+Plotly.newPlot("actions_plot", [{
+  x:allActions.map(a=>String(a.action||"")),
+  y:allActions.map(a=>Number(a.strength||0)),
+  type:"bar",
+  marker:{color:"#1f5b8f"}
+}], {title:"Proposed Structural Actions"}, {responsive:true});
+
+Plotly.newPlot("snapshot_plot", [{
+  z:[[
+    Number(S.coherence_index||0),
+    Number(S.fracture_score||0),
+    Number(S.entropy_score||0),
+    Number(S.redundancy_score||0)
+  ]],
+  x:["coherence","fracture","entropy","redundancy"],
+  y:["state"],
+  type:"heatmap",
+  colorscale:"YlGnBu",
+  zmin:0,
+  zmax:1
+}], {title:"Lattice Snapshot"}, {responsive:true});
+
+document.getElementById("top_actions").textContent = JSON.stringify(S.top_actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

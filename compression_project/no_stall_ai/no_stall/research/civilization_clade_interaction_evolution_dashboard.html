@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Clade Interaction Evolution</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f7f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Clade Interaction -> Evolution</h2>
+      <div>source: <code>no_stall/research/civilization_clade_interaction_evolution.json</code> / <code>no_stall/research/civilization_clade_interaction_evolution_summary.json</code> / <code>no_stall/research/civilization_clade_interaction_evolution_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | top_action: <b id="top"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="gauge_plot"></div></div>
+      <div class="card"><div id="shift_plot"></div></div>
+      <div class="card"><div id="radar_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card"><h3>Actions</h3><pre id="actions"></pre></div>
+      <div class="card"><h3>Summary</h3><pre id="summary"></pre></div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T06:30:02.871492+00:00", "interaction_evolution_phase": "high_dynamic", "evolutionary_pressure_index": 0.4922, "adaptive_evolution_boost": 0.3963, "internal_adaptation_shift": 0.6887, "environment_evolution_shift": 0.4947, "clade_role_rebalance_vector": {"rows": [{"clade_id": "clade_1", "before_vector": {"exploration_drive": 0.2662, "resource_concentration": 0.4986, "defensive_coherence": 0.135, "mutation_openness": 0.1002}, "after_vector": {"exploration_drive": 0.2611, "resource_concentration": 0.4206, "defensive_coherence": 0.1711, "mutation_openness": 0.1472}}], "aggregate_vector": {"exploration_drive": 0.2611, "resource_concentration": 0.4206, "defensive_coherence": 0.1711, "mutation_openness": 0.1472}, "dominant_axis": "resource_concentration"}, "actions": [{"action": "increase_adaptive_diversity", "strength": 0.4922, "reason": "high_dynamic"}, {"action": "preserve_adaptive_balance", "strength": 0.3963, "reason": "adaptive_evolution_boost"}, {"action": "shift_environment_traits", "strength": 0.4947, "reason": "environment_evolution_shift"}], "top_action": "increase_adaptive_diversity", "summary": {"interaction_evolution_phase": "high_dynamic", "evolutionary_pressure_index": 0.4922, "adaptive_evolution_boost": 0.3963, "internal_adaptation_shift": 0.6887, "environment_evolution_shift": 0.4947, "dominant_axis": "resource_concentration", "top_action": "increase_adaptive_diversity"}, "history": [{"timestamp": "2026-02-13T03:05:13.280605+00:00", "interaction_evolution_phase": "high_dynamic", "evolutionary_pressure_index": 0.4922, "adaptive_evolution_boost": 0.3962, "internal_adaptation_shift": 0.6888, "environment_evolution_shift": 0.4947, "dominant_axis": "resource_concentration", "top_action": "increase_adaptive_diversity"}, {"timestamp": "2026-02-19T06:30:02.465984+00:00", "interaction_evolution_phase": "high_dynamic", "evolutionary_pressure_index": 0.4876, "adaptive_evolution_boost": 0.3928, "internal_adaptation_shift": 0.6872, "environment_evolution_shift": 0.4892, "dominant_axis": "resource_concentration", "top_action": "increase_adaptive_diversity"}, {"timestamp": "2026-02-20T06:30:07.826255+00:00", "interaction_evolution_phase": "high_dynamic", "evolutionary_pressure_index": 0.4921, "adaptive_evolution_boost": 0.3961, "internal_adaptation_shift": 0.6887, "environment_evolution_shift": 0.4945, "dominant_axis": "resource_concentration", "top_action": "increase_adaptive_diversity"}, {"timestamp": "2026-02-21T06:30:02.871492+00:00", "interaction_evolution_phase": "high_dynamic", "evolutionary_pressure_index": 0.4922, "adaptive_evolution_boost": 0.3963, "internal_adaptation_shift": 0.6887, "environment_evolution_shift": 0.4947, "dominant_axis": "resource_concentration", "top_action": "increase_adaptive_diversity"}]};
+document.getElementById("phase").textContent = S.interaction_evolution_phase || "";
+document.getElementById("top").textContent = S.top_action || "";
+
+Plotly.newPlot("gauge_plot", [
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.evolutionary_pressure_index||0),
+    title:{text:"Evolutionary Pressure Index"},
+    gauge:{axis:{range:[0,1]}, bar:{color:"#2563eb"}}
+  }
+], {margin:{t:40,r:20,b:20,l:20}}, {responsive:true});
+
+Plotly.newPlot("shift_plot", [{
+  type:"bar",
+  x:["adaptive_boost","internal_shift","environment_shift"],
+  y:[
+    Number(S.adaptive_evolution_boost||0),
+    Number(S.internal_adaptation_shift||0),
+    Number(S.environment_evolution_shift||0)
+  ],
+  marker:{color:["#ef4444","#10b981","#f59e0b"]}
+}], {title:"Pressure Distribution Shift", yaxis:{range:[0,1]}}, {responsive:true});
+
+const R = (S.clade_role_rebalance_vector || {});
+const A = R.aggregate_vector || {};
+Plotly.newPlot("radar_plot", [{
+  type:"scatterpolar",
+  r:[
+    Number(A.exploration_drive||0),
+    Number(A.resource_concentration||0),
+    Number(A.defensive_coherence||0),
+    Number(A.mutation_openness||0)
+  ],
+  theta:["exploration","resource","defensive","mutation"],
+  fill:"toself"
+}], {title:"Clade Role Rebalance (Aggregate)", polar:{radialaxis:{range:[0,1]}}}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.evolutionary_pressure_index||0)), type:"scatter", mode:"lines+markers", name:"pressure"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.adaptive_evolution_boost||0)), type:"scatter", mode:"lines+markers", name:"adaptive"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.internal_adaptation_shift||0)), type:"scatter", mode:"lines+markers", name:"internal"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.environment_evolution_shift||0)), type:"scatter", mode:"lines+markers", name:"environment"}
+], {title:"Interaction-Evolution Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

@@ -1,0 +1,117 @@
+{
+  "timestamp": "2026-02-20T06:36:07.185873+00:00",
+  "version": "v1.4",
+  "policy_context": {
+    "policy_version": "v0.7",
+    "active_drivers": [],
+    "policy_path": "no_stall\\reasoning\\output\\convergence_self_heal_policy_v063.json",
+    "drift_forecast_path": "no_stall\\reasoning\\output\\convergence_drift_forecast_v04.json",
+    "branch_state_path": "no_stall\\reasoning\\output\\convergence_parallel_branch_state_v14.json"
+  },
+  "branches": [
+    {
+      "branch": 1,
+      "score": 0.7452333333333333,
+      "score_breakdown": {
+        "base": 0.7052333333333333,
+        "policy_bonus": 0.04,
+        "policy_penalty": 0.0,
+        "policy_net": 0.04,
+        "evolution_net": 0.0,
+        "driver_affinity_net": 0.0
+      },
+      "traits": {
+        "name": "depth_recover",
+        "depth_heavy": true,
+        "reset_heavy": false,
+        "conservative": false
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "evolution": {
+        "weight": 0.5,
+        "mean_weight": 0.5
+      },
+      "converged": false,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.786047619047619,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.775,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9855555555555555,
+        "contradiction_score": 0.8
+      }
+    },
+    {
+      "branch": 2,
+      "score": 0.833595,
+      "score_breakdown": {
+        "base": 0.833595,
+        "policy_bonus": 0.0,
+        "policy_penalty": 0.0,
+        "policy_net": 0.0,
+        "evolution_net": 0.0,
+        "driver_affinity_net": 0.0
+      },
+      "traits": {
+        "name": "balanced",
+        "depth_heavy": false,
+        "reset_heavy": false,
+        "conservative": false
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "evolution": {
+        "weight": 0.5,
+        "mean_weight": 0.5
+      },
+      "converged": true,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.8220642857142857,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.79075,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9941666666666666,
+        "contradiction_score": 1.0
+      }
+    },
+    {
+      "branch": 3,
+      "score": 0.861285,
+      "score_breakdown": {
+        "base": 0.837285,
+        "policy_bonus": 0.024,
+        "policy_penalty": 0.0,
+        "policy_net": 0.024,
+        "evolution_net": 0.0,
+        "driver_affinity_net": 0.0
+      },
+      "traits": {
+        "name": "reset_guard",
+        "depth_heavy": false,
+        "reset_heavy": true,
+        "conservative": false
+      },
+      "policy_reasons": [],
+      "driver_affinity_reasons": [],
+      "evolution": {
+        "weight": 0.5,
+        "mean_weight": 0.5
+      },
+      "converged": true,
+      "iterations": 5,
+      "kpi": {
+        "stability_score": 0.8247642857142857,
+        "steps_score": 0.4285714285714286,
+        "final_quality_score": 0.7997500000000001,
+        "monotonicity_score": 1.0,
+        "variance_score": 0.9941666666666666,
+        "contradiction_score": 1.0
+      }
+    }
+  ],
+  "selected_branch": 3,
+  "selected_score": 0.861285
+}

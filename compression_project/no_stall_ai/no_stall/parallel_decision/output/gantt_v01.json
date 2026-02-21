@@ -1,0 +1,29 @@
+[
+  {
+    "task_name": "design_snapshot",
+    "snapshot_id": "snap_design_899aee41",
+    "type": "design",
+    "start": "2026-02-21T21:14:47.741864+00:00",
+    "duration_estimate": 1,
+    "depends_on": null,
+    "sandbox": "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260221_211447_a2521f3c\\work\\snapshots_v01\\snap_design_899aee41\\sandbox"
+  },
+  {
+    "task_name": "implement_snapshot",
+    "snapshot_id": "snap_implement_5727dd48",
+    "type": "implement",
+    "start": "2026-02-21T21:14:47.741864+00:00",
+    "duration_estimate": 2,
+    "depends_on": "design",
+    "sandbox": "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260221_211447_a2521f3c\\work\\snapshots_v01\\snap_implement_5727dd48\\sandbox"
+  },
+  {
+    "task_name": "test_snapshot",
+    "snapshot_id": "snap_test_ba5de5bf",
+    "type": "test",
+    "start": "2026-02-21T21:14:47.741864+00:00",
+    "duration_estimate": 1,
+    "depends_on": "implement",
+    "sandbox": "no_stall\\sandbox\\runtime\\parallel_decision_v061_20260221_211447_a2521f3c\\work\\snapshots_v01\\snap_test_ba5de5bf\\sandbox"
+  }
+]

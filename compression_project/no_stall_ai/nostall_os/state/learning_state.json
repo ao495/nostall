@@ -1,0 +1,22 @@
+{
+  "kernel_route_stats": {
+    "quality": {
+      "count": 1,
+      "avg_sigma": 0.095,
+      "avg_sync": 0.1,
+      "success": 1
+    }
+  },
+  "kernel_route_weights": {
+    "quality": 1.045
+  },
+  "kernel_route_history": [
+    {
+      "timestamp": "2026-02-14T04:27:59.427636+00:00",
+      "mode": "quality",
+      "source": "parallel",
+      "sync_sigma": 0.95,
+      "sync_score": 1.0
+    }
+  ]
+}

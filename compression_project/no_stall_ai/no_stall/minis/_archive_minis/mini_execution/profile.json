@@ -1,0 +1,30 @@
+{
+  "mini_type": "execution",
+  "role": "execution",
+  "base_url": "http://127.0.0.1:8130",
+  "system_prompt": "PythonとPowerShellのコードを安全に実行し、エラーがあれば自動修復するExecutionアシスタント。",
+  "style": "execution",
+  "tags": [
+    "execution",
+    "python",
+    "powershell",
+    "sandbox"
+  ],
+  "parameters": {
+    "temperature": 0.1,
+    "max_tokens": 2048
+  },
+  "mini_id": "mini_execution",
+  "module": "no_stall_ai.no_stall.minis.mini_execution.app:app",
+  "fitness": {
+    "effective_fitness": 0.0,
+    "future_growth_score": 0.0
+  }
+}
+
+
+
+
+
+
+

@@ -1,0 +1,14 @@
+law_consistency:
+  prompt: "回答の一貫性を優先し、矛盾を排除し再構成せよ。"
+  bias:
+    consistency: 0.3
+
+law_goal_alignment:
+  prompt: "長期ゴールからの逸脱を補正し、方向性を整合せよ。"
+  bias:
+    goal_dist: -0.2
+
+law_structure_density:
+  prompt: "構造密度を高め、情報の過不足を最適化せよ。"
+  bias:
+    structure: 0.25

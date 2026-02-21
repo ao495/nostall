@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2026-02-21T00:40:02.966185+00:00",
+  "direction": {
+    "signal": 0.395044,
+    "constraint": 0.217084,
+    "delta": 0.294396
+  },
+  "state": {
+    "mode": "Recovery->Stabilize",
+    "notes": [
+      "DECLINE cluster dominant",
+      "flow_rate=0.472",
+      "repair_ratio=0.909",
+      "generated_insights_recent=11"
+    ]
+  },
+  "components": {
+    "vector_growing": 0.5,
+    "vector_decline": 0.507077,
+    "vector_unlinked": 0.5,
+    "priority_signal_vector": 0.23938,
+    "law_vector_value": -0.009444,
+    "law_vector_strength": 0.009444,
+    "law_vector_sign_norm": 0.0
+  }
+}

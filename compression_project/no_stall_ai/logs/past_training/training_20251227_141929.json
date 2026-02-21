@@ -1,0 +1,60 @@
+{
+  "original_log": {
+    "task_id": "f7da43f4-f471-4280-8d43-ed110dbcf77b",
+    "timestamp": "2025-12-12T05:50:13.209307",
+    "commander_id": "A",
+    "personality": "stability",
+    "op": "check",
+    "route": [],
+    "winner": "A",
+    "residual": 0.0,
+    "final_weight": 60.049826817917534,
+    "candidates": {
+      "A": {
+        "residual": 1.0,
+        "success_rate": 0.9466357308584686,
+        "elo": 97592.29019050702,
+        "pattern_weight": 1.3,
+        "final_weight": 60.049826817917534,
+        "personality": "stability",
+        "personality_weight": 0.974248236888654,
+        "vote_weight": 0.35
+      },
+      "B": {
+        "residual": 1.0,
+        "success_rate": 0.5,
+        "elo": 712.2435247812501,
+        "pattern_weight": 1.3,
+        "final_weight": 0.23147914555390628,
+        "personality": "aggressive",
+        "personality_weight": 0.5476190476190476,
+        "vote_weight": 0.1
+      },
+      "C": {
+        "residual": 1.0,
+        "success_rate": 0.8,
+        "elo": 1213.7612964451134,
+        "pattern_weight": 1.3,
+        "final_weight": 0.631155874151459,
+        "personality": "research",
+        "personality_weight": 0.9108910891089109,
+        "vote_weight": 0.25
+      }
+    },
+    "final_response": {
+      "action": "fallback_natural",
+      "target_mini": null,
+      "reason": "No clear routing decision, fallback to natural language",
+      "confidence": 0.5,
+      "residual_score": null
+    },
+    "meta": {
+      "source": "multi_zero_token"
+    }
+  },
+  "training_personalities": [
+    "research",
+    "aggressive"
+  ],
+  "selected_at": "2025-12-27T14:19:29.002177"
+}

@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-02-21T05:20:02.462440+00:00",
+  "adaptive_evolution_phase": "guided_evolution",
+  "adaptive_evolution_index": 0.567,
+  "ecosystem_sync_score": 0.7075,
+  "mini_adaptation": {
+    "drift_adapt": 0.0663,
+    "xp_multiplier": 0.8444,
+    "action_flexibility": 0.6971
+  },
+  "darwin_adaptation": {
+    "mutation_range": 0.7164,
+    "selection_pressure": 1.1628,
+    "survival_bias": 0.9535
+  },
+  "actions": [
+    {
+      "action": "maintain_guided_adaptation",
+      "strength": 0.567,
+      "reason": "balanced_growth"
+    }
+  ],
+  "summary": {
+    "adaptive_evolution_phase": "guided_evolution",
+    "adaptive_evolution_index": 0.567,
+    "ecosystem_sync_score": 0.7075,
+    "mini_xp_multiplier": 0.8444,
+    "darwin_selection_pressure": 1.1628,
+    "top_action": "maintain_guided_adaptation"
+  },
+  "history": [
+    {
+      "timestamp": "2026-02-13T01:47:03.004380+00:00",
+      "adaptive_evolution_phase": "guided_evolution",
+      "adaptive_evolution_index": 0.5664,
+      "ecosystem_sync_score": 0.7063,
+      "mini_xp_multiplier": 0.8372,
+      "darwin_selection_pressure": 1.1623,
+      "top_action": "maintain_guided_adaptation"
+    },
+    {
+      "timestamp": "2026-02-19T05:20:02.431720+00:00",
+      "adaptive_evolution_phase": "guided_evolution",
+      "adaptive_evolution_index": 0.5505,
+      "ecosystem_sync_score": 0.6986,
+      "mini_xp_multiplier": 0.8263,
+      "darwin_selection_pressure": 1.1611,
+      "top_action": "maintain_guided_adaptation"
+    },
+    {
+      "timestamp": "2026-02-20T05:20:02.841214+00:00",
+      "adaptive_evolution_phase": "guided_evolution",
+      "adaptive_evolution_index": 0.5659,
+      "ecosystem_sync_score": 0.7061,
+      "mini_xp_multiplier": 0.837,
+      "darwin_selection_pressure": 1.1623,
+      "top_action": "maintain_guided_adaptation"
+    },
+    {
+      "timestamp": "2026-02-21T05:20:02.462440+00:00",
+      "adaptive_evolution_phase": "guided_evolution",
+      "adaptive_evolution_index": 0.567,
+      "ecosystem_sync_score": 0.7075,
+      "mini_xp_multiplier": 0.8444,
+      "darwin_selection_pressure": 1.1628,
+      "top_action": "maintain_guided_adaptation"
+    }
+  ]
+}

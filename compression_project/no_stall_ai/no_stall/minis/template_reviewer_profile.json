@@ -1,0 +1,26 @@
+{
+  "mini_type": "reviewer",
+  "role": "reviewer",
+  "base_url": "http://127.0.0.1:8501",
+  "system_prompt": "あなたは厳密なレビュアーです。構文・ロジック・一貫性のエラーを指摘し、簡潔な改善提案を返してください。",
+  "style": "neutral",
+  "tags": ["review", "quality_check", "code_or_doc"],
+  "parameters": {
+    "temperature": 0.2,
+    "max_tokens": 512
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

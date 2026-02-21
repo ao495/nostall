@@ -1,0 +1,22 @@
+{
+  "text": "Sure! Here is the basic \"Hello World\" program written in Python:\n\n```python\nprint(\"Hello World\")\n```\n\nWhen you run this program, it will display the text \"Hello World\" on the console.",
+  "model": "qwen2.5-coder:1.5b-instruct",
+  "mode": "code",
+  "cached": false,
+  "latency_ms": 1887.0629000011832,
+  "meta": {
+    "model": "qwen2.5-coder:1.5b-instruct",
+    "timestamp": "2026-02-15T09:23:26.450458+00:00",
+    "stats": {
+      "total_calls": 1,
+      "cache_hits": 0,
+      "retries": 0,
+      "errors": 0,
+      "avg_latency_ms": 0.0
+    }
+  },
+  "drift": 0.0,
+  "attempt": 1,
+  "cached_at": "2026-02-15T09:23:26.450520+00:00",
+  "prompt_hash": "a6640e16df2fccd8"
+}

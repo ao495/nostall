@@ -1,0 +1,4 @@
+{"ts_utc": "2025-12-17T04:28:22.078944+00:00", "event_type": "mini_usage", "category": "mini", "source": "mini_test_001", "payload": {"mini_name": "mini_test_001", "task": "test_task", "status": "ok", "latency_ms": 45.6, "meta": {}}}
+{"ts_utc": "2025-12-17T04:34:51.564920+00:00", "event_type": "mini_usage", "category": "mini", "source": "mini_test_001", "payload": {"mini_name": "mini_test_001", "task": "test_task", "status": "ok", "latency_ms": 45.6, "meta": {}}}
+{"ts_utc": "2025-12-17T04:41:20.866324+00:00", "event_type": "mini_usage", "category": "mini", "source": "mini_test_001", "payload": {"mini_name": "mini_test_001", "task": "test_task", "status": "ok", "latency_ms": 45.6, "meta": {}}}
+{"ts_utc": "2025-12-17T04:47:50.212287+00:00", "event_type": "mini_usage", "category": "mini", "source": "mini_test_001", "payload": {"mini_name": "mini_test_001", "task": "test_task", "status": "ok", "latency_ms": 45.6, "meta": {}}}

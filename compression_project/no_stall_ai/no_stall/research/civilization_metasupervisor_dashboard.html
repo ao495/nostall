@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Meta-Supervisor</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1280px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    ul { margin:8px 0 0 16px; }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Meta-Supervisor</h2>
+      <div>source: <code>no_stall/research/civilization_metasupervisor_output.json</code> / <code>no_stall/research/civilization_metasupervisor_summary.json</code></div>
+      <div>meta_phase: <b id="phase"></b> | confidence: <b id="confidence"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="phase_scores_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card"><div id="bias_plot"></div></div>
+      <div class="card">
+        <h3>Evolution Plan</h3>
+        <pre id="plan_text"></pre>
+      </div>
+      <div class="card">
+        <h3>Warnings</h3>
+        <ul id="warnings"></ul>
+      </div>
+      <div class="card">
+        <h3>Long-Term Bias (Raw)</h3>
+        <pre id="bias_json"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"meta_phase": "Exploration", "meta_confidence_score": 0.3686, "meta_phase_scores": {"Exploration": 0.6647, "Consolidation": 0.6029, "Optimization": 0.416, "Expansion": 0.0, "Preservation": 0.12}, "evolution_plan": {"phase": "Exploration", "insight_strategy": "increase_novelty_slightly", "structure_strategy": "expand_concepts", "law_strategy": "enable_new_law_patterns", "risk_control": "monitor_entropy"}, "long_term_bias": {"insight_mix": {"priority": 0.1, "novelty": 0.15, "repair": -0.05}, "steering": {"signal": 0.03, "constraint": -0.02, "delta": 0.01}, "generation": {"scale": 0.2}, "stabilizer": {"repair_boost": 0.0, "signal_boost": 0.05}}, "consolidation_plan": {"law_merge_candidates": 10, "cluster_merge_recommended": false, "target_entropy_band": [0.08, 0.18]}, "expansion_plan": {"priority_boost_candidate": 0.0, "generation_scale_candidate": 0.2, "focus_signal": 0.002}, "warnings": ["drift_instability_high"], "trend_snapshot": {"ci_current": 0.2158, "ci_slope": -0.001433, "tension": 1.0, "cohesion": 0.0615, "entropy": 0.1175, "drift_instability": 1.0, "growth_probability": 0.0, "decline_risk": 0.168, "flow_rate": 0.4724}, "timestamp": "2026-02-21T01:55:02.959330+00:00"};
+document.getElementById("phase").textContent = S.meta_phase || "";
+document.getElementById("confidence").textContent = Number(S.meta_confidence_score || 0).toFixed(4);
+document.getElementById("plan_text").textContent = JSON.stringify(S.evolution_plan || {}, null, 2);
+document.getElementById("bias_json").textContent = JSON.stringify(S.long_term_bias || {}, null, 2);
+
+const ps = S.meta_phase_scores || {};
+const labels = Object.keys(ps);
+const vals = labels.map(k => Number(ps[k] || 0));
+Plotly.newPlot("phase_scores_plot", [{
+  x: labels, y: vals, type: "bar", marker: { color: "#1f5b8f" }
+}], { title: "Meta-Phase Scores", yaxis: { range: [0,1] } }, { responsive: true });
+
+const T = S.trend_snapshot || {};
+Plotly.newPlot("trend_plot", [{
+  x:["ci","tension","cohesion","entropy","drift_instability","growth_prob","decline_risk","flow_rate"],
+  y:[
+    Number(T.ci_current||0), Number(T.tension||0), Number(T.cohesion||0), Number(T.entropy||0),
+    Number(T.drift_instability||0), Number(T.growth_probability||0), Number(T.decline_risk||0), Number(T.flow_rate||0)
+  ],
+  type:"bar",
+  marker:{color:"#2563eb"}
+}], { title: "Long-Term Trend Snapshot", yaxis: { range: [0,1] } }, { responsive: true });
+
+const bias = S.long_term_bias || {};
+const mix = bias.insight_mix || {};
+const steer = bias.steering || {};
+Plotly.newPlot("bias_plot", [
+  {
+    x:["mix_priority","mix_novelty","mix_repair"],
+    y:[Number(mix.priority||0), Number(mix.novelty||0), Number(mix.repair||0)],
+    type:"bar",
+    name:"insight_mix_bias"
+  },
+  {
+    x:["steer_signal","steer_constraint","steer_delta"],
+    y:[Number(steer.signal||0), Number(steer.constraint||0), Number(steer.delta||0)],
+    type:"bar",
+    name:"steering_bias"
+  }
+], { title:"Long-Term Bias", barmode:"group", yaxis:{range:[-0.3,0.3]} }, { responsive: true });
+
+for (const w of (Array.isArray(S.warnings) ? S.warnings : [])) {
+  const li = document.createElement("li");
+  li.textContent = w;
+  document.getElementById("warnings").appendChild(li);
+}
+</script>
+</body></html>

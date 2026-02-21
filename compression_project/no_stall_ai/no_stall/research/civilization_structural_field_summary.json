@@ -1,0 +1,8 @@
+{
+  "field_strength": 0.6325,
+  "field_phase": "Tension",
+  "tension_tensor_norm": 1.2318,
+  "top_pressure_node": "inslaw_bbbc705318ea",
+  "top_action": "stabilize_field",
+  "coherence_index": 0.4727
+}

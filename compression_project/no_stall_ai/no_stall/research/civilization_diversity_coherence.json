@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-02-21T04:50:02.286357+00:00",
+  "regulator_phase": "diversify",
+  "num_civilizations": 3,
+  "diversity_index": 0.0291,
+  "coherence_index": 0.6665,
+  "divergence_score": 0.0457,
+  "interaction_strength": 0.9555,
+  "stability_mean": 0.5966,
+  "stability_spread": 0.0261,
+  "merged_count": 3,
+  "forked_count": 0,
+  "eliminated_count": 0,
+  "global_adjustments": {
+    "interaction_decay_k": 1.3043,
+    "behavior_shift_pct": 0.15,
+    "tensor_noise_pct": 0.0917,
+    "merge_threshold_scale": 0.6048,
+    "coherence_decay": 0.0822,
+    "coherence_boost": 0.0
+  },
+  "actions": [
+    {
+      "action": "inject_structural_noise",
+      "strength": 0.0917,
+      "reason": "low_divergence"
+    },
+    {
+      "action": "increase_behavior_vector_shift",
+      "strength": 0.15,
+      "reason": "high_interaction"
+    },
+    {
+      "action": "tighten_merge_threshold",
+      "strength": 0.3952,
+      "reason": "prevent_over_merge"
+    },
+    {
+      "action": "enforce_civilization_refork",
+      "strength": 0.4086,
+      "reason": "divergence_too_low"
+    }
+  ],
+  "expected_effect": {
+    "expected_divergence_shift": 0.138,
+    "expected_coherence_shift": 0.1728
+  },
+  "risk_level": "Low"
+}

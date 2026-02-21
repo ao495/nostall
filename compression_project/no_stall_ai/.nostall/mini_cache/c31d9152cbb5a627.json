@@ -1,0 +1,22 @@
+{
+  "text": "```tool\nTOOL_NAME: greet\nBEGIN_ARG: name\nこんにちは\nEND_ARG\n```",
+  "model": "qwen2.5-coder:1.5b-instruct",
+  "mode": "auto",
+  "cached": false,
+  "latency_ms": 34625.56999997469,
+  "meta": {
+    "model": "qwen2.5-coder:1.5b-instruct",
+    "timestamp": "2026-02-15T10:00:13.331364+00:00",
+    "stats": {
+      "total_calls": 1,
+      "cache_hits": 0,
+      "retries": 1,
+      "errors": 0,
+      "avg_latency_ms": 0.0
+    }
+  },
+  "drift": 0.2,
+  "attempt": 2,
+  "cached_at": "2026-02-15T10:00:13.331441+00:00",
+  "prompt_hash": "c31d9152cbb5a627"
+}

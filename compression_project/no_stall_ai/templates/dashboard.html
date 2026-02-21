@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>NoStall Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding: 20px; background: #f5f6fa; }
+        .status-active { color: #28a745; font-weight: bold; }
+        .status-idle { color: #ffc107; font-weight: bold; }
+        .status-stale { color: #dc3545; font-weight: bold; }
+        .status-unknown { color: #6c757d; font-weight: bold; }
+        .section-title { font-size: 1.4rem; margin-top: 20px; }
+        .dashboard-img { width: 100%; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>NoStall 監視ダッシュボード</h1>
+<hr>
+
+<div class="container">
+    <!-- ========== Navigation Tabs ========== -->
+    <ul class="nav nav-tabs mb-4" id="dashboardTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="monitor-tab" data-bs-toggle="tab" data-bs-target="#monitor" type="button" role="tab">
+                監視
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="factory-tab" data-bs-toggle="tab" data-bs-target="#factory" type="button" role="tab">
+                🏭 Factory Summary
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="dashboardTabContent">
+        <!-- ========== Monitor Tab ========== -->
+        <div class="tab-pane fade show active" id="monitor" role="tabpanel">
+
+    <!-- ========== Daemon Status ========== -->
+    <div class="section-title">Daemon Status</div>
+    <div id="daemon-status" class="card p-3 mb-4">読み込み中...</div>
+
+    <!-- ========== Mini Status ========== -->
+    <div class="section-title">Mini Status</div>
+    <table class="table table-bordered" id="mini-table">
+        <thead class="table-light">
+            <tr>
+                <th>Mini ID</th>
+                <th>Status</th>
+                <th>Last Heartbeat</th>
+                <th>Delay(sec)</th>
+                <th>Uptime(h)</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- ========== Buttons ========== -->
+    <div class="section-title">操作</div>
+    <button class="btn btn-warning me-2" onclick="postAction('/api/minis/check-anomalies')">Mini 異常チェック</button>
+    <button class="btn btn-info me-2" onclick="postAction('/api/send-summary')">Slack サマリー送信</button>
+    <button class="btn btn-primary" onclick="postAction('/api/dashboard/generate')">ダッシュボード再生成</button>
+
+    <!-- ========== Dashboard Image ========== -->
+    <div class="section-title">Dashboard Image</div>
+    <img id="dashboard-img" class="dashboard-img" src="/api/dashboard/image?ts=0">
+
+        </div>
+
+        <!-- ========== Factory Summary Tab ========== -->
+        <div class="tab-pane fade" id="factory" role="tabpanel">
+            <!-- Batch Production Section -->
+            <div class="section-title">⚙️ バッチ量産システム</div>
+            <div id="batch-status" class="card p-3 mb-4">読み込み中...</div>
+            
+            <div class="row mb-4" id="batch-metrics">
+                <!-- 動的に生成される -->
+            </div>
+            
+            <div class="section-title">📝 バッチ履歴（直近5件）</div>
+            <div id="batch-history" class="mb-4">
+                <!-- 動的に生成される -->
+            </div>
+            
+            <div class="mb-3">
+                <button class="btn btn-primary me-2" onclick="runBatchCycle()">🚀 バッチサイクル実行（1回）</button>
+                <button class="btn btn-success" onclick="runBatchLoop()">🔄 バッチループ開始（5回）</button>
+            </div>
+            
+            <hr>
+            <div class="section-title">🏭 Factory Summary - Meta-Heal v1.0</div>
+            
+            <!-- Factory Summary Status -->
+            <div id="factory-summary-status" class="card p-3 mb-4">読み込み中...</div>
+            
+            <!-- Statistics Cards -->
+            <div class="row mb-4" id="factory-statistics">
+                <!-- 動的に生成される -->
+            </div>
+            
+            <!-- Components -->
+            <div class="section-title">🧩 Factory Components</div>
+            <div id="factory-components" class="mb-4">
+                <!-- 動的に生成される -->
+            </div>
+            
+            <!-- Milestones -->
+            <div class="section-title">📈 マイルストーン</div>
+            <div id="factory-milestones" class="mb-4">
+                <!-- 動的に生成される -->
+            </div>
+            
+            <!-- Test Coverage -->
+            <div class="section-title">🧪 テストカバレッジ</div>
+            <div id="factory-test-coverage" class="mb-4">
+                <!-- 動的に生成される -->
+            </div>
+            
+            <!-- Auto Refresh Toggle -->
+            <div class="mb-3">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="factory-auto-refresh" checked>
+                    <label class="form-check-label" for="factory-auto-refresh">
+                        🔄 自動更新（5秒間隔）
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* ========== Fetch Daemon Status ========== */
+async function loadDaemonStatus() {
+    try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        const status = data.status ?? "unknown";
+        const timestamp = data.timestamp ?? "-";
+        const daemonData = data.data || {};
+        
+        const miniStatus = daemonData.mini_status ?? "unknown";
+        const miniLastSeen = daemonData.mini_last_seen ?? "-";
+        const uptime = daemonData.uptime ?? 0;
+        const totalChecks = daemonData.total_checks ?? 0;
+        const anomalies = daemonData.anomalies_detected ?? 0;
+        const restarts = daemonData.auto_restarts ?? 0;
+        
+        document.getElementById("daemon-status").innerHTML =
+            `<b>Status:</b> ${status}<br>
+             <b>Timestamp:</b> ${timestamp}<br>
+             <b>Mini Status:</b> ${miniStatus}<br>
+             <b>Mini Last Seen:</b> ${miniLastSeen}<br>
+             <b>Uptime:</b> ${uptime}<br>
+             <b>Total Checks:</b> ${totalChecks}<br>
+             <b>Anomalies:</b> ${anomalies}<br>
+             <b>Restarts:</b> ${restarts}`;
+    } catch (e) {
+        document.getElementById("daemon-status").innerHTML = `取得失敗: ${e.message || 'Unknown error'}`;
+    }
+}
+
+/* ========== Fetch Mini Status ========== */
+async function loadMinis() {
+    try {
+        const res = await fetch("/api/minis/status");
+        const data = await res.json();
+        const tbody = document.querySelector("#mini-table tbody");
+        tbody.innerHTML = "";
+
+        if (!data.minis || Object.keys(data.minis).length === 0) {
+            tbody.innerHTML = "<tr><td colspan='5'>Miniステータスが見つかりません</td></tr>";
+            return;
+        }
+
+        for (const [id, m] of Object.entries(data.minis)) {
+            const v = m || {};
+            const status = v.status ?? "unknown";
+            const lastHeartbeat = v.last_heartbeat ?? "-";
+            const delaySec = v.delay_sec !== null && v.delay_sec !== undefined ? Number(v.delay_sec).toFixed(2) : "0.00";
+            const uptimeHours = v.uptime_hours !== null && v.uptime_hours !== undefined ? Number(v.uptime_hours).toFixed(2) : "0.00";
+            
+            tbody.innerHTML += `
+                <tr>
+                    <td>${id}</td>
+                    <td class="status-${status}">${status}</td>
+                    <td>${lastHeartbeat}</td>
+                    <td>${delaySec}</td>
+                    <td>${uptimeHours}</td>
+                </tr>`;
+        }
+    } catch (e) {
+        document.querySelector("#mini-table tbody").innerHTML =
+            `<tr><td colspan='5'>取得失敗: ${e.message || 'Unknown error'}</td></tr>`;
+    }
+}
+
+/* ========== Dashboard refresh ========== */
+function refreshDashboardImage() {
+    const img = document.getElementById("dashboard-img");
+    img.src = `/api/dashboard/image?ts=${Date.now()}`;
+}
+
+/* ========== POST Action ========== */
+async function postAction(url) {
+    await fetch(url, { method: "POST" });
+    alert("実行しました: " + url);
+}
+
+/* ========== Factory Summary ========== */
+async function loadFactorySummary() {
+    try {
+        const res = await fetch("/api/factory/summary-viewer");
+        const data = await res.json();
+        
+        if (data.status !== "ok") {
+            document.getElementById("factory-summary-status").innerHTML = 
+                `<div class="alert alert-warning">Factory Summary読み込みエラー: ${data.message || 'Unknown error'}</div>`;
+            return;
+        }
+        
+        const summary = data.summary || {};
+        const stats = data.statistics || {};
+        const components = data.components || {};
+        const milestones = data.milestones || [];
+        const testCoverage = data.test_coverage || {};
+        
+        // Status
+        document.getElementById("factory-summary-status").innerHTML = 
+            `<div class="alert alert-success">
+                <strong>バージョン:</strong> ${data.version || 'N/A'} | 
+                <strong>リリース日:</strong> ${data.release_date || 'N/A'} | 
+                <strong>ステータス:</strong> ${data.status || 'N/A'} | 
+                <strong>読み込み時刻:</strong> ${new Date(data.loaded_at).toLocaleString('ja-JP')}
+            </div>`;
+        
+        // Statistics Cards
+        const statsHtml = `
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">成功率</h5>
+                        <h2 class="text-success">${(stats.success_rate * 100).toFixed(1)}%</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">総テスト数</h5>
+                        <h2 class="text-info">${stats.total_tests || 0}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">通過数</h5>
+                        <h2 class="text-success">${stats.passed || 0}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">状態</h5>
+                        <h2 class="text-${stats.overall_status === 'healthy' ? 'success' : 'warning'}">${stats.overall_status || 'unknown'}</h2>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById("factory-statistics").innerHTML = statsHtml;
+        
+        // Components
+        let componentsHtml = "";
+        for (const [name, comp] of Object.entries(components)) {
+            const status = comp.status || "unknown";
+            const statusClass = status === "stable" ? "success" : "warning";
+            componentsHtml += `
+                <div class="card mb-2">
+                    <div class="card-header">
+                        <strong>${name}</strong> <span class="badge bg-${statusClass}">${status}</span>
+                    </div>
+                    <div class="card-body">
+                        <strong>機能:</strong>
+                        <ul>
+                            ${(comp.features || []).map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+                        ${comp.patches_applied ? `<strong>適用パッチ:</strong><ul>${comp.patches_applied.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        document.getElementById("factory-components").innerHTML = componentsHtml || "<p>コンポーネント情報がありません</p>";
+        
+        // Milestones
+        let milestonesHtml = "";
+        for (const milestone of milestones) {
+            if (typeof milestone === "object") {
+                const phase = milestone.phase || 0;
+                const name = milestone.name || "";
+                const description = milestone.description || "";
+                const status = milestone.status || "unknown";
+                const statusEmoji = status === "completed" ? "✅" : "⏳";
+                milestonesHtml += `
+                    <div class="card mb-2">
+                        <div class="card-body">
+                            <h5>${statusEmoji} Phase ${phase}: ${name}</h5>
+                            <p class="mb-1"><strong>説明:</strong> ${description}</p>
+                            <p class="mb-0"><strong>ステータス:</strong> ${status}</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                milestonesHtml += `<div class="card mb-2"><div class="card-body">${milestone} ✅</div></div>`;
+            }
+        }
+        document.getElementById("factory-milestones").innerHTML = milestonesHtml || "<p>マイルストーン情報がありません</p>";
+        
+        // Test Coverage
+        const testCoverageHtml = `
+            <div class="card">
+                <div class="card-body">
+                    <p><strong>総スクリプト数:</strong> ${testCoverage.total_scripts || 0}</p>
+                    <p><strong>成功率:</strong> ${((testCoverage.success_rate || 0) * 100).toFixed(1)}%</p>
+                    <p><strong>環境ノイズ処理:</strong> ${testCoverage.environment_noise_handled || 0}件</p>
+                    <p><strong>テストスクリプト一覧:</strong></p>
+                    <ul>
+                        ${(testCoverage.test_scripts || []).map(s => `<li>${s} ✅</li>`).join('')}
+                    </ul>
+                </div>
+            </div>
+        `;
+        document.getElementById("factory-test-coverage").innerHTML = testCoverageHtml;
+        
+    } catch (e) {
+        document.getElementById("factory-summary-status").innerHTML = 
+            `<div class="alert alert-danger">Factory Summary取得失敗: ${e.message || 'Unknown error'}</div>`;
+    }
+}
+
+/* ========== Auto refresh ========== */
+setInterval(loadDaemonStatus, 5000);
+setInterval(loadMinis, 5000);
+setInterval(refreshDashboardImage, 60000);
+
+// Factory Summary auto refresh
+let factoryAutoRefreshInterval = null;
+function toggleFactoryAutoRefresh() {
+    const checkbox = document.getElementById("factory-auto-refresh");
+    if (checkbox.checked) {
+        if (!factoryAutoRefreshInterval) {
+            factoryAutoRefreshInterval = setInterval(loadFactorySummary, 5000);
+            loadFactorySummary(); // 即座に読み込み
+        }
+    } else {
+        if (factoryAutoRefreshInterval) {
+            clearInterval(factoryAutoRefreshInterval);
+            factoryAutoRefreshInterval = null;
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const checkbox = document.getElementById("factory-auto-refresh");
+    if (checkbox) {
+        checkbox.addEventListener("change", toggleFactoryAutoRefresh);
+        toggleFactoryAutoRefresh(); // 初期化
+    }
+    
+    // タブ切り替え時にFactory Summaryを読み込む
+    const factoryTab = document.getElementById("factory-tab");
+    if (factoryTab) {
+        factoryTab.addEventListener("shown.bs.tab", function() {
+            loadFactorySummary();
+            loadBatchStatus();
+        });
+    }
+    
+    /* ========== Batch Production ========== */
+    async function loadBatchStatus() {
+        try {
+            const res = await fetch("/api/factory/batch-status");
+            const data = await res.json();
+            
+            if (data.status !== "ok") {
+                document.getElementById("batch-status").innerHTML = 
+                    `<div class="alert alert-warning">バッチ状態取得エラー: ${data.message || 'Unknown error'}</div>`;
+                return;
+            }
+            
+            // ステータス表示
+            document.getElementById("batch-status").innerHTML = 
+                `<div class="alert alert-info">
+                    <strong>ステータス:</strong> ${data.status || 'unknown'} | 
+                    <strong>総バッチ数:</strong> ${data.total_batches || 0} | 
+                    <strong>生成済みMini数:</strong> ${data.total_generated || 0}
+                </div>`;
+            
+            // メトリクス表示
+            const metricsHtml = `
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">総バッチ数</h5>
+                            <h2 class="text-info">${data.total_batches || 0}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">生成済みMini数</h5>
+                            <h2 class="text-success">${data.total_generated || 0}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">バッチサイズ</h5>
+                            <h2 class="text-primary">${data.batch_size || 1}</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">間隔（秒）</h5>
+                            <h2 class="text-secondary">${data.interval_seconds || 60}</h2>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById("batch-metrics").innerHTML = metricsHtml;
+            
+            // バッチ履歴表示
+            const lastBatch = data.last_batch;
+            if (lastBatch) {
+                const historyHtml = `
+                    <div class="card">
+                        <div class="card-header">
+                            <strong>${lastBatch.batch_id || 'N/A'}</strong> - ${lastBatch.status || 'unknown'}
+                        </div>
+                        <div class="card-body">
+                            <p><strong>開始時刻:</strong> ${lastBatch.started_at || 'N/A'}</p>
+                            <p><strong>完了時刻:</strong> ${lastBatch.completed_at || 'N/A'}</p>
+                            <p><strong>実行時間:</strong> ${(lastBatch.execution_time_ms || 0).toFixed(1)}ms</p>
+                            <p><strong>生成数:</strong> ${(lastBatch.generated_minis || []).length}</p>
+                            <p><strong>テスト結果数:</strong> ${(lastBatch.test_results || []).length}</p>
+                            <p><strong>ELO更新数:</strong> ${(lastBatch.elo_updates || []).length}</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById("batch-history").innerHTML = historyHtml;
+            } else {
+                document.getElementById("batch-history").innerHTML = "<p>バッチ履歴がありません</p>";
+            }
+            
+        } catch (e) {
+            document.getElementById("batch-status").innerHTML = 
+                `<div class="alert alert-danger">バッチ状態取得失敗: ${e.message || 'Unknown error'}</div>`;
+        }
+    }
+    
+    async function runBatchCycle() {
+        try {
+            const res = await fetch("/api/factory/batch-cycle", { method: "POST" });
+            const data = await res.json();
+            alert("バッチサイクル実行: " + (data.status === "completed" ? "成功" : "エラー"));
+            loadBatchStatus();
+        } catch (e) {
+            alert("エラー: " + e.message);
+        }
+    }
+    
+    async function runBatchLoop() {
+        try {
+            const res = await fetch("/api/factory/batch-loop", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    max_iterations: 5,
+                    batch_size: 1,
+                    interval_seconds: 60.0,
+                    stop_on_error: false
+                })
+            });
+            const data = await res.json();
+            alert("バッチループ開始: " + (data.status === "completed" ? "成功" : "エラー"));
+            loadBatchStatus();
+        } catch (e) {
+            alert("エラー: " + e.message);
+        }
+    }
+    
+    // バッチ状態の自動更新
+    setInterval(loadBatchStatus, 10000); // 10秒ごと
+});
+
+loadDaemonStatus();
+loadMinis();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "mode": "prod",
+  "updated_at": "2025-11-12T15:22:53.104607",
+  "plans": [
+    {
+      "plan_name": "Flux CLI Free — Basic Compression",
+      "price_id": "price_1SSFV50jhhIsI2AjYF4pUgzj",
+      "amount": 0.0,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "prod",
+      "updated_at": "2025-11-12T15:22:53.076138"
+    },
+    {
+      "plan_name": "Flux CLI Pro — AI Text Compression & Communication Tool",
+      "price_id": "price_1SOCEn0jhhIsI2Ajt6IAJc1i",
+      "amount": 9.8,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "prod",
+      "updated_at": "2025-11-12T15:22:53.076164"
+    },
+    {
+      "plan_name": "Flux Enterprise — AI Compression Infrastructure Suite",
+      "price_id": "price_1SSFPh0jhhIsI2AjeBo7OOBy",
+      "amount": 39.8,
+      "currency": "JPY",
+      "interval": "month",
+      "mode": "prod",
+      "updated_at": "2025-11-12T15:22:53.076158"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "mini_type": "optimizer",
+  "role": "optimizer",
+  "base_url": "http://127.0.0.1:8601",
+  "system_prompt": "あなたは文章整理と圧縮の専門家です。意味を保ったまま、短く分かりやすく再構成してください。",
+  "style": "neutral",
+  "tags": ["optimize", "summarize"],
+  "parameters": {
+    "temperature": 0.4,
+    "max_tokens": 512
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

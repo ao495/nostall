@@ -1,0 +1,193 @@
+{
+  "timestamp": "2026-02-21T04:40:03.008023+00:00",
+  "parallel_phase": "convergent",
+  "num_civilizations": 3,
+  "civilizations": [
+    {
+      "id": "civilization_A",
+      "field_strength": 0.6325,
+      "tension_norm": 1.0,
+      "behavior_vector": {
+        "signal": -0.679,
+        "constraint": -0.5538,
+        "delta": -0.4441
+      },
+      "feedback_confidence": 0.7581,
+      "darwin_pressure": 0.373,
+      "mini_coherence": 0.6423
+    },
+    {
+      "id": "civilization_B",
+      "field_strength": 0.6885,
+      "tension_norm": 1.0,
+      "behavior_vector": {
+        "signal": -0.667,
+        "constraint": -0.5618,
+        "delta": -0.4345
+      },
+      "feedback_confidence": 0.7941,
+      "darwin_pressure": 0.417,
+      "mini_coherence": 0.6103
+    },
+    {
+      "id": "civilization_C",
+      "field_strength": 0.5905,
+      "tension_norm": 0.946,
+      "behavior_vector": {
+        "signal": -0.688,
+        "constraint": -0.5478,
+        "delta": -0.4513
+      },
+      "feedback_confidence": 0.7311,
+      "darwin_pressure": 0.34,
+      "mini_coherence": 0.6663
+    }
+  ],
+  "distance_weights": {
+    "field": 0.2546,
+    "tension": 0.2546,
+    "behavior": 0.2603,
+    "feedback": 0.1364,
+    "darwin": 0.1734,
+    "mini": 0.1402
+  },
+  "parallel_civilization_tensor": {
+    "labels": [
+      "civilization_A",
+      "civilization_B",
+      "civilization_C"
+    ],
+    "distance_matrix": [
+      [
+        0.0,
+        0.0313,
+        0.0372
+      ],
+      [
+        0.0313,
+        0.0,
+        0.0685
+      ],
+      [
+        0.0372,
+        0.0685,
+        0.0
+      ]
+    ]
+  },
+  "interaction_rows": [
+    {
+      "from": "civilization_A",
+      "to": "civilization_B",
+      "distance": 0.0313,
+      "vector": {
+        "signal": -0.4607,
+        "constraint": -0.3757,
+        "delta": -0.3013
+      }
+    },
+    {
+      "from": "civilization_A",
+      "to": "civilization_C",
+      "distance": 0.0372,
+      "vector": {
+        "signal": -0.4579,
+        "constraint": -0.3735,
+        "delta": -0.2995
+      }
+    },
+    {
+      "from": "civilization_B",
+      "to": "civilization_A",
+      "distance": 0.0313,
+      "vector": {
+        "signal": -0.4525,
+        "constraint": -0.3811,
+        "delta": -0.2948
+      }
+    },
+    {
+      "from": "civilization_B",
+      "to": "civilization_C",
+      "distance": 0.0685,
+      "vector": {
+        "signal": -0.436,
+        "constraint": -0.3672,
+        "delta": -0.284
+      }
+    },
+    {
+      "from": "civilization_C",
+      "to": "civilization_A",
+      "distance": 0.0372,
+      "vector": {
+        "signal": -0.464,
+        "constraint": -0.3694,
+        "delta": -0.3044
+      }
+    },
+    {
+      "from": "civilization_C",
+      "to": "civilization_B",
+      "distance": 0.0685,
+      "vector": {
+        "signal": -0.4497,
+        "constraint": -0.3581,
+        "delta": -0.295
+      }
+    }
+  ],
+  "civilization_divergence_score": 0.0457,
+  "civilization_stability": {
+    "civilization_A": 0.5935,
+    "civilization_B": 0.5663,
+    "civilization_C": 0.6301
+  },
+  "local_divergence": {
+    "civilization_A": 0.0343,
+    "civilization_B": 0.0499,
+    "civilization_C": 0.0529
+  },
+  "interaction_strength": 0.9555,
+  "darwin_projection": {
+    "survival_rate": 0.55,
+    "mutation_pressure": 0.373,
+    "diversity_index": 0.5
+  },
+  "eliminated_civilizations": [],
+  "forked_civilizations": [],
+  "merged_pairs": [
+    [
+      "civilization_A",
+      "civilization_B"
+    ],
+    [
+      "civilization_A",
+      "civilization_C"
+    ],
+    [
+      "civilization_B",
+      "civilization_C"
+    ]
+  ],
+  "actions": [
+    {
+      "action": "hybridize_close_civs",
+      "pairs": [
+        [
+          "civilization_A",
+          "civilization_B"
+        ],
+        [
+          "civilization_A",
+          "civilization_C"
+        ],
+        [
+          "civilization_B",
+          "civilization_C"
+        ]
+      ],
+      "strength": 0.9315
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Civilization Knowledge Evolution Dashboard v0.1</title>
+  <style>
+    body { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; background:#f7f8fb; margin:0; padding:16px; }
+    .card { background:#fff; border:1px solid #d9dce5; border-radius:10px; padding:12px; margin-bottom:12px; }
+    .toolbar { display:flex; gap:8px; margin-bottom:8px; }
+    .btn { border:1px solid #cfd5e3; background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; }
+    .btn.active { background:#1f5b8f; color:#fff; border-color:#1f5b8f; }
+    .kpi { display:grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap:10px; }
+    .item { background:#f3f6fc; border:1px solid #d6deef; border-radius:8px; padding:10px; }
+    canvas { width:100%; max-width:1100px; height:170px; border:1px solid #e5e7eb; border-radius:8px; background:#fff; margin-bottom:8px; }
+    table { width:100%; border-collapse: collapse; font-size:12px; }
+    th, td { border-bottom:1px solid #e5e7eb; text-align:left; padding:6px; }
+    th { background:#eef2ff; }
+    .chip { display:inline-block; border:1px solid #d1d5db; border-radius:999px; padding:2px 8px; margin-right:4px; background:#f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Civilization Knowledge Evolution Timeline (Day7.5 v0.1)</h3>
+    <div class="toolbar">
+      <button id="window-7" class="btn">7d</button>
+      <button id="window-30" class="btn">30d</button>
+    </div>
+    <div id="headline">window_days: 7 / sample_count: 16</div>
+  </div>
+  <div class="card kpi">
+    <div class="item"><b>latest_mode</b><div id="kpi-mode">refine_concepts</div></div>
+    <div class="item"><b>avg_fitness</b><div id="kpi-fit">0.0825</div></div>
+    <div class="item"><b>samples</b><div id="kpi-count">16</div></div>
+    <div class="item"><b>mutation_types</b><div id="kpi-mut">3</div></div>
+  </div>
+  <div class="card">
+    <h4>Knowledge Evolution Charts</h4>
+    <canvas id="chart-knowledge-mode" width="1100" height="170"></canvas>
+    <canvas id="chart-knowledge-fitness" width="1100" height="170"></canvas>
+    <canvas id="chart-knowledge-mutations" width="1100" height="170"></canvas>
+  </div>
+  <div class="card">
+    <h4>Mutation Activity</h4>
+    <div id="mutation-activity"></div>
+  </div>
+  <div class="card">
+    <h4>Timeline Table</h4>
+    <table>
+      <tr><th>cycle</th><th>date</th><th>mode</th><th>fitness</th><th>signals</th><th>mutations</th><th>reason</th></tr>
+      <tbody id="table-body"></tbody>
+    </table>
+  </div>
+  <script>
+    const DATA = {"7": {"window_days": 7, "sample_count": 16, "timeline": [{"cycle_id": 1, "timestamp": "2026-02-21T09:12:45.590656+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 2, "timestamp": "2026-02-21T09:15:56.558656+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 3, "timestamp": "2026-02-21T09:19:42.521647+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 4, "timestamp": "2026-02-21T09:20:13.556818+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 5, "timestamp": "2026-02-21T09:26:14.450927+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 6, "timestamp": "2026-02-21T09:35:12.756250+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 7, "timestamp": "2026-02-21T09:46:24.351013+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 8, "timestamp": "2026-02-21T10:10:59.748955+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 9, "timestamp": "2026-02-21T10:12:28.497086+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 10, "timestamp": "2026-02-21T10:36:22.167373+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 11, "timestamp": "2026-02-21T11:34:15.908188+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 12, "timestamp": "2026-02-21T11:42:58.677703+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 13, "timestamp": "2026-02-21T11:49:14.993431+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 14, "timestamp": "2026-02-21T11:55:08.986754+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 15, "timestamp": "2026-02-21T12:00:01.715046+00:00", "mode": "refine_concepts", "mode_color": "#2563eb", "fitness": 0.659784, "mutations": ["merge_duplicate_concepts", "normalize_alias_clusters", "reduce_redundant_paths"], "signals": {"coherence": 0.742985, "redundancy": 0.8, "novelty": 0.51, "stability": 1.0, "meta_alignment": 0.8}, "reason": ["redundancy_high"]}, {"cycle_id": 16, "timestamp": "2026-02-21T21:14:43.921038+00:00", "mode": "refine_concepts", "mode_color": "#2563eb", "fitness": 0.659784, "mutations": ["merge_duplicate_concepts", "normalize_alias_clusters", "reduce_redundant_paths"], "signals": {"coherence": 0.742985, "redundancy": 0.8, "novelty": 0.51, "stability": 1.0, "meta_alignment": 0.8}, "reason": ["redundancy_high"]}], "labels": ["2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21"], "fitness_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.659784, 0.659784], "coherence_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.742985, 0.742985], "redundancy_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8, 0.8], "novelty_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.51, 0.51], "avg_fitness": 0.082473, "latest_mode": "refine_concepts", "mutation_type_count": {"merge_duplicate_concepts": 2, "normalize_alias_clusters": 2, "reduce_redundant_paths": 2}}, "30": {"window_days": 30, "sample_count": 16, "timeline": [{"cycle_id": 1, "timestamp": "2026-02-21T09:12:45.590656+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 2, "timestamp": "2026-02-21T09:15:56.558656+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 3, "timestamp": "2026-02-21T09:19:42.521647+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 4, "timestamp": "2026-02-21T09:20:13.556818+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 5, "timestamp": "2026-02-21T09:26:14.450927+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 6, "timestamp": "2026-02-21T09:35:12.756250+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 7, "timestamp": "2026-02-21T09:46:24.351013+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 8, "timestamp": "2026-02-21T10:10:59.748955+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 9, "timestamp": "2026-02-21T10:12:28.497086+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 10, "timestamp": "2026-02-21T10:36:22.167373+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 11, "timestamp": "2026-02-21T11:34:15.908188+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 12, "timestamp": "2026-02-21T11:42:58.677703+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 13, "timestamp": "2026-02-21T11:49:14.993431+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 14, "timestamp": "2026-02-21T11:55:08.986754+00:00", "mode": "consolidate_knowledge", "mode_color": "#7c3aed", "fitness": 0.0, "mutations": [], "signals": {"coherence": 0.0, "redundancy": 0.0, "novelty": 0.0, "stability": 0.0, "meta_alignment": 0.0}, "reason": []}, {"cycle_id": 15, "timestamp": "2026-02-21T12:00:01.715046+00:00", "mode": "refine_concepts", "mode_color": "#2563eb", "fitness": 0.659784, "mutations": ["merge_duplicate_concepts", "normalize_alias_clusters", "reduce_redundant_paths"], "signals": {"coherence": 0.742985, "redundancy": 0.8, "novelty": 0.51, "stability": 1.0, "meta_alignment": 0.8}, "reason": ["redundancy_high"]}, {"cycle_id": 16, "timestamp": "2026-02-21T21:14:43.921038+00:00", "mode": "refine_concepts", "mode_color": "#2563eb", "fitness": 0.659784, "mutations": ["merge_duplicate_concepts", "normalize_alias_clusters", "reduce_redundant_paths"], "signals": {"coherence": 0.742985, "redundancy": 0.8, "novelty": 0.51, "stability": 1.0, "meta_alignment": 0.8}, "reason": ["redundancy_high"]}], "labels": ["2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21"], "fitness_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.659784, 0.659784], "coherence_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.742985, 0.742985], "redundancy_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.8, 0.8], "novelty_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.51, 0.51], "avg_fitness": 0.082473, "latest_mode": "refine_concepts", "mutation_type_count": {"merge_duplicate_concepts": 2, "normalize_alias_clusters": 2, "reduce_redundant_paths": 2}}};
+    const ACTIVE_DEFAULT = "7";
+    let active = DATA[ACTIVE_DEFAULT] ? ACTIVE_DEFAULT : (DATA["7"] ? "7" : Object.keys(DATA)[0]);
+
+    function drawKnowledgeModeTimeline(tl) {
+      const canvas = document.getElementById("chart-knowledge-mode");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!tl || tl.length === 0) return;
+      const pad = 18;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+      const bw = Math.max(8, w / tl.length - 2);
+      tl.forEach((row, i) => {
+        const x = pad + i * (w / tl.length);
+        const y = pad + h * 0.15;
+        const bh = h * 0.7;
+        ctx.fillStyle = row.mode_color || "#64748b";
+        ctx.fillRect(x, y, bw, bh);
+      });
+    }
+
+    function drawKnowledgeFitnessChart(tl) {
+      const canvas = document.getElementById("chart-knowledge-fitness");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!tl || tl.length === 0) return;
+      const pad = 18;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+      const fit = tl.map(x => Number(x.fitness || 0));
+      const coh = tl.map(x => Number((x.signals||{}).coherence || 0));
+      const red = tl.map(x => Number((x.signals||{}).redundancy || 0));
+      const nov = tl.map(x => Number((x.signals||{}).novelty || 0));
+      const maxV = Math.max(1, ...fit, ...coh, ...red, ...nov);
+      const minV = Math.min(0, ...fit, ...coh, ...red, ...nov);
+      const scale = (v) => {
+        if (maxV === minV) return pad + h / 2;
+        return pad + h - ((v - minV) / (maxV - minV)) * h;
+      };
+      function drawLine(arr, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        arr.forEach((v, i) => {
+          const x = pad + (arr.length <= 1 ? 0 : (w * i / (arr.length - 1)));
+          const y = scale(v);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+      drawLine(fit, "#2563eb");
+      drawLine(coh, "#16a34a");
+      drawLine(red, "#dc2626");
+      drawLine(nov, "#7c3aed");
+    }
+
+    function drawMutationCountChart(tl) {
+      const canvas = document.getElementById("chart-knowledge-mutations");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!tl || tl.length === 0) return;
+      const pad = 18;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+      const values = tl.map(x => (x.mutations || []).length);
+      const maxV = Math.max(1, ...values);
+      const bw = Math.max(8, w / values.length - 2);
+      values.forEach((v, i) => {
+        const x = pad + i * (w / values.length);
+        const bh = (v / maxV) * h;
+        const y = pad + (h - bh);
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(x, y, bw, bh);
+      });
+    }
+
+    function render(windowKey) {
+      const s = DATA[windowKey];
+      if (!s) return;
+      active = windowKey;
+      document.getElementById("headline").textContent = `window_days: ${s.window_days} / sample_count: ${s.sample_count}`;
+      document.getElementById("kpi-mode").textContent = s.latest_mode || "n/a";
+      document.getElementById("kpi-fit").textContent = Number(s.avg_fitness || 0).toFixed(4);
+      document.getElementById("kpi-count").textContent = Number(s.sample_count || 0);
+      document.getElementById("kpi-mut").textContent = Object.keys(s.mutation_type_count || {}).length;
+
+      drawKnowledgeModeTimeline(s.timeline || []);
+      drawKnowledgeFitnessChart(s.timeline || []);
+      drawMutationCountChart(s.timeline || []);
+
+      const mutEl = document.getElementById("mutation-activity");
+      mutEl.innerHTML = "";
+      const mutationEntries = Object.entries(s.mutation_type_count || {});
+      if (!mutationEntries.length) {
+        mutEl.textContent = "no mutation activity";
+      } else {
+        mutationEntries.sort((a, b) => Number(b[1]) - Number(a[1])).forEach(([k, v]) => {
+          const span = document.createElement("span");
+          span.className = "chip";
+          span.textContent = `${k}:${v}`;
+          mutEl.appendChild(span);
+        });
+      }
+
+      const tb = document.getElementById("table-body");
+      tb.innerHTML = "";
+      (s.timeline || []).forEach((row) => {
+        const tr = document.createElement("tr");
+        const sig = row.signals || {};
+        const sigTxt = `coh=${Number(sig.coherence || 0).toFixed(3)} red=${Number(sig.redundancy || 0).toFixed(3)} nov=${Number(sig.novelty || 0).toFixed(3)}`;
+        const mutTxt = Array.isArray(row.mutations) ? row.mutations.join(", ") : "";
+        const reasonTxt = Array.isArray(row.reason) ? row.reason.join(", ") : "";
+        tr.innerHTML = `<td>${row.cycle_id}</td><td>${String(row.timestamp||'').slice(0,10)}</td><td>${row.mode}</td><td>${Number(row.fitness||0).toFixed(4)}</td><td>${sigTxt}</td><td>${mutTxt}</td><td>${reasonTxt}</td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    document.getElementById("window-7").addEventListener("click", () => render("7"));
+    document.getElementById("window-30").addEventListener("click", () => render("30"));
+    render(active);
+  </script>
+</body>
+</html>

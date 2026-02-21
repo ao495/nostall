@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kernel Revision Dashboard</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:16px;background:#f7f9fc;color:#1f2430}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card{background:#fff;border:1px solid #dbe3ef;border-radius:10px;padding:10px;min-width:180px}
+.v{font-size:20px;font-weight:700}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{border:1px solid #e1e7f0;padding:8px;font-size:12px}
+th{background:#f1f5fb;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pos{color:#0a7d34;font-weight:700}
+.neg{color:#a12a2a;font-weight:700}
+.neu{color:#485468}
+</style>
+</head><body>
+<h2>Kernel Auto-Revision Dashboard</h2>
+<div class="kpi">
+  <div class="card"><div>date</div><div class="v">2026-02-18</div></div>
+  <div class="card"><div>total cases</div><div class="v">0</div></div>
+  <div class="card"><div>match_rate</div><div class="v">0.0000</div></div>
+  <div class="card"><div>zero_api_overrides</div><div class="v">0</div></div>
+  <div class="card"><div>kernel_hard_correct</div><div class="v">0</div></div>
+</div>
+
+<div class="grid">
+  <div>
+    <h3>Zero-API Adjustments</h3>
+    <table>
+      <thead><tr><th>law</th><th>delta</th></tr></thead>
+      <tbody><tr><td>drift_correction_law</td><td class="neu">0.0000</td></tr><tr><td>consistency_law</td><td class="neu">-0.0000</td></tr><tr><td>mode_selection_law</td><td class="pos">+0.0200</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <h3>Role Adjustments</h3>
+    <table>
+      <thead><tr><th>law</th><th>delta</th></tr></thead>
+      <tbody><tr><td>drift_correction_law</td><td class="neu">0.0000</td></tr><tr><td>consistency_law</td><td class="pos">+0.0100</td></tr><tr><td>mode_selection_law</td><td class="neu">0.0000</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="grid" style="margin-top:12px">
+  <div>
+    <h3>Fused Adjustments</h3>
+    <table>
+      <thead><tr><th>law</th><th>delta</th></tr></thead>
+      <tbody><tr><td>drift_correction_law</td><td class="neu">0.0000</td></tr><tr><td>consistency_law</td><td class="pos">+0.0050</td></tr><tr><td>mode_selection_law</td><td class="pos">+0.0200</td></tr></tbody>
+    </table>
+  </div>
+  <div>
+    <h3>Rule Adjustments</h3>
+    <table>
+      <thead><tr><th>rule_id</th><th>change</th><th>confidence</th></tr></thead>
+      <tbody><tr><td colspan="3">no candidates</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <h3 style="margin-top:0">Fusion Metadata</h3>
+  <p>alpha=0.500, clamp=0.200</p>
+</div>
+
+<div class="grid" style="margin-top:12px">
+  <div class="card">
+    <h3 style="margin-top:0">Top Kernel Misfires</h3>
+    <ul><li>-</li></ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Top Zero-API Misfires</h3>
+    <ul><li>-</li></ul>
+  </div>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <h3 style="margin-top:0">Guard Decision</h3>
+  <p><b class="neg">reject</b> (threshold_gate)</p>
+  <p>match_rate 0.0000 < 0.7500</p>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <h3 style="margin-top:0">Revision Apply Status</h3>
+  <p>Applied: <b class="neg">false</b></p>
+  <p>decision_not_approve</p>
+</div>
+
+<div class="card" style="margin-top:12px">
+  <h3 style="margin-top:0">Recommendation</h3>
+  <p>Divergence is high. Prefer conservative auto-revision and validate for 1 day.</p>
+</div>
+</body></html>

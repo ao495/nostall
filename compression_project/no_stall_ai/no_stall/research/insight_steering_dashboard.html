@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Insight Steering</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1280px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    ul { margin:8px 0 0 16px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Insight Steering</h2>
+      <div>profile source: <code>no_stall/research/insight_steering_profile.json</code></div>
+      <div>mode: <span id="mode"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="radar_plot"></div></div>
+      <div class="card"><div id="component_plot"></div></div>
+      <div class="card"><h3>Steering Notes</h3><ul id="notes"></ul></div>
+      <div class="card"><div id="direction_bar"></div></div>
+    </div>
+  </div>
+<script>
+const S = {"generated_utc": "2026-02-21T00:40:02.966185+00:00", "direction": {"signal": 0.395044, "constraint": 0.217084, "delta": 0.294396}, "state": {"mode": "Recovery->Stabilize", "notes": ["DECLINE cluster dominant", "flow_rate=0.472", "repair_ratio=0.909", "generated_insights_recent=11"]}, "components": {"vector_growing": 0.5, "vector_decline": 0.507077, "vector_unlinked": 0.5, "priority_signal_vector": 0.23938, "law_vector_value": -0.009444, "law_vector_strength": 0.009444, "law_vector_sign_norm": 0.0}};
+const D = S.direction || {};
+const C = S.components || {};
+const ST = S.state || {};
+document.getElementById("mode").textContent = ST.mode || "";
+
+Plotly.newPlot("radar_plot", [{
+  type: "scatterpolar",
+  r: [Number(D.signal||0), Number(D.constraint||0), Number(D.delta||0), Number(D.signal||0)],
+  theta: ["signal", "constraint", "delta", "signal"],
+  fill: "toself",
+  name: "steering"
+}], {
+  title: "Steering 3-Axis Radar",
+  polar: { radialaxis: { visible: true, range: [0, 1] } },
+  margin: { l: 30, r: 30, t: 44, b: 30 }
+}, { responsive: true });
+
+Plotly.newPlot("component_plot", [{
+  x: ["growing", "decline", "unlinked", "priority_signal", "law_strength"],
+  y: [
+    Number(C.vector_growing || 0),
+    Number(C.vector_decline || 0),
+    Number(C.vector_unlinked || 0),
+    Number(C.priority_signal_vector || 0),
+    Number(C.law_vector_strength || 0)
+  ],
+  type: "bar",
+  marker: { color: "#1f5b8f" }
+}], { title: "Steering Components", margin: { l: 50, r: 12, t: 44, b: 48 }, yaxis: { range: [0,1] } }, { responsive: true });
+
+Plotly.newPlot("direction_bar", [{
+  x: ["signal", "constraint", "delta"],
+  y: [Number(D.signal||0), Number(D.constraint||0), Number(D.delta||0)],
+  type: "bar",
+  marker: { color: ["#2563eb", "#16a34a", "#d97706"] }
+}], { title: "Direction Vector", margin: { l: 50, r: 12, t: 44, b: 48 }, yaxis: { range: [0,1] } }, { responsive: true });
+
+const notes = Array.isArray(ST.notes) ? ST.notes : [];
+const ul = document.getElementById("notes");
+for (const n of notes) {
+  const li = document.createElement("li");
+  li.textContent = n;
+  ul.appendChild(li);
+}
+</script>
+</body></html>

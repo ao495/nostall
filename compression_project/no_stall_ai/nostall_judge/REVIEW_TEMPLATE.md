@@ -102,3 +102,4 @@ python update_publish_result.py \
 - 価格と売上の相関
 - README導線の効果
 
+

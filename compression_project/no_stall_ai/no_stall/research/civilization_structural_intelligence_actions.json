@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-02-21T03:30:03.068890+00:00",
+  "action_plan": [
+    {
+      "action": "patch_causal_gaps",
+      "weight": 0.5
+    },
+    {
+      "action": "increase_mesh_density",
+      "weight": 0.4
+    },
+    {
+      "action": "reduce_fragmentation",
+      "weight": 0.3
+    }
+  ],
+  "top_3_actions": [
+    {
+      "action": "patch_causal_gaps",
+      "weight": 0.5
+    },
+    {
+      "action": "increase_mesh_density",
+      "weight": 0.4
+    },
+    {
+      "action": "reduce_fragmentation",
+      "weight": 0.3
+    }
+  ],
+  "context": {
+    "meta_phase": "Exploration",
+    "judge_level": "Warning",
+    "loop_phase": "Corrective",
+    "risk_level": "High"
+  }
+}

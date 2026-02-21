@@ -1,0 +1,23 @@
+{
+  "interval_sec": 60,
+  "webhook_url": null,
+  "webhook_enabled": false,
+  "auto_recover": true,
+  "heartbeat_check": true,
+  "heartbeat_timeout_sec": 60,
+  "log_file": "logs/selftest_daemon.log"
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

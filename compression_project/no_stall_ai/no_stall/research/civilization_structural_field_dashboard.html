@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Structural-Field</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Structural-Field</h2>
+      <div>source: <code>no_stall/research/civilization_structural_field.json</code> / <code>no_stall/research/civilization_structural_field_summary.json</code> / <code>no_stall/research/civilization_structural_field_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | field_strength: <b id="f"></b> | tension_norm: <b id="tn"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="strength_plot"></div></div>
+      <div class="card"><div id="field_map_plot"></div></div>
+      <div class="card"><div id="tensor_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card">
+        <h3>Field Actions</h3>
+        <pre id="actions"></pre>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <pre id="summary"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T03:55:02.290762+00:00", "field_strength": 0.6325, "pressure_field": {"insight_concept_5f3c61ab4cfd": 0.3529, "insight_concept_7e4f2a7faced": 0.3529, "insight_concept_c3b9085b403f": 0.3529, "insight_concept_396da6829932": 0.3947, "insight_concept_a7a4cfe22aae": 0.3947, "insight_concept_7a7cee417e2b": 0.3947, "insight_concept_38aecc4ebe2e": 0.5, "insight_concept_a16b69c8a928": 0.3947, "insight_concept_2813af592a14": 0.375, "insight_concept_e032a5584785": 0.4286, "insight_concept_302f45d095bd": 0.3947, "insight_concept_1315e7e04231": 0.3947, "inslaw_1b5ce0117a53": 0.8108, "inslaw_640fa598acf1": 0.4688, "inslaw_bbbc705318ea": 0.9375, "inslaw_f936f720676c": 0.5769, "inslaw_7bd96fc58aa0": 0.5769, "inslaw_fda7ff2e6e31": 0.4918, "inslaw_77e8094f083a": 0.8108, "inslaw_e787a86b8835": 0.8824, "inslaw_9a55f8a2eda4": 0.8824, "inslaw_f92549363e47": 0.4688, "inslaw_dadc97f54d57": 0.4688, "inslaw_cac0f6cdc6c8": 0.4688, "inslaw_30bfdce22f38": 0.9375, "inslaw_dde5b4ba53e5": 0.4688, "inslaw_c7859a492bf8": 0.5769, "inslaw_0bfaa852f1c5": 0.5769, "inslaw_5ca35955dadc": 0.4918, "inslaw_2e0cdeda9c52": 0.4918}, "cohesion_field": {"decline": 0.001, "unknown": 0.0014}, "potential_field": {"signal": 0.0, "constraint": 0.0, "delta": 0.0061}, "tension_tensor": {"xx": 0.5361, "xy": 0.4786, "xz": 0.384, "yx": 0.4786, "yy": 0.197, "yz": 0.4657, "zx": 0.384, "zy": 0.4657, "zz": 0.0667}, "tension_tensor_norm": 1.2318, "field_phase": "Tension", "field_actions": [{"action": "stabilize_field", "strength": 0.4686, "reason": "pressure_over_threshold"}, {"action": "reduce_tension", "strength": 1.0, "reason": "tensor_norm_high"}, {"action": "patch_pressure_spikes", "strength": 0.4298, "reason": "local_spikes_detected"}], "summary": {"field_strength": 0.6325, "field_phase": "Tension", "tension_tensor_norm": 1.2318, "top_pressure_node": "inslaw_bbbc705318ea", "top_action": "stabilize_field", "coherence_index": 0.4727}, "history": [{"timestamp": "2026-02-13T00:12:11.261633+00:00", "field_strength": 0.6121, "field_phase": "Tension", "tension_tensor_norm": 1.2161, "top_action": "stabilize_field"}, {"timestamp": "2026-02-19T03:55:02.510297+00:00", "field_strength": 0.6676, "field_phase": "Tension", "tension_tensor_norm": 1.5019, "top_action": "stabilize_field"}, {"timestamp": "2026-02-20T03:55:04.735876+00:00", "field_strength": 0.6112, "field_phase": "Tension", "tension_tensor_norm": 1.2458, "top_action": "stabilize_field"}, {"timestamp": "2026-02-21T03:55:02.290762+00:00", "field_strength": 0.6325, "field_phase": "Tension", "tension_tensor_norm": 1.2318, "top_action": "stabilize_field"}]};
+document.getElementById("phase").textContent = S.field_phase || "";
+document.getElementById("f").textContent = Number(S.field_strength||0).toFixed(4);
+document.getElementById("tn").textContent = Number(S.tension_tensor_norm||0).toFixed(4);
+
+Plotly.newPlot("strength_plot", [{
+  type:"indicator",
+  mode:"gauge+number",
+  value:Number(S.field_strength||0),
+  gauge:{
+    axis:{range:[0,1]},
+    bar:{color:"#1f5b8f"},
+    steps:[
+      {range:[0,0.35], color:"#d3f9d8"},
+      {range:[0.35,0.65], color:"#fff3bf"},
+      {range:[0.65,1], color:"#fde2e2"}
+    ]
+  }
+}], {title:"Field Strength"}, {responsive:true});
+
+const p = S.pressure_field || {};
+const c = S.cohesion_field || {};
+const pot = S.potential_field || {};
+Plotly.newPlot("field_map_plot", [
+  {x:Object.keys(p), y:Object.values(p).map(v=>Number(v||0)), type:"bar", name:"Pressure"},
+  {x:Object.keys(c), y:Object.values(c).map(v=>Number(v||0)), type:"bar", name:"Cohesion"},
+  {x:Object.keys(pot), y:Object.values(pot).map(v=>Number(v||0)), type:"bar", name:"Potential"}
+], {title:"Pressure / Cohesion / Potential", barmode:"group"}, {responsive:true});
+
+const T = S.tension_tensor || {};
+const labels = ["x","y","z"];
+const tensorZ = [
+  [Number(T.xx||0), Number(T.xy||0), Number(T.xz||0)],
+  [Number(T.yx||0), Number(T.yy||0), Number(T.yz||0)],
+  [Number(T.zx||0), Number(T.zy||0), Number(T.zz||0)]
+];
+Plotly.newPlot("tensor_plot", [{
+  z:tensorZ, x:labels, y:labels, type:"heatmap", colorscale:"RdBu", zmid:0
+}], {title:"Tension Tensor Heatmap"}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.field_strength||0)), type:"scatter", mode:"lines+markers", name:"field_strength"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.tension_tensor_norm||0)), type:"scatter", mode:"lines+markers", name:"tension_norm"}
+], {title:"Field Evolution Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.field_actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

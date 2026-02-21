@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-02-21T21:14:45.069068+00:00",
+  "trace_path": "no_stall\\scheduler\\mini_decision_trace.jsonl",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    "recent_rows_low=0<1",
+    "selector_score_low=0.0000"
+  ],
+  "stats": {
+    "total_rows": 0,
+    "recent_rows": 0,
+    "avg_policy_score_recent": 0.0,
+    "avg_policy_bonus_recent": 0.0,
+    "avg_selector_score_recent": 0.0
+  }
+}

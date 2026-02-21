@@ -1,0 +1,93 @@
+{
+  "_comment": "AutoTuner設定ファイルの例 - プリセットモード",
+  
+  "development": {
+    "_description": "開発モード：フル淘汰 + 突然変異ON",
+    "eviction_enabled": true,
+    "soft_kill_only": false,
+    "allow_respawn": true,
+    "score": {
+      "soft_kill": 0.1,
+      "hard_kill": -0.2
+    },
+    "fail_rate": 0.40,
+    "latency_ms": 1000,
+    "consecutive_failures": {
+      "soft_kill": 3,
+      "hard_kill": 5,
+      "error_chain": 10
+    },
+    "respawn_threshold": 3
+  },
+  
+  "enterprise": {
+    "_description": "企業モード：淘汰ON、突然変異OFF（安定性重視）",
+    "eviction_enabled": true,
+    "soft_kill_only": false,
+    "allow_respawn": false,
+    "score": {
+      "soft_kill": 0.1,
+      "hard_kill": -0.2
+    },
+    "fail_rate": 0.40,
+    "latency_ms": 1000,
+    "consecutive_failures": {
+      "soft_kill": 3,
+      "hard_kill": 5,
+      "error_chain": 10
+    },
+    "respawn_threshold": 3
+  },
+  
+  "observation": {
+    "_description": "観察モード：淘汰OFF（見るだけ）",
+    "eviction_enabled": false,
+    "soft_kill_only": false,
+    "allow_respawn": false,
+    "score": {
+      "soft_kill": 0.1,
+      "hard_kill": -0.2
+    },
+    "fail_rate": 0.40,
+    "latency_ms": 1000,
+    "consecutive_failures": {
+      "soft_kill": 3,
+      "hard_kill": 5,
+      "error_chain": 10
+    },
+    "respawn_threshold": 3
+  },
+  
+  "soft_only": {
+    "_description": "Soft-Killのみモード：weight=0まで（Hard-Kill/Respawnなし）",
+    "eviction_enabled": true,
+    "soft_kill_only": true,
+    "allow_respawn": false,
+    "score": {
+      "soft_kill": 0.1,
+      "hard_kill": -0.2
+    },
+    "fail_rate": 0.40,
+    "latency_ms": 1000,
+    "consecutive_failures": {
+      "soft_kill": 3,
+      "hard_kill": 5,
+      "error_chain": 10
+    },
+    "respawn_threshold": 3
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

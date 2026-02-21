@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-02-21T21:14:51.135465+00:00",
+  "version": "v0.6.2",
+  "triggered": false,
+  "outcome": "not_triggered",
+  "before": {
+    "likelihood": 0.0,
+    "level": "Low",
+    "anomaly_status": "OK"
+  },
+  "after": {
+    "likelihood": 0.0,
+    "level": "Low",
+    "anomaly_status": "OK"
+  },
+  "delta": {
+    "likelihood": 0.0,
+    "level_score": 0,
+    "anomaly_score": 0
+  },
+  "applied": {
+    "rerun_converge_v01": false,
+    "reset_filter_weights": false,
+    "heal_depth_boost": 0
+  }
+}

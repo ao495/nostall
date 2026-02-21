@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-02-21T21:14:49.323570+00:00",
+  "version": "v0.4",
+  "window_days": 7,
+  "sample_count": 7,
+  "likelihood": 0.0,
+  "level": "Low",
+  "drivers": [],
+  "components": {
+    "stability_drop": 0.0,
+    "variance_drop": 0.0,
+    "monotonicity_drop": 0.0,
+    "contradiction_drop": 0.0,
+    "final_quality_drop": 0.0,
+    "steps_drop": 0.0
+  },
+  "slopes": {
+    "stability": 0.0,
+    "variance": 0.0,
+    "monotonicity": 0.0,
+    "contradiction": 0.0,
+    "final_quality": 0.0,
+    "steps": 0.0
+  },
+  "anomaly_boost": 0.0,
+  "anomaly_status": "OK"
+}

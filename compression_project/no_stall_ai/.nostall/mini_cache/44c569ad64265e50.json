@@ -1,0 +1,22 @@
+{
+  "text": "```tool\nTOOL_NAME: read_file\nBEGIN_ARG: filepath\nsrc/main.py\nEND_ARG\n```",
+  "model": "qwen2.5-coder:1.5b-instruct",
+  "mode": "auto",
+  "cached": false,
+  "latency_ms": 1305.768599966541,
+  "meta": {
+    "model": "qwen2.5-coder:1.5b-instruct",
+    "timestamp": "2026-02-15T10:00:38.253410+00:00",
+    "stats": {
+      "total_calls": 1,
+      "cache_hits": 0,
+      "retries": 0,
+      "errors": 0,
+      "avg_latency_ms": 0.0
+    }
+  },
+  "drift": 0.2,
+  "attempt": 1,
+  "cached_at": "2026-02-15T10:00:38.253478+00:00",
+  "prompt_hash": "44c569ad64265e50"
+}

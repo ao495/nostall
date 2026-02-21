@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Insight Law Drift Monitor</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1280px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    table { width:100%; border-collapse:collapse; }
+    th, td { border:1px solid #e5e7eb; padding:6px 8px; font-size:12px; text-align:left; }
+    th { background:#f3f4f6; }
+    .mono { font-family:Consolas, monospace; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Insight Law Drift Monitor</h2>
+      <div>summary: <span class="mono">no_stall/research/law_drift_summary.json</span></div>
+      <div>history: <span class="mono">no_stall/research/law_drift_history.jsonl</span> / rows=<span id="history_count"></span></div>
+      <div>retired: <span class="mono">no_stall/research/law_drift_retired.jsonl</span> / events=<span id="retired_count"></span></div>
+      <div>status_counts: <span id="status_counts"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="adoption_plot"></div></div>
+      <div class="card"><div id="strength_plot"></div></div>
+      <div class="card"><h3>GROWING Laws</h3><div id="growing_table"></div></div>
+      <div class="card"><h3>RETIRED Laws</h3><div id="retired_table"></div></div>
+    </div>
+  </div>
+<script>
+const D = {"summary": {"generated_utc": "2026-02-20T23:50:02.753873+00:00", "count": 18, "status_counts": {"GROWING": 0, "STABLE": 0, "DECLINE": 18, "RETIRED": 0}, "laws": {"inslaw_1b5ce0117a53": {"law_id": "inslaw_1b5ce0117a53", "first_seen": "2026-02-12T12:30:34.639045+00:00", "last_seen": "2026-02-19T23:50:03.918131+00:00", "history_points": 2, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.73, "peak_strength": 0.73, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 7, "is_retired": false, "priority": false}, "inslaw_640fa598acf1": {"law_id": "inslaw_640fa598acf1", "first_seen": "2026-02-12T12:30:34.639045+00:00", "last_seen": "2026-02-19T23:50:03.918131+00:00", "history_points": 2, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.46, "peak_strength": 0.46, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 7, "is_retired": false, "priority": false}, "inslaw_bbbc705318ea": {"law_id": "inslaw_bbbc705318ea", "first_seen": "2026-02-12T12:30:34.639045+00:00", "last_seen": "2026-02-19T23:50:03.918131+00:00", "history_points": 2, "current_status": "DECLINE", "current_label": "HIGH", "current_strength": 0.78, "peak_strength": 0.78, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 7, "is_retired": false, "priority": true}, "inslaw_f936f720676c": {"law_id": "inslaw_f936f720676c", "first_seen": "2026-02-12T12:30:34.639045+00:00", "last_seen": "2026-02-19T23:50:03.918131+00:00", "history_points": 2, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.58, "peak_strength": 0.58, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 7, "is_retired": false, "priority": false}, "inslaw_7bd96fc58aa0": {"law_id": "inslaw_7bd96fc58aa0", "first_seen": "2026-02-12T12:30:34.639045+00:00", "last_seen": "2026-02-19T23:50:03.918131+00:00", "history_points": 2, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.58, "peak_strength": 0.58, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 7, "is_retired": false, "priority": false}, "inslaw_fda7ff2e6e31": {"law_id": "inslaw_fda7ff2e6e31", "first_seen": "2026-02-12T12:30:34.639045+00:00", "last_seen": "2026-02-19T23:50:03.918131+00:00", "history_points": 2, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.49, "peak_strength": 0.49, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 7, "is_retired": false, "priority": false}, "inslaw_77e8094f083a": {"law_id": "inslaw_77e8094f083a", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.73, "peak_strength": 0.73, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}, "inslaw_e787a86b8835": {"law_id": "inslaw_e787a86b8835", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "HIGH", "current_strength": 0.76, "peak_strength": 0.76, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": true}, "inslaw_9a55f8a2eda4": {"law_id": "inslaw_9a55f8a2eda4", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "HIGH", "current_strength": 0.76, "peak_strength": 0.76, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": true}, "inslaw_f92549363e47": {"law_id": "inslaw_f92549363e47", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.46, "peak_strength": 0.46, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}, "inslaw_dadc97f54d57": {"law_id": "inslaw_dadc97f54d57", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.46, "peak_strength": 0.46, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}, "inslaw_cac0f6cdc6c8": {"law_id": "inslaw_cac0f6cdc6c8", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.46, "peak_strength": 0.46, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}, "inslaw_30bfdce22f38": {"law_id": "inslaw_30bfdce22f38", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "HIGH", "current_strength": 0.78, "peak_strength": 0.78, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": true}, "inslaw_dde5b4ba53e5": {"law_id": "inslaw_dde5b4ba53e5", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.46, "peak_strength": 0.46, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}, "inslaw_c7859a492bf8": {"law_id": "inslaw_c7859a492bf8", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.58, "peak_strength": 0.58, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}, "inslaw_0bfaa852f1c5": {"law_id": "inslaw_0bfaa852f1c5", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.58, "peak_strength": 0.58, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}, "inslaw_5ca35955dadc": {"law_id": "inslaw_5ca35955dadc", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.49, "peak_strength": 0.49, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}, "inslaw_2e0cdeda9c52": {"law_id": "inslaw_2e0cdeda9c52", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.49, "peak_strength": 0.49, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": false}}, "top_growing": [], "retired_count": 0}, "top_laws": [{"law_id": "inslaw_bbbc705318ea", "first_seen": "2026-02-12T12:30:34.639045+00:00", "last_seen": "2026-02-19T23:50:03.918131+00:00", "history_points": 2, "current_status": "DECLINE", "current_label": "HIGH", "current_strength": 0.78, "peak_strength": 0.78, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 7, "is_retired": false, "priority": true}, {"law_id": "inslaw_30bfdce22f38", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "HIGH", "current_strength": 0.78, "peak_strength": 0.78, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": true}, {"law_id": "inslaw_e787a86b8835", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "HIGH", "current_strength": 0.76, "peak_strength": 0.76, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": true}, {"law_id": "inslaw_9a55f8a2eda4", "first_seen": "2026-02-20T23:50:02.753873+00:00", "last_seen": "2026-02-20T23:50:02.753873+00:00", "history_points": 1, "current_status": "DECLINE", "current_label": "HIGH", "current_strength": 0.76, "peak_strength": 0.76, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 0, "is_retired": false, "priority": true}, {"law_id": "inslaw_1b5ce0117a53", "first_seen": "2026-02-12T12:30:34.639045+00:00", "last_seen": "2026-02-19T23:50:03.918131+00:00", "history_points": 2, "current_status": "DECLINE", "current_label": "MEDIUM", "current_strength": 0.73, "peak_strength": 0.73, "current_adoption_rate": 0.0, "application_count": 0, "success_count": 0, "failure_count": 0, "adoption_trend": "flat", "drift_direction": "flat", "alive_days": 7, "is_retired": false, "priority": false}], "top_series": [{"law_id": "inslaw_bbbc705318ea", "timestamp": ["2026-02-12T12:30:34.639045+00:00", "2026-02-19T23:50:03.918131+00:00"], "adoption_rate": [0.0, 0.0], "strength": [0.72, 0.78], "status": ["DECLINE", "DECLINE"]}, {"law_id": "inslaw_30bfdce22f38", "timestamp": ["2026-02-20T23:50:02.753873+00:00"], "adoption_rate": [0.0], "strength": [0.78], "status": ["DECLINE"]}, {"law_id": "inslaw_e787a86b8835", "timestamp": ["2026-02-20T23:50:02.753873+00:00"], "adoption_rate": [0.0], "strength": [0.76], "status": ["DECLINE"]}, {"law_id": "inslaw_9a55f8a2eda4", "timestamp": ["2026-02-20T23:50:02.753873+00:00"], "adoption_rate": [0.0], "strength": [0.76], "status": ["DECLINE"]}, {"law_id": "inslaw_1b5ce0117a53", "timestamp": ["2026-02-12T12:30:34.639045+00:00", "2026-02-19T23:50:03.918131+00:00"], "adoption_rate": [0.0, 0.0], "strength": [0.67, 0.73], "status": ["DECLINE", "DECLINE"]}], "growing": [], "retired": [], "history_count": 24, "retired_event_count": 0};
+document.getElementById("history_count").textContent = D.history_count ?? 0;
+document.getElementById("retired_count").textContent = D.retired_event_count ?? 0;
+document.getElementById("status_counts").textContent = JSON.stringify((D.summary || {}).status_counts || {});
+const plotBase = {
+  paper_bgcolor:"rgba(0,0,0,0)",
+  plot_bgcolor:"rgba(0,0,0,0)",
+  margin:{l:56,r:14,t:44,b:48}
+};
+const adoptionTraces = (D.top_series || []).map(s => ({
+  x: s.timestamp || [],
+  y: s.adoption_rate || [],
+  mode: "lines+markers",
+  name: s.law_id
+}));
+Plotly.newPlot("adoption_plot", adoptionTraces, {...plotBase, title:"Top5 Adoption Rate Trend", yaxis:{range:[0,1]}}, {responsive:true});
+const strengthTraces = (D.top_series || []).map(s => ({
+  x: s.timestamp || [],
+  y: s.strength || [],
+  mode: "lines+markers",
+  name: s.law_id
+}));
+Plotly.newPlot("strength_plot", strengthTraces, {...plotBase, title:"Top5 Strength Trend", yaxis:{range:[0,1]}}, {responsive:true});
+
+function toTable(rows, columns) {
+  if (!rows || rows.length === 0) return "<div>no rows</div>";
+  const head = "<thead><tr>" + columns.map(c => `<th>${c}</th>`).join("") + "</tr></thead>";
+  const body = "<tbody>" + rows.map(r => "<tr>" + columns.map(c => `<td>${r[c] ?? ''}</td>`).join("") + "</tr>").join("") + "</tbody>";
+  return `<table>${head}${body}</table>`;
+}
+
+document.getElementById("growing_table").innerHTML = toTable(
+  (D.growing || []).map(x => ({
+    law_id: x.law_id,
+    status: x.current_status,
+    adoption_rate: Number(x.current_adoption_rate || 0).toFixed(3),
+    strength: Number(x.current_strength || 0).toFixed(3),
+    alive_days: x.alive_days ?? 0
+  })),
+  ["law_id", "status", "adoption_rate", "strength", "alive_days"]
+);
+
+document.getElementById("retired_table").innerHTML = toTable(
+  (D.retired || []).map(x => ({
+    timestamp: x.timestamp || "",
+    law_id: x.law_id || "",
+    adoption_rate: Number(x.adoption_rate || 0).toFixed(3),
+    alive_days: x.alive_days ?? 0,
+    reason: x.reason || ""
+  })),
+  ["timestamp", "law_id", "adoption_rate", "alive_days", "reason"]
+);
+</script>
+</body></html>

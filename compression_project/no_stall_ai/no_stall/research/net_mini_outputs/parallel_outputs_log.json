@@ -1,0 +1,29 @@
+{
+  "version": "v0.5",
+  "timestamp": "2026-02-21T21:14:53.401554+00:00",
+  "input_count": 3,
+  "pre_group_count": 1,
+  "group_count": 1,
+  "integration_merges": 0,
+  "output_count": 1,
+  "filtered_groups": [],
+  "input_path": "no_stall\\research\\net_mini_outputs\\raw_parallel_results.jsonl",
+  "output_path": "no_stall\\research\\net_mini_outputs\\parallel_outputs.json",
+  "thresholds": {
+    "claim_similarity_threshold": 0.75,
+    "embedding_similarity_threshold": 0.2,
+    "hybrid_similarity_threshold": 0.2,
+    "semantic_integration_distance_threshold": 0.18,
+    "semantic_integration_max_std": 0.35
+  },
+  "cluster_metrics": [
+    {
+      "domain": "coding",
+      "representative_claim": "例外処理を関数分割すると保守性が向上する",
+      "cluster_size": 3,
+      "centroid_distance_mean": 1.1102230246251565e-16,
+      "centroid_distance_std": 0.0,
+      "centroid_representative_distance": 1.1102230246251565e-16
+    }
+  ]
+}

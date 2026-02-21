@@ -1,0 +1,35 @@
+{
+  "alpha": 0.983382,
+  "beta": 0.483382,
+  "gamma": 0.695846,
+  "lr_alpha": 0.045288,
+  "lr_beta": 0.045288,
+  "lr_gamma": 0.045288,
+  "update_count": 2,
+  "history": [
+    {
+      "timestamp": "2026-02-21T21:14:47.760202+00:00",
+      "alpha": 0.99244,
+      "beta": 0.49244,
+      "gamma": 0.69811,
+      "avg_stability": 1.0,
+      "avg_drift": 0.0,
+      "avg_risk": 0.25,
+      "lr_alpha": 0.0378,
+      "lr_beta": 0.0378,
+      "lr_gamma": 0.0378
+    },
+    {
+      "timestamp": "2026-02-21T21:14:47.822180+00:00",
+      "alpha": 0.983382,
+      "beta": 0.483382,
+      "gamma": 0.695846,
+      "avg_stability": 1.0,
+      "avg_drift": 0.0,
+      "avg_risk": 0.25,
+      "lr_alpha": 0.045288,
+      "lr_beta": 0.045288,
+      "lr_gamma": 0.045288
+    }
+  ]
+}

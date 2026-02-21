@@ -1,0 +1,56 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Cycle Runner] Starting observation cycle...
+[Cycle] #1
+[DEBUG] ENTER run_parallel_phase
+[DEBUG] BEFORE CORE LOGIC
+[DEBUG] _call_local_model START prompt_len: 86
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_gateway prompt length: 104
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 86
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 89
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 92
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[call_local_model] ERROR model=phi3 error=HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=180)
+[probe_model] FAILED model=phi3 elapsed=180.02s error=HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=180)
+[select_local_model] PROBE_RESULT model=phi3 available=False duration=180.02s error=HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=180)
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.03s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.03s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.01s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=None
+[DEBUG] _call_local_model selected_model=None findings=[{'model': 'phi3', 'available': False, 'response_time': 180.0192654998973, 'error': "HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=180)"}, {'model': 'gemma', 'available': False, 'response_time': 0.02816400001756847, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.008894500089809299, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model NO_MODEL_SELECTED
+[DEBUG] results: {"draft_cloud": "[cloud_fallback] unavailable", "clarify": "[cloud_fallback] unavailable\n[cloud_fallback] unavailable\u3002", "quality": "[cloud_fallback] unavailable\u3002", "improve": "[cloud_fallback] unavailable\u3002", "draft": "[cloud_fallback] unavailable\u3002", "draft_local": "[local_empty]"}
+[DEBUG] candidates: {"draft": "[cloud_fallback] unavailable\u3002", "draft_local": "[local_empty]", "draft_cloud": "[cloud_fallback] unavailable", "improve": "[cloud_fallback] unavailable\u3002"}
+[DEBUG] scored: [(0.04870517790466086, 'improve', '[cloud_fallback] unavailable。'), (0.048702975431345594, 'draft', '[cloud_fallback] unavailable。'), (0.048646274724820006, 'draft_cloud', '[cloud_fallback] unavailable'), (0.03593333333333334, 'draft_local', '[local_empty]')]
+[DEBUG] EXIT inner core, result = '[cloud_fallback] unavailable'
+[DEBUG] BEFORE FINALIZE CALL with phase_state = '[cloud_fallback] unavailable'
+
+[Result] No answer returned (runner raised an error).
+
+[observation_cycle_count] 0
+[ultra_mini_history] Empty
+[mini_factory_history] Empty

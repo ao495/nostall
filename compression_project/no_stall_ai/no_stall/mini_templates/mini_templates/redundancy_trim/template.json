@@ -1,0 +1,4 @@
+{
+  "name": "redundancy_trim",
+  "description": "Trim redundant sentences while preserving core structure."
+}

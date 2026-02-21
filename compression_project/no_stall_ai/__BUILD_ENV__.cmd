@@ -1,0 +1,2 @@
+set PYTHONUTF8=1
+

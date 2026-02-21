@@ -1,0 +1,144 @@
+{
+  "timestamp": "2026-02-21T03:00:03.057807+00:00",
+  "executor_phase": "Recover",
+  "executor_mix_before": {
+    "navigation": 0.4372,
+    "insight": 0.2607,
+    "generation": 0.1007,
+    "stability": 0.2014
+  },
+  "executor_mix_after": {
+    "navigation": 0.4372,
+    "insight": 0.2607,
+    "generation": 0.1007,
+    "stability": 0.2014
+  },
+  "executor_actions": {
+    "adjust_mix": {
+      "priority": 0.0,
+      "novelty": 0.0196,
+      "repair": -0.0196
+    },
+    "adjust_generation": 0,
+    "adjust_steering": {
+      "signal": 0.0,
+      "constraint": 0.0,
+      "delta": 0.0
+    },
+    "apply_policy_bias": {
+      "ci_target": 0.2711,
+      "policy_phase": "Exploration"
+    },
+    "invoke_recovery": true
+  },
+  "risk_level": "High",
+  "kernel_status": {
+    "passed": false,
+    "warnings": [
+      "ci_drop_guard",
+      "policy_ci_target_guard"
+    ],
+    "failures": [
+      "steering_sum_guard"
+    ]
+  },
+  "expected_ci_gain": 0.0997,
+  "autonomy_level": 2,
+  "history_tail": [
+    {
+      "timestamp": "2026-02-12T23:27:47.582018+00:00",
+      "executor_phase": "Recover",
+      "risk_level": "High",
+      "expected_ci_gain": 0.0928,
+      "autonomy_level": 2,
+      "kernel_passed": false,
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": 0.0,
+        "novelty": 0.0196,
+        "repair": -0.0196
+      },
+      "steering_delta": {
+        "signal": 0.0,
+        "constraint": 0.0,
+        "delta": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-12T23:27:57.296440+00:00",
+      "executor_phase": "Recover",
+      "risk_level": "High",
+      "expected_ci_gain": 0.0928,
+      "autonomy_level": 2,
+      "kernel_passed": false,
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": 0.0,
+        "novelty": 0.0196,
+        "repair": -0.0196
+      },
+      "steering_delta": {
+        "signal": 0.0,
+        "constraint": 0.0,
+        "delta": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-19T03:00:02.635646+00:00",
+      "executor_phase": "Recover",
+      "risk_level": "High",
+      "expected_ci_gain": 0.0949,
+      "autonomy_level": 2,
+      "kernel_passed": false,
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": -0.1071,
+        "novelty": -0.0875,
+        "repair": 0.1946
+      },
+      "steering_delta": {
+        "signal": 0.0,
+        "constraint": 0.0,
+        "delta": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-20T03:00:05.894777+00:00",
+      "executor_phase": "Recover",
+      "risk_level": "High",
+      "expected_ci_gain": 0.1043,
+      "autonomy_level": 2,
+      "kernel_passed": false,
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": 0.0,
+        "novelty": 0.0196,
+        "repair": -0.0196
+      },
+      "steering_delta": {
+        "signal": 0.0,
+        "constraint": 0.0,
+        "delta": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-21T03:00:03.057807+00:00",
+      "executor_phase": "Recover",
+      "risk_level": "High",
+      "expected_ci_gain": 0.0997,
+      "autonomy_level": 2,
+      "kernel_passed": false,
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": 0.0,
+        "novelty": 0.0196,
+        "repair": -0.0196
+      },
+      "steering_delta": {
+        "signal": 0.0,
+        "constraint": 0.0,
+        "delta": 0.0
+      }
+    }
+  ]
+}

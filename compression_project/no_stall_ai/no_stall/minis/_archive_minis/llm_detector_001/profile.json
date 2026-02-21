@@ -1,0 +1,26 @@
+{
+  "mini_type": "detector",
+  "role": "llm_detector",
+  "mini_id": "llm_detector_001",
+  "module": "no_stall_ai.no_stall.mini_services.llm_detector_mini:app",
+  "tags": [
+    "detector",
+    "llm",
+    "auto-detect",
+    "scanning"
+  ],
+  "parameters": {
+    "temperature": 0.0,
+    "max_tokens": 1024
+  },
+  "description": "システム内で使用可能なLLMを自動検出するMiniサービス"
+}
+
+
+
+
+
+
+
+
+

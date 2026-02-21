@@ -1,0 +1,10 @@
+{
+  "check_interval_sec": 10,
+  "timeout_minutes": 5,
+  "enable_slack": true,
+  "enable_restart": true,
+  "max_log_lines": 1000,
+  "metrics_report_interval_minutes": 60,
+  "daily_summary_time": "09:00"
+}
+

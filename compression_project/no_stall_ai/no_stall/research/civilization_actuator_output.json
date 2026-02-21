@@ -1,0 +1,64 @@
+{
+  "generated_utc": "2026-02-21T01:30:03.080012+00:00",
+  "phase": "Stabilize",
+  "ci": 0.2158,
+  "input_navigation_vector": {
+    "signal": 0.0,
+    "constraint": 0.0,
+    "delta": 0.0061
+  },
+  "applied_insight_mix": {
+    "priority": 0.0,
+    "novelty": 0.1135,
+    "repair": 0.8865
+  },
+  "generation_control": {
+    "base_generation": 6,
+    "generation_multiplier": 1.1227,
+    "target_generation": 7
+  },
+  "steering_adjustment": {
+    "before": {
+      "signal": 0.395,
+      "constraint": 0.2171,
+      "delta": 0.2944
+    },
+    "delta": {
+      "signal": 0.0,
+      "constraint": 0.0,
+      "delta": 0.0009
+    },
+    "after": {
+      "signal_target": 0.395,
+      "constraint_target": 0.2171,
+      "delta_target": 0.2953
+    }
+  },
+  "stabilizer_adjustment": {
+    "repair_boost": 0.0,
+    "signal_boost": 0.05,
+    "constraint_boost": 0.0,
+    "delta_adjust": 0.0,
+    "novelty_boost": 0.0
+  },
+  "expected_effect": {
+    "expected_ci_gain": 0.0041,
+    "phase_next": "Stabilize",
+    "risk_reduction_estimate": 0.024
+  },
+  "safety_guard": {
+    "steering_delta_limit_ok": true,
+    "generation_limit_ok": true,
+    "stabilizer_limit_ok": true,
+    "fallback_mode": "normal"
+  },
+  "injection_observation": {
+    "generated_count": 0,
+    "avg_injection_weight": 0.0
+  },
+  "actions": [
+    "Apply insight mix to next generation cycle.",
+    "Apply steering target offsets to controller.",
+    "Apply stabilizer vector to self-repair policy."
+  ]
+}

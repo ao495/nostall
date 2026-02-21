@@ -1,0 +1,20 @@
+{
+  "mini_id": "shadow_run_mini",
+  "name": "ShadowRun Mini",
+  "description": "影の実行で影響を検証するMini。削った版と削らない版を並行で実行し、挙動を比較する",
+  "version": "1.0.0",
+  "skill": "validation",
+  "capabilities": [
+    "shadow_run",
+    "behavior_comparison",
+    "impact_verification"
+  ],
+  "endpoints": {
+    "health": "/health",
+    "compare": "/shadow_run/compare"
+  },
+  "port": 8310
+}
+
+
+

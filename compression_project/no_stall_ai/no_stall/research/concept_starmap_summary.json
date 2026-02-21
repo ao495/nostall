@@ -1,0 +1,261 @@
+{
+  "generated_utc": "2026-02-21T00:00:02.252256+00:00",
+  "concept_count": 12,
+  "edge_count": 23,
+  "avg_similarity": 0.468379,
+  "status_counts": {
+    "GROWING": 0,
+    "STABLE": 0,
+    "DECLINE": 12,
+    "RETIRED": 0,
+    "UNLINKED": 0
+  },
+  "growing_clusters": [],
+  "decline_clusters": [
+    {
+      "id": "insight_concept_38aecc4ebe2e",
+      "signal": "daily_comment",
+      "constraint": {
+        "category": "trend_up",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green"
+      },
+      "density": 2,
+      "avg_delta": 0.1,
+      "category": "trend_up",
+      "view": "structure",
+      "laws_linked": [
+        "inslaw_30bfdce22f38"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:trend_up"
+    },
+    {
+      "id": "insight_concept_5f3c61ab4cfd",
+      "signal": "Health fail_count=2",
+      "constraint": {
+        "category": "risk_flags",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green"
+      },
+      "density": 1,
+      "avg_delta": -0.2,
+      "category": "risk_flags",
+      "view": "causal",
+      "laws_linked": [
+        "inslaw_77e8094f083a"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:risk_flags"
+    },
+    {
+      "id": "insight_concept_7e4f2a7faced",
+      "signal": "Health fail_count=7 の再発条件を分解し、risk_flags 向けの予防制約を段階化する。",
+      "constraint": {
+        "category": "risk_flags",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green",
+        "requires_guard": true
+      },
+      "density": 1,
+      "avg_delta": -0.2,
+      "category": "risk_flags",
+      "view": "causal",
+      "laws_linked": [
+        "inslaw_e787a86b8835"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:risk_flags"
+    },
+    {
+      "id": "insight_concept_c3b9085b403f",
+      "signal": "Health fail_count=7 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
+      "constraint": {
+        "category": "risk_flags",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green",
+        "requires_guard": true
+      },
+      "density": 1,
+      "avg_delta": -0.2,
+      "category": "risk_flags",
+      "view": "causal",
+      "laws_linked": [
+        "inslaw_9a55f8a2eda4"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:risk_flags"
+    },
+    {
+      "id": "insight_concept_396da6829932",
+      "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
+      "constraint": {
+        "category": "action_recommendation",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green"
+      },
+      "density": 1,
+      "avg_delta": -0.02,
+      "category": "action_recommendation",
+      "view": "phenomenon",
+      "laws_linked": [
+        "inslaw_f92549363e47"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:action_recommendation"
+    },
+    {
+      "id": "insight_concept_a7a4cfe22aae",
+      "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。",
+      "constraint": {
+        "category": "action_recommendation",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green"
+      },
+      "density": 1,
+      "avg_delta": -0.02,
+      "category": "action_recommendation",
+      "view": "phenomenon",
+      "laws_linked": [
+        "inslaw_dadc97f54d57"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:action_recommendation"
+    },
+    {
+      "id": "insight_concept_7a7cee417e2b",
+      "signal": "daily_comment の退潮要因を逆向きに検証し、trend_up の制約過多を緩和する改善仮説を投入する。",
+      "constraint": {
+        "category": "action_recommendation",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green"
+      },
+      "density": 1,
+      "avg_delta": -0.02,
+      "category": "action_recommendation",
+      "view": "phenomenon",
+      "laws_linked": [
+        "inslaw_cac0f6cdc6c8"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:action_recommendation"
+    },
+    {
+      "id": "insight_concept_a16b69c8a928",
+      "signal": "hyper_zero の退潮要因を逆向きに検証し、trend_down の制約過多を緩和する改善仮説を投入する。",
+      "constraint": {
+        "category": "action_recommendation",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green"
+      },
+      "density": 1,
+      "avg_delta": -0.02,
+      "category": "action_recommendation",
+      "view": "phenomenon",
+      "laws_linked": [
+        "inslaw_dde5b4ba53e5"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:action_recommendation"
+    },
+    {
+      "id": "insight_concept_2813af592a14",
+      "signal": "hyper_zero",
+      "constraint": {
+        "category": "trend_down",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green"
+      },
+      "density": 1,
+      "avg_delta": -0.1,
+      "category": "trend_down",
+      "view": "causal",
+      "laws_linked": [
+        "inslaw_c7859a492bf8"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:trend_down"
+    },
+    {
+      "id": "insight_concept_e032a5584785",
+      "signal": "law_stability",
+      "constraint": {
+        "category": "trend_up",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green"
+      },
+      "density": 1,
+      "avg_delta": 0.1,
+      "category": "trend_up",
+      "view": "structure",
+      "laws_linked": [
+        "inslaw_0bfaa852f1c5"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:trend_up"
+    },
+    {
+      "id": "insight_concept_302f45d095bd",
+      "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
+      "constraint": {
+        "category": "action_recommendation",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green",
+        "requires_guard": true
+      },
+      "density": 1,
+      "avg_delta": -0.02,
+      "category": "action_recommendation",
+      "view": "phenomenon",
+      "laws_linked": [
+        "inslaw_5ca35955dadc"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:action_recommendation"
+    },
+    {
+      "id": "insight_concept_1315e7e04231",
+      "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。",
+      "constraint": {
+        "category": "action_recommendation",
+        "health_status": "warning",
+        "anomaly_risk": "green",
+        "drift_risk": "green",
+        "requires_guard": true
+      },
+      "density": 1,
+      "avg_delta": -0.02,
+      "category": "action_recommendation",
+      "view": "phenomenon",
+      "laws_linked": [
+        "inslaw_2e0cdeda9c52"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:action_recommendation"
+    }
+  ],
+  "retired_clusters": []
+}

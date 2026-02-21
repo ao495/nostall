@@ -1,0 +1,16 @@
+{
+  "snapshot_id": "snap_implement_35d346d3",
+  "type": "implement",
+  "parent": "nostall_main",
+  "timestamp": "2026-02-20T00:09:40.477735+00:00",
+  "sandbox_path": "no_stall\\snapshots_v01\\snap_implement_35d346d3\\sandbox",
+  "scope": {
+    "read_only": [
+      "no_stall"
+    ],
+    "write_only": [
+      "no_stall\\snapshots_v01\\snap_implement_35d346d3\\sandbox"
+    ]
+  },
+  "version": "v0.1"
+}

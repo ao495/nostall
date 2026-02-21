@@ -1,0 +1,32 @@
+id,rule
+343,remove_conjunction_but
+344,remove_conjunction_and
+345,remove_conjunction_and
+346,balance_brackets
+348,remove_conjunction_but
+349,remove_conjunction_and
+350,remove_conjunction_and
+351,remove_conjunction_and
+352,remove_conjunction_but
+353,remove_weak_adverb_very
+353,remove_meaningless_adverb_actually
+354,remove_weak_adverb_really
+354,remove_repetitive_phrase_future plans
+355,remove_weak_adverb_extremely
+355,remove_meaningless_adverb_basically
+356,remove_repetitive_phrase_past history
+357,shorten_phrase_make use of
+357,remove_intensifier_absolutely
+358,remove_intensifier_completely
+363,shorten_phrase_has the ability to
+368,remove_conjunction_and
+369,remove_repetitive_phrase_end result
+370,remove_repetitive_phrase_past history
+371,remove_intensifier_absolutely
+372,remove_intensifier_completely
+373,remove_intensifier_totally
+374,remove_intensifier_entirely
+375,remove_conjunction_and
+376,remove_repetitive_phrase_true facts
+383,remove_intensifier_absolutely
+384,remove_weak_adverb_really

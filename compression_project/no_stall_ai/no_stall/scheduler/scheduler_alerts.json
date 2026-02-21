@@ -1,0 +1,19 @@
+{
+  "version": "v1.0.1",
+  "timestamp": "2026-02-21T21:14:55.836993+00:00",
+  "date": "2026-02-21",
+  "window_days": 7,
+  "merge_spike": false,
+  "std_spike": false,
+  "missing_history": true,
+  "metrics": {
+    "merge_latest": 0.0,
+    "merge_baseline": 0.0,
+    "merge_delta_ratio": 0.0,
+    "std_latest": 0.0,
+    "std_baseline_mean": 0.0,
+    "std_zscore": 0.0,
+    "history_missing_count": 4
+  },
+  "alert_triggered": true
+}

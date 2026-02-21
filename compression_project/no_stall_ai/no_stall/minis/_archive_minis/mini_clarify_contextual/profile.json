@@ -1,0 +1,31 @@
+{
+  "mini_type": "clarify",
+  "role": "clarify",
+  "depth": 1,
+  "base_url": "http://127.0.0.1:8312",
+  "system_prompt": "文脈を深く理解し、背景情報や関連する要素を考慮した質問を行うClarifyアシスタント。",
+  "style": "contextual",
+  "tags": [
+    "clarify",
+    "generic",
+    "contextual",
+    "depth1"
+  ],
+  "parameters": {
+    "temperature": 0.4,
+    "max_tokens": 768
+  },
+  "mini_id": "mini_clarify_contextual",
+  "module": "no_stall_ai.no_stall.mini_services.mini_clarify_001:app"
+}
+
+
+
+
+
+
+
+
+
+
+

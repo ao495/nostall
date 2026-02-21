@@ -1,0 +1,4 @@
+Plan:
+1. Update evolutionary config to include weight policies guiding Day-2 selection and distiller behavior.
+2. Enhance `phase_weighting` use in `no_stall/day2_mini_loop.py` and `MiniOrchestrator` so Explore/Refine/Stabilize have dedicated routing (hub priority, mini diversity, distiller focus).
+3. Document driver API updates if needed and ensure scheduler policies reflected in data flow.

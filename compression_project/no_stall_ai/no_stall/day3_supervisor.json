@@ -1,0 +1,35 @@
+{
+  "cycles": [
+    {
+      "timestamp": "2026-02-02T15:06:41.442244+00:00",
+      "law_id": "law-6a02beba",
+      "score": 0.0,
+      "sync_metrics": {
+        "stability": 0.31600000000000017,
+        "latency_score": 0.546,
+        "coherence": 0.38960000000000006,
+        "error_rate": 0.045,
+        "sync_sigma": 0.03
+      },
+      "stability_drift": 0.0,
+      "driver_metrics": {
+        "stability": 0.97,
+        "latency_score": 0.6799999999999999,
+        "error_rate": 0.0,
+        "coherence": 0.96,
+        "sync_sigma": 0.13,
+        "stability_final": 1.0
+      },
+      "tests_passed": true,
+      "rollback_triggered": false,
+      "driver_patch": "patch-637a74a4"
+    }
+  ],
+  "last_sync": {
+    "stability": 0.31600000000000017,
+    "latency_score": 0.546,
+    "coherence": 0.38960000000000006,
+    "error_rate": 0.045,
+    "sync_sigma": 0.03
+  }
+}

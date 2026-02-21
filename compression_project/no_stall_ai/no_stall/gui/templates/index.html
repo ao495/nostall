@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoStall OS</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>NoStall OS</h1>
+        </header>
+
+        <main>
+            <!-- Status Section -->
+            <section class="status-section">
+                <div class="status-display">
+                    <span class="status-label">Status:</span>
+                    <span class="status-value status-{{ status.status.lower() }}">{{ status.status }}</span>
+                    <span class="last-activity">Last: {{ status.last_activity }}</span>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-section">
+                <button class="btn btn-run" onclick="runCommand()">▶ Run</button>
+                <button class="btn btn-fast" onclick="runFast()">⚡ Fast</button>
+                <button class="btn btn-sleep" onclick="setDormant()">⏸ Sleep</button>
+                <button class="btn btn-logs" onclick="showLogs()">📄 Logs</button>
+                <a class="btn btn-opt" href="/optimizer">Prompt Optimizer</a>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="activity-section">
+                <h2>Recent Activity</h2>
+                <ul class="activity-list">
+                    {% for activity in status.recent_activities %}
+                    <li>
+                        <span class="activity-time">{{ activity.time }}</span>
+                        <span class="activity-message">{{ activity.message }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <!-- Details Section (Collapsible) -->
+            <section class="details-section">
+                <button class="btn-details" onclick="toggleDetails()">Details ▼</button>
+                <div id="details-content" class="details-content" style="display: none;">
+                    <div class="detail-item">
+                        <span class="detail-label">Factory Layer:</span>
+                        <span class="detail-value">{{ status.factory_layer.get('watchdog', 'N/A') }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">WatchDog:</span>
+                        <span class="detail-value">{{ status.factory_layer.get('watchdog', 'N/A') }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">LoopHeal:</span>
+                        <span class="detail-value">{{ status.factory_layer.get('loop_heal', 'N/A') }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Scheduler:</span>
+                        <span class="detail-value">{{ status.factory_layer.get('scheduler', 'N/A') }}</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        async function runCommand() {
+            try {
+                const response = await fetch('/run', { method: 'POST' });
+                const data = await response.json();
+                alert(data.message || 'Command executed');
+                refreshStatus();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function runFast() {
+            try {
+                const response = await fetch('/run-fast', { method: 'POST' });
+                const data = await response.json();
+                alert(data.message || 'Fast Lane executed');
+                refreshStatus();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function setDormant() {
+            try {
+                const response = await fetch('/dormant', { method: 'POST' });
+                const data = await response.json();
+                alert(data.message || 'Set to dormant');
+                refreshStatus();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function showLogs() {
+            // TODO: ログ表示モーダル or 別画面
+            window.open('/logs', '_blank');
+        }
+
+        function toggleDetails() {
+            const content = document.getElementById('details-content');
+            const button = document.querySelector('.btn-details');
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                button.textContent = 'Details ▲';
+            } else {
+                content.style.display = 'none';
+                button.textContent = 'Details ▼';
+            }
+        }
+
+        async function refreshStatus() {
+            try {
+                const response = await fetch('/status');
+                const data = await response.json();
+                // TODO: 画面を更新（簡易版ではリロード）
+                location.reload();
+            } catch (error) {
+                console.error('Failed to refresh status:', error);
+            }
+        }
+
+        // 定期的に状態を更新（30秒ごと、静的に）
+        setInterval(refreshStatus, 30000);
+    </script>
+</body>
+</html>
+
+

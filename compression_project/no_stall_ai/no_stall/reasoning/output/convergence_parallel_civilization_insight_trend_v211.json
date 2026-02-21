@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-02-21T21:14:54.696711+00:00",
+  "version": "v2.1.2",
+  "window_days": 7,
+  "sample_count": 7,
+  "latest": {
+    "status": "critical",
+    "diversity_risk": 0.7,
+    "bias_risk": 0.8,
+    "pressure_risk": 1.0,
+    "overall_stability": 0.19000000000000006
+  },
+  "avg_7d": {
+    "diversity_risk": 0.7,
+    "bias_risk": 0.8,
+    "pressure_risk": 1.0,
+    "overall_stability": 0.19000000000000009
+  },
+  "slopes_7d": {
+    "diversity_risk": 0.0,
+    "bias_risk": 0.0,
+    "pressure_risk": 0.0,
+    "overall_stability": 0.0
+  },
+  "collapse_risk": 0.8,
+  "trend_flags": [
+    "divergence"
+  ],
+  "trend_adjustments": {
+    "mode": "safe",
+    "depth_limit": 1,
+    "reset_boost": 0.76,
+    "branch_bias": "balanced"
+  },
+  "trend": {
+    "labels": [
+      "02-21",
+      "02-21",
+      "02-21",
+      "02-21",
+      "02-21",
+      "02-21",
+      "02-21"
+    ],
+    "diversity_risk": [
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.7
+    ],
+    "bias_risk": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "pressure_risk": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "overall_stability": [
+      0.19000000000000006,
+      0.19000000000000006,
+      0.19000000000000006,
+      0.19000000000000006,
+      0.19000000000000006,
+      0.19000000000000006,
+      0.19000000000000006
+    ],
+    "status": [
+      "critical",
+      "critical",
+      "critical",
+      "critical",
+      "critical",
+      "critical",
+      "critical"
+    ]
+  }
+}

@@ -1,0 +1,895 @@
+{
+  "input": "no_stall/research/concept_units.jsonl",
+  "total_units": 9,
+  "total_pairs": 36,
+  "emitted_pairs": 36,
+  "min_score": 0.4,
+  "avg_mix_score": 0.635915,
+  "contradiction_pairs": 2,
+  "top_pairs": [
+    {
+      "unit_a": "cu_40e0e5c1104f5110",
+      "unit_b": "cu_1f80eb41da0cf7aa",
+      "mix_score": 0.853329,
+      "intersection_domain": [
+        "api_law",
+        "causal_adoption",
+        "research_core"
+      ],
+      "contradictions": [],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law",
+            "causal_adoption",
+            "research_core"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "drift": {
+              "max": 0.15
+            },
+            "sigma": {
+              "min": 0.85
+            },
+            "context_density": {
+              "min": 0.62
+            }
+          }
+        },
+        "causal": {
+          "alignment": "aligned"
+        },
+        "grounding": {
+          "phenomenon_grounded": false
+        },
+        "confidence": {
+          "confidence_a": 0.86,
+          "confidence_b": 0.82
+        },
+        "history": {
+          "overlap": [
+            "golden_triad:v1",
+            "law:law_candidate.json"
+          ],
+          "source_a": 2,
+          "source_b": 2
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 1.0,
+            "requires": 1.0,
+            "excludes": 0.6,
+            "boundary": 1.0
+          },
+          "overlap": {
+            "domain": [
+              "golden_triad:v1"
+            ],
+            "requires": [
+              "golden_triad:v1"
+            ],
+            "excludes": [],
+            "boundary": [
+              "golden_triad:v1"
+            ]
+          }
+        }
+      },
+      "components": {
+        "domain": 1.0,
+        "requires": 0.6,
+        "excludes": 0.8,
+        "boundary": 1.0,
+        "causal": 1.0,
+        "grounding": 0.680735,
+        "confidence": 0.839762,
+        "history": 1.0,
+        "link": 0.9
+      }
+    },
+    {
+      "unit_a": "cu_31800b62a198254a",
+      "unit_b": "cu_c9536603a162d609",
+      "mix_score": 0.732006,
+      "intersection_domain": [
+        "api_law",
+        "routing"
+      ],
+      "contradictions": [],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law",
+            "routing"
+          ],
+          "union_size": 2
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "redundancy": {
+              "min": 0.07
+            },
+            "difficulty": {
+              "max": 0.85
+            },
+            "density": {
+              "min": 0.735
+            }
+          }
+        },
+        "causal": {
+          "alignment": "neutral"
+        },
+        "grounding": {
+          "phenomenon_grounded": false
+        },
+        "confidence": {
+          "confidence_a": 0.65,
+          "confidence_b": 0.65
+        },
+        "history": {
+          "overlap": [],
+          "source_a": 1,
+          "source_b": 1
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 0.0,
+            "requires": 0.0,
+            "excludes": 0.6,
+            "boundary": 0.0
+          },
+          "overlap": {
+            "domain": [],
+            "requires": [],
+            "excludes": [],
+            "boundary": []
+          }
+        }
+      },
+      "components": {
+        "domain": 1.0,
+        "requires": 0.8,
+        "excludes": 0.8,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "grounding": 0.558496,
+        "confidence": 0.65,
+        "history": 0.0,
+        "link": 0.15
+      }
+    },
+    {
+      "unit_a": "cu_e169d77e4260f201",
+      "unit_b": "cu_31800b62a198254a",
+      "mix_score": 0.703855,
+      "intersection_domain": [
+        "api_law"
+      ],
+      "contradictions": [],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "density": {
+              "min": 0.735
+            },
+            "intent_count": {
+              "min": 1.0,
+              "max": 1.0
+            },
+            "redundancy": {
+              "min": 0.07
+            },
+            "difficulty": {
+              "max": 0.85
+            }
+          }
+        },
+        "causal": {
+          "alignment": "neutral"
+        },
+        "grounding": {
+          "phenomenon_grounded": true
+        },
+        "confidence": {
+          "confidence_a": 0.62,
+          "confidence_b": 0.65
+        },
+        "history": {
+          "overlap": [
+            "law:law_candidate.next.json"
+          ],
+          "source_a": 2,
+          "source_b": 1
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 1.0,
+            "requires": 1.0,
+            "excludes": 0.6,
+            "boundary": 1.0
+          },
+          "overlap": {
+            "domain": [
+              "law:law_candidate.next.json"
+            ],
+            "requires": [
+              "law:law_candidate.next.json"
+            ],
+            "excludes": [],
+            "boundary": [
+              "law:law_candidate.next.json"
+            ]
+          }
+        }
+      },
+      "components": {
+        "domain": 0.333333,
+        "requires": 1.0,
+        "excludes": 0.8,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "grounding": 0.733333,
+        "confidence": 0.634823,
+        "history": 0.707107,
+        "link": 0.9
+      }
+    },
+    {
+      "unit_a": "cu_61dfa67b378e6da2",
+      "unit_b": "cu_1f80eb41da0cf7aa",
+      "mix_score": 0.693753,
+      "intersection_domain": [
+        "api_law",
+        "causal_adoption",
+        "research_core"
+      ],
+      "contradictions": [
+        "causal_direction_reversed"
+      ],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law",
+            "causal_adoption",
+            "research_core"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "drift": {
+              "max": 0.18
+            },
+            "sigma": {
+              "min": 0.85
+            },
+            "context_density": {
+              "min": 0.62
+            }
+          }
+        },
+        "causal": {
+          "alignment": "reversed"
+        },
+        "grounding": {
+          "phenomenon_grounded": false
+        },
+        "confidence": {
+          "confidence_a": 0.84,
+          "confidence_b": 0.82
+        },
+        "history": {
+          "overlap": [
+            "golden_triad:v1",
+            "law:law_candidate.json"
+          ],
+          "source_a": 2,
+          "source_b": 2
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 1.0,
+            "requires": 1.0,
+            "excludes": 0.6,
+            "boundary": 1.0
+          },
+          "overlap": {
+            "domain": [
+              "golden_triad:v1"
+            ],
+            "requires": [
+              "golden_triad:v1"
+            ],
+            "excludes": [],
+            "boundary": [
+              "golden_triad:v1"
+            ]
+          }
+        }
+      },
+      "components": {
+        "domain": 1.0,
+        "requires": 0.866667,
+        "excludes": 0.8,
+        "boundary": 1.0,
+        "causal": 0.0,
+        "grounding": 0.680735,
+        "confidence": 0.82994,
+        "history": 1.0,
+        "link": 0.9
+      }
+    },
+    {
+      "unit_a": "cu_31800b62a198254a",
+      "unit_b": "cu_c887ea5fc3d9ba5b",
+      "mix_score": 0.675265,
+      "intersection_domain": [
+        "api_law",
+        "routing"
+      ],
+      "contradictions": [],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law",
+            "routing"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "sigma": {
+              "min": 0.85
+            },
+            "redundancy": {
+              "min": 0.07
+            },
+            "difficulty": {
+              "max": 0.85
+            },
+            "density": {
+              "min": 0.735
+            },
+            "coherence": {
+              "min": 0.7
+            }
+          }
+        },
+        "causal": {
+          "alignment": "neutral"
+        },
+        "grounding": {
+          "phenomenon_grounded": false
+        },
+        "confidence": {
+          "confidence_a": 0.65,
+          "confidence_b": 0.68
+        },
+        "history": {
+          "overlap": [
+            "law:law_candidate.next.json"
+          ],
+          "source_a": 1,
+          "source_b": 2
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 1.0,
+            "requires": 1.0,
+            "excludes": 0.6,
+            "boundary": 1.0
+          },
+          "overlap": {
+            "domain": [
+              "law:law_candidate.next.json"
+            ],
+            "requires": [
+              "law:law_candidate.next.json"
+            ],
+            "excludes": [],
+            "boundary": [
+              "law:law_candidate.next.json"
+            ]
+          }
+        }
+      },
+      "components": {
+        "domain": 0.666667,
+        "requires": 0.6,
+        "excludes": 0.8,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "grounding": 0.6,
+        "confidence": 0.664831,
+        "history": 0.707107,
+        "link": 0.9
+      }
+    },
+    {
+      "unit_a": "cu_c887ea5fc3d9ba5b",
+      "unit_b": "cu_c9536603a162d609",
+      "mix_score": 0.670232,
+      "intersection_domain": [
+        "api_law",
+        "routing"
+      ],
+      "contradictions": [],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law",
+            "routing"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "difficulty": {
+              "max": 0.85
+            },
+            "redundancy": {
+              "min": 0.0
+            },
+            "sigma": {
+              "min": 0.85
+            },
+            "density": {
+              "min": 0.735
+            },
+            "coherence": {
+              "min": 0.7
+            }
+          }
+        },
+        "causal": {
+          "alignment": "neutral"
+        },
+        "grounding": {
+          "phenomenon_grounded": false
+        },
+        "confidence": {
+          "confidence_a": 0.68,
+          "confidence_b": 0.65
+        },
+        "history": {
+          "overlap": [
+            "law:law_candidate.json"
+          ],
+          "source_a": 2,
+          "source_b": 1
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 0.0,
+            "requires": 0.0,
+            "excludes": 0.6,
+            "boundary": 0.0
+          },
+          "overlap": {
+            "domain": [],
+            "requires": [],
+            "excludes": [],
+            "boundary": []
+          }
+        }
+      },
+      "components": {
+        "domain": 0.666667,
+        "requires": 0.6,
+        "excludes": 0.8,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "grounding": 0.6,
+        "confidence": 0.664831,
+        "history": 0.707107,
+        "link": 0.15
+      }
+    },
+    {
+      "unit_a": "cu_e169d77e4260f201",
+      "unit_b": "cu_c9536603a162d609",
+      "mix_score": 0.666606,
+      "intersection_domain": [
+        "api_law"
+      ],
+      "contradictions": [],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "density": {
+              "min": 0.6
+            },
+            "intent_count": {
+              "min": 1.0,
+              "max": 1.0
+            },
+            "redundancy": {
+              "min": 0.0
+            },
+            "difficulty": {
+              "max": 0.85
+            }
+          }
+        },
+        "causal": {
+          "alignment": "neutral"
+        },
+        "grounding": {
+          "phenomenon_grounded": true
+        },
+        "confidence": {
+          "confidence_a": 0.62,
+          "confidence_b": 0.65
+        },
+        "history": {
+          "overlap": [
+            "law:law_candidate.json"
+          ],
+          "source_a": 2,
+          "source_b": 1
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 0.0,
+            "requires": 0.0,
+            "excludes": 0.6,
+            "boundary": 0.0
+          },
+          "overlap": {
+            "domain": [],
+            "requires": [],
+            "excludes": [],
+            "boundary": []
+          }
+        }
+      },
+      "components": {
+        "domain": 0.333333,
+        "requires": 0.8,
+        "excludes": 0.8,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "grounding": 0.733333,
+        "confidence": 0.634823,
+        "history": 0.707107,
+        "link": 0.15
+      }
+    },
+    {
+      "unit_a": "cu_40e0e5c1104f5110",
+      "unit_b": "cu_61dfa67b378e6da2",
+      "mix_score": 0.653216,
+      "intersection_domain": [
+        "api_law",
+        "causal_adoption",
+        "research_core"
+      ],
+      "contradictions": [
+        "causal_direction_reversed"
+      ],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law",
+            "causal_adoption",
+            "research_core"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "context_density": {
+              "min": 0.6
+            },
+            "drift": {
+              "max": 0.15
+            },
+            "sigma": {
+              "min": 0.85
+            }
+          }
+        },
+        "causal": {
+          "alignment": "reversed"
+        },
+        "grounding": {
+          "phenomenon_grounded": false
+        },
+        "confidence": {
+          "confidence_a": 0.86,
+          "confidence_b": 0.84
+        },
+        "history": {
+          "overlap": [
+            "golden_triad:v1",
+            "law:law_candidate.json"
+          ],
+          "source_a": 2,
+          "source_b": 2
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 1.0,
+            "requires": 1.0,
+            "excludes": 0.6,
+            "boundary": 1.0
+          },
+          "overlap": {
+            "domain": [
+              "golden_triad:v1"
+            ],
+            "requires": [
+              "golden_triad:v1"
+            ],
+            "excludes": [],
+            "boundary": [
+              "golden_triad:v1"
+            ]
+          }
+        }
+      },
+      "components": {
+        "domain": 1.0,
+        "requires": 0.6,
+        "excludes": 0.8,
+        "boundary": 1.0,
+        "causal": 0.0,
+        "grounding": 0.680735,
+        "confidence": 0.849941,
+        "history": 1.0,
+        "link": 0.9
+      }
+    },
+    {
+      "unit_a": "cu_31800b62a198254a",
+      "unit_b": "cu_9ea25b6d2a68c75a",
+      "mix_score": 0.641189,
+      "intersection_domain": [
+        "api_law",
+        "routing"
+      ],
+      "contradictions": [],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law",
+            "routing"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "redundancy": {
+              "min": 0.07
+            },
+            "difficulty": {
+              "max": 0.85
+            },
+            "density": {
+              "min": 0.735
+            }
+          }
+        },
+        "causal": {
+          "alignment": "neutral"
+        },
+        "grounding": {
+          "phenomenon_grounded": false
+        },
+        "confidence": {
+          "confidence_a": 0.65,
+          "confidence_b": 0.66
+        },
+        "history": {
+          "overlap": [
+            "law:law_candidate.next.json"
+          ],
+          "source_a": 1,
+          "source_b": 2
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 1.0,
+            "requires": 1.0,
+            "excludes": 0.2,
+            "boundary": 1.0
+          },
+          "overlap": {
+            "domain": [
+              "law:law_candidate.next.json"
+            ],
+            "requires": [
+              "law:law_candidate.next.json"
+            ],
+            "excludes": [],
+            "boundary": [
+              "law:law_candidate.next.json"
+            ]
+          }
+        }
+      },
+      "components": {
+        "domain": 0.666667,
+        "requires": 0.6,
+        "excludes": 0.6,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "grounding": 0.6,
+        "confidence": 0.654981,
+        "history": 0.707107,
+        "link": 0.8
+      }
+    },
+    {
+      "unit_a": "cu_9ea25b6d2a68c75a",
+      "unit_b": "cu_c9536603a162d609",
+      "mix_score": 0.636156,
+      "intersection_domain": [
+        "api_law",
+        "routing"
+      ],
+      "contradictions": [],
+      "alignment": {
+        "domain": {
+          "intersection": [
+            "api_law",
+            "routing"
+          ],
+          "union_size": 3
+        },
+        "requirements": {
+          "contradictions": []
+        },
+        "excludes": {
+          "contradictions": []
+        },
+        "boundary": {
+          "conflicts": [],
+          "intersection": {
+            "redundancy": {
+              "min": 0.07
+            },
+            "difficulty": {
+              "max": 0.85
+            },
+            "density": {
+              "min": 0.6
+            }
+          }
+        },
+        "causal": {
+          "alignment": "neutral"
+        },
+        "grounding": {
+          "phenomenon_grounded": false
+        },
+        "confidence": {
+          "confidence_a": 0.66,
+          "confidence_b": 0.65
+        },
+        "history": {
+          "overlap": [
+            "law:law_candidate.json"
+          ],
+          "source_a": 2,
+          "source_b": 1
+        },
+        "link": {
+          "per_bucket": {
+            "domain": 0.0,
+            "requires": 0.0,
+            "excludes": 0.2,
+            "boundary": 0.0
+          },
+          "overlap": {
+            "domain": [],
+            "requires": [],
+            "excludes": [],
+            "boundary": []
+          }
+        }
+      },
+      "components": {
+        "domain": 0.666667,
+        "requires": 0.6,
+        "excludes": 0.6,
+        "boundary": 1.0,
+        "causal": 0.5,
+        "grounding": 0.6,
+        "confidence": 0.654981,
+        "history": 0.707107,
+        "link": 0.05
+      }
+    }
+  ],
+  "weights": {
+    "domain": 1.0,
+    "requires": 1.2,
+    "excludes": 1.2,
+    "boundary": 0.8,
+    "causal": 1.5,
+    "grounding": 0.7,
+    "confidence": 0.9,
+    "history": 0.1,
+    "link": 0.05
+  }
+}

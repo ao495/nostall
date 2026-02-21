@@ -1,0 +1,7 @@
+{
+  "claim_similarity_threshold": 0.75,
+  "embedding_similarity_threshold": 0.2,
+  "hybrid_similarity_threshold": 0.2,
+  "semantic_integration_distance_threshold": 0.18,
+  "semantic_integration_max_std": 0.35
+}

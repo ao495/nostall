@@ -1,0 +1,45 @@
+{
+  "defaults": {
+    "fast_loops": 1,
+    "normal_loops": 3,
+    "deep_loops": 8,
+    "max_loops": 16,
+    "early_stop": true
+  },
+  "operations": {
+    "summarize": {
+      "fast_loops": 1,
+      "normal_loops": 2,
+      "deep_loops": 4
+    },
+    "code_generate": {
+      "fast_loops": 1,
+      "normal_loops": 4,
+      "deep_loops": 8
+    },
+    "code_fix": {
+      "fast_loops": 1,
+      "normal_loops": 3,
+      "deep_loops": 6
+    },
+    "code_review": {
+      "fast_loops": 1,
+      "normal_loops": 3,
+      "deep_loops": 6
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

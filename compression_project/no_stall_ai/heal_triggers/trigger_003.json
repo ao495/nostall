@@ -1,0 +1,15 @@
+{
+  "id": "trigger_003",
+  "type": "error",
+  "status": "error",
+  "error": "実行系エラー: タイムアウトが発生しました",
+  "severity": "low",
+  "affected_components": [
+    "StabilityJudgeMini"
+  ],
+  "affected_files": [],
+  "context": {
+    "timeout_seconds": 30,
+    "api_endpoint": "http://127.0.0.1:8200/commander/run"
+  }
+}

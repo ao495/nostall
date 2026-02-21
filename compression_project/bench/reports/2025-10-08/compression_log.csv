@@ -1,0 +1,469 @@
+case_no,input_tokens,output_tokens,reduction,reduction_pass1,reduction_pass2,skip_reason,meaning_score,readability_score,error_type,comment
+1,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+2,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+3,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+4,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+5,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+6,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+7,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+8,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+9,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+10,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+11,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+12,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+13,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+14,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+15,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+16,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+17,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+18,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+19,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+20,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+21,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+22,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+23,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+24,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+25,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+26,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+27,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+28,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+29,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+30,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+31,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+32,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+33,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+34,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+35,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+36,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+37,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+38,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+39,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+40,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+41,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+42,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+43,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+44,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+45,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+46,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+47,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+48,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+49,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+50,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+51,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+52,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+53,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+54,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+55,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+56,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+57,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+58,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+59,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+60,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+61,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+62,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+63,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+64,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+65,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+66,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+67,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+68,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+69,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+70,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+71,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+72,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+73,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+74,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+75,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+76,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+77,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+78,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+79,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+80,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+81,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+82,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+83,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+84,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+85,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+86,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+87,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+88,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+89,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+90,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+91,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+92,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+93,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+94,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+95,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+96,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+97,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+98,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+99,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+100,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+101,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+102,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+103,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+104,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+105,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+106,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+107,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+108,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+109,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+110,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+111,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+112,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+113,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+114,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+115,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+116,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+117,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+118,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+119,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+120,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+121,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+122,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+123,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+124,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+125,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+126,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+127,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+128,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+129,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+130,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+131,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+132,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+133,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+134,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+135,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+136,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+137,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+138,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+139,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+140,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+141,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+142,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+143,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+144,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+145,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+146,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+147,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+148,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+149,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+150,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+151,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+152,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+153,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+154,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+155,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+156,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+157,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+158,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+159,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+160,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+161,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+162,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+163,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+164,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+165,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+166,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+167,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+168,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+169,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+170,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+171,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+172,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+173,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+174,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+175,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+176,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+177,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+178,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+179,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+180,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+181,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+182,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+183,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+184,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+185,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+186,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+187,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+188,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+189,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+190,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+191,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+192,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+193,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+194,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+195,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+196,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+197,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+198,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+199,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+200,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+201,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+202,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+203,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+204,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+205,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+206,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+207,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+208,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+209,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+210,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+211,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+212,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+213,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+214,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+215,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+216,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+217,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+218,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+219,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+220,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+221,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+222,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+223,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+224,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+225,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+226,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+227,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+228,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+229,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+230,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+231,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+232,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+233,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+234,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+235,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+236,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+237,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+238,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+239,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+240,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+241,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+242,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+243,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+244,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+245,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+246,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+247,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+248,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+249,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+250,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+251,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+252,8,6,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+253,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+254,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+255,9,6,33.33%,33.33%,0%,,85.5,90.0,none,evaluation for compressed output
+256,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+257,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+258,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+259,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+260,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+261,8,5,37.5%,37.5%,0%,,85.5,90.0,none,evaluation for compressed output
+262,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+263,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+264,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+265,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+266,6,5,16.67%,16.67%,0%,,85.5,90.0,none,evaluation for compressed output
+267,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+268,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+269,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+270,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+271,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+272,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+273,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+274,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+275,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+276,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+277,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+278,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+279,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+280,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+281,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+282,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+283,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+284,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+285,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+286,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+287,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+288,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+289,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+290,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+291,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+292,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+293,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+294,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+295,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+296,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+297,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+298,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+299,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+300,6,6,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+301,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+302,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+303,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+304,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+305,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+306,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+307,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+308,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+309,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+310,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+311,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+312,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+313,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+314,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+315,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+316,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+317,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+318,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+319,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+320,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+321,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+322,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+323,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+324,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+325,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+326,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+327,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+328,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+329,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+330,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+331,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+332,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+333,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+334,6,6,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+335,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+336,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+337,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+338,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+339,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+340,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+341,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+342,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+343,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+344,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+345,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+346,8,8,0.0%,0.0%,0%,,85.5,90.0,none,evaluation for compressed output
+347,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+348,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+349,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+350,11,10,9.09%,9.09%,0%,,85.5,90.0,none,evaluation for compressed output
+351,10,9,10.0%,10.0%,0%,,85.5,90.0,none,evaluation for compressed output
+352,13,12,7.69%,7.69%,0%,,85.5,90.0,none,evaluation for compressed output
+353,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+354,8,6,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+355,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+356,8,7,12.5%,12.5%,0%,,85.5,90.0,none,evaluation for compressed output
+357,9,6,33.33%,33.33%,0%,,85.5,90.0,none,evaluation for compressed output
+358,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+359,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+360,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+361,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+362,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+363,8,5,37.5%,37.5%,0%,,85.5,90.0,none,evaluation for compressed output
+364,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+365,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+366,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+367,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+368,6,5,16.67%,16.67%,0%,,85.5,90.0,none,evaluation for compressed output
+369,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+370,5,4,20.0%,20.0%,0%,,85.5,90.0,none,evaluation for compressed output
+371,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+372,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+373,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+374,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+375,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+376,4,3,25.0%,25.0%,0%,,85.5,90.0,none,evaluation for compressed output
+377,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+378,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+379,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+380,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+381,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+382,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+383,7,6,14.29%,14.29%,0%,,85.5,90.0,none,evaluation for compressed output
+384,6,5,16.67%,16.67%,0%,,85.5,90.0,none,evaluation for compressed output
+385,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+386,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+387,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+388,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+389,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+390,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+391,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+392,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+393,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+394,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+395,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+396,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+397,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+398,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+399,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+400,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+401,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+402,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+403,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+404,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+405,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+406,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+407,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+408,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+409,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+410,6,6,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+411,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+412,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+413,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+414,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+415,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+416,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+417,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+418,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+419,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+420,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+421,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+422,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+423,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+424,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+425,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+426,6,6,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+427,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+428,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+429,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+430,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+431,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+432,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+433,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+434,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+435,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+436,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+437,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+438,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+439,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+440,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+441,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+442,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+443,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+444,13,13,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+445,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+446,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+447,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+448,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+449,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+450,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+451,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+452,6,6,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+453,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+454,5,5,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+455,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+456,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+457,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+458,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+459,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+460,4,4,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+461,11,11,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+462,10,10,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+463,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+464,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+465,9,9,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+466,8,8,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+467,7,7,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op
+468,6,6,0.0%,0.0%,0%,no_op,80.0,85.0,no_op,baseline evaluation (no compression) | skip_reason: no_op

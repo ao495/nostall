@@ -1,0 +1,87 @@
+{
+  "timestamp": "2026-02-21T06:10:02.747562+00:00",
+  "specialization_phase": "early_specialization",
+  "specialization_index": 0.3807,
+  "specialization_axis_score": {
+    "exploration_drive": 0.2662,
+    "resource_concentration": 0.4986,
+    "defensive_coherence": 0.135,
+    "mutation_openness": 0.1002
+  },
+  "top_axis": "resource_concentration",
+  "top_action": "increase_clade_role_strength",
+  "clade_profiles": [
+    {
+      "clade_id": "clade_1",
+      "member_count": 4,
+      "specialization_vector": {
+        "exploration_drive": 0.2662,
+        "resource_concentration": 0.4986,
+        "defensive_coherence": 0.135,
+        "mutation_openness": 0.1002
+      },
+      "dominant_axis": "resource_concentration"
+    }
+  ],
+  "actions": [
+    {
+      "action": "increase_clade_role_strength",
+      "strength": 0.6807,
+      "reason": "early_specialization"
+    },
+    {
+      "action": "rebalance_specialization_pressure",
+      "strength": 0.7182,
+      "reason": "pressure_control"
+    }
+  ],
+  "summary": {
+    "specialization_phase": "early_specialization",
+    "specialization_index": 0.3807,
+    "clade_count": 1,
+    "top_axis": "resource_concentration",
+    "top_action": "increase_clade_role_strength"
+  },
+  "history": [
+    {
+      "timestamp": "2026-02-13T02:27:54.954811+00:00",
+      "specialization_phase": "early_specialization",
+      "specialization_index": 0.3807,
+      "clade_count": 1,
+      "top_axis": "resource_concentration",
+      "top_action": "increase_clade_role_strength"
+    },
+    {
+      "timestamp": "2026-02-13T02:28:22.061574+00:00",
+      "specialization_phase": "early_specialization",
+      "specialization_index": 0.3807,
+      "clade_count": 1,
+      "top_axis": "resource_concentration",
+      "top_action": "increase_clade_role_strength"
+    },
+    {
+      "timestamp": "2026-02-19T06:10:02.601099+00:00",
+      "specialization_phase": "early_specialization",
+      "specialization_index": 0.3726,
+      "clade_count": 1,
+      "top_axis": "resource_concentration",
+      "top_action": "increase_clade_role_strength"
+    },
+    {
+      "timestamp": "2026-02-20T06:10:09.494200+00:00",
+      "specialization_phase": "early_specialization",
+      "specialization_index": 0.3804,
+      "clade_count": 1,
+      "top_axis": "resource_concentration",
+      "top_action": "increase_clade_role_strength"
+    },
+    {
+      "timestamp": "2026-02-21T06:10:02.747562+00:00",
+      "specialization_phase": "early_specialization",
+      "specialization_index": 0.3807,
+      "clade_count": 1,
+      "top_axis": "resource_concentration",
+      "top_action": "increase_clade_role_strength"
+    }
+  ]
+}

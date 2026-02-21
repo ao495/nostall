@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Evolution Tree Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family: "Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; }
+    .wrap { max-width:1280px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #ddd; border-radius:10px; margin-bottom:12px; padding:8px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:980px) { .grid { grid-template-columns:1fr 1fr; } }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>NoStall Evolution Tree Dashboard</h2>
+      <div>source: no_stall/research/evolution_tree_summary.json</div>
+      <div>generated_utc: <span id="gen"></span></div>
+      <div>nodes: <span id="nodes"></span> / edges: <span id="edges"></span> / events: <span id="events"></span></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="graph_plot"></div></div>
+      <div class="card"><div id="kind_plot"></div></div>
+      <div class="card"><div id="event_plot"></div></div>
+      <div class="card"><div id="timeline_plot"></div></div>
+    </div>
+  </div>
+<script>
+const D = {"generated_utc": "2026-02-21T22:10:04.052801+00:00", "node_count": 25, "edge_count": 27, "event_count": 23, "nodes": [{"id": "hyperlaw_0d6eff7c4170", "label": "hyperlaw_0d6eff7c4170", "kind": "law_hyper", "state": "candidate", "x": -2.296985, "y": 0.225221}, {"id": "cu_1f80eb41da0cf7aa", "label": "golden:density_bridge", "kind": "concept", "state": "", "x": -1.035212, "y": 0.169522}, {"id": "cu_40e0e5c1104f5110", "label": "golden:drift_stability", "kind": "concept", "state": "", "x": 1.524061, "y": 0.515866}, {"id": "cu_c9536603a162d609", "label": "routing_policy:api_reduce_v1", "kind": "concept", "state": "", "x": 0.351418, "y": 1.267174}, {"id": "hyperlaw_706907a32f74", "label": "hyperlaw_706907a32f74", "kind": "law_hyper", "state": "candidate", "x": -0.463005, "y": 2.652899}, {"id": "cu_31800b62a198254a", "label": "routing_policy:api_reduce_v1", "kind": "concept", "state": "", "x": 0.035369, "y": -1.125444}, {"id": "cu_c887ea5fc3d9ba5b", "label": "law_density_profile:api_reduce_v1", "kind": "concept", "state": "", "x": -1.348268, "y": 0.346176}, {"id": "cu_e169d77e4260f201", "label": "law_intent_scope:api_reduce_v1", "kind": "concept", "state": "", "x": 1.089288, "y": 0.223599}, {"id": "hyperlaw_72be63cc6bbc", "label": "hyperlaw_72be63cc6bbc", "kind": "law_hyper", "state": "candidate", "x": 0.920887, "y": -2.078099}, {"id": "cu_9ea25b6d2a68c75a", "label": "law_difficulty_profile:api_reduce_v1", "kind": "concept", "state": "", "x": 0.53821, "y": 1.020806}, {"id": "hyperlaw_d5b1367e6fea", "label": "hyperlaw_d5b1367e6fea", "kind": "law_hyper", "state": "candidate", "x": 1.194625, "y": -2.256254}, {"id": "hyperlaw_077292cffc1d", "label": "hyperlaw_077292cffc1d", "kind": "law_hyper", "state": "candidate", "x": 1.336379, "y": 1.812621}, {"id": "hyperlaw_6cfe49031ac1", "label": "hyperlaw_6cfe49031ac1", "kind": "law_hyper", "state": "candidate", "x": 2.272512, "y": 1.223622}, {"id": "file:law_candidate.json", "label": "law_candidate.json", "kind": "law_file", "state": "deprecated", "x": -2.498915, "y": 1.629022}, {"id": "file:law_candidate.next.json", "label": "law_candidate.next.json", "kind": "law_file", "state": "deprecated", "x": 0.473264, "y": -2.50468}, {"id": "file:law.json", "label": "law.json", "kind": "law_file", "state": "deprecated", "x": 1.608114, "y": 1.923283}, {"id": "archive:law_candidate.20260212_095930.json", "label": "law_candidate.20260212_095930.json", "kind": "archive", "state": "deprecated", "x": -3.765173, "y": -0.576152}, {"id": "archive:law_candidate.next.20260212_095930.json", "label": "law_candidate.next.20260212_095930.json", "kind": "archive", "state": "deprecated", "x": -0.131222, "y": -3.75771}, {"id": "archive:law.20260212_095930.json", "label": "law.20260212_095930.json", "kind": "archive", "state": "deprecated", "x": -3.229741, "y": 0.511541}, {"id": "archive:law_candidate.20260212_095957.json", "label": "law_candidate.20260212_095957.json", "kind": "archive", "state": "deprecated", "x": -3.31364, "y": -1.747084}, {"id": "archive:law_candidate.next.20260212_095957.json", "label": "law_candidate.next.20260212_095957.json", "kind": "archive", "state": "deprecated", "x": 2.948668, "y": 2.23006}, {"id": "archive:law.20260212_095957.json", "label": "law.20260212_095957.json", "kind": "archive", "state": "deprecated", "x": 3.224804, "y": 1.517477}, {"id": "archive:law_candidate.20260212_100011.json", "label": "law_candidate.20260212_100011.json", "kind": "archive", "state": "deprecated", "x": 3.378518, "y": 0.153418}, {"id": "archive:law_candidate.next.20260212_100011.json", "label": "law_candidate.next.20260212_100011.json", "kind": "archive", "state": "deprecated", "x": 3.163205, "y": 0.56915}, {"id": "archive:law.20260212_100011.json", "label": "law.20260212_100011.json", "kind": "archive", "state": "deprecated", "x": -1.094464, "y": 3.007016}], "edges": [{"source": "cu_1f80eb41da0cf7aa", "target": "hyperlaw_0d6eff7c4170", "relation": "concept_to_law", "weight": 0.617775}, {"source": "cu_40e0e5c1104f5110", "target": "hyperlaw_0d6eff7c4170", "relation": "concept_to_law", "weight": 0.617775}, {"source": "cu_c9536603a162d609", "target": "hyperlaw_0d6eff7c4170", "relation": "concept_to_law", "weight": 0.617775}, {"source": "cu_31800b62a198254a", "target": "hyperlaw_706907a32f74", "relation": "concept_to_law", "weight": 0.609409}, {"source": "cu_c887ea5fc3d9ba5b", "target": "hyperlaw_706907a32f74", "relation": "concept_to_law", "weight": 0.609409}, {"source": "cu_e169d77e4260f201", "target": "hyperlaw_706907a32f74", "relation": "concept_to_law", "weight": 0.609409}, {"source": "cu_31800b62a198254a", "target": "hyperlaw_72be63cc6bbc", "relation": "concept_to_law", "weight": 0.586786}, {"source": "cu_9ea25b6d2a68c75a", "target": "hyperlaw_72be63cc6bbc", "relation": "concept_to_law", "weight": 0.586786}, {"source": "cu_c887ea5fc3d9ba5b", "target": "hyperlaw_72be63cc6bbc", "relation": "concept_to_law", "weight": 0.586786}, {"source": "cu_31800b62a198254a", "target": "hyperlaw_d5b1367e6fea", "relation": "concept_to_law", "weight": 0.586721}, {"source": "cu_9ea25b6d2a68c75a", "target": "hyperlaw_d5b1367e6fea", "relation": "concept_to_law", "weight": 0.586721}, {"source": "cu_e169d77e4260f201", "target": "hyperlaw_d5b1367e6fea", "relation": "concept_to_law", "weight": 0.586721}, {"source": "cu_c887ea5fc3d9ba5b", "target": "hyperlaw_077292cffc1d", "relation": "concept_to_law", "weight": 0.58495}, {"source": "cu_c9536603a162d609", "target": "hyperlaw_077292cffc1d", "relation": "concept_to_law", "weight": 0.58495}, {"source": "cu_e169d77e4260f201", "target": "hyperlaw_077292cffc1d", "relation": "concept_to_law", "weight": 0.58495}, {"source": "cu_1f80eb41da0cf7aa", "target": "hyperlaw_6cfe49031ac1", "relation": "concept_to_law", "weight": 0.584759}, {"source": "cu_40e0e5c1104f5110", "target": "hyperlaw_6cfe49031ac1", "relation": "concept_to_law", "weight": 0.584759}, {"source": "cu_e169d77e4260f201", "target": "hyperlaw_6cfe49031ac1", "relation": "concept_to_law", "weight": 0.584759}, {"source": "file:law_candidate.json", "target": "archive:law_candidate.20260212_095930.json", "relation": "retire_to_archive", "weight": 1.0}, {"source": "file:law_candidate.next.json", "target": "archive:law_candidate.next.20260212_095930.json", "relation": "retire_to_archive", "weight": 1.0}, {"source": "file:law.json", "target": "archive:law.20260212_095930.json", "relation": "retire_to_archive", "weight": 1.0}, {"source": "file:law_candidate.json", "target": "archive:law_candidate.20260212_095957.json", "relation": "retire_to_archive", "weight": 1.0}, {"source": "file:law_candidate.next.json", "target": "archive:law_candidate.next.20260212_095957.json", "relation": "retire_to_archive", "weight": 1.0}, {"source": "file:law.json", "target": "archive:law.20260212_095957.json", "relation": "retire_to_archive", "weight": 1.0}, {"source": "file:law_candidate.json", "target": "archive:law_candidate.20260212_100011.json", "relation": "retire_to_archive", "weight": 1.0}, {"source": "file:law_candidate.next.json", "target": "archive:law_candidate.next.20260212_100011.json", "relation": "retire_to_archive", "weight": 1.0}, {"source": "file:law.json", "target": "archive:law.20260212_100011.json", "relation": "retire_to_archive", "weight": 1.0}], "events": [{"timestamp": "2026-02-12T09:48:21.955458+00:00", "event": "hyper_law_candidate", "law_id": "hyperlaw_0d6eff7c4170", "triad_ids": ["cu_1f80eb41da0cf7aa", "cu_40e0e5c1104f5110", "cu_c9536603a162d609"], "confidence": 0.617775}, {"timestamp": "2026-02-12T09:48:21.955458+00:00", "event": "hyper_law_candidate", "law_id": "hyperlaw_706907a32f74", "triad_ids": ["cu_31800b62a198254a", "cu_c887ea5fc3d9ba5b", "cu_e169d77e4260f201"], "confidence": 0.609409}, {"timestamp": "2026-02-12T09:48:21.955458+00:00", "event": "hyper_law_candidate", "law_id": "hyperlaw_72be63cc6bbc", "triad_ids": ["cu_31800b62a198254a", "cu_9ea25b6d2a68c75a", "cu_c887ea5fc3d9ba5b"], "confidence": 0.586786}, {"timestamp": "2026-02-12T09:48:21.955458+00:00", "event": "hyper_law_candidate", "law_id": "hyperlaw_d5b1367e6fea", "triad_ids": ["cu_31800b62a198254a", "cu_9ea25b6d2a68c75a", "cu_e169d77e4260f201"], "confidence": 0.586721}, {"timestamp": "2026-02-12T09:48:21.955458+00:00", "event": "hyper_law_candidate", "law_id": "hyperlaw_077292cffc1d", "triad_ids": ["cu_c887ea5fc3d9ba5b", "cu_c9536603a162d609", "cu_e169d77e4260f201"], "confidence": 0.58495}, {"timestamp": "2026-02-12T09:48:21.955458+00:00", "event": "hyper_law_candidate", "law_id": "hyperlaw_6cfe49031ac1", "triad_ids": ["cu_1f80eb41da0cf7aa", "cu_40e0e5c1104f5110", "cu_e169d77e4260f201"], "confidence": 0.584759}, {"timestamp": "2026-02-12T09:59:30.973965+00:00", "event": "lifecycle_snapshot", "state_counts": {"candidate": 0, "active": 0, "stable": 0, "deprecated": 3}, "maturity": {"state": "deprecated", "adoption_count": 0, "effect_mean": 0.0, "regression_rate": 0.0, "causal_strength": 0.0, "last_used": "", "decay_factor": 1.0, "maturity_score": 0.0, "updated_utc": "2026-02-12T09:59:30.947864+00:00"}}, {"timestamp": "2026-02-12T09:59:57.134481+00:00", "event": "lifecycle_snapshot", "state_counts": {"candidate": 3, "active": 0, "stable": 0, "deprecated": 0}, "maturity": {"state": "candidate", "adoption_count": 0, "effect_mean": 0.0, "regression_rate": 0.0, "causal_strength": 0.0, "last_used": "", "decay_factor": 0.0, "maturity_score": 0.0, "updated_utc": "2026-02-12T09:59:57.132286+00:00"}}, {"timestamp": "2026-02-12T10:00:12.264177+00:00", "event": "lifecycle_snapshot", "state_counts": {"candidate": 3, "active": 0, "stable": 0, "deprecated": 0}, "maturity": {"state": "candidate", "adoption_count": 0, "effect_mean": 0.0, "regression_rate": 0.0, "causal_strength": 0.0, "last_used": "", "decay_factor": 0.0, "maturity_score": 0.0, "updated_utc": "2026-02-12T10:00:12.226965+00:00"}}, {"timestamp": "2026-02-12T10:12:40.593748+00:00", "event": "lifecycle_snapshot", "state_counts": {"candidate": 3, "active": 0, "stable": 0, "deprecated": 0}, "maturity": {"state": "candidate", "adoption_count": 0, "effect_mean": 0.0, "regression_rate": 0.0, "causal_strength": 0.0, "last_used": "", "decay_factor": 0.0, "maturity_score": 0.0, "updated_utc": "2026-02-12T10:12:40.591881+00:00"}}, {"timestamp": "2026-02-19T21:50:04.437574+00:00", "event": "lifecycle_snapshot", "state_counts": {"candidate": 3, "active": 0, "stable": 0, "deprecated": 0}, "maturity": {"state": "candidate", "adoption_count": 0, "effect_mean": 0.0, "regression_rate": 0.0, "causal_strength": 0.0, "last_used": "", "decay_factor": 0.0, "maturity_score": 0.0, "updated_utc": "2026-02-19T21:50:04.408322+00:00"}}, {"timestamp": "2026-02-20T21:50:02.834614+00:00", "event": "lifecycle_snapshot", "state_counts": {"candidate": 3, "active": 0, "stable": 0, "deprecated": 0}, "maturity": {"state": "candidate", "adoption_count": 0, "effect_mean": 0.0, "regression_rate": 0.0, "causal_strength": 0.0, "last_used": "", "decay_factor": 0.0, "maturity_score": 0.0, "updated_utc": "2026-02-20T21:50:02.806149+00:00"}}, {"timestamp": "2026-02-21T21:50:04.243676+00:00", "event": "lifecycle_snapshot", "state_counts": {"candidate": 3, "active": 0, "stable": 0, "deprecated": 0}, "maturity": {"state": "candidate", "adoption_count": 0, "effect_mean": 0.0, "regression_rate": 0.0, "causal_strength": 0.0, "last_used": "", "decay_factor": 0.0, "maturity_score": 0.0, "updated_utc": "2026-02-21T21:50:04.219045+00:00"}}, {"timestamp": "2026-02-12T09:59:30.815518+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law_candidate.json", "from_state": "candidate", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-12T09:59:30.818085+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law_candidate.next.json", "from_state": "candidate", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-12T09:59:30.820407+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law.json", "from_state": "candidate", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-12T09:59:57.238411+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law_candidate.json", "from_state": "candidate", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-12T09:59:57.251384+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law_candidate.next.json", "from_state": "candidate", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-12T09:59:57.253751+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law.json", "from_state": "candidate", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-12T10:00:11.927596+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law_candidate.json", "from_state": "deprecated", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-12T10:00:11.929937+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law_candidate.next.json", "from_state": "deprecated", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-12T10:00:11.932203+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law.json", "from_state": "deprecated", "to_state": "deprecated", "maturity_score": 0.0, "regression_rate": 0.0}, {"timestamp": "2026-02-19T21:50:04.813262+00:00", "event": "law_retire", "law_file": "no_stall\\ab_test\\law_candidate.next.json", "from_state": "candidate", "to_state": "candidate", "maturity_score": 0.0, "regression_rate": 0.0}], "node_kind_counts": {"law_hyper": 6, "concept": 7, "law_file": 3, "archive": 9}, "event_counts": {"hyper_law_candidate": 6, "lifecycle_snapshot": 7, "law_retire": 10}};
+document.getElementById("gen").textContent = D.generated_utc;
+document.getElementById("nodes").textContent = D.node_count;
+document.getElementById("edges").textContent = D.edge_count;
+document.getElementById("events").textContent = D.event_count;
+const base = { paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", margin:{l:50,r:16,t:44,b:48} };
+
+// Build graph traces
+const nodeById = Object.fromEntries(D.nodes.map(n => [n.id, n]));
+const edgeTraces = [];
+for (const e of D.edges) {
+  const s = nodeById[e.source];
+  const t = nodeById[e.target];
+  if (!s || !t) continue;
+  edgeTraces.push({
+    x: [s.x, t.x],
+    y: [s.y, t.y],
+    mode: "lines",
+    type: "scatter",
+    line: { width: 1 + (e.weight || 0), color: "rgba(90,120,170,0.35)" },
+    hoverinfo: "text",
+    text: [`${e.relation}: ${e.source} -> ${e.target}`],
+    showlegend: false
+  });
+}
+const colorMap = {
+  concept: "#2f855a",
+  law_hyper: "#2b6cb0",
+  law_file: "#805ad5",
+  archive: "#c53030"
+};
+const nodeTrace = {
+  x: D.nodes.map(n => n.x),
+  y: D.nodes.map(n => n.y),
+  mode: "markers+text",
+  type: "scatter",
+  text: D.nodes.map(n => n.label),
+  textposition: "top center",
+  marker: {
+    size: D.nodes.map(n => n.kind === "concept" ? 9 : 12),
+    color: D.nodes.map(n => colorMap[n.kind] || "#4a5568")
+  },
+  hovertext: D.nodes.map(n => `${n.id}<br>kind=${n.kind}<br>state=${n.state || ""}`)
+};
+Plotly.newPlot("graph_plot", [...edgeTraces, nodeTrace], {
+  ...base,
+  title: "Evolution Graph (Concept -> Law -> Archive)",
+  xaxis: { visible: false },
+  yaxis: { visible: false }
+}, {responsive:true});
+
+Plotly.newPlot("kind_plot",[
+  {x:Object.keys(D.node_kind_counts), y:Object.values(D.node_kind_counts), type:"bar", name:"node kinds"}
+],{...base,title:"Node Kind Counts"},{responsive:true});
+
+Plotly.newPlot("event_plot",[
+  {x:Object.keys(D.event_counts), y:Object.values(D.event_counts), type:"bar", name:"events"}
+],{...base,title:"Event Counts"},{responsive:true});
+
+const tcount = D.events.reduce((acc, e) => {
+  const ts = e.timestamp || "";
+  if (!ts) return acc;
+  acc[ts] = (acc[ts] || 0) + 1;
+  return acc;
+}, {});
+Plotly.newPlot("timeline_plot",[
+  {x:Object.keys(tcount), y:Object.values(tcount), mode:"lines+markers", name:"events over time"}
+],{...base,title:"Evolution Event Timeline"},{responsive:true});
+</script></body></html>

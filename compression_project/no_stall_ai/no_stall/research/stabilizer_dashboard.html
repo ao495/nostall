@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Stabilizer Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family: "Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; }
+    .wrap { max-width:1280px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #ddd; border-radius:10px; margin-bottom:12px; padding:8px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:980px) { .grid { grid-template-columns:1fr 1fr; } }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>NoStall Stabilizer Dashboard</h2>
+      <div>actions source: no_stall/research/stabilizer_actions.json</div>
+      <div>events source: no_stall/research/stabilizer_events.jsonl</div>
+      <div>events rows: <b id="rows"></b></div>
+      <div>latest bucket: <b id="bucket"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="bucket_plot"></div></div>
+      <div class="card"><div id="lineage_plot"></div></div>
+      <div class="card"><div id="mutation_plot"></div></div>
+      <div class="card"><div id="selection_plot"></div></div>
+      <div class="card"><div id="population_plot"></div></div>
+      <div class="card"><div id="delta_plot"></div></div>
+    </div>
+  </div>
+<script>
+const D = {"latest": {"timestamp": "2026-02-20T23:00:02.237710+00:00", "risk": {"anomaly_risk": "green", "drift_risk": "green", "bucket": "low", "anomaly_score": 0.3, "drift_score": 0.135}, "before": {"lineage_factor": 0.05, "mutation_rate": 0.1, "selection_pressure": 0.5, "population_cap_step": 500.0}, "after": {"lineage_factor": 0.05, "mutation_rate": 0.1, "selection_pressure": 0.5, "population_cap_step": 500.0}, "delta": {"lineage_factor": 0.0, "mutation_rate": 0.0, "selection_pressure": 0.0, "population_cap_step": 0.0}, "recommendation": ["Keep current schedule and continue monitoring."]}, "count": 3, "history": {"timestamp": ["2026-02-12T11:08:23.731649+00:00", "2026-02-19T23:00:02.770345+00:00", "2026-02-20T23:00:02.237710+00:00"], "bucket": ["low", "low", "low"], "lineage_before": [0.05, 0.05, 0.05], "lineage_after": [0.05, 0.05, 0.05], "mutation_before": [0.1, 0.1, 0.1], "mutation_after": [0.1, 0.1, 0.1], "selection_before": [0.5, 0.5, 0.5], "selection_after": [0.5, 0.5, 0.5], "population_before": [500.0, 500.0, 500.0], "population_after": [500.0, 500.0, 500.0]}, "bucket_counts": {"low": 3, "mid": 0, "high": 0}};
+const H = D.history;
+const L = D.latest || {};
+document.getElementById("rows").textContent = D.count;
+document.getElementById("bucket").textContent = ((L.risk || {}).bucket || "low");
+const base = { paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", margin:{l:50,r:16,t:44,b:48} };
+
+Plotly.newPlot("bucket_plot",[
+  {x:Object.keys(D.bucket_counts), y:Object.values(D.bucket_counts), type:"bar", name:"risk_bucket"}
+],{...base,title:"Risk Bucket Distribution"},{responsive:true});
+
+Plotly.newPlot("lineage_plot",[
+  {x:H.timestamp, y:H.lineage_before, mode:"lines+markers", name:"lineage_before"},
+  {x:H.timestamp, y:H.lineage_after, mode:"lines+markers", name:"lineage_after"}
+],{...base,title:"Lineage Factor Before/After"},{responsive:true});
+
+Plotly.newPlot("mutation_plot",[
+  {x:H.timestamp, y:H.mutation_before, mode:"lines+markers", name:"mutation_before"},
+  {x:H.timestamp, y:H.mutation_after, mode:"lines+markers", name:"mutation_after"}
+],{...base,title:"Mutation Rate Before/After"},{responsive:true});
+
+Plotly.newPlot("selection_plot",[
+  {x:H.timestamp, y:H.selection_before, mode:"lines+markers", name:"selection_before"},
+  {x:H.timestamp, y:H.selection_after, mode:"lines+markers", name:"selection_after"}
+],{...base,title:"Selection Pressure Before/After"},{responsive:true});
+
+Plotly.newPlot("population_plot",[
+  {x:H.timestamp, y:H.population_before, mode:"lines+markers", name:"population_before"},
+  {x:H.timestamp, y:H.population_after, mode:"lines+markers", name:"population_after"}
+],{...base,title:"Population Cap Step Before/After"},{responsive:true});
+
+const deltaLineage = H.lineage_after.map((v, i) => v - H.lineage_before[i]);
+const deltaMutation = H.mutation_after.map((v, i) => v - H.mutation_before[i]);
+const deltaSelection = H.selection_after.map((v, i) => v - H.selection_before[i]);
+const deltaPopulation = H.population_after.map((v, i) => v - H.population_before[i]);
+Plotly.newPlot("delta_plot",[
+  {x:H.timestamp, y:deltaLineage, mode:"lines+markers", name:"delta_lineage"},
+  {x:H.timestamp, y:deltaMutation, mode:"lines+markers", name:"delta_mutation"},
+  {x:H.timestamp, y:deltaSelection, mode:"lines+markers", name:"delta_selection"},
+  {x:H.timestamp, y:deltaPopulation, mode:"lines+markers", name:"delta_population"}
+],{...base,title:"Parameter Delta Trend"},{responsive:true});
+</script></body></html>

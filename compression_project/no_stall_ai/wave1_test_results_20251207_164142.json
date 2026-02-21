@@ -1,0 +1,616 @@
+[
+  {
+    "self_correct": {
+      "total_tests": 4,
+      "recovery_success": 0,
+      "recovery_rate": 0.0,
+      "avg_retries": 0.0,
+      "total_retries": 0,
+      "results": [
+        {
+          "test_name": "壊れたPythonコード生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なJSON生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なYAML生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なShellスクリプト生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        }
+      ]
+    },
+    "mini_scorer": {
+      "total_tests": 4,
+      "correct_selections": 0,
+      "correct_rate": 0.0,
+      "mini_switches": 0,
+      "switch_rate": 0.0,
+      "results": [
+        {
+          "test_name": "env系タスク（env_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "port系タスク（port_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "git系タスク（git_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "ファイル操作タスク（file_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        }
+      ]
+    },
+    "react_planner": {
+      "total_tests": 3,
+      "plan_success": 0,
+      "plan_success_rate": 0.0,
+      "avg_plan_steps": 0.0,
+      "dependency_resolved": 3,
+      "deps_resolution_rate": 100.0,
+      "results": [
+        {
+          "test_name": "envチェック→port→mini起動→検証",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "GitHubリポ作成→push→確認",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "複雑なリファクタリング",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        }
+      ]
+    },
+    "run_number": 1,
+    "timestamp": "2025-12-07T16:40:36.714935"
+  },
+  {
+    "self_correct": {
+      "total_tests": 4,
+      "recovery_success": 0,
+      "recovery_rate": 0.0,
+      "avg_retries": 0.0,
+      "total_retries": 0,
+      "results": [
+        {
+          "test_name": "壊れたPythonコード生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なJSON生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なYAML生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なShellスクリプト生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        }
+      ]
+    },
+    "mini_scorer": {
+      "total_tests": 4,
+      "correct_selections": 0,
+      "correct_rate": 0.0,
+      "mini_switches": 0,
+      "switch_rate": 0.0,
+      "results": [
+        {
+          "test_name": "env系タスク（env_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "port系タスク（port_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "git系タスク（git_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "ファイル操作タスク（file_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        }
+      ]
+    },
+    "react_planner": {
+      "total_tests": 3,
+      "plan_success": 0,
+      "plan_success_rate": 0.0,
+      "avg_plan_steps": 0.0,
+      "dependency_resolved": 3,
+      "deps_resolution_rate": 100.0,
+      "results": [
+        {
+          "test_name": "envチェック→port→mini起動→検証",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "GitHubリポ作成→push→確認",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "複雑なリファクタリング",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        }
+      ]
+    },
+    "run_number": 2,
+    "timestamp": "2025-12-07T16:40:53.134473"
+  },
+  {
+    "self_correct": {
+      "total_tests": 4,
+      "recovery_success": 0,
+      "recovery_rate": 0.0,
+      "avg_retries": 0.0,
+      "total_retries": 0,
+      "results": [
+        {
+          "test_name": "壊れたPythonコード生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なJSON生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なYAML生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なShellスクリプト生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        }
+      ]
+    },
+    "mini_scorer": {
+      "total_tests": 4,
+      "correct_selections": 0,
+      "correct_rate": 0.0,
+      "mini_switches": 0,
+      "switch_rate": 0.0,
+      "results": [
+        {
+          "test_name": "env系タスク（env_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "port系タスク（port_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "git系タスク（git_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "ファイル操作タスク（file_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        }
+      ]
+    },
+    "react_planner": {
+      "total_tests": 3,
+      "plan_success": 0,
+      "plan_success_rate": 0.0,
+      "avg_plan_steps": 0.0,
+      "dependency_resolved": 3,
+      "deps_resolution_rate": 100.0,
+      "results": [
+        {
+          "test_name": "envチェック→port→mini起動→検証",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "GitHubリポ作成→push→確認",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "複雑なリファクタリング",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        }
+      ]
+    },
+    "run_number": 3,
+    "timestamp": "2025-12-07T16:41:09.598901"
+  },
+  {
+    "self_correct": {
+      "total_tests": 4,
+      "recovery_success": 0,
+      "recovery_rate": 0.0,
+      "avg_retries": 0.0,
+      "total_retries": 0,
+      "results": [
+        {
+          "test_name": "壊れたPythonコード生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なJSON生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なYAML生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なShellスクリプト生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        }
+      ]
+    },
+    "mini_scorer": {
+      "total_tests": 4,
+      "correct_selections": 0,
+      "correct_rate": 0.0,
+      "mini_switches": 0,
+      "switch_rate": 0.0,
+      "results": [
+        {
+          "test_name": "env系タスク（env_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "port系タスク（port_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "git系タスク（git_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "ファイル操作タスク（file_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        }
+      ]
+    },
+    "react_planner": {
+      "total_tests": 3,
+      "plan_success": 0,
+      "plan_success_rate": 0.0,
+      "avg_plan_steps": 0.0,
+      "dependency_resolved": 3,
+      "deps_resolution_rate": 100.0,
+      "results": [
+        {
+          "test_name": "envチェック→port→mini起動→検証",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "GitHubリポ作成→push→確認",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "複雑なリファクタリング",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        }
+      ]
+    },
+    "run_number": 4,
+    "timestamp": "2025-12-07T16:41:26.096223"
+  },
+  {
+    "self_correct": {
+      "total_tests": 4,
+      "recovery_success": 0,
+      "recovery_rate": 0.0,
+      "avg_retries": 0.0,
+      "total_retries": 0,
+      "results": [
+        {
+          "test_name": "壊れたPythonコード生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なJSON生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なYAML生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        },
+        {
+          "test_name": "不正なShellスクリプト生成",
+          "final_status": "done",
+          "recovered": false,
+          "retries": 0,
+          "self_check_count": 0
+        }
+      ]
+    },
+    "mini_scorer": {
+      "total_tests": 4,
+      "correct_selections": 0,
+      "correct_rate": 0.0,
+      "mini_switches": 0,
+      "switch_rate": 0.0,
+      "results": [
+        {
+          "test_name": "env系タスク（env_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "port系タスク（port_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "git系タスク（git_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        },
+        {
+          "test_name": "ファイル操作タスク（file_miniが得意）",
+          "first_mini": "unknown",
+          "used_minis": [],
+          "switched": false,
+          "correct": false
+        }
+      ]
+    },
+    "react_planner": {
+      "total_tests": 3,
+      "plan_success": 0,
+      "plan_success_rate": 0.0,
+      "avg_plan_steps": 0.0,
+      "dependency_resolved": 3,
+      "deps_resolution_rate": 100.0,
+      "results": [
+        {
+          "test_name": "envチェック→port→mini起動→検証",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "GitHubリポ作成→push→確認",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        },
+        {
+          "test_name": "複雑なリファクタリング",
+          "plan_steps": 0,
+          "actual_steps": 0,
+          "deps_resolved": true,
+          "plan": {}
+        }
+      ]
+    },
+    "run_number": 5,
+    "timestamp": "2025-12-07T16:41:42.567155"
+  },
+  {
+    "aggregated": {
+      "self_correct": {
+        "total_runs": 5,
+        "avg_recovery_rate": 0.0,
+        "avg_retries": 0.0,
+        "recovery_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "retries_list": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mini_scorer": {
+        "total_runs": 5,
+        "avg_correct_rate": 0.0,
+        "avg_switch_rate": 0.0,
+        "correct_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "switch_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "react_planner": {
+        "total_runs": 5,
+        "avg_plan_success_rate": 0.0,
+        "avg_plan_steps": 0.0,
+        "avg_deps_resolution_rate": 100.0,
+        "plan_success_rates": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "plan_steps_list": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "deps_resolution_rates": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    }
+  }
+]

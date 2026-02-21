@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Civilization Meta-Policy</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1280px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    ul { margin:8px 0 0 16px; }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Meta-Policy Engine</h2>
+      <div>source: <code>no_stall/research/civilization_metapolicy.json</code> / <code>no_stall/research/civilization_metapolicy_summary.json</code></div>
+      <div>policy phase: <b id="phase"></b> | window: <b id="window"></b> cycles | confidence: <b id="conf"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="targets_plot"></div></div>
+      <div class="card"><div id="mix_plot"></div></div>
+      <div class="card"><div id="constraints_plot"></div></div>
+      <div class="card">
+        <h3>Policy Directives</h3>
+        <ul id="directives"></ul>
+      </div>
+      <div class="card">
+        <h3>Warnings</h3>
+        <ul id="warnings"></ul>
+      </div>
+      <div class="card">
+        <h3>Policy Targets (Raw)</h3>
+        <pre id="targets_json"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"policy_phase": "Exploration", "policy_window": 55, "policy_targets": {"ci_target": 0.2711, "drift_target": 0.9816, "insight_mix_target": {"priority": 0.0369, "novelty": 0.1106, "repair": 0.8526}, "steering_target": {"signal": 0.03, "constraint": -0.02, "delta": 0.01}, "generation_plan": {"target_generation": 7, "reason": "upgrade after stabilization window"}}, "policy_constraints": {"max_mix_shift": 0.15, "max_steering_shift": 0.05, "max_generation_shift": 1, "risk_weight": {"drift": 1.4, "entropy": 1.0, "nonlinear": 1.0}}, "policy_directives": ["novelty と priority の比率を段階的に引き上げよ。", "steering の delta を +signal 方向に誘導せよ。", "generation の成長は 1 以内に抑えよ。", "drift が 0.15 を超えた場合、強制 Stabilizer を発動せよ。", "CI target=0.2711, drift target=0.9816 を目標とせよ。"], "meta_confidence_score": 0.3686, "warnings": ["drift_instability_high", "low_ci", "high_tension", "drift_instability"], "timestamp": "2026-02-21T02:00:02.643485+00:00"};
+document.getElementById("phase").textContent = S.policy_phase || "";
+document.getElementById("window").textContent = String(S.policy_window || 0);
+document.getElementById("conf").textContent = Number(S.meta_confidence_score || 0).toFixed(4);
+
+const T = S.policy_targets || {};
+const mix = T.insight_mix_target || {};
+const steer = T.steering_target || {};
+const gen = T.generation_plan || {};
+document.getElementById("targets_json").textContent = JSON.stringify(T, null, 2);
+
+Plotly.newPlot("targets_plot", [{
+  x:["ci_target","drift_target","generation_target"],
+  y:[Number(T.ci_target||0), Number(T.drift_target||0), Number(gen.target_generation||0)],
+  type:"bar",
+  marker:{color:["#2563eb","#ef4444","#22c55e"]}
+}], {
+  title:"Policy Targets",
+  yaxis:{range:[0, Math.max(1, Number(gen.target_generation||0)+1)]}
+}, {responsive:true});
+
+Plotly.newPlot("mix_plot", [
+  {
+    labels:["priority","novelty","repair"],
+    values:[Number(mix.priority||0), Number(mix.novelty||0), Number(mix.repair||0)],
+    type:"pie",
+    name:"Insight Mix Target"
+  },
+  {
+    x:["signal","constraint","delta"],
+    y:[Number(steer.signal||0), Number(steer.constraint||0), Number(steer.delta||0)],
+    type:"bar",
+    name:"Steering Target"
+  }
+], { title:"Mix / Steering Targets" }, {responsive:true});
+
+const C = S.policy_constraints || {};
+const W = C.risk_weight || {};
+Plotly.newPlot("constraints_plot", [{
+  x:["max_mix_shift","max_steering_shift","max_generation_shift","risk_drift","risk_entropy","risk_nonlinear"],
+  y:[
+    Number(C.max_mix_shift||0),
+    Number(C.max_steering_shift||0),
+    Number(C.max_generation_shift||0),
+    Number(W.drift||0),
+    Number(W.entropy||0),
+    Number(W.nonlinear||0)
+  ],
+  type:"bar",
+  marker:{color:"#1f5b8f"}
+}], { title:"Policy Constraints / Risk Weights" }, {responsive:true});
+
+for (const d of (Array.isArray(S.policy_directives) ? S.policy_directives : [])) {
+  const li = document.createElement("li"); li.textContent = d;
+  document.getElementById("directives").appendChild(li);
+}
+for (const w of (Array.isArray(S.warnings) ? S.warnings : [])) {
+  const li = document.createElement("li"); li.textContent = w;
+  document.getElementById("warnings").appendChild(li);
+}
+</script>
+</body></html>

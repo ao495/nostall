@@ -1,0 +1,22 @@
+{
+  "text": "I'm glad to assist you with your request! What do you need help with?",
+  "model": "qwen2.5-coder:1.5b-instruct",
+  "mode": "auto",
+  "cached": false,
+  "latency_ms": 2597.4481999874115,
+  "meta": {
+    "model": "qwen2.5-coder:1.5b-instruct",
+    "timestamp": "2026-02-15T09:22:43.230790+00:00",
+    "stats": {
+      "total_calls": 1,
+      "cache_hits": 0,
+      "retries": 0,
+      "errors": 0,
+      "avg_latency_ms": 0.0
+    }
+  },
+  "drift": 0.0,
+  "attempt": 1,
+  "cached_at": "2026-02-15T09:22:43.230906+00:00",
+  "prompt_hash": "9f86d081884c7d65"
+}

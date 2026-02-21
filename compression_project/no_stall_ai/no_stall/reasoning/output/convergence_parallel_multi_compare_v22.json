@@ -1,0 +1,137 @@
+{
+  "timestamp": "2026-02-21T21:14:55.185847+00:00",
+  "version": "v2.2",
+  "profiles": [
+    {
+      "profile": "baseline",
+      "selected_branch_id": "B005",
+      "selected_score": 0.9014359563977516,
+      "composite_score": 0.6459817473701739,
+      "generation_after": 32,
+      "insight_status": "critical",
+      "insight_flags": [
+        "over_specialized",
+        "dominance_risk"
+      ],
+      "insight_metrics": {
+        "generation": 32,
+        "population_size": 10,
+        "survivor_count": 4,
+        "diversity_ratio": 0.9,
+        "depth_heavy_ratio": 0.3,
+        "reset_heavy_ratio": 0.7,
+        "conservative_ratio": 0.8,
+        "newborn_ratio": 0.6,
+        "dominance_gap": 0.049516242883646755,
+        "selection_concentration": 1.0,
+        "driver_affinity_count": 1
+      },
+      "winner_contributions": {
+        "policy_net": 0.0,
+        "evolution_net": 0.0,
+        "civilization_trend_net": 0.0,
+        "driver_affinity_net": 0.0
+      },
+      "selected_traits": {},
+      "artifacts": {
+        "trace_json": "no_stall\\reasoning\\output\\convergence_trace_v22_baseline.json",
+        "compare_json": "no_stall\\reasoning\\output\\convergence_parallel_compare_v22_baseline.json",
+        "state_json": "no_stall\\reasoning\\output\\convergence_parallel_civilization_state_v22_baseline.json",
+        "insight_json": "no_stall\\reasoning\\output\\convergence_parallel_civilization_insight_v22_baseline.json",
+        "policy_json": "no_stall\\reasoning\\output\\convergence_self_heal_policy_v22_baseline.json"
+      }
+    },
+    {
+      "profile": "regulation_heavy",
+      "selected_branch_id": "B016",
+      "selected_score": 0.9679471479233859,
+      "composite_score": 0.6391656461502009,
+      "generation_after": 32,
+      "insight_status": "critical",
+      "insight_flags": [
+        "over_specialized",
+        "dominance_risk"
+      ],
+      "insight_metrics": {
+        "generation": 32,
+        "population_size": 10,
+        "survivor_count": 5,
+        "diversity_ratio": 0.6,
+        "depth_heavy_ratio": 0.8,
+        "reset_heavy_ratio": 0.8,
+        "conservative_ratio": 0.9,
+        "newborn_ratio": 0.5,
+        "dominance_gap": 0.050000000000000044,
+        "selection_concentration": 1.0,
+        "driver_affinity_count": 1
+      },
+      "winner_contributions": {
+        "policy_net": 0.0,
+        "evolution_net": 0.0,
+        "civilization_trend_net": 0.0,
+        "driver_affinity_net": 0.0
+      },
+      "selected_traits": {},
+      "artifacts": {
+        "trace_json": "no_stall\\reasoning\\output\\convergence_trace_v22_regulation_heavy.json",
+        "compare_json": "no_stall\\reasoning\\output\\convergence_parallel_compare_v22_regulation_heavy.json",
+        "state_json": "no_stall\\reasoning\\output\\convergence_parallel_civilization_state_v22_regulation_heavy.json",
+        "insight_json": "no_stall\\reasoning\\output\\convergence_parallel_civilization_insight_v22_regulation_heavy.json",
+        "policy_json": "no_stall\\reasoning\\output\\convergence_self_heal_policy_v22_regulation_heavy.json"
+      }
+    },
+    {
+      "profile": "free_evolution",
+      "selected_branch_id": "B015",
+      "selected_score": 0.9534351841208435,
+      "composite_score": 0.6097328696785482,
+      "generation_after": 32,
+      "insight_status": "critical",
+      "insight_flags": [
+        "over_specialized",
+        "dominance_risk"
+      ],
+      "insight_metrics": {
+        "generation": 32,
+        "population_size": 10,
+        "survivor_count": 3,
+        "diversity_ratio": 0.4,
+        "depth_heavy_ratio": 0.8,
+        "reset_heavy_ratio": 0.8,
+        "conservative_ratio": 0.7,
+        "newborn_ratio": 0.7,
+        "dominance_gap": 0.050000000000000044,
+        "selection_concentration": 1.0,
+        "driver_affinity_count": 1
+      },
+      "winner_contributions": {
+        "policy_net": 0.0,
+        "evolution_net": 0.0,
+        "civilization_trend_net": 0.0,
+        "driver_affinity_net": 0.0
+      },
+      "selected_traits": {},
+      "artifacts": {
+        "trace_json": "no_stall\\reasoning\\output\\convergence_trace_v22_free_evolution.json",
+        "compare_json": "no_stall\\reasoning\\output\\convergence_parallel_compare_v22_free_evolution.json",
+        "state_json": "no_stall\\reasoning\\output\\convergence_parallel_civilization_state_v22_free_evolution.json",
+        "insight_json": "no_stall\\reasoning\\output\\convergence_parallel_civilization_insight_v22_free_evolution.json",
+        "policy_json": "no_stall\\reasoning\\output\\convergence_self_heal_policy_v22_free_evolution.json"
+      }
+    }
+  ],
+  "winner": {
+    "profile": "baseline",
+    "composite_score": 0.6459817473701739,
+    "selected_score": 0.9014359563977516,
+    "selected_branch_id": "B005",
+    "insight_status": "critical",
+    "winner_contributions": {
+      "policy_net": 0.0,
+      "evolution_net": 0.0,
+      "civilization_trend_net": 0.0,
+      "driver_affinity_net": 0.0
+    },
+    "selected_traits": {}
+  }
+}

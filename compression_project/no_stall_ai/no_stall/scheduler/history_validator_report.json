@@ -1,0 +1,13 @@
+{
+  "status": "missing_history",
+  "window_days": 7,
+  "latest_date": "2026-02-21",
+  "missing_count": 4,
+  "missing_dates": [
+    "2026-02-15",
+    "2026-02-16",
+    "2026-02-17",
+    "2026-02-18"
+  ],
+  "observed_count": 3
+}

@@ -1,0 +1,16 @@
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.csproj.CoreCompileInputs.cache
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.sourcelink.json
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\bin\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.exe
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\bin\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.deps.json
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\bin\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.runtimeconfig.json
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\bin\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.dll
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\bin\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.pdb
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\bin\Debug\net8.0-windows10.0.19041\Microsoft.Windows.SDK.NET.dll
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\bin\Debug\net8.0-windows10.0.19041\WinRT.Runtime.dll
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\VirtualD.22824AA5.Up2Date
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.dll
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\refint\VirtualDesktopCli.dll
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.pdb
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\VirtualDesktopCli.genruntimeconfig.cache
+C:\Users\kuron\Desktop\gemini_test\VirtualDesktopCli\obj\Debug\net8.0-windows10.0.19041\ref\VirtualDesktopCli.dll

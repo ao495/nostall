@@ -1,0 +1,139 @@
+{
+  "generated_utc": "2026-02-14T03:42:39.055535+00:00",
+  "record_count": 0,
+  "summary": {
+    "success_rate": null,
+    "avg_drift_after": null,
+    "mode_count": 0
+  },
+  "summary_by_mode": {},
+  "recommended_weights": {},
+  "current_weights": {
+    "structure_opt": {
+      "cost": 0.7,
+      "sigma": 0.2,
+      "law": 0.1
+    },
+    "research_opt": {
+      "cost": 0.2,
+      "sigma": 0.4,
+      "law": 0.4
+    },
+    "robust_opt": {
+      "cost": 0.4,
+      "sigma": 0.5,
+      "law": 0.1
+    },
+    "creative_opt": {
+      "cost": 0.3,
+      "sigma": 0.2,
+      "law": 0.5
+    }
+  },
+  "weight_comparison": {
+    "creative_opt": {
+      "current": {
+        "cost": 0.3,
+        "sigma": 0.2,
+        "law": 0.5
+      },
+      "recommended": {
+        "cost": null,
+        "sigma": null,
+        "law": null
+      },
+      "delta": {
+        "cost": null,
+        "sigma": null,
+        "law": null
+      }
+    },
+    "research_opt": {
+      "current": {
+        "cost": 0.2,
+        "sigma": 0.4,
+        "law": 0.4
+      },
+      "recommended": {
+        "cost": null,
+        "sigma": null,
+        "law": null
+      },
+      "delta": {
+        "cost": null,
+        "sigma": null,
+        "law": null
+      }
+    },
+    "robust_opt": {
+      "current": {
+        "cost": 0.4,
+        "sigma": 0.5,
+        "law": 0.1
+      },
+      "recommended": {
+        "cost": null,
+        "sigma": null,
+        "law": null
+      },
+      "delta": {
+        "cost": null,
+        "sigma": null,
+        "law": null
+      }
+    },
+    "structure_opt": {
+      "current": {
+        "cost": 0.7,
+        "sigma": 0.2,
+        "law": 0.1
+      },
+      "recommended": {
+        "cost": null,
+        "sigma": null,
+        "law": null
+      },
+      "delta": {
+        "cost": null,
+        "sigma": null,
+        "law": null
+      }
+    }
+  },
+  "time_series": {
+    "bucket_type": "day",
+    "buckets": [],
+    "per_mode": {}
+  },
+  "scatter_points": [],
+  "heatmap": {
+    "bucket_type": "day",
+    "modes": [],
+    "buckets": [],
+    "count_matrix": [],
+    "success_rate_matrix": []
+  },
+  "failure_attribution": {
+    "causes": [
+      "law_reject",
+      "sigma_drop",
+      "cost_spike",
+      "mini_bias",
+      "structure_mismatch"
+    ],
+    "cause_totals": {},
+    "modes": [],
+    "mode_cause_matrix": [],
+    "top_failing_laws": []
+  },
+  "router": {
+    "bucket_type": "day",
+    "buckets": [],
+    "router_modes": [],
+    "mode_timeline_matrix": [],
+    "causes": [],
+    "cause_heatmap_matrix": [],
+    "confidence_series": [],
+    "mode_success_rate": {}
+  }
+}

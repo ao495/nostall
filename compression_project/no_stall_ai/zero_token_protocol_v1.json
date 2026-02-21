@@ -1,0 +1,282 @@
+{
+  "version": "1.0",
+  "name": "Zero-Token Communication Protocol",
+  "description": "NoStall Mini間通信の記号ベースプロトコル（自然言語ゼロ）",
+  
+  "message_types": {
+    "request": {
+      "description": "Commander → Mini へのリクエスト",
+      "schema": {
+        "op": {
+          "type": "string",
+          "required": true,
+          "description": "操作タイプ",
+          "enum": ["clarify", "fix", "check", "generate", "execute", "analyze"]
+        },
+        "intent": {
+          "type": "string",
+          "required": true,
+          "description": "意図・タスクタイプ",
+          "examples": ["create_mini", "fix_error", "check_code", "generate_code", "analyze_log"]
+        },
+        "args": {
+          "type": "object",
+          "required": true,
+          "description": "操作に必要な引数",
+          "properties": {
+            "target": "操作対象（ファイル名、Mini名など）",
+            "context": "コンテキスト情報（オプション）",
+            "constraints": "制約条件（オプション）"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "required": false,
+          "default": "zero_token",
+          "description": "通信モード",
+          "enum": ["zero_token", "hybrid", "natural"]
+        }
+      },
+      "examples": [
+        {
+          "op": "clarify",
+          "intent": "create_mini",
+          "args": {
+            "name": "github_mini",
+            "port": 8412,
+            "type": "service"
+          },
+          "mode": "zero_token"
+        },
+        {
+          "op": "fix",
+          "intent": "fix_error",
+          "args": {
+            "target": "commander.py",
+            "error": "ImportError",
+            "context": "line 100"
+          },
+          "mode": "zero_token"
+        },
+        {
+          "op": "check",
+          "intent": "check_code",
+          "args": {
+            "target": "service.py",
+            "checks": ["syntax", "imports", "types"]
+          },
+          "mode": "zero_token"
+        }
+      ]
+    },
+    
+    "response": {
+      "description": "Mini → Commander へのレスポンス",
+      "schema": {
+        "result": {
+          "type": "string",
+          "required": true,
+          "description": "結果ステータス",
+          "enum": ["ok", "error", "partial", "retry"]
+        },
+        "next": {
+          "type": "string",
+          "required": false,
+          "description": "次の推奨操作",
+          "enum": ["check", "fix", "generate", "execute", "done", "abort"]
+        },
+        "confidence": {
+          "type": "number",
+          "required": false,
+          "description": "信頼度（0.0-1.0）",
+          "default": 1.0
+        },
+        "data": {
+          "type": "object",
+          "required": false,
+          "description": "結果データ（操作タイプによって異なる）"
+        },
+        "error": {
+          "type": "object",
+          "required": false,
+          "description": "エラー情報（result='error'の場合）",
+          "properties": {
+            "code": "エラーコード",
+            "message": "エラーメッセージ",
+            "suggestion": "推奨される次の操作"
+          }
+        }
+      },
+      "examples": [
+        {
+          "result": "ok",
+          "next": "check",
+          "confidence": 0.92,
+          "data": {
+            "clarified": {
+              "task": "create_mini",
+              "target": "github_mini",
+              "steps": ["create_file", "add_imports", "setup_routes"]
+            }
+          }
+        },
+        {
+          "result": "error",
+          "next": "fix",
+          "confidence": 0.0,
+          "error": {
+            "code": "IMPORT_ERROR",
+            "message": "Module not found",
+            "suggestion": "fix"
+          }
+        },
+        {
+          "result": "partial",
+          "next": "generate",
+          "confidence": 0.65,
+          "data": {
+            "completed": ["syntax_check", "import_check"],
+            "remaining": ["type_check"]
+          }
+        }
+      ]
+    }
+  },
+  
+  "operation_specs": {
+    "clarify": {
+      "description": "タスクの明確化",
+      "request_args": {
+        "intent": "タスクの意図",
+        "context": "現在のコンテキスト（オプション）"
+      },
+      "response_data": {
+        "clarified": {
+          "task": "明確化されたタスク名",
+          "target": "対象",
+          "steps": ["ステップ1", "ステップ2", ...]
+        }
+      }
+    },
+    
+    "fix": {
+      "description": "エラー修正",
+      "request_args": {
+        "target": "修正対象",
+        "error": "エラー情報",
+        "context": "エラー発生コンテキスト"
+      },
+      "response_data": {
+        "fixed": {
+          "target": "修正された対象",
+          "changes": ["変更1", "変更2", ...],
+          "verified": true
+        }
+      }
+    },
+    
+    "check": {
+      "description": "コードチェック",
+      "request_args": {
+        "target": "チェック対象",
+        "checks": ["チェックタイプ1", "チェックタイプ2", ...]
+      },
+      "response_data": {
+        "checks": {
+          "syntax": "ok|error",
+          "imports": "ok|error",
+          "types": "ok|error",
+          "issues": ["問題1", "問題2", ...]
+        }
+      }
+    },
+    
+    "generate": {
+      "description": "コード生成",
+      "request_args": {
+        "target": "生成対象",
+        "template": "テンプレート名（オプション）",
+        "constraints": "制約条件（オプション）"
+      },
+      "response_data": {
+        "generated": {
+          "target": "生成された対象",
+          "content": "生成内容（オプション、大きな場合は省略）",
+          "size": 1234
+        }
+      }
+    },
+    
+    "execute": {
+      "description": "実行",
+      "request_args": {
+        "target": "実行対象",
+        "params": "実行パラメータ（オプション）"
+      },
+      "response_data": {
+        "executed": {
+          "target": "実行された対象",
+          "status": "success|failure",
+          "output": "出力（オプション）"
+        }
+      }
+    },
+    
+    "analyze": {
+      "description": "分析",
+      "request_args": {
+        "target": "分析対象",
+        "type": "分析タイプ"
+      },
+      "response_data": {
+        "analysis": {
+          "target": "分析された対象",
+          "insights": ["洞察1", "洞察2", ...],
+          "metrics": {}
+        }
+      }
+    }
+  },
+  
+  "routing_rules": {
+    "description": "Commander のルーティングロジック",
+    "rules": [
+      {
+        "condition": "result == 'ok' && next == 'check'",
+        "action": "次の操作として 'check' を実行"
+      },
+      {
+        "condition": "result == 'error' && next == 'fix'",
+        "action": "次の操作として 'fix' を実行"
+      },
+      {
+        "condition": "result == 'partial' && next == 'generate'",
+        "action": "次の操作として 'generate' を実行"
+      },
+      {
+        "condition": "result == 'ok' && next == 'done'",
+        "action": "タスク完了"
+      },
+      {
+        "condition": "result == 'error' && next == 'abort'",
+        "action": "タスク中止"
+      },
+      {
+        "condition": "confidence < 0.5",
+        "action": "再試行またはフォールバック（自然言語モード）"
+      }
+    ]
+  },
+  
+  "integration_points": {
+    "commander": {
+      "endpoint": "/zero_token/route",
+      "description": "ゼロトークンルーティングエンドポイント"
+    },
+    "minis": {
+      "endpoint": "/zero_token/execute",
+      "description": "ゼロトークン実行エンドポイント"
+    }
+  }
+}
+

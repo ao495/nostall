@@ -1,0 +1,15 @@
+{
+  "tasks": [
+    {
+      "name": "weekly_report",
+      "script": "flux_pro/dashboard_cli.py",
+      "interval_days": 7,
+      "enabled": true,
+      "last_run": null,
+      "next_run": null,
+      "output_dir": "output/ai_review",
+      "on_success": "archive_push",
+      "description": "Generates weekly KPI and compression trend reports from Flux Pro dashboard, archives results automatically."
+    }
+  ]
+}

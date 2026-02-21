@@ -1,0 +1,85 @@
+﻿# Sample configuration for NoStall AI
+
+thresholds:
+  sim_thr: 0.92
+  score_floor: 0.3
+
+log:
+  rotation:
+    enabled: true
+    interval: daily
+    retention_days: 365
+    max_archives: 90
+  path: C:/Users/kuron/logs/nostall_log.enc
+  backup_interval: 100
+
+notify:
+  # Example: export NOSTALL_WEBHOOK="https://hooks.slack.com/services/..."
+  webhook: ${NOSTALL_WEBHOOK}
+
+server:
+  host: 0.0.0.0
+  port: 8000
+
+license:
+  path: license.json
+
+watchdog:
+  interval: 15
+  timeout: 60
+  max_failures: 3
+
+updates:
+  repo: null
+  timeout: 5
+  auto_check: false
+
+  # NoStall AI：最適 Model Routing（師匠環境専用）
+  models:
+    # Continue → NoStall → default に流れる
+    default: qwen
+
+    registry:
+      qwen:
+        provider: ollama
+        model: qwen2.5-coder:1.5b-instruct
+        temperature: 0.2
+        max_tokens: 2048
+        role: code   # コード生成最適化
+
+      llama:
+        provider: ollama
+        model: llama3.2:latest
+        temperature: 0.6
+        max_tokens: 2048
+        role: write  # 文章生成・要約向き
+
+      deepseek:
+        provider: ollama
+        model: deepseek-coder:1.3b
+        temperature: 0.4
+        max_tokens: 2048
+        role: analyze  # 推論・分析タスク向き
+
+      gemini_code:
+        provider: openai_compatible
+        model: gemini-2.0-flash
+        api_base_env: NOSTALL_GEMINI_BASE_URL
+        api_key_env: GEMINI_API_KEY
+        temperature: 0.2
+        max_tokens: 2048
+        role: code   # 外部推論フォールバック
+
+  routing:
+    # Continueが mode 指定しなくても OS 側で自動振り分け
+    mode_map:
+      code: qwen
+      write: llama
+      analyze: deepseek
+      auto: qwen
+    fallback_chain: [qwen, deepseek, llama, gemini_code]
+
+  parallel:
+    enabled: true
+    models: [qwen, deepseek, llama]
+    strategy: "best_by_drift"   # 最も安定した回答を返す

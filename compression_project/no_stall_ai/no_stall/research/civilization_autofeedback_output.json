@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-02-21T03:10:03.069403+00:00",
+  "feedback_phase": "Reset",
+  "score_overall": 0.4086,
+  "feedback_weights": {
+    "causality": 0.8202,
+    "decision": 0.3178,
+    "consensus": 0.1405,
+    "execution": 0.0699
+  },
+  "correction_vector": {
+    "mix_adjust": {
+      "priority": 0.0,
+      "novelty": -0.08,
+      "repair": 0.08
+    },
+    "generation_adjust": 0.0,
+    "steering_adjust": {
+      "signal": 0.0,
+      "constraint": 0.0,
+      "delta": 0.0
+    }
+  },
+  "reinforcement_signal": 0.1623,
+  "requires_reset": true,
+  "expected_ci_shift_next": 0.0245,
+  "kernel_passed": false,
+  "kernel_fail_streak": 4,
+  "source_snapshot": {
+    "decision_strength": 0.3973,
+    "conflict_level": 1.0,
+    "synthesis_score": 0.4682,
+    "executor_phase": "Recover",
+    "expected_ci_gain": 0.0997
+  }
+}

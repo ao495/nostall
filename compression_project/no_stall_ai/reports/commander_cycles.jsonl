@@ -1,0 +1,42 @@
+{"operation": "summarize", "parallel_mode": true, "success": false, "selected_minis": ["mini_commit_001"], "timestamp": "2025-11-16T14:15:59.485760"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 109.04598236083984, "input_length": 10, "output_length": 10, "timestamp": "2025-11-16T14:23:58.709970"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 77.5136947631836, "input_length": 10, "output_length": 10, "timestamp": "2025-11-16T15:03:13.541392"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 116.59383773803711, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:50.493554"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 52.47092247009277, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:50.825408"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 33.0049991607666, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:51.093751"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 81.33816719055176, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:51.405249"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 24.392127990722656, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:51.648150"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 87.10789680480957, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:51.962847"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 71.49767875671387, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:52.259283"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 84.06662940979004, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:52.561805"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 98.79279136657715, "input_length": 16, "output_length": 16, "timestamp": "2025-11-16T15:20:52.892738"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 96.12464904785156, "input_length": 17, "output_length": 17, "timestamp": "2025-11-16T15:20:53.208212"}
+{"operation": "code_generate", "needs_clarify": false, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2133.2802772521973, "input_length": 24, "output_length": 24, "timestamp": "2025-11-16T17:54:01.679003"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_001", "mini_commit_creative"], "timestamp": "2025-11-16T17:54:06.847624"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_001", "mini_commit_creative"], "timestamp": "2025-11-16T17:54:24.057806"}
+{"operation": "code_generate", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2111.915349960327, "input_length": 11, "output_length": 11, "timestamp": "2025-11-16T17:54:41.481050"}
+{"operation": "code_generate", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2069.730758666992, "input_length": 11, "output_length": 11, "timestamp": "2025-11-16T17:55:01.225649"}
+{"operation": "code_generate", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2114.223003387451, "input_length": 9, "output_length": 9, "timestamp": "2025-11-16T17:55:20.492363"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_001", "mini_commit_creative"], "timestamp": "2025-11-16T17:57:37.255798"}
+{"operation": "code_generate", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2112.30731010437, "input_length": 12, "output_length": 12, "timestamp": "2025-11-16T17:58:24.927815"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:21:41.687348"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:21:59.792755"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:23:04.767815"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:23:27.709392"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:27:00.662837"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:27:37.428750"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:28:30.463361"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:28:47.950431"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:29:03.179556"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:30:20.660115"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:30:35.078292"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:40:24.445361"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:40:40.901451"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:41:05.859612"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:42:32.732794"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:43:47.365459"}
+{"operation": "summarize", "parallel_mode": true, "success": true, "selected_minis": ["mini_commit_creative", "mini_commit_fast"], "timestamp": "2025-11-17T10:44:13.937863"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2227.058172225952, "input_length": 13, "output_length": 69, "context_drift_score": 0.0, "timestamp": "2025-11-17T14:23:39.616210"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2220.309257507324, "input_length": 13, "output_length": 66, "context_drift_score": 0.0, "timestamp": "2025-11-17T14:27:01.211165"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2152.3053646087646, "input_length": 13, "output_length": 66, "context_drift_score": 0.0, "timestamp": "2025-11-17T14:30:55.618334"}
+{"operation": "summarize", "needs_clarify": true, "clarify_success": true, "commit_success": true, "pipeline_latency_ms": 2216.2673473358154, "input_length": 13, "output_length": 66, "context_drift_score": 0.0, "timestamp": "2025-11-17T14:34:49.229168"}

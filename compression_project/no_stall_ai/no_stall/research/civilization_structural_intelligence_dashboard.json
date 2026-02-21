@@ -1,0 +1,91 @@
+{
+  "timestamp": "2026-02-21T03:30:03.068890+00:00",
+  "structural_score": 0.4136,
+  "structure_pattern": "Fragmented",
+  "weak_points": [
+    "low_mesh_density",
+    "causal_entropy_high",
+    "loop_overload"
+  ],
+  "metrics": {
+    "mesh_density": 0.0805,
+    "causal_entropy": 0.9889,
+    "causal_integrity": 0.0111,
+    "alignment_consistency": 0.75,
+    "dynamical_balance": 0.8065,
+    "decision_stability": 0.7946
+  },
+  "expected_ci_gain": 0.2819,
+  "generation_shift_suggestion": -1.0,
+  "action_plan": [
+    {
+      "action": "patch_causal_gaps",
+      "weight": 0.5
+    },
+    {
+      "action": "increase_mesh_density",
+      "weight": 0.4
+    },
+    {
+      "action": "reduce_fragmentation",
+      "weight": 0.3
+    }
+  ],
+  "top_3_actions": [
+    {
+      "action": "patch_causal_gaps",
+      "weight": 0.5
+    },
+    {
+      "action": "increase_mesh_density",
+      "weight": 0.4
+    },
+    {
+      "action": "reduce_fragmentation",
+      "weight": 0.3
+    }
+  ],
+  "history_tail": [
+    {
+      "timestamp": "2026-02-12T23:46:45.538824+00:00",
+      "structural_score": 0.4132,
+      "structure_pattern": "Fragmented",
+      "weak_points_count": 3,
+      "top_action": "patch_causal_gaps",
+      "expected_ci_gain": 0.3024
+    },
+    {
+      "timestamp": "2026-02-19T03:30:02.990539+00:00",
+      "structural_score": 0.3928,
+      "structure_pattern": "Linear-Stack",
+      "weak_points_count": 4,
+      "top_action": "patch_causal_gaps",
+      "expected_ci_gain": 0.2646
+    },
+    {
+      "timestamp": "2026-02-20T03:30:04.777914+00:00",
+      "structural_score": 0.4186,
+      "structure_pattern": "Fragmented",
+      "weak_points_count": 3,
+      "top_action": "patch_causal_gaps",
+      "expected_ci_gain": 0.2875
+    },
+    {
+      "timestamp": "2026-02-21T03:30:03.068890+00:00",
+      "structural_score": 0.4136,
+      "structure_pattern": "Fragmented",
+      "weak_points_count": 3,
+      "top_action": "patch_causal_gaps",
+      "expected_ci_gain": 0.2819
+    }
+  ],
+  "summary": {
+    "structural_score": 0.4136,
+    "structure_pattern": "Fragmented",
+    "weak_points_count": 3,
+    "top_action": "patch_causal_gaps",
+    "expected_ci_gain": 0.2819,
+    "node_count": 30,
+    "edge_count": 35
+  }
+}

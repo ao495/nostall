@@ -1,0 +1,3 @@
+{
+  "enabled_rules": ["remove_conjunction_and", "remove_intensifier_absolutely"]
+}

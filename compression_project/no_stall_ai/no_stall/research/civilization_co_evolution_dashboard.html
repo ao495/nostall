@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Co-Evolution</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin: 0; font-family: "Segoe UI","Yu Gothic UI",sans-serif; background:#f8f9fd; color:#1f2937; }
+    .wrap { max-width: 1320px; margin: 20px auto; padding: 0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; border-radius:8px; padding:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Co-Evolution</h2>
+      <div>source: <code>no_stall/research/civilization_co_evolution.json</code> / <code>no_stall/research/civilization_co_evolution_summary.json</code> / <code>no_stall/research/civilization_co_evolution_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | top_action: <b id="top"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="coupling_gauge"></div></div>
+      <div class="card"><div id="pressure_bar"></div></div>
+      <div class="card"><div id="drift_line"></div></div>
+      <div class="card"><div id="combo_line"></div></div>
+      <div class="card"><h3>Actions</h3><pre id="actions"></pre></div>
+      <div class="card"><h3>Summary</h3><pre id="summary"></pre></div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T06:40:03.050127+00:00", "co_evolution_phase": "moderate_coupling", "co_evolution_coupling": 0.472, "evolution_drift": 0.3581, "dual_pressure_vector": {"civilization_pressure": 0.4476, "mini_pressure": 0.5126, "combined": 0.4801}, "top_action": "couple_specialization_paths", "actions": [{"action": "couple_specialization_paths", "strength": 0.472, "reason": "moderate_coupling"}, {"action": "contain_constraint_pressure", "strength": 0.7182, "reason": "constraint_guard"}], "summary": {"co_evolution_phase": "moderate_coupling", "co_evolution_coupling": 0.472, "evolution_drift": 0.3581, "dual_pressure_vector": 0.4801, "civilization_pressure": 0.4476, "mini_pressure": 0.5126, "top_action": "couple_specialization_paths"}, "history": [{"timestamp": "2026-02-13T03:11:12.730757+00:00", "co_evolution_phase": "moderate_coupling", "co_evolution_coupling": 0.472, "evolution_drift": 0.358, "dual_pressure_vector": 0.4792, "civilization_pressure": 0.4476, "mini_pressure": 0.5107, "top_action": "couple_specialization_paths"}, {"timestamp": "2026-02-19T06:40:02.520193+00:00", "co_evolution_phase": "moderate_coupling", "co_evolution_coupling": 0.4672, "evolution_drift": 0.3563, "dual_pressure_vector": 0.4717, "civilization_pressure": 0.4416, "mini_pressure": 0.5018, "top_action": "couple_specialization_paths"}, {"timestamp": "2026-02-20T06:40:03.899320+00:00", "co_evolution_phase": "moderate_coupling", "co_evolution_coupling": 0.4718, "evolution_drift": 0.358, "dual_pressure_vector": 0.4789, "civilization_pressure": 0.4474, "mini_pressure": 0.5104, "top_action": "couple_specialization_paths"}, {"timestamp": "2026-02-21T06:40:03.050127+00:00", "co_evolution_phase": "moderate_coupling", "co_evolution_coupling": 0.472, "evolution_drift": 0.3581, "dual_pressure_vector": 0.4801, "civilization_pressure": 0.4476, "mini_pressure": 0.5126, "top_action": "couple_specialization_paths"}]};
+document.getElementById("phase").textContent = S.co_evolution_phase || "";
+document.getElementById("top").textContent = S.top_action || "";
+
+Plotly.newPlot("coupling_gauge", [{
+  type: "indicator",
+  mode: "gauge+number",
+  value: Number(S.co_evolution_coupling || 0),
+  title: {text: "Co-Evolution Coupling Index"},
+  gauge: {axis: {range: [0,1]}, bar: {color: "#2563eb"}}
+}], {margin:{t:40,r:20,b:20,l:20}}, {responsive:true});
+
+const D = S.dual_pressure_vector || {};
+Plotly.newPlot("pressure_bar", [{
+  type: "bar",
+  x: ["civilization", "mini", "combined"],
+  y: [
+    Number(D.civilization_pressure || 0),
+    Number(D.mini_pressure || 0),
+    Number(D.combined || 0)
+  ],
+  marker: {color: ["#ef4444","#10b981","#3b82f6"]}
+}], {title: "Dual Pressure Vector", yaxis:{range:[0,1]}}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("drift_line", [{
+  x: H.map(r=>String(r.timestamp||"")),
+  y: H.map(r=>Number(r.evolution_drift||0)),
+  type: "scatter",
+  mode: "lines+markers",
+  name: "evolution_drift"
+}], {title: "Evolution Drift Trend"}, {responsive:true});
+
+Plotly.newPlot("combo_line", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.co_evolution_coupling||0)), type:"scatter", mode:"lines+markers", name:"coupling"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.dual_pressure_vector||0)), type:"scatter", mode:"lines+markers", name:"dual_pressure"}
+], {title: "Coupling / Dual Pressure Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

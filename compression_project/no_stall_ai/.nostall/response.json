@@ -1,0 +1,8 @@
+{
+  "request_id": "f3b9d6c2-bab2-4462-b412-92e321076e4a",
+  "prompt": "ping に 1語で返答してください。",
+  "status": "completed",
+  "cloud_provider": "none",
+  "response": "pong",
+  "completed_at": "2026-02-17T02:34:01.262177+00:00"
+}

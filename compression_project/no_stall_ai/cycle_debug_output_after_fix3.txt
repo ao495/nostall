@@ -1,0 +1,59 @@
+[Version] Warning: version signature mismatch - fallback to default version info
+[Cycle Runner] Starting observation cycle...
+[Cycle] #1
+[DEBUG] ENTER run_parallel_phase
+[DEBUG] BEFORE CORE LOGIC
+[DEBUG] _call_local_model START prompt_len: 86
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_gateway prompt length: 104
+[DEBUG] _call_gateway preview: 不明点を 1~3 個の質問だけで返す。質問のみ。説明禁止。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 86
+[DEBUG] _call_gateway preview: 回答案を作る。簡潔に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 89
+[DEBUG] _call_gateway preview: 改善版を作る。簡潔・正確に。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_gateway prompt length: 92
+[DEBUG] _call_gateway preview: 欠陥を指摘。問題なし=OK のみ。\nObservation cycle #1\n\n[SYNC_HINT]\n出力は要点と手順を含め、簡潔にまとめること。\n前提と出力形式を短く明示すること。
+[DEBUG] _call_local_model model_override='phi3'
+[select_local_model] START preferred=phi3 ordered=['phi3', 'gemma', 'llama']
+[select_local_model] PROBE model=phi3
+[probe_model] START model=phi3
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_cloud_fallback prompt length: 86
+[DEBUG] _call_cloud_fallback result repr: '[cloud_fallback] unavailable'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable\n[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[DEBUG] _call_gateway result repr: '[cloud_fallback] unavailable。\n'
+[call_local_model] OK model=phi3 response_len=373 result_preview='To respond to this command, you would initiate a simple network utility tool that sends ICMP echo re'
+[probe_model] SUCCESS model=phi3 elapsed=6.69s result_len=373
+[select_local_model] PROBE_RESULT model=phi3 available=True duration=6.69s error=None
+[select_local_model] PROBE model=gemma
+[probe_model] START model=gemma
+[call_local_model] URL=http://localhost:11434/api/generate model=gemma timeout=60
+[call_local_model] ERROR model=gemma error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=gemma elapsed=0.00s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=gemma available=False duration=0.00s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE model=llama
+[probe_model] START model=llama
+[call_local_model] URL=http://localhost:11434/api/generate model=llama timeout=60
+[call_local_model] ERROR model=llama error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[probe_model] FAILED model=llama elapsed=0.03s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] PROBE_RESULT model=llama available=False duration=0.03s error=404 Client Error: Not Found for url: http://localhost:11434/api/generate
+[select_local_model] SELECTED best_model=phi3
+[DEBUG] _call_local_model selected_model='phi3' findings=[{'model': 'phi3', 'available': True, 'response_time': 6.692893499974161, 'error': None}, {'model': 'gemma', 'available': False, 'response_time': 0.004906899994239211, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}, {'model': 'llama', 'available': False, 'response_time': 0.02688639995176345, 'error': '404 Client Error: Not Found for url: http://localhost:11434/api/generate'}]
+[DEBUG] _call_local_model calling with model='phi3'
+[call_local_model] URL=http://localhost:11434/api/generate model=phi3 timeout=60
+[call_local_model] OK model=phi3 response_len=252 result_preview='- 目次を設定します。\n\n- スマートphoneを起動します。\n\n- Google Mapsアプリを開き、指定された場所で位置情報を取得します。\n\n- 現在地をGPSで確認し、正確な地点座標を手順に記'
+[DEBUG] _call_local_model result_len=252 result_repr='- 目次を設定します。\n\n- スマートphoneを起動します。\n\n- Google Mapsアプリを開き、指定された場所で位置情報を取得します。\n\n- 現在地をGPSで確認し、正確な地点座標を手順に記'
+[DEBUG] results: {"draft_cloud": "[cloud_fallback] unavailable", "clarify": "[cloud_fallback] unavailable\n[cloud_fallback] unavailable\u3002", "quality": "[cloud_fallback] unavailable\u3002", "improve": "[cloud_fallback] unavailable\u3002", "draft": "[cloud_fallback] unavailable\u3002", "draft_local": "- \u76ee\u6b21\u3092\u8a2d\u5b9a\u3057\u307e\u3059\u3002\n\n- \u30b9\u30de\u30fc\u30c8phone\u3092\u8d77\u52d5\u3057\u307e\u3059\u3002\n\n- Google Maps\u30a2\u30d7\u30ea\u3092\u958b\u304d\u3001\u6307\u5b9a\u3055\u308c\u305f\u5834\u6240\u3067\u4f4d\u7f6e\u60c5\u5831\u3092\u53d6\u5f97\u3057\u307e\u3059\u3002\n\n- \u73fe\u5728\u5730\u3092GPS\u3067\u78ba\u8a8d\u3057\u3001\u6b63\u78ba\u306a\u5730\u70b9\u5ea7\u6a19\u3092\u624b\u9806\u306b\u8a18\u9332\u3057\u307e\u3059\u3002\n\n- Google Maps\u30a2\u30d7\u30ea\u3067\u76ee\u7684\u5730\u306b\u5411\u304b\u3063\u3066\u6700\u5c0f\u306e\u30eb\u30fc\u30c8\u3092\u9078\u3073\u51fa\u3057\u307e\u3059\u3002\n\n- \u30b9\u30de\u30fc\u30c8phone\u306b\u30b9\u30de\u30fc\u30c8\u30bf\u30c3\u30c1\u5bfe\u5fdc\u306e\u6307\u793a\u8868\u793a\u6a5f\u80fd\u3092\u5229\u7528\u3057\u3001\u624b\u9806\u3092\u30e6\u30fc\u30b6\u30fc\u304c\u76f4\u611f\u7684\u306b\u7406\u89e3\u3057\u3084\u3059\u3044\u5f62\u5f0f\u3067\u8a18\u8f09\u3057\u307e\u3059\u3002\n\n- \u76ee\u7684\u5730\u3078\u306e\u79fb\u52d5\u30eb\u30fc\u30c8\u60c5\u5831\u3092\u753b\u9762\u306b\u660e\u793a\u7684\u306b\u8868\u793a\u3057\u307e\u3059\u3002\n\n\n[SYNC_HINT]"}
+[DEBUG] candidates: {"draft": "[cloud_fallback] unavailable\u3002", "draft_local": "- \u76ee\u6b21\u3092\u8a2d\u5b9a\u3057\u307e\u3059\u3002\n\n- \u30b9\u30de\u30fc\u30c8phone\u3092\u8d77\u52d5\u3057\u307e\u3059\u3002\n\n- Google Maps\u30a2\u30d7\u30ea\u3092\u958b\u304d\u3001\u6307\u5b9a\u3055\u308c\u305f\u5834\u6240\u3067\u4f4d\u7f6e\u60c5\u5831\u3092\u53d6\u5f97\u3057\u307e\u3059\u3002\n\n- \u73fe\u5728\u5730\u3092GPS\u3067\u78ba\u8a8d\u3057\u3001\u6b63\u78ba\u306a\u5730\u70b9\u5ea7\u6a19\u3092\u624b\u9806\u306b\u8a18\u9332\u3057\u307e\u3059\u3002\n\n- Google Maps\u30a2\u30d7\u30ea\u3067\u76ee\u7684\u5730\u306b\u5411\u304b\u3063\u3066\u6700\u5c0f\u306e\u30eb\u30fc\u30c8\u3092\u9078\u3073\u51fa\u3057\u307e\u3059\u3002\n\n- \u30b9\u30de\u30fc\u30c8phone\u306b\u30b9\u30de\u30fc\u30c8\u30bf\u30c3\u30c1\u5bfe\u5fdc\u306e\u6307\u793a\u8868\u793a\u6a5f\u80fd\u3092\u5229\u7528\u3057\u3001\u624b\u9806\u3092\u30e6\u30fc\u30b6\u30fc\u304c\u76f4\u611f\u7684\u306b\u7406\u89e3\u3057\u3084\u3059\u3044\u5f62\u5f0f\u3067\u8a18\u8f09\u3057\u307e\u3059\u3002\n\n- \u76ee\u7684\u5730\u3078\u306e\u79fb\u52d5\u30eb\u30fc\u30c8\u60c5\u5831\u3092\u753b\u9762\u306b\u660e\u793a\u7684\u306b\u8868\u793a\u3057\u307e\u3059\u3002\n\n\n[SYNC_HINT]", "draft_cloud": "[cloud_fallback] unavailable", "improve": "[cloud_fallback] unavailable\u3002"}
+[DEBUG] scored: [(0.35040000000000004, 'draft_local', '- 目次を設定します。\n\n- スマートphoneを起動します。\n\n- Google Mapsアプリを開き、指定された場所で位置情報を取得します。\n\n- 現在地をGPSで確認し、正確な地点座標を手順に記録します。\n\n- Google Mapsアプリで目的地に向かって最小のルートを選び出します。\n\n- スマートphoneにスマートタッチ対応の指示表示機能を利用し、手順をユーザーが直感的に理解しやすい形式で記載します。\n\n- 目的地への移動ルート情報を画面に明示的に表示します。\n\n\n[SYNC_HINT]'), (0.048722130586485335, 'improve', '[cloud_fallback] unavailable。'), (0.048720390375630813, 'draft', '[cloud_fallback] unavailable。'), (0.048642383216598924, 'draft_cloud', '[cloud_fallback] unavailable')]
+[DEBUG] EXIT inner core, result = '- 目次を設定します。 - スマートphoneを起動します。 - Google Mapsアプリを開き、指定された場所で位置情報を取得します。'
+[DEBUG] BEFORE FINALIZE CALL with phase_state = '- 目次を設定します。 - スマートphoneを起動します。 - Google Mapsアプリを開き、指定された場所で位置情報を取得します。'
+
+[Result] No answer returned (runner raised an error).
+
+[observation_cycle_count] 0
+[ultra_mini_history] Empty
+[mini_factory_history] Empty

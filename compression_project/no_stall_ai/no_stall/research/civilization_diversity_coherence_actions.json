@@ -1,0 +1,22 @@
+[
+  {
+    "action": "inject_structural_noise",
+    "strength": 0.0917,
+    "reason": "low_divergence"
+  },
+  {
+    "action": "increase_behavior_vector_shift",
+    "strength": 0.15,
+    "reason": "high_interaction"
+  },
+  {
+    "action": "tighten_merge_threshold",
+    "strength": 0.3952,
+    "reason": "prevent_over_merge"
+  },
+  {
+    "action": "enforce_civilization_refork",
+    "strength": 0.4086,
+    "reason": "divergence_too_low"
+  }
+]

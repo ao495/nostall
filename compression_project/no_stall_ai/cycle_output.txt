@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\run_parallel_cycle.py", line 34, in main
+    answer = run_parallel_phase(text=prompt, history=None)
+[Version] Warning: version signature mismatch - fallback to default version info
+[Cycle Runner] Starting observation cycle...
+[Cycle] #32
+[ERROR] FileNotFoundError: Template 'alignment_fix' not found
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\nostall_parallel_runner.py", line 2154, in run_parallel_phase
+    "alignment_fix": mini_factory.create("alignment_fix"),
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\no_stall\mini_factory\mini_factory.py", line 18, in create
+    template: MiniTemplate = self.template_loader.load(template_name)
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\kuron\Desktop\gemini_test\compression_project\no_stall_ai\no_stall\mini_factory\template_loader.py", line 13, in load
+    raise FileNotFoundError(f"Template '{template_name}' not found")
+FileNotFoundError: Template 'alignment_fix' not found

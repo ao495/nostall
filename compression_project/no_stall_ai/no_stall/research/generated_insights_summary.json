@@ -1,0 +1,16 @@
+{
+  "generated_utc": "2026-02-21T00:20:02.905425+00:00",
+  "count": 0,
+  "type_breakdown": {
+    "priority": 0,
+    "novelty": 0,
+    "repair": 0
+  },
+  "cluster_distribution": {},
+  "novelty_histogram": {
+    "ge_0_8": 0,
+    "lt_0_8": 13
+  },
+  "average_injection_weight": 0.0,
+  "decline_ratio": 1.0
+}

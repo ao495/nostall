@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja"><head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoStall Diversity & Coherence Regulator</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
+  </style>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Diversity & Coherence Regulator</h2>
+      <div>source: <code>no_stall/research/civilization_diversity_coherence.json</code> / <code>no_stall/research/civilization_diversity_coherence_summary.json</code> / <code>no_stall/research/civilization_diversity_coherence_history.jsonl</code></div>
+      <div>phase: <b id="phase"></b> | divergence: <b id="div"></b> | coherence: <b id="coh"></b> | risk: <b id="risk"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card"><div id="main_plot"></div></div>
+      <div class="card"><div id="adjust_plot"></div></div>
+      <div class="card"><div id="effect_plot"></div></div>
+      <div class="card"><div id="trend_plot"></div></div>
+      <div class="card">
+        <h3>Actions</h3>
+        <pre id="actions"></pre>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <pre id="summary"></pre>
+      </div>
+    </div>
+  </div>
+<script>
+const S = {"timestamp": "2026-02-21T04:50:02.286357+00:00", "regulator_phase": "diversify", "diversity_index": 0.0291, "coherence_index": 0.6665, "divergence_score": 0.0457, "interaction_strength": 0.9555, "global_adjustments": {"interaction_decay_k": 1.3043, "behavior_shift_pct": 0.15, "tensor_noise_pct": 0.0917, "merge_threshold_scale": 0.6048, "coherence_decay": 0.0822, "coherence_boost": 0.0}, "expected_effect": {"expected_divergence_shift": 0.138, "expected_coherence_shift": 0.1728}, "risk_level": "Low", "actions": [{"action": "inject_structural_noise", "strength": 0.0917, "reason": "low_divergence"}, {"action": "increase_behavior_vector_shift", "strength": 0.15, "reason": "high_interaction"}, {"action": "tighten_merge_threshold", "strength": 0.3952, "reason": "prevent_over_merge"}, {"action": "enforce_civilization_refork", "strength": 0.4086, "reason": "divergence_too_low"}], "summary": {"regulator_phase": "diversify", "diversity_index": 0.0291, "coherence_index": 0.6665, "divergence_score": 0.0457, "interaction_strength": 0.9555, "merged_count": 3, "forked_count": 0, "eliminated_count": 0, "top_action": "inject_structural_noise"}, "history": [{"timestamp": "2026-02-13T01:23:47.538795+00:00", "regulator_phase": "diversify", "diversity_index": 0.0291, "coherence_index": 0.7067, "divergence_score": 0.0458, "interaction_strength": 0.9554, "top_action": "inject_structural_noise"}, {"timestamp": "2026-02-19T04:50:02.784825+00:00", "regulator_phase": "diversify", "diversity_index": 0.0291, "coherence_index": 0.6747, "divergence_score": 0.0457, "interaction_strength": 0.9554, "top_action": "inject_structural_noise"}, {"timestamp": "2026-02-20T04:50:04.691288+00:00", "regulator_phase": "diversify", "diversity_index": 0.0291, "coherence_index": 0.7046, "divergence_score": 0.0458, "interaction_strength": 0.9554, "top_action": "inject_structural_noise"}, {"timestamp": "2026-02-21T04:50:02.286357+00:00", "regulator_phase": "diversify", "diversity_index": 0.0291, "coherence_index": 0.6665, "divergence_score": 0.0457, "interaction_strength": 0.9555, "top_action": "inject_structural_noise"}]};
+document.getElementById("phase").textContent = S.regulator_phase || "";
+document.getElementById("div").textContent = Number(S.divergence_score||0).toFixed(4);
+document.getElementById("coh").textContent = Number(S.coherence_index||0).toFixed(4);
+document.getElementById("risk").textContent = S.risk_level || "";
+
+Plotly.newPlot("main_plot", [
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.diversity_index||0),
+    domain:{x:[0,0.48], y:[0,1]},
+    title:{text:"Diversity Index"},
+    gauge:{axis:{range:[0,1]}}
+  },
+  {
+    type:"indicator",
+    mode:"gauge+number",
+    value:Number(S.coherence_index||0),
+    domain:{x:[0.52,1], y:[0,1]},
+    title:{text:"Coherence Index"},
+    gauge:{axis:{range:[0,1]}}
+  }
+], {title:"Diversity / Coherence"}, {responsive:true});
+
+const G = S.global_adjustments || {};
+Plotly.newPlot("adjust_plot", [{
+  x:["interaction_decay_k","behavior_shift_pct","tensor_noise_pct","merge_threshold_scale","coherence_decay","coherence_boost"],
+  y:[
+    Number(G.interaction_decay_k||0),
+    Number(G.behavior_shift_pct||0),
+    Number(G.tensor_noise_pct||0),
+    Number(G.merge_threshold_scale||0),
+    Number(G.coherence_decay||0),
+    Number(G.coherence_boost||0)
+  ],
+  type:"bar",
+  marker:{color:["#2563eb","#0ea5e9","#6366f1","#f59e0b","#ef4444","#16a34a"]}
+}], {title:"Global Adjustments"}, {responsive:true});
+
+const E = S.expected_effect || {};
+Plotly.newPlot("effect_plot", [{
+  x:["expected_divergence_shift","expected_coherence_shift"],
+  y:[Number(E.expected_divergence_shift||0), Number(E.expected_coherence_shift||0)],
+  type:"bar",
+  marker:{color:["#9333ea","#16a34a"]}
+}], {title:"Expected Effect", yaxis:{range:[-1,1]}}, {responsive:true});
+
+const H = Array.isArray(S.history) ? S.history : [];
+Plotly.newPlot("trend_plot", [
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.divergence_score||0)), type:"scatter", mode:"lines+markers", name:"divergence"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.coherence_index||0)), type:"scatter", mode:"lines+markers", name:"coherence"},
+  {x:H.map(r=>String(r.timestamp||"")), y:H.map(r=>Number(r.diversity_index||0)), type:"scatter", mode:"lines+markers", name:"diversity"}
+], {title:"Regulator Trend"}, {responsive:true});
+
+document.getElementById("actions").textContent = JSON.stringify(S.actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

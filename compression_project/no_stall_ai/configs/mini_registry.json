@@ -1,0 +1,55 @@
+{
+  "deepseek_workers": [
+    {
+      "mini_id": "deepseek_worker_1",
+      "model_path": "models/deepseek",
+      "host": "127.0.0.1",
+      "port": 9100,
+      "skills": {
+        "summarize": 0.35,
+        "rewrite": 0.30,
+        "generate": 0.25,
+        "fix": 0.20,
+        "markdown": 0.25,
+        "json": 0.20,
+        "code_fix": 0.15
+      },
+      "experience": 0.0,
+      "health": 1.0
+    },
+    {
+      "mini_id": "deepseek_worker_2",
+      "model_path": "models/deepseek",
+      "host": "127.0.0.1",
+      "port": 9101,
+      "skills": {
+        "summarize": 0.35,
+        "rewrite": 0.30,
+        "generate": 0.25,
+        "fix": 0.20,
+        "markdown": 0.25,
+        "json": 0.20,
+        "code_fix": 0.15
+      },
+      "experience": 0.0,
+      "health": 1.0
+    }
+  ],
+  "auto_coding_minis": [
+    {
+      "mini_id": "autocoding_mini_1",
+      "model": "gpt-4o-mini",
+      "host": "127.0.0.1",
+      "port": 9200,
+      "skills": {
+        "code_patch": 0.40,
+        "code_fix": 0.35,
+        "code_add": 0.30,
+        "code_refactor": 0.25
+      },
+      "experience": 0.0,
+      "health": 1.0
+    }
+  ]
+}
+

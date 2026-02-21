@@ -1,0 +1,23 @@
+{
+  "default_mini_rules": {
+    "max_concurrent_tasks": 3,
+    "timeout_seconds": 30,
+    "retry_count": 2
+  },
+  "thresholds": {
+    "error_rate": 0.3,
+    "consecutive_failures": 5,
+    "execution_time_ms": 30000
+  },
+  "safety_rules": {
+    "dangerous_actions": [
+      "delete_file",
+      "network_request"
+    ],
+    "blocked_actions": [
+      "format_disk",
+      "shutdown_system"
+    ]
+  },
+  "mini_rules": {}
+}

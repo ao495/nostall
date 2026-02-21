@@ -1,0 +1,150 @@
+{
+  "gen_id": 12,
+  "updated_at": 1770711121,
+  "eq_delta": {
+    "density": 0.018381,
+    "resonance": 0.024071,
+    "curvature": 0.059362,
+    "drift": 0.033938,
+    "mini_diff": 0.00569
+  },
+  "prediction": {
+    "confidence": 1.0,
+    "certainty": 0.96
+  },
+  "gate": 0.65,
+  "nodes": [
+    {
+      "id": "eq_delta",
+      "type": "equation",
+      "label": "CreativeEquation Δ",
+      "metrics": {
+        "density": 0.018381,
+        "resonance": 0.024071,
+        "curvature": 0.059362,
+        "drift": 0.033938,
+        "mini_diff": 0.00569
+      }
+    },
+    {
+      "id": "future_pred",
+      "type": "prediction",
+      "label": "Prediction",
+      "metrics": {
+        "confidence": 1.0,
+        "certainty": 0.96
+      }
+    },
+    {
+      "id": "weight_shift",
+      "type": "weights",
+      "label": "Weight Shift",
+      "metrics": {
+        "model": "draft_local"
+      }
+    },
+    {
+      "id": "model_choice",
+      "type": "decision",
+      "label": "Model Choice",
+      "metrics": {
+        "chosen": "draft_local"
+      }
+    },
+    {
+      "id": "mini_choice",
+      "type": "decision",
+      "label": "Mini Choice",
+      "metrics": {
+        "chosen": [
+          "StabilityMini",
+          "NavigatorMini"
+        ]
+      }
+    },
+    {
+      "id": "gate",
+      "type": "gate",
+      "label": "Gate",
+      "metrics": {
+        "level": 0.65
+      }
+    },
+    {
+      "id": "outcome",
+      "type": "outcome",
+      "label": "Outcome",
+      "metrics": {
+        "success": true,
+        "delta_score": 1.0,
+        "cluster_label": "normal"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "eq_delta",
+      "to": "future_pred",
+      "type": "eq->prediction",
+      "weight": 0.018381,
+      "drift": 0.033938,
+      "confidence": 0.864
+    },
+    {
+      "from": "future_pred",
+      "to": "weight_shift",
+      "type": "prediction->weights",
+      "weight": 0.016542900000000003,
+      "drift": 0.033938,
+      "confidence": 0.864
+    },
+    {
+      "from": "eq_delta",
+      "to": "weight_shift",
+      "type": "eq->weights",
+      "weight": 0.02113815,
+      "drift": 0.033938,
+      "confidence": 0.96
+    },
+    {
+      "from": "weight_shift",
+      "to": "model_choice",
+      "type": "weights->decision",
+      "weight": 0.018381,
+      "drift": 0.033938,
+      "confidence": 0.96
+    },
+    {
+      "from": "weight_shift",
+      "to": "mini_choice",
+      "type": "weights->decision",
+      "weight": 0.018381,
+      "drift": 0.033938,
+      "confidence": 0.96
+    },
+    {
+      "from": "model_choice",
+      "to": "gate",
+      "type": "decision->gate",
+      "weight": 0.022976250000000004,
+      "drift": 0.033938,
+      "confidence": 0.96
+    },
+    {
+      "from": "mini_choice",
+      "to": "gate",
+      "type": "decision->gate",
+      "weight": 0.022976250000000004,
+      "drift": 0.033938,
+      "confidence": 0.96
+    },
+    {
+      "from": "gate",
+      "to": "outcome",
+      "type": "gate->outcome",
+      "weight": 0.020219100000000004,
+      "drift": 0.033938,
+      "confidence": 0.96
+    }
+  ]
+}

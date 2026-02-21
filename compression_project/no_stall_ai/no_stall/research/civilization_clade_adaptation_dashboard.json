@@ -1,0 +1,92 @@
+{
+  "timestamp": "2026-02-21T06:00:02.818453+00:00",
+  "clade_adaptation_phase": "clade_differentiation",
+  "clade_adaptation_index": 0.3509,
+  "clade_divergence_gain": 0.218,
+  "clade_count": 1,
+  "clades": [
+    {
+      "clade_id": "clade_1",
+      "member_count": 4,
+      "members": [
+        "resource_scarcity",
+        "communication_delay",
+        "high_noise_flux",
+        "balanced_baseline"
+      ],
+      "profile": {
+        "avg_speciation": 0.248,
+        "avg_extinction_risk": 0.5012,
+        "avg_pressure": 0.4788,
+        "avg_fitness": 0.4378
+      },
+      "policy_bias": {
+        "explore_bias": 0.1669,
+        "stabilize_bias": 0.5416,
+        "resource_bias": 0.4582,
+        "mutation_bias": 0.3139
+      }
+    }
+  ],
+  "actions": [
+    {
+      "action": "split_policy_vectors",
+      "strength": 0.3509,
+      "reason": "clade_identity_forming"
+    },
+    {
+      "action": "rebalance_clade_pressure",
+      "strength": 0.7182,
+      "reason": "pressure_equalization"
+    }
+  ],
+  "summary": {
+    "clade_adaptation_phase": "clade_differentiation",
+    "clade_adaptation_index": 0.3509,
+    "clade_divergence_gain": 0.218,
+    "clade_count": 1,
+    "top_action": "split_policy_vectors"
+  },
+  "history": [
+    {
+      "timestamp": "2026-02-13T02:21:41.646092+00:00",
+      "clade_adaptation_phase": "clade_differentiation",
+      "clade_adaptation_index": 0.3509,
+      "clade_divergence_gain": 0.218,
+      "clade_count": 1,
+      "top_action": "split_policy_vectors"
+    },
+    {
+      "timestamp": "2026-02-13T02:21:46.602460+00:00",
+      "clade_adaptation_phase": "clade_differentiation",
+      "clade_adaptation_index": 0.3509,
+      "clade_divergence_gain": 0.218,
+      "clade_count": 1,
+      "top_action": "split_policy_vectors"
+    },
+    {
+      "timestamp": "2026-02-19T06:00:02.497919+00:00",
+      "clade_adaptation_phase": "clade_bootstrap",
+      "clade_adaptation_index": 0.3441,
+      "clade_divergence_gain": 0.2164,
+      "clade_count": 1,
+      "top_action": "amplify_clade_traits"
+    },
+    {
+      "timestamp": "2026-02-20T06:00:04.286652+00:00",
+      "clade_adaptation_phase": "clade_differentiation",
+      "clade_adaptation_index": 0.3506,
+      "clade_divergence_gain": 0.2179,
+      "clade_count": 1,
+      "top_action": "split_policy_vectors"
+    },
+    {
+      "timestamp": "2026-02-21T06:00:02.818453+00:00",
+      "clade_adaptation_phase": "clade_differentiation",
+      "clade_adaptation_index": 0.3509,
+      "clade_divergence_gain": 0.218,
+      "clade_count": 1,
+      "top_action": "split_policy_vectors"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "latest_anomaly": {
+    "timestamp": "2026-02-20T22:55:02.251586+00:00",
+    "risk_level": "green",
+    "anomaly_score": 0.3,
+    "fast_flags": {
+      "missing_outputs": true,
+      "hyper_zero": false,
+      "lifecycle_missing": false
+    },
+    "signals": {
+      "current": {
+        "fail_count": 2.0,
+        "lineage_delta": 0.0,
+        "hyper_delta": 0.0,
+        "rejected_recent": 0.0
+      },
+      "zscore": {
+        "fail": 0.0,
+        "lineage_delta": 0.0,
+        "hyper_delta": 0.0,
+        "rejected_recent": 0.0
+      },
+      "ewma_latest": {
+        "fail": 2.0,
+        "rejected_recent": 0.0,
+        "hyper_delta": 0.0
+      }
+    },
+    "context": {
+      "recent_event_count_7d": 2,
+      "health_status": "warning",
+      "hyper_candidates": 0.0
+    },
+    "recommendation": [
+      "One or more dashboards are stale/missing. Verify upstream pipeline runs."
+    ]
+  },
+  "latest_drift": {
+    "timestamp": "2026-02-20T22:55:02.564415+00:00",
+    "risk_level": "green",
+    "risk_score": 0.135,
+    "forecast": {
+      "lineage_factor_next": 0.05,
+      "hyper_count_next": 47.0,
+      "rejected_recent_next": 0.0,
+      "fail_count_next": -0.5
+    },
+    "series_latest": {
+      "lineage_factor": 0.05,
+      "hyper_count": 47.0,
+      "rejected_recent": 0.0,
+      "fail_count": 2.0
+    },
+    "recommendation": [
+      "Keep current schedule and continue monitoring."
+    ]
+  },
+  "history": {
+    "timestamp": [
+      "2026-02-12T11:00:13.483991+00:00",
+      "2026-02-18T23:58:37.118246+00:00",
+      "2026-02-19T22:55:02.857398+00:00",
+      "2026-02-20T22:55:02.251586+00:00"
+    ],
+    "anomaly_score": [
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "risk_level": [
+      "green",
+      "green",
+      "green",
+      "green"
+    ],
+    "z_fail": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "z_reject": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "z_hyper": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "z_lineage": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

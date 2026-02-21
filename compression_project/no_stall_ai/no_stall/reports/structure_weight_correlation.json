@@ -1,0 +1,21 @@
+{
+  "input_files": [
+    "nostall_os\\state\\learning_state.json",
+    "logs\\pipeline_metrics.jsonl",
+    "nostall_os\\parallel_logs\\ace_policy_log.jsonl",
+    "nostall_os\\parallel_logs\\parallel_20260128.jsonl",
+    "nostall_os\\parallel_logs\\parallel_20260204.jsonl",
+    "nostall_os\\parallel_logs\\parallel_20260205.jsonl",
+    "nostall_os\\parallel_logs\\parallel_20260206.jsonl",
+    "nostall_os\\parallel_logs\\parallel_20260209.jsonl",
+    "nostall_os\\parallel_logs\\parallel_20260210.jsonl",
+    "nostall_os\\parallel_logs\\parallel_20260211.jsonl",
+    "nostall_os\\parallel_logs\\research_20260210.jsonl",
+    "nostall_os\\parallel_logs\\research_20260211.jsonl",
+    "nostall_os\\parallel_logs\\parallel_latest.json",
+    "nostall_os\\parallel_logs\\research_latest.json"
+  ],
+  "record_count": 0,
+  "summary_by_mode": {},
+  "recommended_weights": {}
+}

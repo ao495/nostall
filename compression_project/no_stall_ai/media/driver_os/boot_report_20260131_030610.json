@@ -1,0 +1,30 @@
+{
+  "timestamp": "20260131_030610",
+  "driver_id": "bd14dee7-09a0-4eee-9a3e-1906d6d4c003",
+  "driver_version": "1.0.0",
+  "tests_passed": true,
+  "tests_skipped": true,
+  "patch_id": "patch-4aeab9e5",
+  "rollback_triggered": false,
+  "metrics": {
+    "stability": 0.65,
+    "latency_score": 0.45,
+    "error_rate": 0.0,
+    "coherence": 0.58,
+    "sync_sigma": 0.01,
+    "stability_final": 0.667
+  },
+  "stability_final": 0.667,
+  "stability_components": {
+    "run_index": 17,
+    "base": 0.65,
+    "latency_score": 0.45,
+    "latency_penalty": 0.033,
+    "warmup_scale": 1.0,
+    "warmup_bonus": 0.0,
+    "sync_sigma": 0.01,
+    "sigma_norm": 0.19999999999999998,
+    "sigma_weight": 0.25,
+    "latency_penalty_cap": 0.06
+  }
+}

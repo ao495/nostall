@@ -1,0 +1,4 @@
+{"timestamp": "2026-02-12T14:21:54.135149+00:00", "meta_phase": "Exploration", "meta_confidence_score": 0.4579, "ci_current": 0.2201, "ci_slope": 0.0, "warnings": ["drift_instability_high"]}
+{"timestamp": "2026-02-19T01:55:02.028949+00:00", "meta_phase": "Optimization", "meta_confidence_score": 0.3989, "ci_current": 0.3241, "ci_slope": 0.104, "warnings": ["drift_instability_high"]}
+{"timestamp": "2026-02-20T01:55:02.715502+00:00", "meta_phase": "Exploration", "meta_confidence_score": 0.434, "ci_current": 0.2475, "ci_slope": 0.0137, "warnings": ["drift_instability_high"]}
+{"timestamp": "2026-02-21T01:55:02.959330+00:00", "meta_phase": "Exploration", "meta_confidence_score": 0.3686, "ci_current": 0.2158, "ci_slope": -0.001433, "warnings": ["drift_instability_high"]}

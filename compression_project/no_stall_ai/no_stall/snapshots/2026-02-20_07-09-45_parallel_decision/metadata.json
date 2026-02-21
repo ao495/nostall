@@ -1,0 +1,16 @@
+{
+  "source": "parallel_decision_v061",
+  "phase": "exploring",
+  "equilibrium_score": 0.0,
+  "lr_multiplier": 1.2,
+  "timestamp": "2026-02-20T07:09:45.751945+00:00",
+  "snapshot_id": "2026-02-20_07-09-45_parallel_decision",
+  "files": [
+    "decision_plan_v05.json",
+    "decision_equilibrium_v06.json",
+    "decision_phase_state_v01.json",
+    "parallel_decision_history_v01.jsonl",
+    "scheduler_status.json"
+  ],
+  "version": "v0.1"
+}

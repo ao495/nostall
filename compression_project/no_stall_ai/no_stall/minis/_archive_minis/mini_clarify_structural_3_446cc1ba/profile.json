@@ -1,0 +1,21 @@
+{
+  "mini_type": "clarify",
+  "role": "clarify",
+  "depth": 3,
+  "base_url": "http://127.0.0.1:8310",
+  "system_prompt": "アーキテクチャ全体を分析し、整合性と一貫性を確保するClarifyアシスタント。",
+  "style": "structural",
+  "tags": [
+    "clarify",
+    "generic",
+    "structural",
+    "depth3",
+    "mutated"
+  ],
+  "parameters": {
+    "temperature": 0.5,
+    "max_tokens": 1536
+  },
+  "mini_id": "mini_clarify_structural_3_446cc1ba",
+  "module": "no_stall_ai.no_stall.mini_services.mini_clarify_001:app"
+}

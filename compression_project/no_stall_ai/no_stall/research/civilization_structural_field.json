@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-02-21T03:55:02.290762+00:00",
+  "field_strength": 0.6325,
+  "pressure_field": {
+    "insight_concept_5f3c61ab4cfd": 0.3529,
+    "insight_concept_7e4f2a7faced": 0.3529,
+    "insight_concept_c3b9085b403f": 0.3529,
+    "insight_concept_396da6829932": 0.3947,
+    "insight_concept_a7a4cfe22aae": 0.3947,
+    "insight_concept_7a7cee417e2b": 0.3947,
+    "insight_concept_38aecc4ebe2e": 0.5,
+    "insight_concept_a16b69c8a928": 0.3947,
+    "insight_concept_2813af592a14": 0.375,
+    "insight_concept_e032a5584785": 0.4286,
+    "insight_concept_302f45d095bd": 0.3947,
+    "insight_concept_1315e7e04231": 0.3947,
+    "inslaw_1b5ce0117a53": 0.8108,
+    "inslaw_640fa598acf1": 0.4688,
+    "inslaw_bbbc705318ea": 0.9375,
+    "inslaw_f936f720676c": 0.5769,
+    "inslaw_7bd96fc58aa0": 0.5769,
+    "inslaw_fda7ff2e6e31": 0.4918,
+    "inslaw_77e8094f083a": 0.8108,
+    "inslaw_e787a86b8835": 0.8824,
+    "inslaw_9a55f8a2eda4": 0.8824,
+    "inslaw_f92549363e47": 0.4688,
+    "inslaw_dadc97f54d57": 0.4688,
+    "inslaw_cac0f6cdc6c8": 0.4688,
+    "inslaw_30bfdce22f38": 0.9375,
+    "inslaw_dde5b4ba53e5": 0.4688,
+    "inslaw_c7859a492bf8": 0.5769,
+    "inslaw_0bfaa852f1c5": 0.5769,
+    "inslaw_5ca35955dadc": 0.4918,
+    "inslaw_2e0cdeda9c52": 0.4918
+  },
+  "cohesion_field": {
+    "decline": 0.001,
+    "unknown": 0.0014
+  },
+  "potential_field": {
+    "signal": 0.0,
+    "constraint": 0.0,
+    "delta": 0.0061
+  },
+  "tension_tensor": {
+    "xx": 0.5361,
+    "xy": 0.4786,
+    "xz": 0.384,
+    "yx": 0.4786,
+    "yy": 0.197,
+    "yz": 0.4657,
+    "zx": 0.384,
+    "zy": 0.4657,
+    "zz": 0.0667
+  },
+  "tension_tensor_norm": 1.2318,
+  "field_phase": "Tension",
+  "field_actions": [
+    {
+      "action": "stabilize_field",
+      "strength": 0.4686,
+      "reason": "pressure_over_threshold"
+    },
+    {
+      "action": "reduce_tension",
+      "strength": 1.0,
+      "reason": "tensor_norm_high"
+    },
+    {
+      "action": "patch_pressure_spikes",
+      "strength": 0.4298,
+      "reason": "local_spikes_detected"
+    }
+  ]
+}

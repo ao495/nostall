@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-02-21T22:25:40.928483+00:00",
+  "weights": {
+    "drift_variance": 0.200005,
+    "match_rate": 0.199999,
+    "role_ratio_diff": 0.199998,
+    "revision_recent": 0.199999,
+    "failure_count_recent": 0.199998
+  },
+  "alpha": 0.1,
+  "last_update": "2026-02-21",
+  "note": "no_history_rows / stable_low_drift_low_delta"
+}
