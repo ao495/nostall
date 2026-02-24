@@ -1,118 +1,118 @@
 {
-  "timestamp": "2026-02-23T04:20:02.862340+00:00",
+  "timestamp": "2026-02-24T04:20:02.857475+00:00",
   "field_phase": "Tension",
   "behavior_phase": "Stabilize",
-  "civ_adaptive_coefficient": 0.7109,
-  "civilization_influence_strength": 0.6635,
+  "civ_adaptive_coefficient": 0.7106,
+  "civilization_influence_strength": 0.6631,
   "mini_count": 8,
   "mini_drift_control": -0.2337,
   "mini_action_bias": {
-    "signal": -0.6864,
-    "constraint": -0.7109,
-    "delta": -0.5712
+    "signal": -0.6861,
+    "constraint": -0.7106,
+    "delta": -0.571
   },
-  "mini_xp_gain": 0.4727,
-  "mini_evolution_bias": 0.5442,
+  "mini_xp_gain": 0.4724,
+  "mini_evolution_bias": 0.5437,
   "darwin_bias": {
-    "survival_bonus": 0.4882,
-    "mutation_pressure": 0.3856,
+    "survival_bonus": 0.488,
+    "mutation_pressure": 0.3855,
     "selection_focus": "stability"
   },
   "mini_adjustments": [
     {
       "mini_id": "mini_01",
       "drift_adjust": -0.2337,
-      "xp_gain": 0.4727,
-      "evolution_bias": 0.5442,
+      "xp_gain": 0.4724,
+      "evolution_bias": 0.5437,
       "action_bias": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       }
     },
     {
       "mini_id": "mini_02",
       "drift_adjust": -0.2337,
-      "xp_gain": 0.4727,
-      "evolution_bias": 0.5442,
+      "xp_gain": 0.4724,
+      "evolution_bias": 0.5437,
       "action_bias": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       }
     },
     {
       "mini_id": "mini_03",
       "drift_adjust": -0.2337,
-      "xp_gain": 0.4727,
-      "evolution_bias": 0.5442,
+      "xp_gain": 0.4724,
+      "evolution_bias": 0.5437,
       "action_bias": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       }
     },
     {
       "mini_id": "mini_04",
       "drift_adjust": -0.2337,
-      "xp_gain": 0.4727,
-      "evolution_bias": 0.5442,
+      "xp_gain": 0.4724,
+      "evolution_bias": 0.5437,
       "action_bias": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       }
     },
     {
       "mini_id": "mini_05",
       "drift_adjust": -0.2337,
-      "xp_gain": 0.4727,
-      "evolution_bias": 0.5442,
+      "xp_gain": 0.4724,
+      "evolution_bias": 0.5437,
       "action_bias": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       }
     },
     {
       "mini_id": "mini_06",
       "drift_adjust": -0.2337,
-      "xp_gain": 0.4727,
-      "evolution_bias": 0.5442,
+      "xp_gain": 0.4724,
+      "evolution_bias": 0.5437,
       "action_bias": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       }
     },
     {
       "mini_id": "mini_07",
       "drift_adjust": -0.2337,
-      "xp_gain": 0.4727,
-      "evolution_bias": 0.5442,
+      "xp_gain": 0.4724,
+      "evolution_bias": 0.5437,
       "action_bias": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       }
     },
     {
       "mini_id": "mini_08",
       "drift_adjust": -0.2337,
-      "xp_gain": 0.4727,
-      "evolution_bias": 0.5442,
+      "xp_gain": 0.4724,
+      "evolution_bias": 0.5437,
       "action_bias": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       }
     }
   ],
   "summary": {
     "field_phase": "Tension",
     "behavior_phase": "Stabilize",
-    "civilization_influence_strength": 0.6635,
-    "civ_adaptive_coefficient": 0.7109,
+    "civilization_influence_strength": 0.6631,
+    "civ_adaptive_coefficient": 0.7106,
     "mini_count": 8,
     "dominant_bias_axis": "constraint"
   },
@@ -170,6 +170,15 @@
       "mini_drift_control": -0.2337,
       "mini_xp_gain": 0.4727,
       "mini_evolution_bias": 0.5442
+    },
+    {
+      "timestamp": "2026-02-24T04:20:02.857475+00:00",
+      "field_phase": "Tension",
+      "behavior_phase": "Stabilize",
+      "civilization_influence_strength": 0.6631,
+      "mini_drift_control": -0.2337,
+      "mini_xp_gain": 0.4724,
+      "mini_evolution_bias": 0.5437
     }
   ]
 }

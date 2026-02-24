@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-23T06:00:02.588756+00:00",
+  "timestamp": "2026-02-24T06:00:02.882233+00:00",
   "clade_adaptation_phase": "clade_differentiation",
   "clade_adaptation_index": 0.3503,
   "clade_divergence_gain": 0.218,
@@ -17,14 +17,14 @@
         "balanced_baseline"
       ],
       "profile": {
-        "avg_speciation": 0.2482,
+        "avg_speciation": 0.2483,
         "avg_extinction_risk": 0.5003,
         "avg_pressure": 0.4788,
-        "avg_fitness": 0.4448
+        "avg_fitness": 0.4449
       },
       "policy_bias": {
         "explore_bias": 0.167,
-        "stabilize_bias": 0.5411,
+        "stabilize_bias": 0.541,
         "resource_bias": 0.4603,
         "mutation_bias": 0.3139
       }

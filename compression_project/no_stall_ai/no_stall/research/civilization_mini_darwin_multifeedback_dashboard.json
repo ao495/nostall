@@ -1,41 +1,41 @@
 {
-  "timestamp": "2026-02-23T04:30:02.578997+00:00",
+  "timestamp": "2026-02-24T04:30:03.486819+00:00",
   "field_phase": "Tension",
   "mini_metrics": {
-    "mini_action_effectiveness": 0.5514,
-    "mini_coherence_score": 0.6556,
+    "mini_action_effectiveness": 0.551,
+    "mini_coherence_score": 0.6553,
     "mini_count": 8
   },
   "darwin_metrics": {
-    "survival_rate": 0.4882,
-    "mutation_pressure": 0.3856,
+    "survival_rate": 0.488,
+    "mutation_pressure": 0.3855,
     "diversity_index": 0.5,
     "drift_delta": -0.2337
   },
   "darwin_adaptive_pressure": 0.3994,
   "multifeedback_tensor": {
-    "civ_to_civ": 0.6925,
-    "civ_to_mini": 0.6635,
-    "civ_to_darwin": 0.5237,
-    "mini_to_civ": 0.6556,
-    "mini_to_mini": 0.5514,
-    "mini_to_darwin": 0.5471,
-    "darwin_to_civ": 0.4941,
+    "civ_to_civ": 0.6917,
+    "civ_to_mini": 0.6631,
+    "civ_to_darwin": 0.5232,
+    "mini_to_civ": 0.6553,
+    "mini_to_mini": 0.551,
+    "mini_to_darwin": 0.5466,
+    "darwin_to_civ": 0.494,
     "darwin_to_mini": 0.5513,
     "darwin_to_darwin": 0.6331
   },
   "civilization_influence_delta": {
-    "coherence": 0.3748,
-    "evolution_velocity": 0.3692,
-    "ci": 0.3111,
-    "entropy": -0.2732
+    "coherence": 0.3746,
+    "evolution_velocity": 0.3688,
+    "ci": 0.3106,
+    "entropy": -0.2731
   },
-  "evolution_coupling_index": 0.5962,
-  "cycle_stability_score": 0.709,
+  "evolution_coupling_index": 0.5959,
+  "cycle_stability_score": 0.7088,
   "actions": [
     {
       "action": "maintain_balanced_feedback",
-      "strength": 0.709
+      "strength": 0.7088
     },
     {
       "action": "monitor_darwin_variance",
@@ -44,10 +44,10 @@
   ],
   "summary": {
     "field_phase": "Tension",
-    "evolution_coupling_index": 0.5962,
-    "cycle_stability_score": 0.709,
+    "evolution_coupling_index": 0.5959,
+    "cycle_stability_score": 0.7088,
     "darwin_adaptive_pressure": 0.3994,
-    "mini_coherence_score": 0.6556,
+    "mini_coherence_score": 0.6553,
     "top_action": "maintain_balanced_feedback"
   },
   "history": [
@@ -97,6 +97,14 @@
       "cycle_stability_score": 0.709,
       "darwin_adaptive_pressure": 0.3994,
       "mini_coherence_score": 0.6556,
+      "top_action": "maintain_balanced_feedback"
+    },
+    {
+      "timestamp": "2026-02-24T04:30:03.486819+00:00",
+      "evolution_coupling_index": 0.5959,
+      "cycle_stability_score": 0.7088,
+      "darwin_adaptive_pressure": 0.3994,
+      "mini_coherence_score": 0.6553,
       "top_action": "maintain_balanced_feedback"
     }
   ]

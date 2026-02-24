@@ -1,37 +1,37 @@
 {
-  "timestamp": "2026-02-23T04:10:02.909000+00:00",
+  "timestamp": "2026-02-24T04:10:02.892752+00:00",
   "field_current": {
     "phase": "Tension",
-    "strength": 0.6539,
+    "strength": 0.6563,
     "tension_norm": 1.3139,
-    "coherence_index": 0.4109,
+    "coherence_index": 0.4106,
     "entropy_score": 0.9971
   },
   "weights": {
-    "wt": 0.6789,
-    "wc": 0.2519,
-    "wp": 0.0692
+    "wt": 0.6797,
+    "wc": 0.2516,
+    "wp": 0.0687
   },
   "behavior_vector": {
     "signal": -0.9655,
     "constraint": -1.0,
-    "delta": -0.8035
+    "delta": -0.8036
   },
   "delta_field": {
-    "signal": -0.6555,
-    "constraint": -0.6789,
-    "delta": -0.5455
+    "signal": -0.6563,
+    "constraint": -0.6797,
+    "delta": -0.5462
   },
   "field_next_prediction": {
     "phase": "Tension",
-    "strength": 0.7797,
-    "tension_norm": 1.5973,
-    "coherence_index": 0.362,
+    "strength": 0.7822,
+    "tension_norm": 1.5977,
+    "coherence_index": 0.3617,
     "entropy_score": 0.9981
   },
   "feedback_metrics": {
-    "action_contribution_score": 0.6478,
-    "feedback_confidence": 0.7764,
-    "expected_ci_shift": 0.5033
+    "action_contribution_score": 0.6474,
+    "feedback_confidence": 0.7761,
+    "expected_ci_shift": 0.5026
   }
 }

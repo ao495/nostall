@@ -3,14 +3,14 @@
   "policy_window": 55,
   "global_directives": {
     "insight_mix": {
-      "priority": 0.0369,
-      "novelty": 0.1106,
-      "repair": 0.8525
+      "priority": 0.036,
+      "novelty": 0.108,
+      "repair": 0.856
     },
     "steering": {
-      "signal": 0.1568,
-      "constraint": 0.2227,
-      "delta": 0.2465
+      "signal": 0.1719,
+      "constraint": 0.4138,
+      "delta": 0.2476
     },
     "generation_target": 6,
     "risk_limit": 0.35,
@@ -24,22 +24,22 @@
         "repair": 1.0
       },
       "mix_after": {
-        "priority": 0.0369,
-        "novelty": 0.1106,
-        "repair": 0.8525
+        "priority": 0.036,
+        "novelty": 0.108,
+        "repair": 0.856
       },
       "policy_phase": "Exploration"
     },
     "steering_engine": {
       "before": {
-        "signal": 0.2068,
-        "constraint": 0.2727,
-        "delta": 0.2965
+        "signal": 0.2219,
+        "constraint": 0.4638,
+        "delta": 0.2976
       },
       "after": {
-        "signal": 0.1568,
-        "constraint": 0.2227,
-        "delta": 0.2465
+        "signal": 0.1719,
+        "constraint": 0.4138,
+        "delta": 0.2476
       },
       "max_shift": 0.05
     },
@@ -52,14 +52,14 @@
     "autodrive_engine": {
       "policy_phase": "Exploration",
       "mix_target": {
-        "priority": 0.0369,
-        "novelty": 0.1106,
-        "repair": 0.8525
+        "priority": 0.036,
+        "novelty": 0.108,
+        "repair": 0.856
       },
       "steering_target": {
-        "signal": 0.1568,
-        "constraint": 0.2227,
-        "delta": 0.2465
+        "signal": 0.1719,
+        "constraint": 0.4138,
+        "delta": 0.2476
       },
       "window": 55
     },
@@ -96,16 +96,16 @@
     }
   },
   "summary": {
-    "expected_ci_shift": 0.0476,
+    "expected_ci_shift": 0.0485,
     "expected_cohesion_gain": 0.024,
     "policy_risk_level": "Low",
     "warnings": [],
     "stability": {
-      "policy_consistency": 0.9846,
-      "ci_trend": -0.00012,
+      "policy_consistency": 0.9863,
+      "ci_trend": 0.0044,
       "risk_margin": 0.1819,
       "cohesion_trajectory": 0.024
     }
   },
-  "timestamp": "2026-02-23T02:10:02.602091+00:00"
+  "timestamp": "2026-02-24T02:10:03.341353+00:00"
 }

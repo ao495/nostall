@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-02-23T03:40:02.875615+00:00",
+  "timestamp": "2026-02-24T03:40:02.971287+00:00",
   "evolution_phase": "Contract",
-  "structural_pressure": 0.6035,
+  "structural_pressure": 0.61,
   "weak_point_pressure": 0.6,
   "evolution_vector": {
-    "signal": 0.1892,
-    "constraint": 0.4493,
-    "delta": 0.3615
+    "signal": 0.1826,
+    "constraint": 0.4508,
+    "delta": 0.3666
   },
   "rewire_actions": [],
   "expand_actions": [],
@@ -17,10 +17,10 @@
     },
     {
       "action": "compact_overdense_regions",
-      "weight": 0.7035
+      "weight": 0.71
     }
   ],
-  "expected_ci_gain": 0.3629,
+  "expected_ci_gain": 0.3612,
   "risk_level": "High",
   "top_actions": [
     {
@@ -29,14 +29,14 @@
     },
     {
       "action": "compact_overdense_regions",
-      "weight": 0.7035
+      "weight": 0.71
     }
   ],
   "summary": {
     "evolution_phase": "Contract",
-    "structural_pressure": 0.6035,
+    "structural_pressure": 0.61,
     "weak_point_pressure": 0.6,
-    "expected_ci_gain": 0.3629,
+    "expected_ci_gain": 0.3612,
     "risk_level": "High",
     "top_action": "prune_redundant_nodes"
   }

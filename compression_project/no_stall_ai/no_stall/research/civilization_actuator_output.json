@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-02-23T01:30:03.162612+00:00",
+  "generated_utc": "2026-02-24T01:30:03.162408+00:00",
   "phase": "Stabilize",
-  "ci": 0.2195,
+  "ci": 0.2465,
   "input_navigation_vector": {
     "signal": 0.0,
     "constraint": 0.0,
@@ -19,9 +19,9 @@
   },
   "steering_adjustment": {
     "before": {
-      "signal": 0.4068,
-      "constraint": 0.2227,
-      "delta": 0.2941
+      "signal": 0.4219,
+      "constraint": 0.4138,
+      "delta": 0.2952
     },
     "delta": {
       "signal": 0.0,
@@ -29,9 +29,9 @@
       "delta": 0.0009
     },
     "after": {
-      "signal_target": 0.4068,
-      "constraint_target": 0.2227,
-      "delta_target": 0.295
+      "signal_target": 0.4219,
+      "constraint_target": 0.4138,
+      "delta_target": 0.2961
     }
   },
   "stabilizer_adjustment": {
@@ -54,7 +54,7 @@
   },
   "injection_observation": {
     "generated_count": 0,
-    "avg_injection_weight": 0.3817
+    "avg_injection_weight": 0.4406
   },
   "actions": [
     "Apply insight mix to next generation cycle.",

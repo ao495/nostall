@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-02-23T02:40:04.423954+00:00",
+  "timestamp": "2026-02-24T02:40:03.032454+00:00",
   "target_factor": "ci",
   "dominant_cause": "generation",
   "actions": [
     "target_factor=ci を優先改善",
     "generation を支配因子として調整",
     "mix: priority +0.0800, novelty +0.0200, repair -0.1000",
-    "steering: signal -0.1861, constraint -0.2499, delta -0.2700",
+    "steering: signal -0.2043, constraint -0.4327, delta -0.2763",
     "generation_step=1 を適用"
   ],
   "recommended_policy_adjustment": {

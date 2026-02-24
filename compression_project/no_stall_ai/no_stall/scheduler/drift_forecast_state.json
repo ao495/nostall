@@ -1,6 +1,6 @@
 {
-  "bias_correction": -0.8833809999999999,
+  "bias_correction": -0.7367904374727854,
   "ema_alpha": 0.2,
-  "observations": 5584,
+  "observations": 10736,
   "last_alpha_used": 0.005
 }

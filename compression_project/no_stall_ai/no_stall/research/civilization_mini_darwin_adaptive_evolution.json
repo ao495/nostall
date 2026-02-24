@@ -1,22 +1,22 @@
 {
-  "timestamp": "2026-02-23T05:20:02.724812+00:00",
+  "timestamp": "2026-02-24T05:20:02.569823+00:00",
   "adaptive_evolution_phase": "guided_evolution",
-  "adaptive_evolution_index": 0.567,
-  "ecosystem_sync_score": 0.7079,
+  "adaptive_evolution_index": 0.5669,
+  "ecosystem_sync_score": 0.7078,
   "mini_adaptation": {
-    "drift_adapt": 0.0648,
-    "xp_multiplier": 0.8476,
-    "action_flexibility": 0.6929
+    "drift_adapt": 0.0647,
+    "xp_multiplier": 0.8475,
+    "action_flexibility": 0.6928
   },
   "darwin_adaptation": {
     "mutation_range": 0.7162,
     "selection_pressure": 1.1631,
-    "survival_bias": 0.9549
+    "survival_bias": 0.9548
   },
   "actions": [
     {
       "action": "maintain_guided_adaptation",
-      "strength": 0.567,
+      "strength": 0.5669,
       "reason": "balanced_growth"
     }
   ]

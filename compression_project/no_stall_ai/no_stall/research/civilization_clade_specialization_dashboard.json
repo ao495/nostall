@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-23T06:10:02.606085+00:00",
+  "timestamp": "2026-02-24T06:10:03.068531+00:00",
   "specialization_phase": "early_specialization",
   "specialization_index": 0.3801,
   "specialization_axis_score": {
@@ -93,6 +93,14 @@
     },
     {
       "timestamp": "2026-02-23T06:10:02.606085+00:00",
+      "specialization_phase": "early_specialization",
+      "specialization_index": 0.3801,
+      "clade_count": 1,
+      "top_axis": "resource_concentration",
+      "top_action": "increase_clade_role_strength"
+    },
+    {
+      "timestamp": "2026-02-24T06:10:03.068531+00:00",
       "specialization_phase": "early_specialization",
       "specialization_index": 0.3801,
       "clade_count": 1,

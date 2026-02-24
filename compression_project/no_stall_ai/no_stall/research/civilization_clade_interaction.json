@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-02-23T06:20:02.787806+00:00",
+  "timestamp": "2026-02-24T06:20:03.291445+00:00",
   "interaction_phase": "light_competition",
   "competition_pressure": 0.4102,
-  "cooperation_gain": 0.7539,
+  "cooperation_gain": 0.7538,
   "interference_index": 0.2002,
   "hybridization_potential": 0.6546,
   "clade_influence_balance": {
@@ -28,7 +28,7 @@
   "actions": [
     {
       "action": "rebalance_clade_roles",
-      "strength": 0.7539,
+      "strength": 0.7538,
       "reason": "light_competition"
     },
     {

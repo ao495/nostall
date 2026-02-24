@@ -1,35 +1,35 @@
 {
-  "timestamp": "2026-02-23T05:10:02.807175+00:00",
+  "timestamp": "2026-02-24T05:10:02.961660+00:00",
   "internal_adaptation_phase": "restructure",
-  "internal_adaptation_index": 0.4815,
+  "internal_adaptation_index": 0.4813,
   "constraint_absorption_curve": {
-    "resource_absorption": 0.2668,
-    "communication_absorption": 0.2979,
-    "noise_absorption": 0.119
+    "resource_absorption": 0.2667,
+    "communication_absorption": 0.2977,
+    "noise_absorption": 0.1189
   },
   "internal_stability_map": {
-    "coherence_before": 0.4109,
-    "coherence_after": 0.4026,
+    "coherence_before": 0.4106,
+    "coherence_after": 0.4023,
     "tension_before": 1.0,
     "tension_after": 0.9615,
-    "field_strength_before": 0.6539,
-    "field_strength_after": 0.6877
+    "field_strength_before": 0.6563,
+    "field_strength_after": 0.6902
   },
   "internal_shift_vector": {
     "coherence_shift": -0.0415,
-    "tension_shift": -0.1924,
-    "density_shift": -0.0077,
-    "potential_shift": 0.1855
+    "tension_shift": -0.1925,
+    "density_shift": -0.0078,
+    "potential_shift": 0.1854
   },
   "behavior_vector_before": {
     "signal": -0.9655,
     "constraint": -1.0,
-    "delta": -0.8035
+    "delta": -0.8036
   },
   "behavior_vector_after": {
     "signal": -0.99,
     "constraint": -0.9928,
-    "delta": -0.8401
+    "delta": -0.8402
   },
   "actions": [
     {
@@ -39,14 +39,14 @@
     },
     {
       "action": "recompose_density_map",
-      "strength": 0.0077,
+      "strength": 0.0078,
       "reason": "field_reconfiguration"
     }
   ],
   "summary": {
     "internal_adaptation_phase": "restructure",
-    "internal_adaptation_index": 0.4815,
-    "coherence_after": 0.4026,
+    "internal_adaptation_index": 0.4813,
+    "coherence_after": 0.4023,
     "tension_after": 0.9615,
     "top_action": "rebalance_internal_axes"
   },
@@ -96,6 +96,14 @@
       "internal_adaptation_phase": "restructure",
       "internal_adaptation_index": 0.4815,
       "coherence_after": 0.4026,
+      "tension_after": 0.9615,
+      "top_action": "rebalance_internal_axes"
+    },
+    {
+      "timestamp": "2026-02-24T05:10:02.961660+00:00",
+      "internal_adaptation_phase": "restructure",
+      "internal_adaptation_index": 0.4813,
+      "coherence_after": 0.4023,
       "tension_after": 0.9615,
       "top_action": "rebalance_internal_axes"
     }

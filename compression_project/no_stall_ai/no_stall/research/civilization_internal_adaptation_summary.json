@@ -1,7 +1,7 @@
 {
   "internal_adaptation_phase": "restructure",
-  "internal_adaptation_index": 0.4815,
-  "coherence_after": 0.4026,
+  "internal_adaptation_index": 0.4813,
+  "coherence_after": 0.4023,
   "tension_after": 0.9615,
   "top_action": "rebalance_internal_axes"
 }

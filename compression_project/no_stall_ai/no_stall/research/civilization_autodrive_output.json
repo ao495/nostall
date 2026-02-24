@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-02-23T01:40:02.600751+00:00",
+  "generated_utc": "2026-02-24T01:40:03.006535+00:00",
   "mode": "Recovery",
   "phase": "Stabilize",
-  "ci": 0.2195,
+  "ci": 0.2465,
   "inputs": {
-    "flow_rate": 0.4742,
+    "flow_rate": 0.4713,
     "tension": 1.0,
     "cohesion": 0.0608,
     "entropy": 0.1168,
@@ -22,14 +22,14 @@
     "repair": 1.0
   },
   "steering_before": {
-    "signal": 0.4068,
-    "constraint": 0.2227,
-    "delta": 0.2941
+    "signal": 0.4219,
+    "constraint": 0.4138,
+    "delta": 0.2952
   },
   "steering_after": {
-    "signal_target": 0.2068,
-    "constraint_target": 0.2727,
-    "delta_target": 0.2965
+    "signal_target": 0.2219,
+    "constraint_target": 0.4638,
+    "delta_target": 0.2976
   },
   "generation_before": 5,
   "generation_after": 5,
@@ -50,6 +50,6 @@
   },
   "injection_snapshot": {
     "generated_count": 0,
-    "avg_weight": 0.3817
+    "avg_weight": 0.4406
   }
 }

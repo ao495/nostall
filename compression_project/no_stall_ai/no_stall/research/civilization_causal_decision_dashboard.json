@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-02-23T02:40:04.423954+00:00",
+  "timestamp": "2026-02-24T02:40:03.032454+00:00",
   "target_factor": "ci",
   "dominant_cause": "generation",
-  "decision_strength": 0.3538,
+  "decision_strength": 0.3415,
   "constraints_passed": false,
   "policy_adjustment_needed": false,
   "decision_vector": {
@@ -22,19 +22,19 @@
       "repair": -0.1
     },
     "steering_before": {
-      "signal": 0.2068,
-      "constraint": 0.2727,
-      "delta": 0.2965
+      "signal": 0.2219,
+      "constraint": 0.4638,
+      "delta": 0.2976
     },
     "steering_after": {
-      "signal": 0.0207,
-      "constraint": 0.0228,
-      "delta": 0.0265
+      "signal": 0.0176,
+      "constraint": 0.0311,
+      "delta": 0.0213
     },
     "steering_delta": {
-      "signal": -0.1861,
-      "constraint": -0.2499,
-      "delta": -0.27
+      "signal": -0.2043,
+      "constraint": -0.4327,
+      "delta": -0.2763
     },
     "generation_before": 5,
     "generation_step": 1,
@@ -42,7 +42,7 @@
     "risk_adjustment": -0.06
   },
   "reasoning": [
-    "dominant_strength=0.7414, impact_scale=0.2000",
+    "dominant_strength=0.7015, impact_scale=0.2000",
     "ci path selected: priority-up for growth",
     "steering_cap applied (0.0700)"
   ],
@@ -50,7 +50,7 @@
     "target_factor=ci を優先改善",
     "generation を支配因子として調整",
     "mix: priority +0.0800, novelty +0.0200, repair -0.1000",
-    "steering: signal -0.1861, constraint -0.2499, delta -0.2700",
+    "steering: signal -0.2043, constraint -0.4327, delta -0.2763",
     "generation_step=1 を適用"
   ],
   "recommended_policy_adjustment": {
@@ -185,6 +185,26 @@
         "signal": -0.1861,
         "constraint": -0.2499,
         "delta": -0.27
+      }
+    },
+    {
+      "timestamp": "2026-02-24T02:40:03.032454+00:00",
+      "target_factor": "ci",
+      "dominant_cause": "generation",
+      "decision_strength": 0.3415,
+      "decision_strength_delta": -0.0123,
+      "constraints_passed": false,
+      "policy_adjustment_needed": false,
+      "generation_step": 1,
+      "mix_delta": {
+        "priority": 0.08,
+        "novelty": 0.02,
+        "repair": -0.1
+      },
+      "steering_delta": {
+        "signal": -0.2043,
+        "constraint": -0.4327,
+        "delta": -0.2763
       }
     }
   ]

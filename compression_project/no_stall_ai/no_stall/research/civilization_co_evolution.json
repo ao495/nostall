@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-23T06:40:02.671530+00:00",
+  "timestamp": "2026-02-24T06:40:03.066966+00:00",
   "co_evolution_phase": "moderate_coupling",
   "co_evolution_coupling": 0.4716,
   "evolution_drift": 0.3581,
@@ -11,14 +11,14 @@
   "pressure_channels": {
     "evolutionary_pressure_index": 0.4918,
     "adaptive_evolution_boost": 0.3961,
-    "internal_adaptation_shift": 0.6883,
+    "internal_adaptation_shift": 0.6882,
     "environment_evolution_shift": 0.4943,
     "specialization_index": 0.3801,
     "clade_adaptation_index": 0.3503
   },
   "constraints": {
     "constraint_pressure": 0.7182,
-    "internal_adaptation_index": 0.4815
+    "internal_adaptation_index": 0.4813
   },
   "actions": [
     {

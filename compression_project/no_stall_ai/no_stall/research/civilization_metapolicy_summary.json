@@ -1,12 +1,12 @@
 {
   "policy_phase": "Exploration",
   "policy_window": 55,
-  "ci_target": 0.2748,
-  "drift_target": 0.9816,
+  "ci_target": 0.3005,
+  "drift_target": 0.982,
   "insight_mix_target": {
-    "priority": 0.0369,
-    "novelty": 0.1106,
-    "repair": 0.8525
+    "priority": 0.036,
+    "novelty": 0.108,
+    "repair": 0.856
   },
   "steering_target": {
     "signal": 0.03,
@@ -14,7 +14,7 @@
     "delta": 0.01
   },
   "generation_target": 6,
-  "meta_confidence_score": 0.3687,
+  "meta_confidence_score": 0.3599,
   "warnings": [
     "drift_instability_high",
     "low_ci",

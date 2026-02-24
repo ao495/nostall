@@ -1,11 +1,11 @@
 {
-  "expected_ci_shift": 0.0476,
+  "expected_ci_shift": 0.0485,
   "expected_cohesion_gain": 0.024,
   "policy_risk_level": "Low",
   "warnings": [],
   "stability": {
-    "policy_consistency": 0.9846,
-    "ci_trend": -0.00012,
+    "policy_consistency": 0.9863,
+    "ci_trend": 0.0044,
     "risk_margin": 0.1819,
     "cohesion_trajectory": 0.024
   },
@@ -13,14 +13,14 @@
   "policy_window": 55,
   "global_directives": {
     "insight_mix": {
-      "priority": 0.0369,
-      "novelty": 0.1106,
-      "repair": 0.8525
+      "priority": 0.036,
+      "novelty": 0.108,
+      "repair": 0.856
     },
     "steering": {
-      "signal": 0.1568,
-      "constraint": 0.2227,
-      "delta": 0.2465
+      "signal": 0.1719,
+      "constraint": 0.4138,
+      "delta": 0.2476
     },
     "generation_target": 6,
     "risk_limit": 0.35,

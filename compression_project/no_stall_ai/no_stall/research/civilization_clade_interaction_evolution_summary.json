@@ -2,7 +2,7 @@
   "interaction_evolution_phase": "high_dynamic",
   "evolutionary_pressure_index": 0.4918,
   "adaptive_evolution_boost": 0.3961,
-  "internal_adaptation_shift": 0.6883,
+  "internal_adaptation_shift": 0.6882,
   "environment_evolution_shift": 0.4943,
   "dominant_axis": "resource_concentration",
   "top_action": "increase_adaptive_diversity"

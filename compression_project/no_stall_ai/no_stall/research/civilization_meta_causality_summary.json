@@ -3,46 +3,46 @@
   "causal_priority": [
     "generation",
     "novelty_mix",
+    "priority_strength",
     "diversity",
     "judge_score",
-    "ci",
     "decline_pressure",
-    "priority_strength",
-    "novelty_rate"
+    "ci",
+    "stability"
   ],
   "top_causal_rules": [
     {
       "rule": "generation -> decline_pressure",
-      "causality": 0.7414,
-      "confidence": 0.7391,
+      "causality": 0.7015,
+      "confidence": 0.7308,
       "recommendation": "generation を調整して decline_pressure を最適化"
     },
     {
-      "rule": "generation -> judge_score",
-      "causality": 0.7125,
-      "confidence": 0.7157,
-      "recommendation": "generation を調整して judge_score を最適化"
-    },
-    {
-      "rule": "generation -> diversity",
-      "causality": 0.7094,
-      "confidence": 0.6751,
-      "recommendation": "generation を調整して diversity を最適化"
-    },
-    {
-      "rule": "generation -> ci",
-      "causality": 0.7027,
-      "confidence": 0.7077,
-      "recommendation": "generation を 抑制して CI を改善"
+      "rule": "ci -> judge_score",
+      "causality": 0.6847,
+      "confidence": 0.9593,
+      "recommendation": "ci を調整して judge_score を最適化"
     },
     {
       "rule": "nav_signal -> nav_constraint",
-      "causality": 0.6947,
-      "confidence": 0.8267,
+      "causality": 0.6837,
+      "confidence": 0.8229,
       "recommendation": "nav_signal を調整して nav_constraint を最適化"
+    },
+    {
+      "rule": "nav_signal -> nav_delta",
+      "causality": 0.6837,
+      "confidence": 0.8229,
+      "recommendation": "nav_signal を調整して nav_delta を最適化"
+    },
+    {
+      "rule": "nav_constraint -> nav_signal",
+      "causality": 0.6824,
+      "confidence": 0.8229,
+      "recommendation": "nav_constraint を調整して nav_signal を最適化"
     }
   ],
-  "edge_count": 103,
+  "edge_count": 106,
   "node_count": 16,
   "recommended_policy_adjustment": {
     "insight_mix": {

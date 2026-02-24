@@ -1,19 +1,19 @@
 {
-  "timestamp": "2026-02-23T04:00:02.682114+00:00",
+  "timestamp": "2026-02-24T04:00:02.637922+00:00",
   "behavior_phase": "Stabilize",
   "field_phase": "Tension",
   "weights": {
-    "alpha": 0.6789,
-    "beta": 0.2519,
-    "gamma": 0.0692
+    "alpha": 0.6797,
+    "beta": 0.2516,
+    "gamma": 0.0687
   },
   "behavior_vector": {
     "signal": -0.9655,
     "constraint": -1.0,
-    "delta": -0.8035
+    "delta": -0.8036
   },
   "behavior_strength": 0.927,
-  "expected_ci_gain": 0.3618,
+  "expected_ci_gain": 0.3607,
   "actions": [
     {
       "action": "damp_tension_oscillation",
@@ -21,11 +21,11 @@
     },
     {
       "action": "increase_repair_bias",
-      "strength": 0.5616
+      "strength": 0.5625
     },
     {
       "action": "limit_delta_spike",
-      "strength": 0.4017
+      "strength": 0.4018
     }
   ],
   "top_actions": [
@@ -35,18 +35,18 @@
     },
     {
       "action": "increase_repair_bias",
-      "strength": 0.5616
+      "strength": 0.5625
     },
     {
       "action": "limit_delta_spike",
-      "strength": 0.4017
+      "strength": 0.4018
     }
   ],
   "summary": {
     "behavior_phase": "Stabilize",
     "field_phase": "Tension",
     "behavior_strength": 0.927,
-    "expected_ci_gain": 0.3618,
+    "expected_ci_gain": 0.3607,
     "top_action": "damp_tension_oscillation"
   },
   "history": [
@@ -90,6 +90,13 @@
       "behavior_phase": "Stabilize",
       "behavior_strength": 0.927,
       "expected_ci_gain": 0.3618,
+      "top_action": "damp_tension_oscillation"
+    },
+    {
+      "timestamp": "2026-02-24T04:00:02.637922+00:00",
+      "behavior_phase": "Stabilize",
+      "behavior_strength": 0.927,
+      "expected_ci_gain": 0.3607,
       "top_action": "damp_tension_oscillation"
     }
   ]

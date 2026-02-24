@@ -1,7 +1,7 @@
 {
   "kernel_version": "1.0",
   "kernel_state": "Cautious",
-  "timestamp": "2026-02-23T02:20:03.217200+00:00",
+  "timestamp": "2026-02-24T02:20:02.552120+00:00",
   "invariants": {
     "ci_drop_guard": "PASS",
     "ci_floor_guard": "PASS",
@@ -22,12 +22,12 @@
     "policy_ci_target_guard": "WARN"
   },
   "metrics": {
-    "ci": 0.2195,
+    "ci": 0.2465,
     "tension": 1.0,
     "cohesion": 0.0608,
     "entropy": 0.1168,
     "decline_risk": 0.1681,
-    "flow_rate": 0.4742,
+    "flow_rate": 0.4713,
     "repair_ratio": 0.9091,
     "novelty_ratio": 0.0455
   },

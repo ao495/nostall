@@ -3,13 +3,13 @@
     "level": 1,
     "name": "Warning"
   },
-  "judge_score": 0.2433,
+  "judge_score": 0.2528,
   "nonlinear": false,
   "phase_prediction": {
     "distribution": {
       "Growth": 0.0,
       "Stability": 0.8319,
-      "Recovery": 0.7805,
+      "Recovery": 0.7535,
       "Decline": 0.1681,
       "Nonlinear": 0.0
     },

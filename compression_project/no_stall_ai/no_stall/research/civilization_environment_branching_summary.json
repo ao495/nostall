@@ -1,8 +1,8 @@
 {
   "environment_branching_phase": "branching_bootstrap",
   "branch_count": 4,
-  "environment_branching_index": 0.0096,
+  "environment_branching_index": 0.0097,
   "trajectory_divergence": 0.3435,
-  "branch_stability": 0.6859,
+  "branch_stability": 0.6858,
   "top_action": "amplify_environment_delta"
 }

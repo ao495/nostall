@@ -1,7 +1,7 @@
 {
   "kernel_version": "1.0",
-  "timestamp": "2026-02-23T02:20:03.217200+00:00",
-  "ci_baseline": 0.2195,
+  "timestamp": "2026-02-24T02:20:02.552120+00:00",
+  "ci_baseline": 0.2465,
   "risk_ceiling": 0.8,
   "tension_ceiling": 1.25,
   "entropy_floor": 0.08,
@@ -43,12 +43,12 @@
     "steering_delta_cap": 0.01
   },
   "metrics": {
-    "ci": 0.2195,
+    "ci": 0.2465,
     "tension": 1.0,
     "cohesion": 0.0608,
     "entropy": 0.1168,
     "decline_risk": 0.1681,
-    "flow_rate": 0.4742,
+    "flow_rate": 0.4713,
     "repair_ratio": 0.9091,
     "novelty_ratio": 0.0455
   }

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-02-24T00:55:03.405565+00:00",
+  "generated_utc": "2026-02-24T06:40:04.096383+00:00",
   "api_dashboard": {
     "path": "no_stall\\ab_test\\dashboard\\api_law_dashboard.html",
     "exists": "false",
@@ -247,192 +247,192 @@
   "civilization_lattice_dashboard": {
     "path": "no_stall\\research\\civilization_lattice_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T01:00:03.319478+00:00"
+    "mtime_utc": "2026-02-24T01:22:27.015862+00:00"
   },
   "civilization_forecast_dashboard": {
     "path": "no_stall\\research\\civilization_forecast_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T01:10:03.505696+00:00"
+    "mtime_utc": "2026-02-24T01:22:27.014452+00:00"
   },
   "civilization_navigation_dashboard": {
     "path": "no_stall\\research\\civilization_navigation_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T01:20:03.498723+00:00"
+    "mtime_utc": "2026-02-24T01:22:27.018862+00:00"
   },
   "civilization_actuator_dashboard": {
     "path": "no_stall\\research\\civilization_actuator_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T01:30:03.490596+00:00"
+    "mtime_utc": "2026-02-24T01:30:03.466303+00:00"
   },
   "civilization_autodrive_dashboard": {
     "path": "no_stall\\research\\civilization_autodrive_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T01:40:02.897189+00:00"
+    "mtime_utc": "2026-02-24T01:40:03.310152+00:00"
   },
   "civilization_judge_dashboard": {
     "path": "no_stall\\research\\civilization_judge_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T01:50:03.390846+00:00"
+    "mtime_utc": "2026-02-24T01:50:03.539495+00:00"
   },
   "civilization_metasupervisor_dashboard": {
     "path": "no_stall\\research\\civilization_metasupervisor_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T01:55:03.511415+00:00"
+    "mtime_utc": "2026-02-24T01:55:02.722635+00:00"
   },
   "civilization_metapolicy_dashboard": {
     "path": "no_stall\\research\\civilization_metapolicy_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T02:00:03.528184+00:00"
+    "mtime_utc": "2026-02-24T02:00:03.479472+00:00"
   },
   "civilization_policy_orchestrator_dashboard": {
     "path": "no_stall\\research\\civilization_policy_orchestrator_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T02:10:02.898923+00:00"
+    "mtime_utc": "2026-02-24T02:10:03.646938+00:00"
   },
   "civilization_alignment_kernel_dashboard": {
     "path": "no_stall\\research\\civilization_alignment_kernel_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T02:20:03.526812+00:00"
+    "mtime_utc": "2026-02-24T02:20:02.869376+00:00"
   },
   "civilization_meta_causality_dashboard": {
     "path": "no_stall\\research\\civilization_meta_causality_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T02:30:03.484676+00:00"
+    "mtime_utc": "2026-02-24T02:30:02.894492+00:00"
   },
   "civilization_causal_decision_dashboard": {
     "path": "no_stall\\research\\civilization_causal_decision_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T02:40:04.812283+00:00"
+    "mtime_utc": "2026-02-24T02:40:03.343749+00:00"
   },
   "civilization_multiagent_dashboard": {
     "path": "no_stall\\research\\civilization_multiagent_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T02:50:03.909505+00:00"
+    "mtime_utc": "2026-02-24T02:50:03.744087+00:00"
   },
   "civilization_autoexecutor_dashboard": {
     "path": "no_stall\\research\\civilization_autoexecutor_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T03:00:04.202808+00:00"
+    "mtime_utc": "2026-02-24T03:00:05.844798+00:00"
   },
   "civilization_autofeedback_dashboard": {
     "path": "no_stall\\research\\civilization_autofeedback_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T03:10:03.540618+00:00"
+    "mtime_utc": "2026-02-24T03:10:03.079468+00:00"
   },
   "civilization_adaptive_loop_dashboard": {
     "path": "no_stall\\research\\civilization_adaptive_loop_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T03:20:03.271235+00:00"
+    "mtime_utc": "2026-02-24T03:20:02.785504+00:00"
   },
   "civilization_structural_intelligence_dashboard": {
     "path": "no_stall\\research\\civilization_structural_intelligence_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T03:30:03.137873+00:00"
+    "mtime_utc": "2026-02-24T03:30:02.917174+00:00"
   },
   "civilization_structural_evolution_dashboard": {
     "path": "no_stall\\research\\civilization_structural_evolution_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T03:40:03.204862+00:00"
+    "mtime_utc": "2026-02-24T03:40:03.359372+00:00"
   },
   "civilization_structural_coherence_dashboard": {
     "path": "no_stall\\research\\civilization_structural_coherence_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T03:50:03.389964+00:00"
+    "mtime_utc": "2026-02-24T03:50:03.330638+00:00"
   },
   "civilization_structural_field_dashboard": {
     "path": "no_stall\\research\\civilization_structural_field_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T03:55:03.157249+00:00"
+    "mtime_utc": "2026-02-24T03:55:03.043430+00:00"
   },
   "civilization_behavioral_dynamics_dashboard": {
     "path": "no_stall\\research\\civilization_behavioral_dynamics_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T04:00:02.997781+00:00"
+    "mtime_utc": "2026-02-24T04:00:02.992603+00:00"
   },
   "civilization_behavior_evolution_feedback_dashboard": {
     "path": "no_stall\\research\\civilization_behavior_evolution_feedback_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T04:10:03.284002+00:00"
+    "mtime_utc": "2026-02-24T04:10:03.283356+00:00"
   },
   "civilization_mini_adapter_dashboard": {
     "path": "no_stall\\research\\civilization_mini_adapter_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T04:20:03.179181+00:00"
+    "mtime_utc": "2026-02-24T04:20:03.247821+00:00"
   },
   "civilization_mini_darwin_multifeedback_dashboard": {
     "path": "no_stall\\research\\civilization_mini_darwin_multifeedback_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T04:30:02.885530+00:00"
+    "mtime_utc": "2026-02-24T04:30:03.813373+00:00"
   },
   "parallel_civilizations_dashboard": {
     "path": "no_stall\\research\\parallel_civilizations_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T04:40:02.977852+00:00"
+    "mtime_utc": "2026-02-24T04:40:03.633018+00:00"
   },
   "civilization_diversity_coherence_dashboard": {
     "path": "no_stall\\research\\civilization_diversity_coherence_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T04:50:03.209404+00:00"
+    "mtime_utc": "2026-02-24T04:50:03.517153+00:00"
   },
   "civilization_external_constraints_dashboard": {
     "path": "no_stall\\research\\civilization_external_constraints_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T05:00:03.274280+00:00"
+    "mtime_utc": "2026-02-24T05:00:03.158829+00:00"
   },
   "civilization_internal_adaptation_dashboard": {
     "path": "no_stall\\research\\civilization_internal_adaptation_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T05:10:03.144462+00:00"
+    "mtime_utc": "2026-02-24T05:10:03.273492+00:00"
   },
   "civilization_mini_darwin_adaptive_dashboard": {
     "path": "no_stall\\research\\civilization_mini_darwin_adaptive_evolution_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T05:20:03.131372+00:00"
+    "mtime_utc": "2026-02-24T05:20:02.880261+00:00"
   },
   "civilization_multi_environment_dashboard": {
     "path": "no_stall\\research\\civilization_multi_environment_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T05:30:03.171386+00:00"
+    "mtime_utc": "2026-02-24T05:30:02.933196+00:00"
   },
   "civilization_environment_branching_dashboard": {
     "path": "no_stall\\research\\civilization_environment_branching_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T05:40:02.978851+00:00"
+    "mtime_utc": "2026-02-24T05:40:02.948709+00:00"
   },
   "civilization_environment_evolution_dashboard": {
     "path": "no_stall\\research\\civilization_environment_evolution_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T05:50:02.898319+00:00"
+    "mtime_utc": "2026-02-24T05:50:03.319204+00:00"
   },
   "civilization_environment_speciation_dashboard": {
     "path": "no_stall\\research\\civilization_environment_speciation_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T05:55:02.907856+00:00"
+    "mtime_utc": "2026-02-24T05:55:03.273315+00:00"
   },
   "civilization_clade_adaptation_dashboard": {
     "path": "no_stall\\research\\civilization_clade_adaptation_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T06:00:02.899462+00:00"
+    "mtime_utc": "2026-02-24T06:00:03.188507+00:00"
   },
   "civilization_clade_specialization_dashboard": {
     "path": "no_stall\\research\\civilization_clade_specialization_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T06:10:02.912799+00:00"
+    "mtime_utc": "2026-02-24T06:10:03.381412+00:00"
   },
   "civilization_clade_interaction_dashboard": {
     "path": "no_stall\\research\\civilization_clade_interaction_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T06:20:03.106579+00:00"
+    "mtime_utc": "2026-02-24T06:20:03.621420+00:00"
   },
   "civilization_clade_interaction_evolution_dashboard": {
     "path": "no_stall\\research\\civilization_clade_interaction_evolution_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T06:30:03.137760+00:00"
+    "mtime_utc": "2026-02-24T06:30:03.338451+00:00"
   },
   "civilization_co_evolution_dashboard": {
     "path": "no_stall\\research\\civilization_co_evolution_dashboard.html",
     "exists": "true",
-    "mtime_utc": "2026-02-23T06:40:02.977466+00:00"
+    "mtime_utc": "2026-02-24T06:40:03.379096+00:00"
   },
   "civilization_co_evolution_field_dashboard": {
     "path": "no_stall\\research\\civilization_co_evolution_field_dashboard.html",

@@ -13,6 +13,35 @@
       "timestamp": "2026-02-24T00:35:09.770800+00:00"
     },
     "applied_schedule_changes": null,
-    "applied_heal_actions": null
+    "applied_heal_actions": [
+      {
+        "task": "NoStall_APILaw",
+        "initial_status": "failed",
+        "retry_status": "success",
+        "retry_result": 0,
+        "timestamp": "2026-02-24T03:58:45.074948+00:00"
+      },
+      {
+        "task": "NoStall_CausalAdoption",
+        "initial_status": "failed",
+        "retry_status": "success",
+        "retry_result": 0,
+        "timestamp": "2026-02-24T03:58:45.074982+00:00"
+      },
+      {
+        "task": "NoStall_HyperLaw",
+        "initial_status": "failed",
+        "retry_status": "success",
+        "retry_result": 0,
+        "timestamp": "2026-02-24T03:58:45.074991+00:00"
+      },
+      {
+        "task": "NoStall_LineageFactorTuning",
+        "initial_status": "failed",
+        "retry_status": "success",
+        "retry_result": 0,
+        "timestamp": "2026-02-24T03:58:45.074996+00:00"
+      }
+    ]
   }
 }

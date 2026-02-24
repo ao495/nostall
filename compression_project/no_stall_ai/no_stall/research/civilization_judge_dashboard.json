@@ -3,13 +3,13 @@
     "level": 1,
     "name": "Warning"
   },
-  "judge_score": 0.2433,
+  "judge_score": 0.2528,
   "nonlinear": false,
   "phase_prediction": {
     "distribution": {
       "Growth": 0.0,
       "Stability": 0.8319,
-      "Recovery": 0.7805,
+      "Recovery": 0.7535,
       "Decline": 0.1681,
       "Nonlinear": 0.0
     },
@@ -53,15 +53,15 @@
     "keep_repair_heavy"
   ],
   "metrics": {
-    "ci": 0.2195,
+    "ci": 0.2465,
     "tension": 1.0,
     "cohesion": 0.0608,
     "entropy": 0.1168,
-    "flow_rate": 0.4742,
+    "flow_rate": 0.4713,
     "drift_instability": 1.0,
     "decline_risk": 0.1681,
     "growth_probability": 0.0,
     "navigation_alignment": 0.002
   },
-  "timestamp": "2026-02-23T01:50:03.091463+00:00"
+  "timestamp": "2026-02-24T01:50:03.223189+00:00"
 }

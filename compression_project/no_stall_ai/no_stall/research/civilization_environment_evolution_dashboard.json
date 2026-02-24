@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-02-23T05:50:02.581252+00:00",
+  "timestamp": "2026-02-24T05:50:02.993700+00:00",
   "environment_evolution_phase": "delta_amplification",
   "environment_count": 4,
-  "delta_amplification": 0.3529,
+  "delta_amplification": 0.353,
   "environment_evolution_index": 0.3949,
   "environment_speciation_score": 0.2483,
   "environment_extinction_risk": 0.5003,
-  "multiworld_resilience": 0.5711,
-  "evolution_energy": 0.3092,
+  "multiworld_resilience": 0.5709,
+  "evolution_energy": 0.3093,
   "environment_rows": [
     {
       "environment": "resource_scarcity",
@@ -20,15 +20,15 @@
         "noise": 0.3738
       },
       "constraint_pressure": 0.51,
-      "avg_civilization_fitness": 0.4385,
+      "avg_civilization_fitness": 0.4386,
       "evolution_vector": {
-        "signal": 0.364,
+        "signal": 0.3639,
         "constraint": 0.2696,
-        "delta": 0.2851
+        "delta": 0.2852
       },
       "environment_attractor_strength": 0.6359,
-      "speciation_score": 0.2439,
-      "extinction_risk": 0.5143
+      "speciation_score": 0.244,
+      "extinction_risk": 0.5144
     },
     {
       "environment": "communication_delay",
@@ -41,13 +41,13 @@
         "noise": 0.3762
       },
       "constraint_pressure": 0.5117,
-      "avg_civilization_fitness": 0.4382,
+      "avg_civilization_fitness": 0.4383,
       "evolution_vector": {
-        "signal": 0.3635,
+        "signal": 0.3634,
         "constraint": 0.2696,
-        "delta": 0.2851
+        "delta": 0.2852
       },
-      "environment_attractor_strength": 0.6354,
+      "environment_attractor_strength": 0.6353,
       "speciation_score": 0.2437,
       "extinction_risk": 0.5151
     },
@@ -62,13 +62,13 @@
         "noise": 0.6138
       },
       "constraint_pressure": 0.5167,
-      "avg_civilization_fitness": 0.4372,
+      "avg_civilization_fitness": 0.4373,
       "evolution_vector": {
         "signal": 0.362,
         "constraint": 0.2696,
-        "delta": 0.2851
+        "delta": 0.2852
       },
-      "environment_attractor_strength": 0.6339,
+      "environment_attractor_strength": 0.6338,
       "speciation_score": 0.243,
       "extinction_risk": 0.5174
     },
@@ -83,13 +83,13 @@
         "noise": 0.2162
       },
       "constraint_pressure": 0.3767,
-      "avg_civilization_fitness": 0.4652,
+      "avg_civilization_fitness": 0.4653,
       "evolution_vector": {
         "signal": 0.4026,
         "constraint": 0.2696,
-        "delta": 0.2851
+        "delta": 0.2852
       },
-      "environment_attractor_strength": 0.6759,
+      "environment_attractor_strength": 0.6758,
       "speciation_score": 0.2624,
       "extinction_risk": 0.4544
     }
@@ -97,7 +97,7 @@
   "actions": [
     {
       "action": "amplify_environment_delta",
-      "strength": 0.3529,
+      "strength": 0.353,
       "reason": "low_environment_differentiation"
     },
     {
@@ -112,7 +112,7 @@
     "environment_evolution_index": 0.3949,
     "environment_speciation_score": 0.2483,
     "environment_extinction_risk": 0.5003,
-    "multiworld_resilience": 0.5711,
+    "multiworld_resilience": 0.5709,
     "top_action": "amplify_environment_delta"
   },
   "history": [
@@ -177,6 +177,15 @@
       "environment_speciation_score": 0.2483,
       "environment_extinction_risk": 0.5003,
       "multiworld_resilience": 0.5711,
+      "top_action": "amplify_environment_delta"
+    },
+    {
+      "timestamp": "2026-02-24T05:50:02.993700+00:00",
+      "environment_evolution_phase": "delta_amplification",
+      "environment_evolution_index": 0.3949,
+      "environment_speciation_score": 0.2483,
+      "environment_extinction_risk": 0.5003,
+      "multiworld_resilience": 0.5709,
       "top_action": "amplify_environment_delta"
     }
   ]

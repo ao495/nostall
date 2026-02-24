@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-02-23T03:10:03.233485+00:00",
+  "timestamp": "2026-02-24T03:10:02.765851+00:00",
   "feedback_phase": "Reset",
-  "score_overall": 0.3709,
+  "score_overall": 0.3585,
   "feedback_weights": {
-    "causality": 0.7405,
-    "decision": 0.283,
-    "consensus": 0.1397,
-    "execution": 0.065
+    "causality": 0.7132,
+    "decision": 0.2732,
+    "consensus": 0.1395,
+    "execution": 0.0636
   },
   "correction_vector": {
     "mix_adjust": {
@@ -21,17 +21,17 @@
       "delta": 0.0
     }
   },
-  "reinforcement_signal": 0.1312,
+  "reinforcement_signal": 0.1224,
   "requires_reset": true,
-  "expected_ci_shift_next": -0.0003,
+  "expected_ci_shift_next": -0.008,
   "kernel_passed": false,
   "kernel_fail_streak": 6,
   "source_snapshot": {
-    "decision_strength": 0.3538,
+    "decision_strength": 0.3415,
     "conflict_level": 1.0,
-    "synthesis_score": 0.4658,
+    "synthesis_score": 0.4649,
     "executor_phase": "Recover",
-    "expected_ci_gain": 0.0834
+    "expected_ci_gain": 0.0787
   },
   "history_tail": [
     {
@@ -98,6 +98,17 @@
       "reinforcement_signal": 0.1312,
       "requires_reset": true,
       "expected_ci_shift_next": -0.0003,
+      "conflict_level": 1.0
+    },
+    {
+      "timestamp": "2026-02-24T03:10:02.765851+00:00",
+      "feedback_phase": "Reset",
+      "score_overall": 0.3585,
+      "kernel_passed": false,
+      "kernel_fail_streak": 6,
+      "reinforcement_signal": 0.1224,
+      "requires_reset": true,
+      "expected_ci_shift_next": -0.008,
       "conflict_level": 1.0
     }
   ]

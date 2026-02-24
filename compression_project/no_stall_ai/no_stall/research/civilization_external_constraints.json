@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-23T05:00:02.928406+00:00",
+  "timestamp": "2026-02-24T05:00:02.810724+00:00",
   "constraint_phase": "high_pressure",
   "constraint_profile": {
     "physical": 0.42,
@@ -10,8 +10,8 @@
     "noise": 0.31
   },
   "constraint_pressure": 0.7182,
-  "constraint_resilience": 0.539,
-  "adaptive_constraint_index": 0.4104,
+  "constraint_resilience": 0.5388,
+  "adaptive_constraint_index": 0.4103,
   "external_constraint_tensor": {
     "columns": [
       "physical",
@@ -32,9 +32,9 @@
     "mini": {
       "physical": 0.3146,
       "resource": 0.4344,
-      "communication": 0.3521,
+      "communication": 0.352,
       "cognitive": 0.2921,
-      "social": 0.2697,
+      "social": 0.2696,
       "noise": 0.2322
     },
     "darwin": {

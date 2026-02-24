@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-23T05:30:02.863546+00:00",
+  "timestamp": "2026-02-24T05:30:02.617331+00:00",
   "multi_environment_phase": "adaptive_balancing",
   "environment_count": 4,
   "environment_rows": [
@@ -14,7 +14,7 @@
         "noise": 0.35
       },
       "constraint_pressure": 0.51,
-      "avg_civilization_fitness": 0.4385,
+      "avg_civilization_fitness": 0.4386,
       "best_civilization": "civilization_B",
       "worst_civilization": "civilization_A",
       "fitness_spread": 0.0062
@@ -30,7 +30,7 @@
         "noise": 0.4
       },
       "constraint_pressure": 0.5117,
-      "avg_civilization_fitness": 0.4382,
+      "avg_civilization_fitness": 0.4383,
       "best_civilization": "civilization_B",
       "worst_civilization": "civilization_A",
       "fitness_spread": 0.0062
@@ -46,7 +46,7 @@
         "noise": 0.59
       },
       "constraint_pressure": 0.5167,
-      "avg_civilization_fitness": 0.4372,
+      "avg_civilization_fitness": 0.4373,
       "best_civilization": "civilization_B",
       "worst_civilization": "civilization_A",
       "fitness_spread": 0.0062
@@ -62,7 +62,7 @@
         "noise": 0.24
       },
       "constraint_pressure": 0.3767,
-      "avg_civilization_fitness": 0.4652,
+      "avg_civilization_fitness": 0.4653,
       "best_civilization": "civilization_B",
       "worst_civilization": "civilization_A",
       "fitness_spread": 0.0062
@@ -70,33 +70,33 @@
   ],
   "civilization_scores_by_environment": {
     "resource_scarcity": {
-      "civilization_A": 0.4362,
-      "civilization_B": 0.4424,
-      "civilization_C": 0.4369
+      "civilization_A": 0.4363,
+      "civilization_B": 0.4425,
+      "civilization_C": 0.437
     },
     "communication_delay": {
-      "civilization_A": 0.4359,
-      "civilization_B": 0.4421,
-      "civilization_C": 0.4366
+      "civilization_A": 0.436,
+      "civilization_B": 0.4422,
+      "civilization_C": 0.4367
     },
     "high_noise_flux": {
-      "civilization_A": 0.4349,
-      "civilization_B": 0.4411,
-      "civilization_C": 0.4356
+      "civilization_A": 0.435,
+      "civilization_B": 0.4412,
+      "civilization_C": 0.4357
     },
     "balanced_baseline": {
-      "civilization_A": 0.4629,
-      "civilization_B": 0.4691,
-      "civilization_C": 0.4636
+      "civilization_A": 0.463,
+      "civilization_B": 0.4692,
+      "civilization_C": 0.4637
     }
   },
   "environment_differentiation_index": 0.0062,
-  "multi_environment_stability": 0.6876,
+  "multi_environment_stability": 0.6875,
   "average_environment_pressure": 0.4788,
   "actions": [
     {
       "action": "maintain_adaptive_environment_balance",
-      "strength": 0.6876,
+      "strength": 0.6875,
       "reason": "balanced_multi_env_state"
     }
   ],
@@ -104,7 +104,7 @@
     "multi_environment_phase": "adaptive_balancing",
     "environment_count": 4,
     "environment_differentiation_index": 0.0062,
-    "multi_environment_stability": 0.6876,
+    "multi_environment_stability": 0.6875,
     "average_environment_pressure": 0.4788,
     "top_action": "maintain_adaptive_environment_balance"
   },
@@ -154,6 +154,14 @@
       "multi_environment_phase": "adaptive_balancing",
       "environment_differentiation_index": 0.0062,
       "multi_environment_stability": 0.6876,
+      "average_environment_pressure": 0.4788,
+      "top_action": "maintain_adaptive_environment_balance"
+    },
+    {
+      "timestamp": "2026-02-24T05:30:02.617331+00:00",
+      "multi_environment_phase": "adaptive_balancing",
+      "environment_differentiation_index": 0.0062,
+      "multi_environment_stability": 0.6875,
       "average_environment_pressure": 0.4788,
       "top_action": "maintain_adaptive_environment_balance"
     }

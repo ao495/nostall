@@ -1,46 +1,46 @@
 {
-  "timestamp": "2026-02-23T04:40:02.670092+00:00",
+  "timestamp": "2026-02-24T04:40:03.302723+00:00",
   "parallel_phase": "convergent",
   "num_civilizations": 3,
   "civilizations": [
     {
       "id": "civilization_A",
-      "field_strength": 0.6539,
+      "field_strength": 0.6563,
       "tension_norm": 1.0,
       "behavior_vector": {
-        "signal": -0.6864,
-        "constraint": -0.7109,
-        "delta": -0.5712
+        "signal": -0.6861,
+        "constraint": -0.7106,
+        "delta": -0.571
       },
-      "feedback_confidence": 0.7764,
+      "feedback_confidence": 0.7761,
       "darwin_pressure": 0.3994,
-      "mini_coherence": 0.6556
+      "mini_coherence": 0.6553
     },
     {
       "id": "civilization_B",
-      "field_strength": 0.7099,
+      "field_strength": 0.7123,
       "tension_norm": 1.0,
       "behavior_vector": {
-        "signal": -0.6744,
-        "constraint": -0.7189,
-        "delta": -0.5616
+        "signal": -0.6741,
+        "constraint": -0.7186,
+        "delta": -0.5614
       },
-      "feedback_confidence": 0.8124,
+      "feedback_confidence": 0.8121,
       "darwin_pressure": 0.4434,
-      "mini_coherence": 0.6236
+      "mini_coherence": 0.6233
     },
     {
       "id": "civilization_C",
-      "field_strength": 0.6119,
+      "field_strength": 0.6143,
       "tension_norm": 0.946,
       "behavior_vector": {
-        "signal": -0.6954,
-        "constraint": -0.7049,
-        "delta": -0.5784
+        "signal": -0.6951,
+        "constraint": -0.7046,
+        "delta": -0.5782
       },
-      "feedback_confidence": 0.7494,
+      "feedback_confidence": 0.7491,
       "darwin_pressure": 0.3664,
-      "mini_coherence": 0.6796
+      "mini_coherence": 0.6793
     }
   ],
   "distance_weights": {
@@ -81,9 +81,9 @@
       "to": "civilization_B",
       "distance": 0.0313,
       "vector": {
-        "signal": -0.4657,
-        "constraint": -0.4823,
-        "delta": -0.3875
+        "signal": -0.4655,
+        "constraint": -0.4821,
+        "delta": -0.3874
       }
     },
     {
@@ -91,9 +91,9 @@
       "to": "civilization_C",
       "distance": 0.0372,
       "vector": {
-        "signal": -0.4629,
-        "constraint": -0.4795,
-        "delta": -0.3852
+        "signal": -0.4627,
+        "constraint": -0.4793,
+        "delta": -0.3851
       }
     },
     {
@@ -101,9 +101,9 @@
       "to": "civilization_A",
       "distance": 0.0313,
       "vector": {
-        "signal": -0.4575,
-        "constraint": -0.4877,
-        "delta": -0.381
+        "signal": -0.4573,
+        "constraint": -0.4875,
+        "delta": -0.3809
       }
     },
     {
@@ -111,9 +111,9 @@
       "to": "civilization_C",
       "distance": 0.0685,
       "vector": {
-        "signal": -0.4408,
-        "constraint": -0.4699,
-        "delta": -0.3671
+        "signal": -0.4406,
+        "constraint": -0.4697,
+        "delta": -0.367
       }
     },
     {
@@ -121,9 +121,9 @@
       "to": "civilization_A",
       "distance": 0.0372,
       "vector": {
-        "signal": -0.469,
-        "constraint": -0.4754,
-        "delta": -0.3901
+        "signal": -0.4688,
+        "constraint": -0.4752,
+        "delta": -0.39
       }
     },
     {
@@ -131,17 +131,17 @@
       "to": "civilization_B",
       "distance": 0.0685,
       "vector": {
-        "signal": -0.4546,
-        "constraint": -0.4608,
-        "delta": -0.3781
+        "signal": -0.4544,
+        "constraint": -0.4606,
+        "delta": -0.3779
       }
     }
   ],
   "civilization_divergence_score": 0.0457,
   "civilization_stability": {
-    "civilization_A": 0.5869,
-    "civilization_B": 0.5597,
-    "civilization_C": 0.6235
+    "civilization_A": 0.5868,
+    "civilization_B": 0.5596,
+    "civilization_C": 0.6234
   },
   "local_divergence": {
     "civilization_A": 0.0343,

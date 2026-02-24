@@ -1,6 +1,6 @@
 {
   "meta_phase": "Exploration",
-  "meta_confidence_score": 0.3687,
+  "meta_confidence_score": 0.3599,
   "evolution_plan": {
     "phase": "Exploration",
     "insight_strategy": "increase_novelty_slightly",
@@ -31,14 +31,14 @@
     "drift_instability_high"
   ],
   "trend_snapshot": {
-    "ci_current": 0.2195,
-    "ci_slope": -0.00012,
+    "ci_current": 0.2465,
+    "ci_slope": 0.0044,
     "tension": 1.0,
     "cohesion": 0.0608,
     "entropy": 0.1168,
     "drift_instability": 1.0,
     "growth_probability": 0.0,
     "decline_risk": 0.1681,
-    "flow_rate": 0.4742
+    "flow_rate": 0.4713
   }
 }

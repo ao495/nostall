@@ -2,6 +2,6 @@
   "behavior_phase": "Stabilize",
   "field_phase": "Tension",
   "behavior_strength": 0.927,
-  "expected_ci_gain": 0.3618,
+  "expected_ci_gain": 0.3607,
   "top_action": "damp_tension_oscillation"
 }

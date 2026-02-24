@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-23T02:50:03.595352+00:00",
+  "timestamp": "2026-02-24T02:50:03.422589+00:00",
   "agents": {
     "insight_agent": {
       "mix_delta": {
@@ -59,7 +59,7 @@
     },
     "policy_agent": {
       "mix_delta": {
-        "priority": 0.0369,
+        "priority": 0.036,
         "novelty": 0.05,
         "repair": -0.05
       },
@@ -92,12 +92,12 @@
         "repair": -0.1
       },
       "steering_delta": {
-        "signal": -0.1861,
-        "constraint": -0.2499,
-        "delta": -0.27
+        "signal": -0.2043,
+        "constraint": -0.4327,
+        "delta": -0.2763
       },
       "generation_step": 1,
-      "confidence": 0.87242
+      "confidence": 0.86045
     }
   },
   "weights": {
@@ -116,41 +116,41 @@
       "repair": 1.0
     },
     "mix_delta": {
-      "priority": 0.0207,
+      "priority": 0.0206,
       "novelty": 0.0197,
-      "repair": -0.0404
+      "repair": -0.0403
     },
     "mix_after": {
-      "priority": 0.0207,
+      "priority": 0.0206,
       "novelty": 0.0197,
-      "repair": 0.9596
+      "repair": 0.9597
     },
     "steering_before": {
-      "signal": 0.2068,
-      "constraint": 0.2727,
-      "delta": 0.2965
+      "signal": 0.2219,
+      "constraint": 0.4638,
+      "delta": 0.2976
     },
     "steering_delta": {
-      "signal": -0.1881,
-      "constraint": -0.2481,
-      "delta": -0.2699
+      "signal": -0.206,
+      "constraint": -0.4308,
+      "delta": -0.2765
     },
     "steering_after": {
-      "signal": 0.0187,
-      "constraint": 0.0246,
-      "delta": 0.0266
+      "signal": 0.0159,
+      "constraint": 0.033,
+      "delta": 0.0211
     },
     "generation_before": 5,
     "generation_step": 0,
     "generation_after": 5,
     "risk_modulation": -0.1177
   },
-  "synthesis_score": 0.4658,
+  "synthesis_score": 0.4649,
   "conflict_level": 1.0,
   "kernel_passed": false,
   "reasoning": [
     "dominant_factor=generation",
-    "top_causal_strength=0.7414",
+    "top_causal_strength=0.7015",
     "conflict_level=1.0000",
     "novelty_min clamp applied",
     "steering_cap clamp applied"
@@ -348,6 +348,24 @@
         "signal": -0.1881,
         "constraint": -0.2481,
         "delta": -0.2699
+      }
+    },
+    {
+      "timestamp": "2026-02-24T02:50:03.422589+00:00",
+      "synthesis_score": 0.4649,
+      "conflict_level": 1.0,
+      "kernel_passed": false,
+      "dominant_agent": "causality_agent",
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": 0.0206,
+        "novelty": 0.0197,
+        "repair": -0.0403
+      },
+      "steering_delta": {
+        "signal": -0.206,
+        "constraint": -0.4308,
+        "delta": -0.2765
       }
     }
   ]

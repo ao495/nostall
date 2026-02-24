@@ -1,8 +1,8 @@
 {
   "field_phase": "Tension",
   "behavior_phase": "Stabilize",
-  "civilization_influence_strength": 0.6635,
-  "civ_adaptive_coefficient": 0.7109,
+  "civilization_influence_strength": 0.6631,
+  "civ_adaptive_coefficient": 0.7106,
   "mini_count": 8,
   "dominant_bias_axis": "constraint"
 }

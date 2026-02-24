@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Tuple
@@ -84,6 +86,60 @@ def _safe_int(value: Any, default: int = 0) -> int:
         return default
 
 
+def _clamp01(value: float) -> float:
+    return max(0.0, min(1.0, value))
+
+
+def _clamp(value: float, lower: float, upper: float) -> float:
+    return max(lower, min(upper, value))
+
+
+def _resolve_drift_perturbation(cycle_id: int) -> tuple[float | None, str | None]:
+    init_raw = os.environ.get("NO_STALL_DRIFT_PERTURB_INIT")
+    shock_cycle_raw = os.environ.get("NO_STALL_DRIFT_PERTURB_CYCLE")
+    shock_value_raw = os.environ.get("NO_STALL_DRIFT_PERTURB_VALUE")
+
+    if shock_cycle_raw is not None and shock_value_raw is not None:
+        try:
+            if int(shock_cycle_raw) == cycle_id:
+                return _safe_float(shock_value_raw, None), "mid_cycle_shock"
+        except (TypeError, ValueError):
+            pass
+
+    if cycle_id == 1 and init_raw is not None:
+        try:
+            return _safe_float(init_raw, None), "init_spike"
+        except (TypeError, ValueError):
+            pass
+
+    return None, None
+
+
+def _resolve_perturb_dynamics() -> tuple[str, float, float, float]:
+    mode = str(os.environ.get("NO_STALL_DRIFT_COUPLING_MODE", "exp")).strip().lower()
+    k = _safe_float(os.environ.get("NO_STALL_DRIFT_COUPLING_K", 1.05), 1.05)
+    k = max(0.0, k)
+    omega = _safe_float(os.environ.get("NO_STALL_DRIFT_COUPLING_OMEGA", 1.0), 1.0)
+    omega = max(0.05, omega)
+
+    if mode == "linear":
+        # Strong damping branch for conservative response.
+        zeta = max(1.2, k)
+    else:
+        # Experimental branch: k maps directly to damping ratio.
+        zeta = k
+
+    return mode, k, omega, max(0.0, zeta)
+
+
+def _resolve_perturb_limits() -> tuple[float, float]:
+    residual_limit = _safe_float(os.environ.get("NO_STALL_DRIFT_RESIDUAL_LIMIT", 1.0), 1.0)
+    velocity_limit = _safe_float(os.environ.get("NO_STALL_DRIFT_VELOCITY_LIMIT", 2.0), 2.0)
+    residual_limit = max(0.05, residual_limit)
+    velocity_limit = max(0.05, velocity_limit)
+    return residual_limit, velocity_limit
+
+
 def _load_json(path: Path) -> Dict[str, Any]:
     if not path.exists():
         return {}
@@ -130,6 +186,15 @@ def _default_state() -> Dict[str, Any]:
         "zero_inference_refine_version": "v0.1",
         "reasoning_tracks": None,
         "reasoning_tracks_version": "v0.1",
+        "perturb_residual": 0.0,
+        "perturb_velocity": 0.0,
+        "perturb_last_cycle": None,
+        "perturb_decay": None,
+        "perturb_mode": None,
+        "perturb_k": None,
+        "perturb_omega": None,
+        "perturb_zeta": None,
+        "perturb_history": [],
     }
 
 
@@ -288,6 +353,44 @@ def run_civilization_loop_v01(
         if isinstance(zero_refined, dict) and isinstance(zero_refined.get("summary"), dict)
         else {}
     )
+    # Residual perturbation dynamics (2nd-order spring-damper):
+    # x(residual) and v(velocity) are persisted so shock response is truly temporal.
+    residual_limit, velocity_limit = _resolve_perturb_limits()
+    prev_residual = _safe_float(state.get("perturb_residual", 0.0), 0.0)
+    prev_velocity = _safe_float(state.get("perturb_velocity", 0.0), 0.0)
+    residual = prev_residual
+    velocity = prev_velocity
+    perturb_value, perturb_kind = _resolve_drift_perturbation(cycle_id)
+    shock_applied = False
+    if perturb_value is not None:
+        residual = _clamp(_safe_float(perturb_value, 0.0), -residual_limit, residual_limit)
+        velocity = 0.0
+        shock_applied = True
+
+    sensors = zero_inference.get("sensors", {}) if isinstance(zero_inference.get("sensors"), dict) else {}
+    if not isinstance(sensors, dict):
+        sensors = {}
+    base_drift = _clamp01(_safe_float(sensors.get("drift", 1.0), 1.0))
+    drift_with_residual = _clamp01(base_drift + residual)
+    sensors["drift"] = drift_with_residual
+    sensors["stability"] = _clamp01(1.0 - drift_with_residual)
+    zero_inference["sensors"] = sensors
+
+    initial = _safe_float(zero_refine_summary.get("initial_drift", base_drift), base_drift)
+    initial = max(initial, drift_with_residual)
+    final = drift_with_residual
+    zero_refine_summary["initial_drift"] = round(initial, 6)
+    zero_refine_summary["final_drift"] = round(final, 6)
+    zero_refine_summary["drift_delta"] = round(initial - final, 6)
+    zero_refine_summary["drift_ratio"] = round(final / initial, 6) if initial > 0 else None
+    zero_refine_summary["perturbation"] = {
+        "kind": perturb_kind if shock_applied else "residual_carry",
+        "cycle": cycle_id,
+        "value": round(residual, 6),
+        "velocity": round(velocity, 6),
+        "base_drift": round(base_drift, 6),
+        "drift_after_perturb": round(final, 6),
+    }
 
     explore_summary = _extract_explore_summary(explore_payload)
     reinforce_summary = _extract_reinforce_summary(reinforce_payload)
@@ -471,6 +574,13 @@ def run_civilization_loop_v01(
         "zero_inference_refine_version": "v0.1",
         "reasoning_tracks": reasoning_tracks,
         "reasoning_tracks_version": "v0.1",
+        "perturbation_state": {
+            "prev_residual": round(prev_residual, 6),
+            "prev_velocity": round(prev_velocity, 6),
+            "applied_residual": round(residual, 6),
+            "applied_velocity": round(velocity, 6),
+            "shock_applied": shock_applied,
+        },
         "status": status,
         "safe_mode": safe_mode,
         "policy_version": "v0.7",
@@ -489,6 +599,37 @@ def run_civilization_loop_v01(
     except Exception:
         pass
     _append_history(history_file, row)
+
+    perturb_mode, perturb_k, perturb_omega, perturb_zeta = _resolve_perturb_dynamics()
+    # Semi-implicit Euler integration (dt=1 cycle).
+    accel = -((perturb_omega ** 2) * residual) - (2.0 * perturb_zeta * perturb_omega * velocity)
+    next_velocity = _clamp(velocity + accel, -velocity_limit, velocity_limit)
+    next_residual = _clamp(residual + next_velocity, -residual_limit, residual_limit)
+    perturb_decay = _clamp01(math.exp(-perturb_zeta))
+
+    perturb_history = list(state.get("perturb_history", [])) if isinstance(state.get("perturb_history"), list) else []
+    perturb_history.append(
+        {
+            "cycle": cycle_id,
+            "prev_residual": round(prev_residual, 6),
+            "prev_velocity": round(prev_velocity, 6),
+            "applied_residual": round(residual, 6),
+            "applied_velocity": round(velocity, 6),
+            "acceleration": round(accel, 6),
+            "next_residual": round(next_residual, 6),
+            "next_velocity": round(next_velocity, 6),
+            "decay": round(perturb_decay, 6),
+            "mode": perturb_mode,
+            "k": round(perturb_k, 6),
+            "omega": round(perturb_omega, 6),
+            "zeta": round(perturb_zeta, 6),
+            "residual_limit": round(residual_limit, 6),
+            "velocity_limit": round(velocity_limit, 6),
+            "shock_applied": shock_applied,
+        }
+    )
+    if len(perturb_history) > 100:
+        perturb_history = perturb_history[-100:]
 
     new_state = {
         "cycle_id": cycle_id,
@@ -520,6 +661,17 @@ def run_civilization_loop_v01(
         "zero_inference_refine_version": "v0.1",
         "reasoning_tracks": reasoning_tracks,
         "reasoning_tracks_version": "v0.1",
+        "perturb_residual": round(next_residual, 6),
+        "perturb_velocity": round(next_velocity, 6),
+        "perturb_last_cycle": cycle_id,
+        "perturb_decay": round(perturb_decay, 6),
+        "perturb_mode": perturb_mode,
+        "perturb_k": round(perturb_k, 6),
+        "perturb_omega": round(perturb_omega, 6),
+        "perturb_zeta": round(perturb_zeta, 6),
+        "perturb_residual_limit": round(residual_limit, 6),
+        "perturb_velocity_limit": round(velocity_limit, 6),
+        "perturb_history": perturb_history,
     }
     # --- Send feedback to drift_forecast (if available) ---
     try:

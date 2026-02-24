@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-02-23T03:00:03.867504+00:00",
+  "timestamp": "2026-02-24T03:00:05.481421+00:00",
   "executor_phase": "Recover",
   "executor_mix_before": {
-    "navigation": 0.4443,
-    "insight": 0.2479,
-    "generation": 0.1026,
-    "stability": 0.2053
+    "navigation": 0.4463,
+    "insight": 0.2442,
+    "generation": 0.1032,
+    "stability": 0.2064
   },
   "executor_mix_after": {
-    "navigation": 0.4443,
-    "insight": 0.2479,
-    "generation": 0.1026,
-    "stability": 0.2053
+    "navigation": 0.4463,
+    "insight": 0.2442,
+    "generation": 0.1032,
+    "stability": 0.2064
   },
   "executor_actions": {
     "adjust_mix": {
@@ -26,7 +26,7 @@
       "delta": 0.0
     },
     "apply_policy_bias": {
-      "ci_target": 0.2748,
+      "ci_target": 0.3005,
       "policy_phase": "Exploration"
     },
     "invoke_recovery": true
@@ -42,7 +42,7 @@
       "steering_sum_guard"
     ]
   },
-  "expected_ci_gain": 0.0834,
+  "expected_ci_gain": 0.0787,
   "autonomy_level": 2,
   "history_tail": [
     {
@@ -164,6 +164,25 @@
       "executor_phase": "Recover",
       "risk_level": "High",
       "expected_ci_gain": 0.0834,
+      "autonomy_level": 2,
+      "kernel_passed": false,
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": 0.0,
+        "novelty": 0.0196,
+        "repair": -0.0196
+      },
+      "steering_delta": {
+        "signal": 0.0,
+        "constraint": 0.0,
+        "delta": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-02-24T03:00:05.481421+00:00",
+      "executor_phase": "Recover",
+      "risk_level": "High",
+      "expected_ci_gain": 0.0787,
       "autonomy_level": 2,
       "kernel_passed": false,
       "generation_step": 0,

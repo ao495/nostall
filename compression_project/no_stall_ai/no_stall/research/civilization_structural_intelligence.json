@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-02-23T03:30:02.814687+00:00",
-  "structural_score": 0.3965,
+  "timestamp": "2026-02-24T03:30:02.598385+00:00",
+  "structural_score": 0.39,
   "structure_pattern": "Fragmented",
   "mesh_density": 0.0386,
-  "causal_entropy": 0.9915,
-  "causal_integrity": 0.0085,
+  "causal_entropy": 0.9909,
+  "causal_integrity": 0.0091,
   "alignment_consistency": 0.75,
-  "dynamical_balance": 0.8197,
-  "decision_stability": 0.7076,
+  "dynamical_balance": 0.7988,
+  "decision_stability": 0.683,
   "weak_points": [
     "low_mesh_density",
     "causal_entropy_high",
     "loop_overload"
   ],
-  "expected_ci_gain": 0.2644,
+  "expected_ci_gain": 0.2585,
   "generation_shift_suggestion": -1.0
 }

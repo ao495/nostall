@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-23T03:50:03.011629+00:00",
+  "timestamp": "2026-02-24T03:50:02.941639+00:00",
   "coherence_phase": "Rebalance",
   "top_actions": [
     {
@@ -17,7 +17,7 @@
     {
       "action": "shift_causal_center",
       "target": "causal_core",
-      "strength": 0.109,
+      "strength": 0.1125,
       "reason": "causal_mismatch"
     }
   ],
