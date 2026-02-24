@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-21T05:00:02.471889+00:00",
+  "timestamp": "2026-02-23T05:00:02.928406+00:00",
   "constraint_phase": "high_pressure",
   "constraint_profile": {
     "physical": 0.42,
@@ -10,8 +10,8 @@
     "noise": 0.31
   },
   "constraint_pressure": 0.7182,
-  "constraint_resilience": 0.5404,
-  "adaptive_constraint_index": 0.4111,
+  "constraint_resilience": 0.539,
+  "adaptive_constraint_index": 0.4104,
   "external_constraint_tensor": {
     "columns": [
       "physical",
@@ -30,12 +30,12 @@
       "noise": 0.246
     },
     "mini": {
-      "physical": 0.3119,
-      "resource": 0.4307,
-      "communication": 0.349,
-      "cognitive": 0.2896,
-      "social": 0.2673,
-      "noise": 0.2302
+      "physical": 0.3146,
+      "resource": 0.4344,
+      "communication": 0.3521,
+      "cognitive": 0.2921,
+      "social": 0.2697,
+      "noise": 0.2322
     },
     "darwin": {
       "physical": 0.3539,
@@ -47,19 +47,19 @@
     }
   },
   "civilization_projection": {
-    "coherence_delta": -0.0644,
+    "coherence_delta": -0.0646,
     "evolution_velocity_delta": -0.0655,
-    "entropy_delta": 0.0329
+    "entropy_delta": 0.0359
   },
   "mini_projection": {
     "xp_gain_modifier": 0.819,
-    "drift_modifier": -0.016,
+    "drift_modifier": -0.0116,
     "action_flexibility": 0.859
   },
   "darwin_projection": {
     "mutation_range_modifier": 0.9851,
     "selection_pressure_modifier": 1.228,
-    "survival_bias_modifier": 0.964
+    "survival_bias_modifier": 0.9605
   },
   "actions": [
     {

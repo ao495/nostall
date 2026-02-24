@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-21T02:50:02.979054+00:00",
+  "timestamp": "2026-02-23T02:50:03.595352+00:00",
   "agents": {
     "insight_agent": {
       "mix_delta": {
@@ -38,7 +38,7 @@
       "steering_delta": {
         "signal": 0.0,
         "constraint": 0.0,
-        "delta": 0.0012200000000000002
+        "delta": 0.0012000000000000001
       },
       "generation_step": 0,
       "confidence": 0.65
@@ -55,11 +55,11 @@
         "delta": 0.0
       },
       "generation_step": 0,
-      "confidence": 0.768
+      "confidence": 0.7681
     },
     "policy_agent": {
       "mix_delta": {
-        "priority": 0.036896310368963105,
+        "priority": 0.0369,
         "novelty": 0.05,
         "repair": -0.05
       },
@@ -92,12 +92,12 @@
         "repair": -0.1
       },
       "steering_delta": {
-        "signal": -0.1749,
-        "constraint": -0.2443,
-        "delta": -0.2697
+        "signal": -0.1861,
+        "constraint": -0.2499,
+        "delta": -0.27
       },
       "generation_step": 1,
-      "confidence": 0.90674
+      "confidence": 0.87242
     }
   },
   "weights": {
@@ -126,31 +126,31 @@
       "repair": 0.9596
     },
     "steering_before": {
-      "signal": 0.195,
-      "constraint": 0.2671,
-      "delta": 0.2968
+      "signal": 0.2068,
+      "constraint": 0.2727,
+      "delta": 0.2965
     },
     "steering_delta": {
-      "signal": -0.1769,
-      "constraint": -0.2425,
-      "delta": -0.2695
+      "signal": -0.1881,
+      "constraint": -0.2481,
+      "delta": -0.2699
     },
     "steering_after": {
-      "signal": 0.0181,
+      "signal": 0.0187,
       "constraint": 0.0246,
-      "delta": 0.0273
+      "delta": 0.0266
     },
-    "generation_before": 6,
+    "generation_before": 5,
     "generation_step": 0,
-    "generation_after": 6,
-    "risk_modulation": -0.1176
+    "generation_after": 5,
+    "risk_modulation": -0.1177
   },
-  "synthesis_score": 0.4682,
+  "synthesis_score": 0.4658,
   "conflict_level": 1.0,
   "kernel_passed": false,
   "reasoning": [
     "dominant_factor=generation",
-    "top_causal_strength=0.8558",
+    "top_causal_strength=0.7414",
     "conflict_level=1.0000",
     "novelty_min clamp applied",
     "steering_cap clamp applied"
@@ -183,7 +183,7 @@
       "navigation_agent": 0.0,
       "risk_agent": 0.1666,
       "policy_agent": 1.0,
-      "structure_agent": 0.0035,
+      "structure_agent": 0.0034,
       "causality_agent": 1.0
     },
     "risk_agent": {
@@ -207,7 +207,7 @@
     "structure_agent": {
       "insight_agent": 0.0808,
       "drift_agent": 0.1457,
-      "navigation_agent": 0.0035,
+      "navigation_agent": 0.0034,
       "risk_agent": 0.1666,
       "policy_agent": 1.0,
       "structure_agent": 0.0,
@@ -312,6 +312,42 @@
         "signal": -0.1769,
         "constraint": -0.2425,
         "delta": -0.2695
+      }
+    },
+    {
+      "timestamp": "2026-02-22T02:50:02.744536+00:00",
+      "synthesis_score": 0.4664,
+      "conflict_level": 1.0,
+      "kernel_passed": false,
+      "dominant_agent": "causality_agent",
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": 0.0197,
+        "novelty": 0.0197,
+        "repair": -0.0395
+      },
+      "steering_delta": {
+        "signal": -0.2124,
+        "constraint": -0.2163,
+        "delta": -0.2635
+      }
+    },
+    {
+      "timestamp": "2026-02-23T02:50:03.595352+00:00",
+      "synthesis_score": 0.4658,
+      "conflict_level": 1.0,
+      "kernel_passed": false,
+      "dominant_agent": "causality_agent",
+      "generation_step": 0,
+      "mix_delta": {
+        "priority": 0.0207,
+        "novelty": 0.0197,
+        "repair": -0.0404
+      },
+      "steering_delta": {
+        "signal": -0.1881,
+        "constraint": -0.2481,
+        "delta": -0.2699
       }
     }
   ]

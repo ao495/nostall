@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-02-21T05:20:02.462440+00:00",
+  "timestamp": "2026-02-23T05:20:02.724812+00:00",
   "adaptive_evolution_phase": "guided_evolution",
   "adaptive_evolution_index": 0.567,
-  "ecosystem_sync_score": 0.7075,
+  "ecosystem_sync_score": 0.7079,
   "mini_adaptation": {
-    "drift_adapt": 0.0663,
-    "xp_multiplier": 0.8444,
-    "action_flexibility": 0.6971
+    "drift_adapt": 0.0648,
+    "xp_multiplier": 0.8476,
+    "action_flexibility": 0.6929
   },
   "darwin_adaptation": {
-    "mutation_range": 0.7164,
-    "selection_pressure": 1.1628,
-    "survival_bias": 0.9535
+    "mutation_range": 0.7162,
+    "selection_pressure": 1.1631,
+    "survival_bias": 0.9549
   },
   "actions": [
     {
@@ -23,9 +23,9 @@
   "summary": {
     "adaptive_evolution_phase": "guided_evolution",
     "adaptive_evolution_index": 0.567,
-    "ecosystem_sync_score": 0.7075,
-    "mini_xp_multiplier": 0.8444,
-    "darwin_selection_pressure": 1.1628,
+    "ecosystem_sync_score": 0.7079,
+    "mini_xp_multiplier": 0.8476,
+    "darwin_selection_pressure": 1.1631,
     "top_action": "maintain_guided_adaptation"
   },
   "history": [
@@ -63,6 +63,24 @@
       "ecosystem_sync_score": 0.7075,
       "mini_xp_multiplier": 0.8444,
       "darwin_selection_pressure": 1.1628,
+      "top_action": "maintain_guided_adaptation"
+    },
+    {
+      "timestamp": "2026-02-22T05:20:03.220517+00:00",
+      "adaptive_evolution_phase": "guided_evolution",
+      "adaptive_evolution_index": 0.5625,
+      "ecosystem_sync_score": 0.7052,
+      "mini_xp_multiplier": 0.8416,
+      "darwin_selection_pressure": 1.1629,
+      "top_action": "maintain_guided_adaptation"
+    },
+    {
+      "timestamp": "2026-02-23T05:20:02.724812+00:00",
+      "adaptive_evolution_phase": "guided_evolution",
+      "adaptive_evolution_index": 0.567,
+      "ecosystem_sync_score": 0.7079,
+      "mini_xp_multiplier": 0.8476,
+      "darwin_selection_pressure": 1.1631,
       "top_action": "maintain_guided_adaptation"
     }
   ]

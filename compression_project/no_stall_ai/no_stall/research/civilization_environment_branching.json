@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-21T05:40:03.091327+00:00",
+  "timestamp": "2026-02-23T05:40:02.605101+00:00",
   "environment_branching_phase": "branching_bootstrap",
   "branch_count": 4,
   "environment_branch_rows": [
@@ -14,8 +14,8 @@
         "noise": 0.4395
       },
       "constraint_pressure": 0.5645,
-      "avg_fitness": 0.4171,
-      "fitness_spread": 0.0097,
+      "avg_fitness": 0.4245,
+      "fitness_spread": 0.0096,
       "best_civilization": "civilization_B"
     },
     {
@@ -29,8 +29,8 @@
         "noise": 0.7309
       },
       "constraint_pressure": 0.5889,
-      "avg_fitness": 0.4384,
-      "fitness_spread": 0.0097,
+      "avg_fitness": 0.4458,
+      "fitness_spread": 0.0096,
       "best_civilization": "civilization_B"
     },
     {
@@ -44,8 +44,8 @@
         "noise": 0.1157
       },
       "constraint_pressure": 0.3218,
-      "avg_fitness": 0.5238,
-      "fitness_spread": 0.0096,
+      "avg_fitness": 0.5313,
+      "fitness_spread": 0.0097,
       "best_civilization": "civilization_B"
     },
     {
@@ -59,31 +59,31 @@
         "noise": 0.4719
       },
       "constraint_pressure": 0.5917,
-      "avg_fitness": 0.4911,
-      "fitness_spread": 0.0096,
+      "avg_fitness": 0.4986,
+      "fitness_spread": 0.0097,
       "best_civilization": "civilization_B"
     }
   ],
   "civilization_scores_by_branch": {
     "arid_resource_stress": {
-      "civilization_A": 0.415,
-      "civilization_B": 0.423,
-      "civilization_C": 0.4133
+      "civilization_A": 0.4224,
+      "civilization_B": 0.4304,
+      "civilization_C": 0.4208
     },
     "signal_turbulence": {
-      "civilization_A": 0.4363,
-      "civilization_B": 0.4443,
-      "civilization_C": 0.4346
+      "civilization_A": 0.4437,
+      "civilization_B": 0.4517,
+      "civilization_C": 0.4421
     },
     "cooperative_low_noise": {
-      "civilization_A": 0.5217,
-      "civilization_B": 0.5297,
-      "civilization_C": 0.5201
+      "civilization_A": 0.5292,
+      "civilization_B": 0.5372,
+      "civilization_C": 0.5275
     },
     "high_latency_fragmented": {
-      "civilization_A": 0.489,
-      "civilization_B": 0.497,
-      "civilization_C": 0.4874
+      "civilization_A": 0.4965,
+      "civilization_B": 0.5045,
+      "civilization_C": 0.4948
     }
   },
   "civilization_best_environment": {
@@ -92,8 +92,8 @@
     "civilization_C": "cooperative_low_noise"
   },
   "environment_branching_index": 0.0096,
-  "trajectory_divergence": 0.3436,
-  "branch_stability": 0.6857,
+  "trajectory_divergence": 0.3435,
+  "branch_stability": 0.6859,
   "actions": [
     {
       "action": "amplify_environment_delta",

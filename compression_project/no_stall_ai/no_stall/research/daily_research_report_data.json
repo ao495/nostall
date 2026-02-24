@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-02-20T23:10:02.319321+00:00",
+  "generated_utc": "2026-02-23T23:10:03.992969+00:00",
   "metrics": {
     "hyper_count": 0,
     "hyper_top_score": 0.0,
@@ -7,15 +7,15 @@
     "law_deprecated_count": 0,
     "evolution_nodes": 25,
     "lineage_mean_score": 0.0,
-    "anomaly_risk_level": "green",
-    "anomaly_score": 0.3,
-    "drift_risk_level": "green",
-    "drift_risk_score": 0.135,
-    "stabilizer_bucket": "low",
-    "lineage_factor_after": 0.05,
+    "anomaly_risk_level": "yellow",
+    "anomaly_score": 0.476908,
+    "drift_risk_level": "yellow",
+    "drift_risk_score": 0.457037,
+    "stabilizer_bucket": "mid",
+    "lineage_factor_after": 0.02,
     "lineage_factor_next": 0.0,
-    "health_status": "warning",
-    "health_fail_count": 2,
+    "health_status": "degraded",
+    "health_fail_count": 3,
     "lineage_effect_mean_delta": 0.0,
     "lineage_effect_mean_shift": 0.0,
     "reasoner_daily": {
@@ -33,10 +33,10 @@
     }
   },
   "comments": [
-    "異常検知は安定域。現在の夜間運転を継続できます。",
+    "軽度の異常傾向あり。翌日のlineage_effectとhyper件数を確認してください。",
     "Hyper候補が未生成です。concept供給またはmix閾値を見直してください。",
     "法則ライフサイクルは概ね健全です。",
-    "Healthで失敗ライン 2 件を検出。対象ラインのログ確認を推奨。",
+    "Healthで失敗ライン 3 件を検出。対象ラインのログ確認を推奨。",
     "Reasoner日次: 実行ログが未収集です。Reasoner Daily Report パイプラインを確認してください。"
   ],
   "sources": {

@@ -1,9 +1,9 @@
 {
-  "coherence_index": 0.4727,
+  "coherence_index": 0.4109,
   "chaos_level": "High",
   "coherence_phase": "Rebalance",
   "top_action": "redistribute_navigation_axes",
   "fracture_score": 0.48,
-  "entropy_score": 0.997,
-  "cluster_harmony": 0.8
+  "entropy_score": 0.9971,
+  "cluster_harmony": 0.6087
 }

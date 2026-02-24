@@ -1,12 +1,12 @@
 {
-  "expected_ci_shift": 0.0474,
+  "expected_ci_shift": 0.0476,
   "expected_cohesion_gain": 0.024,
   "policy_risk_level": "Low",
   "warnings": [],
   "stability": {
-    "policy_consistency": 0.9785,
-    "ci_trend": -0.001433,
-    "risk_margin": 0.182,
+    "policy_consistency": 0.9846,
+    "ci_trend": -0.00012,
+    "risk_margin": 0.1819,
     "cohesion_trajectory": 0.024
   },
   "policy_phase": "Exploration",
@@ -18,11 +18,11 @@
       "repair": 0.8525
     },
     "steering": {
-      "signal": 0.145,
-      "constraint": 0.2171,
-      "delta": 0.2468
+      "signal": 0.1568,
+      "constraint": 0.2227,
+      "delta": 0.2465
     },
-    "generation_target": 7,
+    "generation_target": 6,
     "risk_limit": 0.35,
     "cohesion_target": 0.12
   }

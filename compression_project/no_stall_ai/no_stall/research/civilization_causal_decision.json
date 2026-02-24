@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-21T02:40:02.277834+00:00",
+  "timestamp": "2026-02-23T02:40:04.423954+00:00",
   "target_factor": "ci",
   "dominant_cause": "generation",
   "decision_vector": {
@@ -19,38 +19,38 @@
       "repair": -0.1
     },
     "steering_before": {
-      "signal": 0.195,
-      "constraint": 0.2671,
-      "delta": 0.2968
+      "signal": 0.2068,
+      "constraint": 0.2727,
+      "delta": 0.2965
     },
     "steering_after": {
-      "signal": 0.0201,
+      "signal": 0.0207,
       "constraint": 0.0228,
-      "delta": 0.0271
+      "delta": 0.0265
     },
     "steering_delta": {
-      "signal": -0.1749,
-      "constraint": -0.2443,
-      "delta": -0.2697
+      "signal": -0.1861,
+      "constraint": -0.2499,
+      "delta": -0.27
     },
-    "generation_before": 6,
+    "generation_before": 5,
     "generation_step": 1,
-    "generation_after": 7,
+    "generation_after": 6,
     "risk_adjustment": -0.06
   },
-  "decision_strength": 0.3973,
+  "decision_strength": 0.3538,
   "reasoning": [
-    "dominant_strength=0.8558, impact_scale=0.2000",
+    "dominant_strength=0.7414, impact_scale=0.2000",
     "ci path selected: priority-up for growth",
     "steering_cap applied (0.0700)"
   ],
   "constraints_passed": false,
   "policy_adjustment_needed": false,
   "context": {
-    "ci": 0.2158,
+    "ci": 0.2195,
     "tension": 1.0,
-    "entropy": 0.1175,
-    "decline_risk": 0.168,
+    "entropy": 0.1168,
+    "decline_risk": 0.1681,
     "judge_level": "Warning"
   }
 }

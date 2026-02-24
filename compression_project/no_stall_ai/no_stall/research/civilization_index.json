@@ -1,17 +1,17 @@
 {
-  "ci": 0.2158,
+  "ci": 0.2465,
   "phase": "Stabilize",
   "metrics": {
     "growth_rate": 0.0,
-    "stability": 0.4125,
+    "stability": 0.5302,
     "diversity": 0.2,
-    "priority_strength": 0.2862,
-    "flow_efficiency": 0.4724,
+    "priority_strength": 0.3387,
+    "flow_efficiency": 0.4713,
     "novelty_rate": 0.0455,
     "decline_pressure": 1.0
   },
-  "timestamp": "2026-02-21T00:50:02.758789+00:00",
+  "timestamp": "2026-02-24T00:50:03.598339+00:00",
   "source_counts": {
-    "strength_rows": 12
+    "strength_rows": 11
   }
 }

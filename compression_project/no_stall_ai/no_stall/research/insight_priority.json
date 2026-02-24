@@ -1,57 +1,147 @@
 {
-  "generated_utc": "2026-02-21T00:10:03.085696+00:00",
+  "generated_utc": "2026-02-24T00:10:03.696975+00:00",
   "input_counts": {
-    "concepts": 12,
-    "starmap_nodes": 12,
-    "strength_rows": 12
+    "concepts": 11,
+    "starmap_nodes": 11,
+    "strength_rows": 11
   },
   "concept_clusters": {
-    "DECLINE:trend_up": 0.2739,
-    "DECLINE:risk_flags": 0.269,
-    "DECLINE:trend_down": 0.2222,
-    "DECLINE:action_recommendation": 0.174333
+    "DECLINE:trend_down": 0.364,
+    "DECLINE:trend_up": 0.294,
+    "DECLINE:risk_flags": 0.279222,
+    "DECLINE:action_recommendation": 0.2771
   },
   "top_insights": [
     {
-      "insight_id": "seed_405685bb8966",
-      "concept": "insight_concept_5f3c61ab4cfd",
-      "cluster_id": "DECLINE:risk_flags",
-      "signal": "Health fail_count=2",
-      "priority": 0.291,
+      "insight_id": "seed_2d600951073d",
+      "concept": "insight_concept_aea244d16f57",
+      "cluster_id": "DECLINE:trend_down",
+      "signal": "hyper_zero",
+      "priority": 0.364,
       "scores": {
         "cluster_growth": 0.3,
-        "law_growth": 0.33,
-        "novelty": 0.41,
+        "law_growth": 0.18,
+        "novelty": 1.0,
+        "stability": -0.1
+      },
+      "status": "DECLINE",
+      "reason": "DECLINE cluster (suppressed). linked law growth is limited. high novelty. stability penalty applied."
+    },
+    {
+      "insight_id": "seed_289479927e22",
+      "concept": "insight_concept_f142c46b4c29",
+      "cluster_id": "DECLINE:action_recommendation",
+      "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。",
+      "priority": 0.328,
+      "scores": {
+        "cluster_growth": 0.3,
+        "law_growth": 0.06,
+        "novelty": 1.0,
+        "stability": -0.1
+      },
+      "status": "DECLINE",
+      "reason": "DECLINE cluster (suppressed). linked law growth is limited. high novelty. stability penalty applied."
+    },
+    {
+      "insight_id": "seed_26080294b16a",
+      "concept": "insight_concept_f6136a2d3b8d",
+      "cluster_id": "DECLINE:trend_up",
+      "signal": "daily_comment",
+      "priority": 0.324,
+      "scores": {
+        "cluster_growth": 0.3,
+        "law_growth": 0.38,
+        "novelty": 0.5,
         "stability": -0.1
       },
       "status": "DECLINE",
       "reason": "DECLINE cluster (suppressed). linked law has moderate growth potential. stability penalty applied."
     },
     {
-      "insight_id": "seed_26080294b16a",
-      "concept": "insight_concept_38aecc4ebe2e",
+      "insight_id": "seed_0dbed8430a39",
+      "concept": "insight_concept_f6136a2d3b8d",
       "cluster_id": "DECLINE:trend_up",
       "signal": "daily_comment",
-      "priority": 0.2838,
+      "priority": 0.324,
       "scores": {
         "cluster_growth": 0.3,
         "law_growth": 0.38,
-        "novelty": 0.299,
+        "novelty": 0.5,
+        "stability": -0.1
+      },
+      "status": "DECLINE",
+      "reason": "DECLINE cluster (suppressed). linked law has moderate growth potential. stability penalty applied."
+    },
+    {
+      "insight_id": "seed_637de5ae8c20",
+      "concept": "insight_concept_3e86a7829698",
+      "cluster_id": "DECLINE:risk_flags",
+      "signal": "Health fail_count=3",
+      "priority": 0.309,
+      "scores": {
+        "cluster_growth": 0.3,
+        "law_growth": 0.33,
+        "novelty": 0.5,
+        "stability": -0.1
+      },
+      "status": "DECLINE",
+      "reason": "DECLINE cluster (suppressed). linked law has moderate growth potential. stability penalty applied."
+    },
+    {
+      "insight_id": "seed_89fbf8d76cef",
+      "concept": "insight_concept_5ece1e630f1c",
+      "cluster_id": "DECLINE:risk_flags",
+      "signal": "Anomaly risk=yellow, score=0.532",
+      "priority": 0.284667,
+      "scores": {
+        "cluster_growth": 0.3,
+        "law_growth": 0.36,
+        "novelty": 0.333333,
+        "stability": -0.1
+      },
+      "status": "DECLINE",
+      "reason": "DECLINE cluster (suppressed). linked law has moderate growth potential. stability penalty applied."
+    },
+    {
+      "insight_id": "seed_b57187fd8d50",
+      "concept": "insight_concept_e3e29802d731",
+      "cluster_id": "DECLINE:risk_flags",
+      "signal": "Drift risk=yellow, score=0.436",
+      "priority": 0.284667,
+      "scores": {
+        "cluster_growth": 0.3,
+        "law_growth": 0.36,
+        "novelty": 0.333333,
+        "stability": -0.1
+      },
+      "status": "DECLINE",
+      "reason": "DECLINE cluster (suppressed). linked law has moderate growth potential. stability penalty applied."
+    },
+    {
+      "insight_id": "seed_d8c6a6f34db1",
+      "concept": "insight_concept_e59ebcb86b5e",
+      "cluster_id": "DECLINE:risk_flags",
+      "signal": "Anomaly risk=yellow, score=0.465 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
+      "priority": 0.268,
+      "scores": {
+        "cluster_growth": 0.3,
+        "law_growth": 0.36,
+        "novelty": 0.25,
         "stability": -0.1
       },
       "status": "DECLINE",
       "reason": "DECLINE cluster (suppressed). linked law has moderate growth potential. low novelty. stability penalty applied."
     },
     {
-      "insight_id": "seed_0dbed8430a39",
-      "concept": "insight_concept_38aecc4ebe2e",
-      "cluster_id": "DECLINE:trend_up",
-      "signal": "daily_comment",
-      "priority": 0.2838,
+      "insight_id": "seed_ca20ad1a6923",
+      "concept": "insight_concept_24b43b4f5284",
+      "cluster_id": "DECLINE:risk_flags",
+      "signal": "stabilizer bucket=mid の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
+      "priority": 0.268,
       "scores": {
         "cluster_growth": 0.3,
-        "law_growth": 0.38,
-        "novelty": 0.299,
+        "law_growth": 0.36,
+        "novelty": 0.25,
         "stability": -0.1
       },
       "status": "DECLINE",
@@ -59,7 +149,7 @@
     },
     {
       "insight_id": "seed_c3af21bf13b7",
-      "concept": "insight_concept_e032a5584785",
+      "concept": "insight_concept_9d2fa4e44467",
       "cluster_id": "DECLINE:trend_up",
       "signal": "law_stability",
       "priority": 0.264,
@@ -73,139 +163,34 @@
       "reason": "DECLINE cluster (suppressed). linked law growth is limited. stability penalty applied."
     },
     {
-      "insight_id": "seed_c81c377ba6b3",
-      "concept": "insight_concept_7e4f2a7faced",
+      "insight_id": "seed_ccbd264a3521",
+      "concept": "insight_concept_6df64cd384f8",
       "cluster_id": "DECLINE:risk_flags",
-      "signal": "Health fail_count=7 の再発条件を分解し、risk_flags 向けの予防制約を段階化する。",
-      "priority": 0.258,
+      "signal": "stabilizer bucket=mid",
+      "priority": 0.261,
       "scores": {
         "cluster_growth": 0.3,
-        "law_growth": 0.36,
-        "novelty": 0.2,
+        "law_growth": 0.33,
+        "novelty": 0.26,
         "stability": -0.1
       },
       "status": "DECLINE",
       "reason": "DECLINE cluster (suppressed). linked law has moderate growth potential. low novelty. stability penalty applied."
-    },
-    {
-      "insight_id": "seed_a4c01a4f5d6d",
-      "concept": "insight_concept_c3b9085b403f",
-      "cluster_id": "DECLINE:risk_flags",
-      "signal": "Health fail_count=7 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
-      "priority": 0.258,
-      "scores": {
-        "cluster_growth": 0.3,
-        "law_growth": 0.36,
-        "novelty": 0.2,
-        "stability": -0.1
-      },
-      "status": "DECLINE",
-      "reason": "DECLINE cluster (suppressed). linked law has moderate growth potential. low novelty. stability penalty applied."
-    },
-    {
-      "insight_id": "seed_2d600951073d",
-      "concept": "insight_concept_2813af592a14",
-      "cluster_id": "DECLINE:trend_down",
-      "signal": "hyper_zero",
-      "priority": 0.2222,
-      "scores": {
-        "cluster_growth": 0.3,
-        "law_growth": 0.18,
-        "novelty": 0.291,
-        "stability": -0.1
-      },
-      "status": "DECLINE",
-      "reason": "DECLINE cluster (suppressed). linked law growth is limited. low novelty. stability penalty applied."
-    },
-    {
-      "insight_id": "seed_4c9f84a67df4",
-      "concept": "insight_concept_7a7cee417e2b",
-      "cluster_id": "DECLINE:action_recommendation",
-      "signal": "daily_comment の退潮要因を逆向きに検証し、trend_up の制約過多を緩和する改善仮説を投入する。",
-      "priority": 0.178,
-      "scores": {
-        "cluster_growth": 0.3,
-        "law_growth": 0.06,
-        "novelty": 0.25,
-        "stability": -0.1
-      },
-      "status": "DECLINE",
-      "reason": "DECLINE cluster (suppressed). linked law growth is limited. low novelty. stability penalty applied."
-    },
-    {
-      "insight_id": "seed_9ee470d7e91d",
-      "concept": "insight_concept_a16b69c8a928",
-      "cluster_id": "DECLINE:action_recommendation",
-      "signal": "hyper_zero の退潮要因を逆向きに検証し、trend_down の制約過多を緩和する改善仮説を投入する。",
-      "priority": 0.178,
-      "scores": {
-        "cluster_growth": 0.3,
-        "law_growth": 0.06,
-        "novelty": 0.25,
-        "stability": -0.1
-      },
-      "status": "DECLINE",
-      "reason": "DECLINE cluster (suppressed). linked law growth is limited. low novelty. stability penalty applied."
-    },
-    {
-      "insight_id": "seed_9366f269a33e",
-      "concept": "insight_concept_302f45d095bd",
-      "cluster_id": "DECLINE:action_recommendation",
-      "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
-      "priority": 0.177,
-      "scores": {
-        "cluster_growth": 0.3,
-        "law_growth": 0.09,
-        "novelty": 0.2,
-        "stability": -0.1
-      },
-      "status": "DECLINE",
-      "reason": "DECLINE cluster (suppressed). linked law growth is limited. low novelty. stability penalty applied."
     },
     {
       "insight_id": "seed_a4669582b58e",
-      "concept": "insight_concept_1315e7e04231",
+      "concept": "insight_concept_966f4c39f45b",
       "cluster_id": "DECLINE:action_recommendation",
       "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。",
-      "priority": 0.177,
+      "priority": 0.2262,
       "scores": {
         "cluster_growth": 0.3,
         "law_growth": 0.09,
-        "novelty": 0.2,
+        "novelty": 0.446,
         "stability": -0.1
       },
       "status": "DECLINE",
-      "reason": "DECLINE cluster (suppressed). linked law growth is limited. low novelty. stability penalty applied."
-    },
-    {
-      "insight_id": "seed_24930cd86efc",
-      "concept": "insight_concept_396da6829932",
-      "cluster_id": "DECLINE:action_recommendation",
-      "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
-      "priority": 0.168,
-      "scores": {
-        "cluster_growth": 0.3,
-        "law_growth": 0.06,
-        "novelty": 0.2,
-        "stability": -0.1
-      },
-      "status": "DECLINE",
-      "reason": "DECLINE cluster (suppressed). linked law growth is limited. low novelty. stability penalty applied."
-    },
-    {
-      "insight_id": "seed_289479927e22",
-      "concept": "insight_concept_a7a4cfe22aae",
-      "cluster_id": "DECLINE:action_recommendation",
-      "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。",
-      "priority": 0.168,
-      "scores": {
-        "cluster_growth": 0.3,
-        "law_growth": 0.06,
-        "novelty": 0.2,
-        "stability": -0.1
-      },
-      "status": "DECLINE",
-      "reason": "DECLINE cluster (suppressed). linked law growth is limited. low novelty. stability penalty applied."
+      "reason": "DECLINE cluster (suppressed). linked law growth is limited. stability penalty applied."
     }
   ]
 }

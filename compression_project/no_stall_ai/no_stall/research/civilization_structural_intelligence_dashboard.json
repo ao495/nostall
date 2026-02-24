@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-02-21T03:30:03.068890+00:00",
-  "structural_score": 0.4136,
+  "timestamp": "2026-02-23T03:30:02.814687+00:00",
+  "structural_score": 0.3965,
   "structure_pattern": "Fragmented",
   "weak_points": [
     "low_mesh_density",
@@ -8,14 +8,14 @@
     "loop_overload"
   ],
   "metrics": {
-    "mesh_density": 0.0805,
-    "causal_entropy": 0.9889,
-    "causal_integrity": 0.0111,
+    "mesh_density": 0.0386,
+    "causal_entropy": 0.9915,
+    "causal_integrity": 0.0085,
     "alignment_consistency": 0.75,
-    "dynamical_balance": 0.8065,
-    "decision_stability": 0.7946
+    "dynamical_balance": 0.8197,
+    "decision_stability": 0.7076
   },
-  "expected_ci_gain": 0.2819,
+  "expected_ci_gain": 0.2644,
   "generation_shift_suggestion": -1.0,
   "action_plan": [
     {
@@ -77,15 +77,31 @@
       "weak_points_count": 3,
       "top_action": "patch_causal_gaps",
       "expected_ci_gain": 0.2819
+    },
+    {
+      "timestamp": "2026-02-22T03:30:02.704333+00:00",
+      "structural_score": 0.3901,
+      "structure_pattern": "Fragmented",
+      "weak_points_count": 3,
+      "top_action": "patch_causal_gaps",
+      "expected_ci_gain": 0.2671
+    },
+    {
+      "timestamp": "2026-02-23T03:30:02.814687+00:00",
+      "structural_score": 0.3965,
+      "structure_pattern": "Fragmented",
+      "weak_points_count": 3,
+      "top_action": "patch_causal_gaps",
+      "expected_ci_gain": 0.2644
     }
   ],
   "summary": {
-    "structural_score": 0.4136,
+    "structural_score": 0.3965,
     "structure_pattern": "Fragmented",
     "weak_points_count": 3,
     "top_action": "patch_causal_gaps",
-    "expected_ci_gain": 0.2819,
-    "node_count": 30,
-    "edge_count": 35
+    "expected_ci_gain": 0.2644,
+    "node_count": 46,
+    "edge_count": 40
   }
 }

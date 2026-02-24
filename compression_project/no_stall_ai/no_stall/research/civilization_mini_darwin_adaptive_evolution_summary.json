@@ -1,8 +1,8 @@
 {
   "adaptive_evolution_phase": "guided_evolution",
   "adaptive_evolution_index": 0.567,
-  "ecosystem_sync_score": 0.7075,
-  "mini_xp_multiplier": 0.8444,
-  "darwin_selection_pressure": 1.1628,
+  "ecosystem_sync_score": 0.7079,
+  "mini_xp_multiplier": 0.8476,
+  "darwin_selection_pressure": 1.1631,
   "top_action": "maintain_guided_adaptation"
 }

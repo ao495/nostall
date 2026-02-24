@@ -1,30 +1,30 @@
 {
-  "timestamp": "2026-02-21T03:50:02.290664+00:00",
-  "coherence_index": 0.4727,
+  "timestamp": "2026-02-23T03:50:03.011629+00:00",
+  "coherence_index": 0.4109,
   "fracture_score": 0.48,
-  "redundancy_score": 0.8667,
-  "entropy_score": 0.997,
-  "cluster_harmony": 0.8,
-  "causal_alignment": 0.9607,
+  "redundancy_score": 0.913,
+  "entropy_score": 0.9971,
+  "cluster_harmony": 0.6087,
+  "causal_alignment": 0.891,
   "chaos_level": "High",
   "coherence_phase": "Rebalance",
   "actions": [
     {
       "action": "redistribute_navigation_axes",
       "target": "signal_constraint_delta",
-      "strength": 0.997,
+      "strength": 0.9971,
       "reason": "axis_skew"
     },
     {
       "action": "rebalance_weight_distribution",
       "target": "cluster_weights",
-      "strength": 0.2,
+      "strength": 0.3913,
       "reason": "weight_imbalance"
     },
     {
       "action": "shift_causal_center",
       "target": "causal_core",
-      "strength": 0.0393,
+      "strength": 0.109,
       "reason": "causal_mismatch"
     }
   ],
@@ -32,29 +32,29 @@
     {
       "action": "redistribute_navigation_axes",
       "target": "signal_constraint_delta",
-      "strength": 0.997,
+      "strength": 0.9971,
       "reason": "axis_skew"
     },
     {
       "action": "rebalance_weight_distribution",
       "target": "cluster_weights",
-      "strength": 0.2,
+      "strength": 0.3913,
       "reason": "weight_imbalance"
     },
     {
       "action": "shift_causal_center",
       "target": "causal_core",
-      "strength": 0.0393,
+      "strength": 0.109,
       "reason": "causal_mismatch"
     }
   ],
   "summary": {
-    "coherence_index": 0.4727,
+    "coherence_index": 0.4109,
     "chaos_level": "High",
     "coherence_phase": "Rebalance",
     "top_action": "redistribute_navigation_axes",
     "fracture_score": 0.48,
-    "entropy_score": 0.997,
-    "cluster_harmony": 0.8
+    "entropy_score": 0.9971,
+    "cluster_harmony": 0.6087
   }
 }

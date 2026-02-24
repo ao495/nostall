@@ -1,27 +1,27 @@
 {
-  "generated_utc": "2026-02-21T01:30:03.080012+00:00",
+  "generated_utc": "2026-02-23T01:30:03.162612+00:00",
   "phase": "Stabilize",
-  "ci": 0.2158,
+  "ci": 0.2195,
   "input_navigation_vector": {
     "signal": 0.0,
     "constraint": 0.0,
-    "delta": 0.0061
+    "delta": 0.006
   },
   "applied_insight_mix": {
     "priority": 0.0,
-    "novelty": 0.1135,
-    "repair": 0.8865
+    "novelty": 0.1131,
+    "repair": 0.8869
   },
   "generation_control": {
-    "base_generation": 6,
-    "generation_multiplier": 1.1227,
-    "target_generation": 7
+    "base_generation": 5,
+    "generation_multiplier": 1.1226,
+    "target_generation": 6
   },
   "steering_adjustment": {
     "before": {
-      "signal": 0.395,
-      "constraint": 0.2171,
-      "delta": 0.2944
+      "signal": 0.4068,
+      "constraint": 0.2227,
+      "delta": 0.2941
     },
     "delta": {
       "signal": 0.0,
@@ -29,9 +29,9 @@
       "delta": 0.0009
     },
     "after": {
-      "signal_target": 0.395,
-      "constraint_target": 0.2171,
-      "delta_target": 0.2953
+      "signal_target": 0.4068,
+      "constraint_target": 0.2227,
+      "delta_target": 0.295
     }
   },
   "stabilizer_adjustment": {
@@ -42,7 +42,7 @@
     "novelty_boost": 0.0
   },
   "expected_effect": {
-    "expected_ci_gain": 0.0041,
+    "expected_ci_gain": 0.0045,
     "phase_next": "Stabilize",
     "risk_reduction_estimate": 0.024
   },
@@ -54,7 +54,7 @@
   },
   "injection_observation": {
     "generated_count": 0,
-    "avg_injection_weight": 0.0
+    "avg_injection_weight": 0.3817
   },
   "actions": [
     "Apply insight mix to next generation cycle.",

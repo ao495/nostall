@@ -1,7 +1,7 @@
 {
-  "mutation_rate": 0.1,
-  "selection_pressure": 0.5,
-  "population_cap_step": 500.0,
-  "updated_utc": "2026-02-20T23:00:02.237710+00:00",
+  "mutation_rate": 0.07,
+  "selection_pressure": 0.53,
+  "population_cap_step": 200.0,
+  "updated_utc": "2026-02-23T23:00:04.166879+00:00",
   "source": "self_stabilizer"
 }

@@ -1,20 +1,21 @@
 {
-  "timestamp": "2026-02-20T22:55:02.564415+00:00",
-  "risk_level": "green",
-  "risk_score": 0.135,
+  "timestamp": "2026-02-23T22:55:03.053771+00:00",
+  "risk_level": "yellow",
+  "risk_score": 0.457037,
   "forecast": {
-    "lineage_factor_next": 0.05,
+    "lineage_factor_next": 0.008786,
     "hyper_count_next": 47.0,
     "rejected_recent_next": 0.0,
-    "fail_count_next": -0.5
+    "fail_count_next": 2.19402
   },
   "series_latest": {
-    "lineage_factor": 0.05,
+    "lineage_factor": 0.03,
     "hyper_count": 47.0,
     "rejected_recent": 0.0,
-    "fail_count": 2.0
+    "fail_count": 3.0
   },
   "recommendation": [
-    "Keep current schedule and continue monitoring."
+    "Lower lineage learning rate (k) temporarily.",
+    "Watch reject and fail trends next cycle."
   ]
 }

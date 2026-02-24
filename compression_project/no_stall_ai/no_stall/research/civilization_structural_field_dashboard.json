@@ -1,19 +1,21 @@
 {
-  "timestamp": "2026-02-21T03:55:02.290762+00:00",
-  "field_strength": 0.6325,
+  "timestamp": "2026-02-23T03:55:02.844426+00:00",
+  "field_strength": 0.6539,
   "pressure_field": {
-    "insight_concept_5f3c61ab4cfd": 0.3529,
-    "insight_concept_7e4f2a7faced": 0.3529,
-    "insight_concept_c3b9085b403f": 0.3529,
-    "insight_concept_396da6829932": 0.3947,
-    "insight_concept_a7a4cfe22aae": 0.3947,
-    "insight_concept_7a7cee417e2b": 0.3947,
-    "insight_concept_38aecc4ebe2e": 0.5,
-    "insight_concept_a16b69c8a928": 0.3947,
-    "insight_concept_2813af592a14": 0.375,
-    "insight_concept_e032a5584785": 0.4286,
-    "insight_concept_302f45d095bd": 0.3947,
-    "insight_concept_1315e7e04231": 0.3947,
+    "insight_concept_e54b8164b492": 0.3529,
+    "insight_concept_71f4a4874315": 0.3529,
+    "insight_concept_c8b7b2181033": 0.3529,
+    "insight_concept_a770878aa429": 0.3529,
+    "insight_concept_05ed19897a9c": 0.3947,
+    "insight_concept_6714243665fd": 0.3947,
+    "insight_concept_50a761557fba": 0.3947,
+    "insight_concept_4468781f3e01": 0.5,
+    "insight_concept_cf9d6d6df783": 0.3947,
+    "insight_concept_6e47aefebb3a": 0.375,
+    "insight_concept_92f64c585d77": 0.4286,
+    "insight_concept_5cd1a9306c4c": 0.3947,
+    "insight_concept_14d3b7f3973a": 0.3947,
+    "insight_concept_17615b7eb45e": 0.3529,
     "inslaw_1b5ce0117a53": 0.8108,
     "inslaw_640fa598acf1": 0.4688,
     "inslaw_bbbc705318ea": 0.9375,
@@ -31,34 +33,48 @@
     "inslaw_c7859a492bf8": 0.5769,
     "inslaw_0bfaa852f1c5": 0.5769,
     "inslaw_5ca35955dadc": 0.4918,
-    "inslaw_2e0cdeda9c52": 0.4918
+    "inslaw_2e0cdeda9c52": 0.4918,
+    "inslaw_24477f334017": 0.8824,
+    "inslaw_cfc657c687e3": 0.8824,
+    "inslaw_78481b029a3e": 0.8824,
+    "inslaw_e38e8bfd5cc4": 0.8108,
+    "inslaw_02b38e21a7fd": 0.4688,
+    "inslaw_1b2efe435532": 0.4688,
+    "inslaw_1082d4a343ac": 0.4688,
+    "inslaw_bb3db8060b05": 0.9375,
+    "inslaw_737904a643fe": 0.4688,
+    "inslaw_0bc03fcaf3fb": 0.5769,
+    "inslaw_468432d3975e": 0.5769,
+    "inslaw_fc72200df5a4": 0.4918,
+    "inslaw_95d61a619a0b": 0.4918,
+    "inslaw_a36b6850e2aa": 0.8108
   },
   "cohesion_field": {
-    "decline": 0.001,
-    "unknown": 0.0014
+    "decline": 0.0005,
+    "unknown": 0.0012
   },
   "potential_field": {
     "signal": 0.0,
     "constraint": 0.0,
-    "delta": 0.0061
+    "delta": 0.006
   },
   "tension_tensor": {
-    "xx": 0.5361,
+    "xx": 0.5653,
     "xy": 0.4786,
-    "xz": 0.384,
+    "xz": 0.2922,
     "yx": 0.4786,
-    "yy": 0.197,
-    "yz": 0.4657,
-    "zx": 0.384,
-    "zy": 0.4657,
-    "zz": 0.0667
+    "yy": 0.3884,
+    "yz": 0.5169,
+    "zx": 0.2922,
+    "zy": 0.5169,
+    "zz": 0.3043
   },
-  "tension_tensor_norm": 1.2318,
+  "tension_tensor_norm": 1.3139,
   "field_phase": "Tension",
   "field_actions": [
     {
       "action": "stabilize_field",
-      "strength": 0.4686,
+      "strength": 0.4831,
       "reason": "pressure_over_threshold"
     },
     {
@@ -68,17 +84,17 @@
     },
     {
       "action": "patch_pressure_spikes",
-      "strength": 0.4298,
+      "strength": 0.4529,
       "reason": "local_spikes_detected"
     }
   ],
   "summary": {
-    "field_strength": 0.6325,
+    "field_strength": 0.6539,
     "field_phase": "Tension",
-    "tension_tensor_norm": 1.2318,
+    "tension_tensor_norm": 1.3139,
     "top_pressure_node": "inslaw_bbbc705318ea",
     "top_action": "stabilize_field",
-    "coherence_index": 0.4727
+    "coherence_index": 0.4109
   },
   "history": [
     {
@@ -107,6 +123,20 @@
       "field_strength": 0.6325,
       "field_phase": "Tension",
       "tension_tensor_norm": 1.2318,
+      "top_action": "stabilize_field"
+    },
+    {
+      "timestamp": "2026-02-22T03:55:02.775533+00:00",
+      "field_strength": 0.6591,
+      "field_phase": "Tension",
+      "tension_tensor_norm": 1.314,
+      "top_action": "stabilize_field"
+    },
+    {
+      "timestamp": "2026-02-23T03:55:02.844426+00:00",
+      "field_strength": 0.6539,
+      "field_phase": "Tension",
+      "tension_tensor_norm": 1.3139,
       "top_action": "stabilize_field"
     }
   ]

@@ -8,16 +8,16 @@
     "delta_adjust": 0.0
   },
   "concept_targets": [
-    "insight_concept_38aecc4ebe2e",
-    "insight_concept_5f3c61ab4cfd",
-    "insight_concept_7e4f2a7faced",
-    "insight_concept_c3b9085b403f",
-    "insight_concept_396da6829932",
-    "insight_concept_a7a4cfe22aae",
-    "insight_concept_7a7cee417e2b",
-    "insight_concept_a16b69c8a928",
-    "insight_concept_2813af592a14",
-    "insight_concept_e032a5584785"
+    "insight_concept_f6136a2d3b8d",
+    "insight_concept_e59ebcb86b5e",
+    "insight_concept_5ece1e630f1c",
+    "insight_concept_e3e29802d731",
+    "insight_concept_3e86a7829698",
+    "insight_concept_f142c46b4c29",
+    "insight_concept_aea244d16f57",
+    "insight_concept_9d2fa4e44467",
+    "insight_concept_966f4c39f45b",
+    "insight_concept_24b43b4f5284"
   ],
   "law_targets": [
     "inslaw_1b5ce0117a53",
@@ -31,8 +31,8 @@
     "inslaw_9a55f8a2eda4",
     "inslaw_f92549363e47"
   ],
-  "ci_before": 0.2158,
+  "ci_before": 0.2465,
   "expected_phase": "Stabilize",
   "expectation": "文明は安定化段階。探索を微増し、Decline圧を軽減します。",
-  "timestamp": "2026-02-21T00:55:02.968756+00:00"
+  "timestamp": "2026-02-24T00:55:02.545065+00:00"
 }

@@ -1,180 +1,82 @@
 <!doctype html>
-<html lang="ja">
-<head>
+<html lang="ja"><head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Civilization Structural Evolution Dashboard v0.1</title>
+  <title>NoStall Civilization Structural-Evolution</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
-    body { font-family: "Segoe UI", "Yu Gothic UI", sans-serif; background:#f7f8fb; margin:0; padding:16px; }
-    .card { background:#fff; border:1px solid #d9dce5; border-radius:10px; padding:12px; margin-bottom:12px; }
-    .toolbar { display:flex; gap:8px; margin-bottom:8px; }
-    .btn { border:1px solid #cfd5e3; background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; }
-    .btn.active { background:#1f5b8f; color:#fff; border-color:#1f5b8f; }
-    .kpi { display:grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap:10px; }
-    .item { background:#f3f6fc; border:1px solid #d6deef; border-radius:8px; padding:10px; }
-    canvas { width:100%; max-width:1100px; height:170px; border:1px solid #e5e7eb; border-radius:8px; background:#fff; margin-bottom:8px; }
-    table { width:100%; border-collapse: collapse; font-size:12px; }
-    th, td { border-bottom:1px solid #e5e7eb; text-align:left; padding:6px; }
-    th { background:#eef2ff; }
-    .chip { display:inline-block; border:1px solid #d1d5db; border-radius:999px; padding:2px 8px; margin-right:4px; background:#f8fafc; }
+    body { margin:0; font-family:"Segoe UI","Yu Gothic UI",sans-serif; background:#f8f8fb; color:#1f2937; }
+    .wrap { max-width:1320px; margin:20px auto; padding:0 16px 20px; }
+    .card { background:#fff; border:1px solid #d8dde6; border-radius:10px; padding:10px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:12px; }
+    @media (min-width:960px) { .grid { grid-template-columns:1fr 1fr; } }
+    pre { white-space: pre-wrap; background:#f3f4f6; padding:8px; border-radius:8px; }
   </style>
-</head>
-<body>
-  <div class="card">
-    <h3>Civilization Structural Evolution Timeline (Day6.5 v0.1)</h3>
-    <div class="toolbar">
-      <button id="window-7" class="btn">7d</button>
-      <button id="window-30" class="btn">30d</button>
+</head><body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Civilization Structural-Evolution</h2>
+      <div>source: <code>no_stall/research/civilization_structural_evolution.json</code> / <code>no_stall/research/civilization_structural_evolution_actions.json</code> / <code>no_stall/research/civilization_structural_evolution_summary.json</code></div>
+      <div>phase: <b id="phase"></b> | expected_ci_gain: <b id="ci_gain"></b> | risk: <b id="risk"></b></div>
     </div>
-    <div id="headline">window_days: 7 / sample_count: 16</div>
+    <div class="grid">
+      <div class="card"><div id="pressure_plot"></div></div>
+      <div class="card"><div id="vector_plot"></div></div>
+      <div class="card"><div id="actions_plot"></div></div>
+      <div class="card"><div id="heatmap_plot"></div></div>
+      <div class="card">
+        <h3>Top Actions</h3>
+        <pre id="top_actions"></pre>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <pre id="summary"></pre>
+      </div>
+    </div>
   </div>
-  <div class="card kpi">
-    <div class="item"><b>latest_mode</b><div id="kpi-mode">expand_views</div></div>
-    <div class="item"><b>avg_fitness</b><div id="kpi-fit">0.2123</div></div>
-    <div class="item"><b>samples</b><div id="kpi-count">16</div></div>
-    <div class="item"><b>modifier_types</b><div id="kpi-mod">2</div></div>
-  </div>
-  <div class="card">
-    <h4>Structural Evolution Charts</h4>
-    <canvas id="chart-structural-mode" width="1100" height="170"></canvas>
-    <canvas id="chart-structural-fitness" width="1100" height="170"></canvas>
-    <canvas id="chart-structural-modifiers" width="1100" height="170"></canvas>
-  </div>
-  <div class="card">
-    <h4>Modifier Activity</h4>
-    <div id="modifier-activity"></div>
-  </div>
-  <div class="card">
-    <h4>Timeline Table</h4>
-    <table>
-      <tr><th>cycle</th><th>date</th><th>mode</th><th>fitness</th><th>signals</th><th>reason</th></tr>
-      <tbody id="table-body"></tbody>
-    </table>
-  </div>
-  <script>
-    const DATA = {"7": {"window_days": 7, "sample_count": 16, "timeline": [{"cycle_id": 1, "timestamp": "2026-02-21T09:12:45.590656+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 2, "timestamp": "2026-02-21T09:15:56.558656+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 3, "timestamp": "2026-02-21T09:19:42.521647+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 4, "timestamp": "2026-02-21T09:20:13.556818+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 5, "timestamp": "2026-02-21T09:26:14.450927+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 6, "timestamp": "2026-02-21T09:35:12.756250+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 7, "timestamp": "2026-02-21T09:46:24.351013+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 8, "timestamp": "2026-02-21T10:10:59.748955+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 9, "timestamp": "2026-02-21T10:12:28.497086+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 10, "timestamp": "2026-02-21T10:36:22.167373+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 11, "timestamp": "2026-02-21T11:34:15.908188+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 12, "timestamp": "2026-02-21T11:42:58.677703+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 13, "timestamp": "2026-02-21T11:49:14.993431+00:00", "mode": "expand_views", "mode_color": "#2563eb", "fitness": 0.84935, "modifiers": {"enable_new_views": true, "increase_parallel_depth": true}, "modifier_count": 2, "signals": {"coherence": 1.0, "drift_resilience": 1.0, "fuse_efficiency": 1.0, "policy_alignment": 0.5, "volatility": 0.0}, "reason": ["fitness_high_and_stable"]}, {"cycle_id": 14, "timestamp": "2026-02-21T11:55:08.986754+00:00", "mode": "expand_views", "mode_color": "#2563eb", "fitness": 0.84935, "modifiers": {"enable_new_views": true, "increase_parallel_depth": true}, "modifier_count": 2, "signals": {"coherence": 1.0, "drift_resilience": 1.0, "fuse_efficiency": 1.0, "policy_alignment": 0.5, "volatility": 0.0}, "reason": ["fitness_high_and_stable"]}, {"cycle_id": 15, "timestamp": "2026-02-21T12:00:01.715046+00:00", "mode": "expand_views", "mode_color": "#2563eb", "fitness": 0.84935, "modifiers": {"enable_new_views": true, "increase_parallel_depth": true}, "modifier_count": 2, "signals": {"coherence": 1.0, "drift_resilience": 1.0, "fuse_efficiency": 1.0, "policy_alignment": 0.5, "volatility": 0.0}, "reason": ["fitness_high_and_stable"]}, {"cycle_id": 16, "timestamp": "2026-02-21T21:14:43.921038+00:00", "mode": "expand_views", "mode_color": "#2563eb", "fitness": 0.84935, "modifiers": {"enable_new_views": true, "increase_parallel_depth": true}, "modifier_count": 2, "signals": {"coherence": 1.0, "drift_resilience": 1.0, "fuse_efficiency": 1.0, "policy_alignment": 0.5, "volatility": 0.0}, "reason": ["fitness_high_and_stable"]}], "labels": ["2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21"], "fitness_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.84935, 0.84935, 0.84935, 0.84935], "coherence_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0], "drift_resilience_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0], "avg_fitness": 0.2123375, "latest_mode": "expand_views", "modifier_activity": {"enable_new_views": 4, "increase_parallel_depth": 4}}, "30": {"window_days": 30, "sample_count": 16, "timeline": [{"cycle_id": 1, "timestamp": "2026-02-21T09:12:45.590656+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 2, "timestamp": "2026-02-21T09:15:56.558656+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 3, "timestamp": "2026-02-21T09:19:42.521647+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 4, "timestamp": "2026-02-21T09:20:13.556818+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 5, "timestamp": "2026-02-21T09:26:14.450927+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 6, "timestamp": "2026-02-21T09:35:12.756250+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 7, "timestamp": "2026-02-21T09:46:24.351013+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 8, "timestamp": "2026-02-21T10:10:59.748955+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 9, "timestamp": "2026-02-21T10:12:28.497086+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 10, "timestamp": "2026-02-21T10:36:22.167373+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 11, "timestamp": "2026-02-21T11:34:15.908188+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 12, "timestamp": "2026-02-21T11:42:58.677703+00:00", "mode": "micro_tune", "mode_color": "#16a34a", "fitness": 0.0, "modifiers": {}, "modifier_count": 0, "signals": {"coherence": 0.0, "drift_resilience": 0.0, "fuse_efficiency": 0.0, "policy_alignment": 0.0, "volatility": 0.0}, "reason": []}, {"cycle_id": 13, "timestamp": "2026-02-21T11:49:14.993431+00:00", "mode": "expand_views", "mode_color": "#2563eb", "fitness": 0.84935, "modifiers": {"enable_new_views": true, "increase_parallel_depth": true}, "modifier_count": 2, "signals": {"coherence": 1.0, "drift_resilience": 1.0, "fuse_efficiency": 1.0, "policy_alignment": 0.5, "volatility": 0.0}, "reason": ["fitness_high_and_stable"]}, {"cycle_id": 14, "timestamp": "2026-02-21T11:55:08.986754+00:00", "mode": "expand_views", "mode_color": "#2563eb", "fitness": 0.84935, "modifiers": {"enable_new_views": true, "increase_parallel_depth": true}, "modifier_count": 2, "signals": {"coherence": 1.0, "drift_resilience": 1.0, "fuse_efficiency": 1.0, "policy_alignment": 0.5, "volatility": 0.0}, "reason": ["fitness_high_and_stable"]}, {"cycle_id": 15, "timestamp": "2026-02-21T12:00:01.715046+00:00", "mode": "expand_views", "mode_color": "#2563eb", "fitness": 0.84935, "modifiers": {"enable_new_views": true, "increase_parallel_depth": true}, "modifier_count": 2, "signals": {"coherence": 1.0, "drift_resilience": 1.0, "fuse_efficiency": 1.0, "policy_alignment": 0.5, "volatility": 0.0}, "reason": ["fitness_high_and_stable"]}, {"cycle_id": 16, "timestamp": "2026-02-21T21:14:43.921038+00:00", "mode": "expand_views", "mode_color": "#2563eb", "fitness": 0.84935, "modifiers": {"enable_new_views": true, "increase_parallel_depth": true}, "modifier_count": 2, "signals": {"coherence": 1.0, "drift_resilience": 1.0, "fuse_efficiency": 1.0, "policy_alignment": 0.5, "volatility": 0.0}, "reason": ["fitness_high_and_stable"]}], "labels": ["2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21", "2026-02-21"], "fitness_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.84935, 0.84935, 0.84935, 0.84935], "coherence_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0], "drift_resilience_series": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0], "avg_fitness": 0.2123375, "latest_mode": "expand_views", "modifier_activity": {"enable_new_views": 4, "increase_parallel_depth": 4}}};
-    const ACTIVE_DEFAULT = "7";
-    let active = DATA[ACTIVE_DEFAULT] ? ACTIVE_DEFAULT : (DATA["7"] ? "7" : Object.keys(DATA)[0]);
+<script>
+const S = {"timestamp": "2026-02-23T03:40:02.875615+00:00", "evolution_phase": "Contract", "structural_pressure": 0.6035, "weak_point_pressure": 0.6, "evolution_vector": {"signal": 0.1892, "constraint": 0.4493, "delta": 0.3615}, "rewire_actions": [], "expand_actions": [], "contract_actions": [{"action": "prune_redundant_nodes", "weight": 1.0}, {"action": "compact_overdense_regions", "weight": 0.7035}], "expected_ci_gain": 0.3629, "risk_level": "High", "top_actions": [{"action": "prune_redundant_nodes", "weight": 1.0}, {"action": "compact_overdense_regions", "weight": 0.7035}], "summary": {"evolution_phase": "Contract", "structural_pressure": 0.6035, "weak_point_pressure": 0.6, "expected_ci_gain": 0.3629, "risk_level": "High", "top_action": "prune_redundant_nodes"}};
+const V = S.evolution_vector || {};
+document.getElementById("phase").textContent = S.evolution_phase || "";
+document.getElementById("ci_gain").textContent = Number(S.expected_ci_gain||0).toFixed(4);
+document.getElementById("risk").textContent = S.risk_level || "";
 
-    function drawStructuralModeTimeline(tl) {
-      const canvas = document.getElementById("chart-structural-mode");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (!tl || tl.length === 0) return;
-      const pad = 18;
-      const w = canvas.width - pad * 2;
-      const h = canvas.height - pad * 2;
-      const bw = Math.max(8, w / tl.length - 2);
-      tl.forEach((row, i) => {
-        const x = pad + i * (w / tl.length);
-        const y = pad + h * 0.15;
-        const bh = h * 0.7;
-        ctx.fillStyle = row.mode_color || "#64748b";
-        ctx.fillRect(x, y, bw, bh);
-      });
-    }
+Plotly.newPlot("pressure_plot", [{
+  x:["structural_pressure","weak_point_pressure"],
+  y:[Number(S.structural_pressure||0), Number(S.weak_point_pressure||0)],
+  type:"bar",
+  marker:{color:["#ef4444","#f59e0b"]}
+}], {title:"Structural Pressures", yaxis:{range:[0,1]}}, {responsive:true});
 
-    function drawStructuralFitnessChart(tl) {
-      const canvas = document.getElementById("chart-structural-fitness");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (!tl || tl.length === 0) return;
-      const pad = 18;
-      const w = canvas.width - pad * 2;
-      const h = canvas.height - pad * 2;
-      const fit = tl.map(x => Number(x.fitness || 0));
-      const coh = tl.map(x => Number((x.signals||{}).coherence || 0));
-      const dr = tl.map(x => Number((x.signals||{}).drift_resilience || 0));
-      const maxV = Math.max(1, ...fit, ...coh, ...dr);
-      const minV = Math.min(0, ...fit, ...coh, ...dr);
-      const scale = (v) => {
-        if (maxV === minV) return pad + h / 2;
-        return pad + h - ((v - minV) / (maxV - minV)) * h;
-      };
-      const drawLine = (arr, color) => {
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        arr.forEach((v, i) => {
-          const x = pad + (arr.length === 1 ? 0 : (w * i / (arr.length - 1)));
-          const y = scale(v);
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-      };
-      drawLine(fit, "#2563eb");
-      drawLine(coh, "#16a34a");
-      drawLine(dr, "#7c3aed");
-    }
+Plotly.newPlot("vector_plot", [{
+  x:["signal","constraint","delta"],
+  y:[Number(V.signal||0), Number(V.constraint||0), Number(V.delta||0)],
+  type:"bar",
+  marker:{color:["#2563eb","#16a34a","#7c3aed"]}
+}], {title:"Evolution Vector", yaxis:{range:[-1,1]}}, {responsive:true});
 
-    function drawModifierHeat(tl) {
-      const canvas = document.getElementById("chart-structural-modifiers");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (!tl || tl.length === 0) return;
-      const pad = 18;
-      const w = canvas.width - pad * 2;
-      const h = canvas.height - pad * 2;
-      const vals = tl.map(x => Number(x.modifier_count || 0));
-      const maxV = Math.max(1, ...vals);
-      const bw = Math.max(8, w / tl.length - 2);
-      vals.forEach((v, i) => {
-        const x = pad + i * (w / tl.length);
-        const alpha = 0.1 + 0.8 * (v / maxV);
-        ctx.fillStyle = `rgba(124,58,237,${alpha})`;
-        ctx.fillRect(x, pad, bw, h);
-      });
-    }
+const allActions = []
+  .concat(Array.isArray(S.rewire_actions)?S.rewire_actions:[])
+  .concat(Array.isArray(S.expand_actions)?S.expand_actions:[])
+  .concat(Array.isArray(S.contract_actions)?S.contract_actions:[]);
+Plotly.newPlot("actions_plot", [{
+  x:allActions.map(a=>String(a.action||"")),
+  y:allActions.map(a=>Number(a.weight||0)),
+  type:"bar",
+  marker:{color:"#1f5b8f"}
+}], {title:"Evolution Actions"}, {responsive:true});
 
-    function renderModifierActivity(obj) {
-      const root = document.getElementById("modifier-activity");
-      root.innerHTML = "";
-      const entries = Object.entries(obj || {}).sort((a,b) => b[1]-a[1]);
-      if (entries.length === 0) {
-        root.textContent = "modifier activity: none";
-        return;
-      }
-      entries.forEach(([k,v]) => {
-        const span = document.createElement("span");
-        span.className = "chip";
-        span.textContent = `${k}: ${v}`;
-        root.appendChild(span);
-      });
-    }
+Plotly.newPlot("heatmap_plot", [{
+  z:[[Number(S.structural_pressure||0), Number(S.weak_point_pressure||0), Number(S.expected_ci_gain||0)]],
+  x:["structural_pressure","weak_point_pressure","expected_ci_gain"],
+  y:["state"],
+  type:"heatmap",
+  colorscale:"YlOrRd",
+  zmin:0,
+  zmax:1
+}], {title:"Evolution Heatmap"}, {responsive:true});
 
-    function render(windowKey) {
-      const s = DATA[windowKey];
-      if (!s) return;
-      active = windowKey;
-      const tl = s.timeline || [];
-      document.getElementById("headline").textContent = `window_days: ${s.window_days} / sample_count: ${s.sample_count}`;
-      document.getElementById("kpi-mode").textContent = String(s.latest_mode || "micro_tune");
-      document.getElementById("kpi-fit").textContent = Number(s.avg_fitness || 0).toFixed(4);
-      document.getElementById("kpi-count").textContent = Number(s.sample_count || 0);
-      document.getElementById("kpi-mod").textContent = Object.keys(s.modifier_activity || {}).length;
-
-      drawStructuralModeTimeline(tl);
-      drawStructuralFitnessChart(tl);
-      drawModifierHeat(tl);
-      renderModifierActivity(s.modifier_activity || {});
-
-      const body = document.getElementById("table-body");
-      body.innerHTML = "";
-      tl.forEach((r) => {
-        const tr = document.createElement("tr");
-        const sig = r.signals || {};
-        const reason = (r.reason || []).join(", ");
-        tr.innerHTML = `<td>${r.cycle_id}</td><td>${String(r.timestamp||"").slice(0,10)}</td><td>${r.mode}</td><td>${Number(r.fitness||0).toFixed(4)}</td><td>coh=${Number(sig.coherence||0).toFixed(3)} / dr=${Number(sig.drift_resilience||0).toFixed(3)} / vol=${Number(sig.volatility||0).toFixed(3)}</td><td>${reason}</td>`;
-        body.appendChild(tr);
-      });
-
-      document.getElementById("window-7")?.classList.toggle("active", windowKey === "7");
-      document.getElementById("window-30")?.classList.toggle("active", windowKey === "30");
-    }
-
-    document.getElementById("window-7")?.addEventListener("click", () => render("7"));
-    document.getElementById("window-30")?.addEventListener("click", () => render("30"));
-    render(active);
-  </script>
-</body>
-</html>
+document.getElementById("top_actions").textContent = JSON.stringify(S.top_actions || [], null, 2);
+document.getElementById("summary").textContent = JSON.stringify(S.summary || {}, null, 2);
+</script>
+</body></html>

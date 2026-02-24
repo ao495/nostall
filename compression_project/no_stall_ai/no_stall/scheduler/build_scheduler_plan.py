@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
+import math
 
 from .causal_credit_estimator import estimate_causal_credit
 
@@ -20,6 +22,8 @@ DEFAULT_WEIGHTS_STATE_PATH = Path("no_stall/scheduler/scheduler_weights.json")
 DEFAULT_CAUSAL_CREDIT_LOG_PATH = Path("no_stall/scheduler/causal_credit_log.jsonl")
 DEFAULT_CIVILIZATION_LOOP_RESULT_PATH = Path("no_stall/loop/loop_result_v01.json")
 DEFAULT_DECISION_PATH = Path("no_stall/scheduler/evolution_control_decision.json")
+DEFAULT_LAW_PATH = Path("artifacts/poc_5x3_law.json")
+DEFAULT_LAW_SCALE = 0.25
 DEFAULT_WEIGHTS = {
     "drift_variance": 0.42,
     "match_rate": 0.18,
@@ -177,6 +181,47 @@ def _normalize_weights(weights: Dict[str, float]) -> Dict[str, float]:
         n = len(weights)
         return {k: (1.0 / n if n > 0 else 0.0) for k in weights.keys()}
     return {k: max(0.0, _safe_float(v, 0.0)) / total for k, v in weights.items()}
+
+
+def _load_law_influence(path: Path | None = None) -> float:
+    p = path or DEFAULT_LAW_PATH
+    if not p.exists():
+        return 0.0
+    try:
+        j = json.loads(p.read_text(encoding="utf-8"))
+        ps_raw = float(j.get("proj_scalar", 0.0))
+        # allow bypassing the clipping for experiments via env
+        bypass_clip = bool(os.environ.get("NO_STALL_LAW_BYPASS_CLIP"))
+        if bypass_clip:
+            ps_clipped = ps_raw
+        else:
+            ps_clipped = max(-1.0, min(1.0, ps_raw))
+
+        # scheduler uses the configured default law scale, allow env override for experiments
+        try:
+            env_scale = os.environ.get("NO_STALL_LAW_SCALE")
+            if env_scale is not None:
+                scale_used = float(env_scale)
+            else:
+                scale_used = float(DEFAULT_LAW_SCALE)
+        except Exception:
+            scale_used = float(DEFAULT_LAW_SCALE)
+
+        final = float(ps_clipped * scale_used)
+        # store debug info accessible to other functions in this module
+        try:
+            globals()['_LAST_LAW_DEBUG'] = {
+                'ps_raw': ps_raw,
+                'ps_clipped': ps_clipped,
+                'scale_used': scale_used,
+                'bypass_clip': bypass_clip,
+                'final': final,
+            }
+        except Exception:
+            pass
+        return final
+    except Exception:
+        return 0.0
 
 
 def _clamp_weight(v: float) -> float:
@@ -556,6 +601,31 @@ def build_scheduler_plan(
     if drift_final >= 0.0 and drift_final < 0.08 and refine_iterations == 1:
         heal_priority *= 0.6
 
+    # Optional: localized nonlinear heal model (experimental A/B testing)
+    # Model: extra = a * (drift_initial ** p) * exp(-drift_initial)
+    # Applied multiplicatively: heal_priority *= 1 + scale * extra
+    try:
+        local_model_enabled = str(os.environ.get("NO_STALL_USE_LOCAL_HEAL_MODEL", "")).lower() in ("1", "true", "yes")
+        local_model_p = float(os.environ.get("NO_STALL_LOCAL_HEAL_P", "1.5"))
+        local_model_a = float(os.environ.get("NO_STALL_LOCAL_HEAL_A", "0.4"))
+        local_model_scale = float(os.environ.get("NO_STALL_LOCAL_HEAL_SCALE", "1.0"))
+    except Exception:
+        local_model_enabled = False
+        local_model_p = 1.5
+        local_model_a = 0.4
+        local_model_scale = 1.0
+
+    local_model_extra = 0.0
+    if local_model_enabled and drift_initial >= 0.0:
+        try:
+            di = max(0.0, float(drift_initial))
+            if di > 0.0:
+                local_model_extra = float(local_model_a) * (di ** float(local_model_p)) * math.exp(-di)
+                # apply as small multiplicative nudge (guard negative)
+                heal_priority *= max(0.0, 1.0 + float(local_model_scale) * float(local_model_extra))
+        except Exception:
+            local_model_extra = 0.0
+
     # Apply forecast-driven adjustments if scheduler decision contains a drift_forecast
     decision_json = _read_json(DEFAULT_DECISION_PATH)
     if isinstance(decision_json, dict):
@@ -572,6 +642,31 @@ def build_scheduler_plan(
             except Exception:
                 pass
 
+            # incorporate law influence (if present) to slightly bias heal_priority
+            try:
+                law_infl = _load_law_influence()
+                if law_infl:
+                    # allow experiments to override the law multiplier (default 0.5)
+                    try:
+                        law_mult = float(os.environ.get("NO_STALL_LAW_MULTIPLIER", "0.5"))
+                    except Exception:
+                        law_mult = 0.5
+                    # small multiplicative nudge (multiplier adjustable via env)
+                    heal_priority *= max(0.0, 1.0 + law_infl * law_mult)
+
+                    # expose debug info from _load_law_influence (if available)
+                    ld = globals().get("_LAST_LAW_DEBUG", {}) if isinstance(globals().get("_LAST_LAW_DEBUG", {}), dict) else {}
+                    payload["inputs"]["law_influence"] = round(law_infl, 6)
+                    payload["decision_trace"]["law_influence"] = round(law_infl, 6)
+                    payload["inputs"]["law_raw_proj_scalar"] = round(_safe_float(ld.get("ps_raw", 0.0), 0.0), 6)
+                    payload["inputs"]["law_proj_scalar_clipped"] = round(_safe_float(ld.get("ps_clipped", ld.get("ps_raw", 0.0)), 0.0), 6)
+                    payload["inputs"]["law_scale_used"] = round(_safe_float(ld.get("scale_used", DEFAULT_LAW_SCALE), DEFAULT_LAW_SCALE), 6)
+                    payload["decision_trace"]["law_raw_proj_scalar"] = payload["inputs"]["law_raw_proj_scalar"]
+                    payload["decision_trace"]["law_proj_scalar_clipped"] = payload["inputs"]["law_proj_scalar_clipped"]
+                    payload["decision_trace"]["law_scale_used"] = payload["inputs"]["law_scale_used"]
+            except Exception:
+                pass
+
             # map recommended_mode to internal reasoning_mode hints (soft override)
             rec_mode = str(df.get("recommended_mode", "") or "").strip().lower()
             mode_map = {"rigid": "safe", "stable": "stable", "exploration": "fast"}
@@ -579,6 +674,74 @@ def build_scheduler_plan(
             if mapped:
                 reasoning_mode_selected = mapped
                 reasoning_mode_reason = f"{reasoning_mode_reason}|forecast_recommended_mode={rec_mode}"
+
+    # Optional: drift coupling from heal_priority into drift update (experimental)
+    try:
+        env_k = os.environ.get("NO_STALL_DRIFT_COUPLING_K")
+        if env_k is not None and str(env_k).strip() != "":
+            drift_coupling_k = max(0.0, float(env_k))
+        else:
+            # fallback: try project config.yaml defaults if present
+            try:
+                from pathlib import Path
+                p0 = Path(__file__).resolve()
+                cfgp = None
+                # search upward up to 5 levels for config.yaml
+                for i in range(1, 6):
+                    cand = p0.parents[i] if i < len(p0.parents) else None
+                    if cand is None:
+                        continue
+                    cp = cand / 'config.yaml'
+                    if cp.exists():
+                        cfgp = cp
+                        break
+                if cfgp is not None:
+                    # prefer YAML loader if available
+                    try:
+                        import yaml
+                        cfg = yaml.safe_load(cfgp.read_text(encoding='utf-8')) or {}
+                        v = None
+                        if isinstance(cfg, dict):
+                            v = cfg.get('defaults', {}).get('drift_coupling_k') if isinstance(cfg.get('defaults'), dict) else None
+                            if v is None:
+                                v = cfg.get('drift_coupling_k')
+                        if v is not None:
+                            drift_coupling_k = max(0.0, float(v))
+                        else:
+                            drift_coupling_k = 0.0
+                    except Exception:
+                        # fallback to simple regex parse to avoid PyYAML dependency
+                        try:
+                            import re
+                            txt = cfgp.read_text(encoding='utf-8')
+                            m = re.search(r'^\s*defaults:\s*$[\s\S]*?^\s*drift_coupling_k\s*:\s*([0-9.eE+\-]+)', txt, flags=re.M)
+                            if not m:
+                                m = re.search(r'^\s*drift_coupling_k\s*:\s*([0-9.eE+\-]+)', txt, flags=re.M)
+                            if m:
+                                drift_coupling_k = max(0.0, float(m.group(1)))
+                            else:
+                                drift_coupling_k = 0.0
+                        except Exception:
+                            drift_coupling_k = 0.0
+                else:
+                    drift_coupling_k = 0.0
+            except Exception:
+                drift_coupling_k = 0.0
+    except Exception:
+        drift_coupling_k = 0.0
+
+    # compute coupled drift_after if enabled (linear coupling)
+    drift_after_coupled = None
+    drift_delta_coupled = None
+    try:
+        if drift_coupling_k > 0.0 and drift_initial >= 0.0:
+            base = float(drift_initial)
+            # linear: drift_after = max(0, drift_initial - k * heal_priority)
+            drift_after_coupled = max(0.0, base - float(drift_coupling_k) * float(heal_priority))
+            drift_delta_coupled = base - drift_after_coupled
+    except Exception:
+        drift_after_coupled = None
+        drift_delta_coupled = None
 
     default_times = {
         "NoStall_ZeroAPIDashboard": "16:25",
@@ -677,6 +840,20 @@ def build_scheduler_plan(
         "rule_update_rate_reason": evolution_rule_update_rate_reason,
         "notes": "No changes applied (proposal mode).",
     }
+    # TEST-HOOK: ensure any injected/refined initial_drift from the
+    # civilization loop is visible to scheduler inputs (non-destructive).
+    try:
+        if isinstance(loop_row.get("zero_inference_refine_summary", {}), dict):
+            li = loop_row.get("zero_inference_refine_summary", {}).get("initial_drift", None)
+            if li is not None:
+                try:
+                    payload["inputs"]["drift_initial"] = round(_safe_float(li, 0.0), 6)
+                except Exception:
+                    payload["inputs"]["drift_initial"] = _safe_float(li, 0.0)
+                payload["inputs"].setdefault("zero_inference_refine_summary", {})["initial_drift"] = payload["inputs"]["drift_initial"]
+                payload["decision_trace"]["drift_initial"] = payload["inputs"]["drift_initial"]
+    except Exception:
+        pass
     # Persist drift_forecast from latest scheduler decision if present
     try:
         if isinstance(decision_json, dict):
@@ -699,6 +876,67 @@ def build_scheduler_plan(
                     "recommended_mode": str(df.get("recommended_mode", "")),
                     "recommended_heal_factor": round(_safe_float(df.get("recommended_heal_factor", 1.0), 1.0), 6),
                 }
+    except Exception:
+        pass
+
+    # Expose law influence and forecast-driven heal_info for auditing
+    try:
+        law_infl = _load_law_influence()
+        ld = globals().get("_LAST_LAW_DEBUG", {}) if isinstance(globals().get("_LAST_LAW_DEBUG", {}), dict) else {}
+        if law_infl:
+            payload["inputs"]["law_influence"] = round(law_infl, 6)
+            payload["decision_trace"]["law_influence"] = round(law_infl, 6)
+            payload["inputs"]["law_raw_proj_scalar"] = round(_safe_float(ld.get("ps_raw", 0.0), 0.0), 6)
+            payload["inputs"]["law_proj_scalar_clipped"] = round(_safe_float(ld.get("ps_clipped", ld.get("ps_raw", 0.0)), 0.0), 6)
+            payload["inputs"]["law_scale_used"] = round(_safe_float(ld.get("scale_used", DEFAULT_LAW_SCALE), DEFAULT_LAW_SCALE), 6)
+            payload["decision_trace"]["law_raw_proj_scalar"] = payload["inputs"]["law_raw_proj_scalar"]
+            payload["decision_trace"]["law_proj_scalar_clipped"] = payload["inputs"]["law_proj_scalar_clipped"]
+            payload["decision_trace"]["law_scale_used"] = payload["inputs"]["law_scale_used"]
+    except Exception:
+        law_infl = 0.0
+
+    # forecast influence (recommended heal factor) if present in latest decision
+    forecast_infl = 1.0
+    try:
+        decj = _read_json(DEFAULT_DECISION_PATH)
+        signals = decj.get("signals", {}) if isinstance(decj.get("signals"), dict) else {}
+        df2 = signals.get("drift_forecast") if isinstance(signals.get("drift_forecast"), dict) else None
+        if not df2:
+            df2 = decj.get("drift_forecast") if isinstance(decj.get("drift_forecast"), dict) else None
+        if isinstance(df2, dict):
+            forecast_infl = _safe_float(df2.get("recommended_heal_factor", 1.0), 1.0)
+    except Exception:
+        forecast_infl = 1.0
+
+    try:
+        # expose local model debug values into inputs/decision_trace when present
+        try:
+            payload["inputs"]["local_heal_model_enabled"] = bool(local_model_enabled)
+            payload["inputs"]["local_heal_model_p"] = round(float(local_model_p), 6)
+            payload["inputs"]["local_heal_model_a"] = round(float(local_model_a), 6)
+            payload["inputs"]["local_heal_model_scale"] = round(float(local_model_scale), 6)
+            payload["inputs"]["local_heal_model_extra"] = round(float(local_model_extra), 6)
+            # drift coupling debug fields
+            payload["inputs"]["drift_coupling_k"] = round(float(drift_coupling_k), 6) if drift_coupling_k is not None else 0.0
+            payload["inputs"]["drift_after_coupled"] = round(float(drift_after_coupled), 6) if drift_after_coupled is not None else None
+            payload["inputs"]["drift_delta_coupled"] = round(float(drift_delta_coupled), 6) if drift_delta_coupled is not None else None
+        except Exception:
+            pass
+
+        payload["decision_trace"]["heal_info"] = {
+            "heal_priority": round(heal_priority, 6),
+            "law_influence": round(float(law_infl), 6),
+            "forecast_influence": round(float(forecast_infl), 6),
+            "local_model_enabled": bool(local_model_enabled),
+            "local_model_p": round(float(local_model_p), 6),
+            "local_model_a": round(float(local_model_a), 6),
+            "local_model_scale": round(float(local_model_scale), 6),
+            "local_model_extra": round(float(local_model_extra), 6),
+            # drift coupling outputs
+            "drift_coupling_k": round(float(drift_coupling_k), 6) if drift_coupling_k is not None else 0.0,
+            "drift_after_coupled": round(float(drift_after_coupled), 6) if drift_after_coupled is not None else None,
+            "drift_delta_coupled": round(float(drift_delta_coupled), 6) if drift_delta_coupled is not None else None,
+        }
     except Exception:
         pass
 

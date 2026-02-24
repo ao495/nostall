@@ -83,3 +83,7 @@ updates:
     enabled: true
     models: [qwen, deepseek, llama]
     strategy: "best_by_drift"   # 最も安定した回答を返す
+
+# Experimental/default tuning values
+defaults:
+  drift_coupling_k: 0.055

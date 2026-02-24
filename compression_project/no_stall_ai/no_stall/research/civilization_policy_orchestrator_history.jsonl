@@ -2,3 +2,5 @@
 {"timestamp": "2026-02-19T02:10:02.332152+00:00", "policy_phase": "Optimization", "expected_ci_shift": 0.1246, "expected_cohesion_gain": 0.0322, "policy_risk_level": "Low", "warnings": []}
 {"timestamp": "2026-02-20T02:10:02.745187+00:00", "policy_phase": "Exploration", "expected_ci_shift": 0.0494, "expected_cohesion_gain": 0.0241, "policy_risk_level": "Low", "warnings": []}
 {"timestamp": "2026-02-21T02:10:02.982258+00:00", "policy_phase": "Exploration", "expected_ci_shift": 0.0474, "expected_cohesion_gain": 0.024, "policy_risk_level": "Low", "warnings": []}
+{"timestamp": "2026-02-22T02:10:02.779963+00:00", "policy_phase": "Exploration", "expected_ci_shift": 0.0458, "expected_cohesion_gain": 0.0244, "policy_risk_level": "Low", "warnings": []}
+{"timestamp": "2026-02-23T02:10:02.602091+00:00", "policy_phase": "Exploration", "expected_ci_shift": 0.0476, "expected_cohesion_gain": 0.024, "policy_risk_level": "Low", "warnings": []}

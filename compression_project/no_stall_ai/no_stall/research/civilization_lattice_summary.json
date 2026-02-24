@@ -1,14 +1,14 @@
 {
-  "timestamp": "2026-02-21T01:00:03.000027+00:00",
-  "node_count": 30,
-  "edge_count": 35,
+  "timestamp": "2026-02-23T01:00:03.025216+00:00",
+  "node_count": 46,
+  "edge_count": 40,
   "tension": 1.0,
-  "entropy": 0.1175,
-  "cohesion": 0.0615,
+  "entropy": 0.1168,
+  "cohesion": 0.0608,
   "center_of_mass": {
-    "signal": 0.1925,
-    "constraint": 0.026,
-    "delta": 0.0883
+    "signal": 0.2089,
+    "constraint": 0.0203,
+    "delta": 0.0882
   },
   "critical_nodes": [
     "inslaw_1b5ce0117a53",
@@ -28,7 +28,9 @@
     "inslaw_c7859a492bf8",
     "inslaw_0bfaa852f1c5",
     "inslaw_5ca35955dadc",
-    "inslaw_2e0cdeda9c52"
+    "inslaw_2e0cdeda9c52",
+    "inslaw_24477f334017",
+    "inslaw_cfc657c687e3"
   ],
-  "comment": "文明の張力は 1.00、結束は 0.06、混乱度は 0.12。重心(signal 0.19, constraint 0.03, delta 0.09) を維持しています。"
+  "comment": "文明の張力は 1.00、結束は 0.06、混乱度は 0.12。重心(signal 0.21, constraint 0.02, delta 0.09) を維持しています。"
 }

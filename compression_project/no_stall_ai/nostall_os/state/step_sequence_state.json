@@ -44,9 +44,9 @@
   "pattern_strategy_stats": {
     "ft:none>none>none|cause:unknown>unknown>sigma_drop": {
       "minimal_safety": {
-        "success": 10.0,
+        "success": 12.0,
         "fail": 0.0,
-        "count": 10.0
+        "count": 12.0
       }
     },
     "ft:none>none>output_schema_mismatch|cause:unknown>sigma_drop>unknown": {
@@ -57,8 +57,8 @@
       },
       "minimal_safety": {
         "success": 0.0,
-        "fail": 17.0,
-        "count": 17.0
+        "fail": 19.0,
+        "count": 19.0
       }
     },
     "ft:none>output_schema_mismatch>output_schema_mismatch|cause:sigma_drop>unknown>unknown": {
@@ -75,26 +75,26 @@
         "count": 11.0
       },
       "minimal_safety": {
-        "success": 18.0,
+        "success": 20.0,
         "fail": 0.0,
-        "count": 18.0
+        "count": 20.0
       },
       "none": {
-        "success": 11.0,
+        "success": 13.0,
         "fail": 0.0,
-        "count": 11.0
+        "count": 13.0
       }
     },
     "ft:output_schema_mismatch>none>output_schema_mismatch|cause:unknown>unknown>unknown": {
       "none": {
         "success": 0.0,
-        "fail": 27.0,
-        "count": 27.0
+        "fail": 29.0,
+        "count": 29.0
       },
       "minimal_safety": {
         "success": 0.0,
-        "fail": 18.0,
-        "count": 18.0
+        "fail": 20.0,
+        "count": 20.0
       }
     },
     "ft:none>output_schema_mismatch>none|cause:unknown>unknown>unknown": {
@@ -123,9 +123,9 @@
         "count": 2.0
       },
       "minimal_safety": {
-        "success": 17.0,
+        "success": 19.0,
         "fail": 0.0,
-        "count": 17.0
+        "count": 19.0
       }
     },
     "ft:output_schema_mismatch>output_schema_mismatch>output_schema_mismatch|cause:unknown>unknown>unknown": {
@@ -136,8 +136,8 @@
       },
       "minimal_safety": {
         "success": 0.0,
-        "fail": 17.0,
-        "count": 17.0
+        "fail": 19.0,
+        "count": 19.0
       }
     },
     "ft:none>output_schema_mismatch>unknown|cause:unknown>unknown>sigma_drop": {
@@ -213,20 +213,20 @@
     "ft:none>output_schema_mismatch>output_schema_mismatch|cause:unknown>unknown>unknown": {
       "none": {
         "success": 0.0,
-        "fail": 21.0,
-        "count": 21.0
+        "fail": 23.0,
+        "count": 23.0
       },
       "minimal_safety": {
         "success": 0.0,
-        "fail": 16.0,
-        "count": 16.0
+        "fail": 18.0,
+        "count": 18.0
       }
     },
     "ft:output_schema_mismatch>none>none|cause:unknown>unknown>unknown": {
       "schema_clamp": {
-        "success": 10.0,
+        "success": 12.0,
         "fail": 0.0,
-        "count": 10.0
+        "count": 12.0
       }
     },
     "ft:none>none>output_schema_mismatch|cause:unknown>unknown>unknown": {

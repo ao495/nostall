@@ -2,3 +2,5 @@
 {"timestamp": "2026-02-19T02:20:02.007449+00:00", "kernel_state": "Risk", "ci": 0.3241, "tension": 1.0, "entropy": 0.1896, "decline_risk": 0.1672, "fail_count": 3, "warn_count": 2, "hard_break": false}
 {"timestamp": "2026-02-20T02:20:02.703928+00:00", "kernel_state": "Cautious", "ci": 0.2475, "tension": 1.0, "entropy": 0.0964, "decline_risk": 0.1676, "fail_count": 1, "warn_count": 1, "hard_break": false}
 {"timestamp": "2026-02-21T02:20:03.042670+00:00", "kernel_state": "Cautious", "ci": 0.2158, "tension": 1.0, "entropy": 0.1175, "decline_risk": 0.168, "fail_count": 1, "warn_count": 2, "hard_break": false}
+{"timestamp": "2026-02-22T02:20:02.803361+00:00", "kernel_state": "Cautious", "ci": 0.2234, "tension": 1.0, "entropy": 0.1205, "decline_risk": 0.1682, "fail_count": 1, "warn_count": 1, "hard_break": false}
+{"timestamp": "2026-02-23T02:20:03.217200+00:00", "kernel_state": "Cautious", "ci": 0.2195, "tension": 1.0, "entropy": 0.1168, "decline_risk": 0.1681, "fail_count": 1, "warn_count": 2, "hard_break": false}

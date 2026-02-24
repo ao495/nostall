@@ -1,9 +1,9 @@
 {
   "critical_nodes": [
     {
-      "id": "inslaw_30bfdce22f38",
+      "id": "inslaw_bb3db8060b05",
       "type": "law",
-      "centrality": 0.125,
+      "centrality": 0.1111,
       "tension_contribution": 0.4063,
       "cluster_core": false,
       "strength": 0.78
@@ -17,9 +17,41 @@
       "strength": 0.78
     },
     {
+      "id": "inslaw_30bfdce22f38",
+      "type": "law",
+      "centrality": 0.0,
+      "tension_contribution": 0.4063,
+      "cluster_core": false,
+      "strength": 0.78
+    },
+    {
+      "id": "inslaw_24477f334017",
+      "type": "law",
+      "centrality": 0.1111,
+      "tension_contribution": 0.4037,
+      "cluster_core": false,
+      "strength": 0.76
+    },
+    {
+      "id": "inslaw_cfc657c687e3",
+      "type": "law",
+      "centrality": 0.1111,
+      "tension_contribution": 0.4037,
+      "cluster_core": false,
+      "strength": 0.76
+    },
+    {
+      "id": "inslaw_78481b029a3e",
+      "type": "law",
+      "centrality": 0.1111,
+      "tension_contribution": 0.4037,
+      "cluster_core": false,
+      "strength": 0.76
+    },
+    {
       "id": "inslaw_e787a86b8835",
       "type": "law",
-      "centrality": 0.125,
+      "centrality": 0.0,
       "tension_contribution": 0.4037,
       "cluster_core": false,
       "strength": 0.76
@@ -27,59 +59,27 @@
     {
       "id": "inslaw_9a55f8a2eda4",
       "type": "law",
-      "centrality": 0.125,
+      "centrality": 0.0,
       "tension_contribution": 0.4037,
       "cluster_core": false,
       "strength": 0.76
     },
     {
-      "id": "inslaw_77e8094f083a",
+      "id": "inslaw_e38e8bfd5cc4",
       "type": "law",
-      "centrality": 0.125,
+      "centrality": 0.1111,
       "tension_contribution": 0.3995,
       "cluster_core": false,
       "strength": 0.73
     },
     {
-      "id": "inslaw_1b5ce0117a53",
+      "id": "inslaw_a36b6850e2aa",
       "type": "law",
-      "centrality": 0.0,
+      "centrality": 0.1111,
       "tension_contribution": 0.3995,
       "cluster_core": false,
       "strength": 0.73
-    },
-    {
-      "id": "inslaw_c7859a492bf8",
-      "type": "law",
-      "centrality": 0.125,
-      "tension_contribution": 0.3791,
-      "cluster_core": false,
-      "strength": 0.58
-    },
-    {
-      "id": "inslaw_0bfaa852f1c5",
-      "type": "law",
-      "centrality": 0.125,
-      "tension_contribution": 0.3791,
-      "cluster_core": false,
-      "strength": 0.58
-    },
-    {
-      "id": "inslaw_f936f720676c",
-      "type": "law",
-      "centrality": 0.0,
-      "tension_contribution": 0.3791,
-      "cluster_core": false,
-      "strength": 0.58
-    },
-    {
-      "id": "inslaw_7bd96fc58aa0",
-      "type": "law",
-      "centrality": 0.0,
-      "tension_contribution": 0.3791,
-      "cluster_core": false,
-      "strength": 0.58
     }
   ],
-  "average_tension_contribution": 0.3131
+  "average_tension_contribution": 0.3309
 }

@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-02-21T06:00:02.818453+00:00",
+  "timestamp": "2026-02-23T06:00:02.588756+00:00",
   "clade_adaptation_phase": "clade_differentiation",
-  "clade_adaptation_index": 0.3509,
+  "clade_adaptation_index": 0.3503,
   "clade_divergence_gain": 0.218,
   "clade_count": 1,
   "clades": [
@@ -15,15 +15,15 @@
         "balanced_baseline"
       ],
       "profile": {
-        "avg_speciation": 0.248,
-        "avg_extinction_risk": 0.5012,
+        "avg_speciation": 0.2482,
+        "avg_extinction_risk": 0.5003,
         "avg_pressure": 0.4788,
-        "avg_fitness": 0.4378
+        "avg_fitness": 0.4448
       },
       "policy_bias": {
-        "explore_bias": 0.1669,
-        "stabilize_bias": 0.5416,
-        "resource_bias": 0.4582,
+        "explore_bias": 0.167,
+        "stabilize_bias": 0.5411,
+        "resource_bias": 0.4603,
         "mutation_bias": 0.3139
       }
     }
@@ -31,7 +31,7 @@
   "actions": [
     {
       "action": "split_policy_vectors",
-      "strength": 0.3509,
+      "strength": 0.3503,
       "reason": "clade_identity_forming"
     },
     {
@@ -42,7 +42,7 @@
   ],
   "summary": {
     "clade_adaptation_phase": "clade_differentiation",
-    "clade_adaptation_index": 0.3509,
+    "clade_adaptation_index": 0.3503,
     "clade_divergence_gain": 0.218,
     "clade_count": 1,
     "top_action": "split_policy_vectors"
@@ -84,6 +84,22 @@
       "timestamp": "2026-02-21T06:00:02.818453+00:00",
       "clade_adaptation_phase": "clade_differentiation",
       "clade_adaptation_index": 0.3509,
+      "clade_divergence_gain": 0.218,
+      "clade_count": 1,
+      "top_action": "split_policy_vectors"
+    },
+    {
+      "timestamp": "2026-02-22T06:00:04.194124+00:00",
+      "clade_adaptation_phase": "clade_bootstrap",
+      "clade_adaptation_index": 0.3476,
+      "clade_divergence_gain": 0.2173,
+      "clade_count": 1,
+      "top_action": "amplify_clade_traits"
+    },
+    {
+      "timestamp": "2026-02-23T06:00:02.588756+00:00",
+      "clade_adaptation_phase": "clade_differentiation",
+      "clade_adaptation_index": 0.3503,
       "clade_divergence_gain": 0.218,
       "clade_count": 1,
       "top_action": "split_policy_vectors"

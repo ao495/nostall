@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-21T04:40:03.008023+00:00",
+  "timestamp": "2026-02-23T04:40:02.670092+00:00",
   "parallel_phase": "convergent",
   "num_civilizations": 3,
   "parallel_civilization_tensor": {
@@ -27,9 +27,9 @@
     ]
   },
   "civilization_stability": {
-    "civilization_A": 0.5935,
-    "civilization_B": 0.5663,
-    "civilization_C": 0.6301
+    "civilization_A": 0.5869,
+    "civilization_B": 0.5597,
+    "civilization_C": 0.6235
   },
   "local_divergence": {
     "civilization_A": 0.0343,
@@ -117,6 +117,26 @@
     },
     {
       "timestamp": "2026-02-21T04:40:03.008023+00:00",
+      "parallel_phase": "convergent",
+      "civilization_divergence_score": 0.0457,
+      "interaction_strength": 0.9555,
+      "eliminated_count": 0,
+      "forked_count": 0,
+      "merged_count": 3,
+      "top_action": "hybridize_close_civs"
+    },
+    {
+      "timestamp": "2026-02-22T04:40:03.204415+00:00",
+      "parallel_phase": "convergent",
+      "civilization_divergence_score": 0.0457,
+      "interaction_strength": 0.9555,
+      "eliminated_count": 0,
+      "forked_count": 0,
+      "merged_count": 3,
+      "top_action": "hybridize_close_civs"
+    },
+    {
+      "timestamp": "2026-02-23T04:40:02.670092+00:00",
       "parallel_phase": "convergent",
       "civilization_divergence_score": 0.0457,
       "interaction_strength": 0.9555,

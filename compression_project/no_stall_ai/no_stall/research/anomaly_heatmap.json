@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-02-20T22:55:02.251586+00:00",
-  "risk_level": "green",
-  "anomaly_score": 0.3,
+  "timestamp": "2026-02-23T22:55:02.705945+00:00",
+  "risk_level": "yellow",
+  "anomaly_score": 0.476908,
   "signals": {
-    "fail": 0.0,
-    "lineage_delta": 0.0,
+    "fail": 0.816497,
+    "lineage_delta": -1.224745,
     "hyper_delta": 0.0,
     "rejected_recent": 0.0
   }

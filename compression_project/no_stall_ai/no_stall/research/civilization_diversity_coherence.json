@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-02-21T04:50:02.286357+00:00",
+  "timestamp": "2026-02-23T04:50:02.870569+00:00",
   "regulator_phase": "diversify",
   "num_civilizations": 3,
   "diversity_index": 0.0291,
-  "coherence_index": 0.6665,
+  "coherence_index": 0.6373,
   "divergence_score": 0.0457,
   "interaction_strength": 0.9555,
-  "stability_mean": 0.5966,
+  "stability_mean": 0.59,
   "stability_spread": 0.0261,
   "merged_count": 3,
   "forked_count": 0,
@@ -43,7 +43,7 @@
   ],
   "expected_effect": {
     "expected_divergence_shift": 0.138,
-    "expected_coherence_shift": 0.1728
+    "expected_coherence_shift": 0.1738
   },
   "risk_level": "Low"
 }

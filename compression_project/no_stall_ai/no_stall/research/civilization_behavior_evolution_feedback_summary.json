@@ -1,7 +1,7 @@
 {
   "field_phase_current": "Tension",
   "field_phase_next": "Tension",
-  "feedback_confidence": 0.7581,
-  "expected_ci_shift": 0.488,
+  "feedback_confidence": 0.7764,
+  "expected_ci_shift": 0.5033,
   "top_action": "increase_dampening"
 }

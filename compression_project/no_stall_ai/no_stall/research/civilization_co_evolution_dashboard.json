@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-02-21T06:40:03.050127+00:00",
+  "timestamp": "2026-02-23T06:40:02.671530+00:00",
   "co_evolution_phase": "moderate_coupling",
-  "co_evolution_coupling": 0.472,
+  "co_evolution_coupling": 0.4716,
   "evolution_drift": 0.3581,
   "dual_pressure_vector": {
-    "civilization_pressure": 0.4476,
-    "mini_pressure": 0.5126,
-    "combined": 0.4801
+    "civilization_pressure": 0.4471,
+    "mini_pressure": 0.5136,
+    "combined": 0.4804
   },
   "top_action": "couple_specialization_paths",
   "actions": [
     {
       "action": "couple_specialization_paths",
-      "strength": 0.472,
+      "strength": 0.4716,
       "reason": "moderate_coupling"
     },
     {
@@ -23,11 +23,11 @@
   ],
   "summary": {
     "co_evolution_phase": "moderate_coupling",
-    "co_evolution_coupling": 0.472,
+    "co_evolution_coupling": 0.4716,
     "evolution_drift": 0.3581,
-    "dual_pressure_vector": 0.4801,
-    "civilization_pressure": 0.4476,
-    "mini_pressure": 0.5126,
+    "dual_pressure_vector": 0.4804,
+    "civilization_pressure": 0.4471,
+    "mini_pressure": 0.5136,
     "top_action": "couple_specialization_paths"
   },
   "history": [
@@ -69,6 +69,26 @@
       "dual_pressure_vector": 0.4801,
       "civilization_pressure": 0.4476,
       "mini_pressure": 0.5126,
+      "top_action": "couple_specialization_paths"
+    },
+    {
+      "timestamp": "2026-02-22T06:40:03.413402+00:00",
+      "co_evolution_phase": "moderate_coupling",
+      "co_evolution_coupling": 0.4697,
+      "evolution_drift": 0.3573,
+      "dual_pressure_vector": 0.4777,
+      "civilization_pressure": 0.4447,
+      "mini_pressure": 0.5107,
+      "top_action": "couple_specialization_paths"
+    },
+    {
+      "timestamp": "2026-02-23T06:40:02.671530+00:00",
+      "co_evolution_phase": "moderate_coupling",
+      "co_evolution_coupling": 0.4716,
+      "evolution_drift": 0.3581,
+      "dual_pressure_vector": 0.4804,
+      "civilization_pressure": 0.4471,
+      "mini_pressure": 0.5136,
       "top_action": "couple_specialization_paths"
     }
   ]

@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-02-21T03:40:03.201597+00:00",
+  "timestamp": "2026-02-23T03:40:02.875615+00:00",
   "evolution_phase": "Contract",
-  "structural_pressure": 0.5864,
+  "structural_pressure": 0.6035,
   "weak_point_pressure": 0.6,
   "evolution_vector": {
-    "signal": 0.2114,
-    "constraint": 0.4426,
-    "delta": 0.346
+    "signal": 0.1892,
+    "constraint": 0.4493,
+    "delta": 0.3615
   },
   "rewire_actions": [],
   "expand_actions": [],
@@ -17,9 +17,9 @@
     },
     {
       "action": "compact_overdense_regions",
-      "weight": 0.6864
+      "weight": 0.7035
     }
   ],
-  "expected_ci_gain": 0.3685,
+  "expected_ci_gain": 0.3629,
   "risk_level": "High"
 }

@@ -1,45 +1,45 @@
 {
-  "timestamp": "2026-02-21T05:10:02.818984+00:00",
+  "timestamp": "2026-02-23T05:10:02.807175+00:00",
   "internal_adaptation_phase": "restructure",
-  "internal_adaptation_index": 0.4852,
+  "internal_adaptation_index": 0.4815,
   "constraint_absorption_curve": {
-    "resource_absorption": 0.2676,
-    "communication_absorption": 0.311,
-    "noise_absorption": 0.1102
+    "resource_absorption": 0.2668,
+    "communication_absorption": 0.2979,
+    "noise_absorption": 0.119
   },
   "internal_stability_map": {
-    "coherence_before": 0.4727,
-    "coherence_after": 0.4645,
+    "coherence_before": 0.4109,
+    "coherence_after": 0.4026,
     "tension_before": 1.0,
-    "tension_after": 0.9616,
-    "field_strength_before": 0.6325,
-    "field_strength_after": 0.6662
+    "tension_after": 0.9615,
+    "field_strength_before": 0.6539,
+    "field_strength_after": 0.6877
   },
   "internal_shift_vector": {
-    "coherence_shift": -0.041,
-    "tension_shift": -0.1921,
-    "density_shift": -0.0076,
-    "potential_shift": 0.1673
+    "coherence_shift": -0.0415,
+    "tension_shift": -0.1924,
+    "density_shift": -0.0077,
+    "potential_shift": 0.1855
   },
   "behavior_vector_before": {
-    "signal": -1.0,
-    "constraint": -0.8156,
-    "delta": -0.6541
+    "signal": -0.9655,
+    "constraint": -1.0,
+    "delta": -0.8035
   },
   "behavior_vector_after": {
-    "signal": -1.0,
-    "constraint": -0.8082,
-    "delta": -0.6907
+    "signal": -0.99,
+    "constraint": -0.9928,
+    "delta": -0.8401
   },
   "actions": [
     {
       "action": "rebalance_internal_axes",
-      "strength": 0.041,
+      "strength": 0.0415,
       "reason": "coherence_rebuild"
     },
     {
       "action": "recompose_density_map",
-      "strength": 0.0076,
+      "strength": 0.0077,
       "reason": "field_reconfiguration"
     }
   ]

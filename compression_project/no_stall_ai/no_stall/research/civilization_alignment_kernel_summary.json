@@ -6,7 +6,7 @@
   "warnings": [
     "invariant_fail_count=1",
     "invariant_warn_count=2",
-    "ci_drop_over_0.05_3cycles"
+    "ci_negative_5cycle_trend"
   ],
   "recommendations": {
     "mode": "cautious",

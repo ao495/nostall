@@ -1,6 +1,6 @@
 {
   "clade_adaptation_phase": "clade_differentiation",
-  "clade_adaptation_index": 0.3509,
+  "clade_adaptation_index": 0.3503,
   "clade_divergence_gain": 0.218,
   "clade_count": 1,
   "top_action": "split_policy_vectors"

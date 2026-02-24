@@ -18,17 +18,17 @@
   <div class="wrap">
     <div class="card">
       <h2>NoStall Daily Research Report</h2>
-      <div>generated_utc: 2026-02-20T23:10:02.319321+00:00</div>
+      <div>generated_utc: 2026-02-23T23:10:03.992969+00:00</div>
     </div>
     <div class="grid">
       <div class="card"><div class="k">Hyper Count</div><div class="v">0</div></div>
       <div class="card"><div class="k">Hyper Top Score</div><div class="v">0.0000</div></div>
       <div class="card"><div class="k">Law Stable / Deprecated</div><div class="v">0 / 0</div></div>
       <div class="card"><div class="k">Evolution Nodes</div><div class="v">25</div></div>
-      <div class="card"><div class="k">Anomaly / Drift Risk</div><div class="v">green / green</div></div>
-      <div class="card"><div class="k">Health Status</div><div class="v">warning</div></div>
-      <div class="card"><div class="k">Stabilizer Bucket</div><div class="v">low</div></div>
-      <div class="card"><div class="k">Lineage Factor (after / next)</div><div class="v">0.0500 / 0.0000</div></div>
+      <div class="card"><div class="k">Anomaly / Drift Risk</div><div class="v">yellow / yellow</div></div>
+      <div class="card"><div class="k">Health Status</div><div class="v">degraded</div></div>
+      <div class="card"><div class="k">Stabilizer Bucket</div><div class="v">mid</div></div>
+      <div class="card"><div class="k">Lineage Factor (after / next)</div><div class="v">0.0200 / 0.0000</div></div>
       <div class="card"><div class="k">Reasoner Runs / Retry</div><div class="v">0 / 0</div></div>
       <div class="card"><div class="k">Reasoner CoreScore (before / after)</div><div class="v">None / None</div></div>
       <div class="card"><div class="k">Reasoner Failure→Success</div><div class="v">0.0000</div></div>
@@ -37,7 +37,7 @@
     <div class="card">
       <h3>Daily Summary</h3>
       <ul>
-        <li>異常検知は安定域。現在の夜間運転を継続できます。</li><li>Hyper候補が未生成です。concept供給またはmix閾値を見直してください。</li><li>法則ライフサイクルは概ね健全です。</li><li>Healthで失敗ライン 2 件を検出。対象ラインのログ確認を推奨。</li><li>Reasoner日次: 実行ログが未収集です。Reasoner Daily Report パイプラインを確認してください。</li>
+        <li>軽度の異常傾向あり。翌日のlineage_effectとhyper件数を確認してください。</li><li>Hyper候補が未生成です。concept供給またはmix閾値を見直してください。</li><li>法則ライフサイクルは概ね健全です。</li><li>Healthで失敗ライン 3 件を検出。対象ラインのログ確認を推奨。</li><li>Reasoner日次: 実行ログが未収集です。Reasoner Daily Report パイプラインを確認してください。</li>
       </ul>
     </div>
     <div class="card">
@@ -56,15 +56,15 @@
   "law_deprecated_count": 0,
   "evolution_nodes": 25,
   "lineage_mean_score": 0.0,
-  "anomaly_risk_level": "green",
-  "anomaly_score": 0.3,
-  "drift_risk_level": "green",
-  "drift_risk_score": 0.135,
-  "stabilizer_bucket": "low",
-  "lineage_factor_after": 0.05,
+  "anomaly_risk_level": "yellow",
+  "anomaly_score": 0.476908,
+  "drift_risk_level": "yellow",
+  "drift_risk_score": 0.457037,
+  "stabilizer_bucket": "mid",
+  "lineage_factor_after": 0.02,
   "lineage_factor_next": 0.0,
-  "health_status": "warning",
-  "health_fail_count": 2,
+  "health_status": "degraded",
+  "health_fail_count": 3,
   "lineage_effect_mean_delta": 0.0,
   "lineage_effect_mean_shift": 0.0,
   "reasoner_daily": {

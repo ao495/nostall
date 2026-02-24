@@ -4,26 +4,26 @@
   "navigation_vector": {
     "signal": 0.0,
     "constraint": 0.0,
-    "delta": 0.0061
+    "delta": 0.006
   },
   "insight_mix": {
     "priority": 0.0,
-    "novelty": 0.0248,
-    "repair": 0.9752
+    "novelty": 0.0244,
+    "repair": 0.9756
   },
   "forecast_impact": {
-    "ci_shift": 0.0041,
+    "ci_shift": 0.0049,
     "risk_reduction": 0.024,
     "phase_likelihood": {
-      "Growth": 0.0041,
-      "Peak": 0.0008
+      "Growth": 0.0049,
+      "Peak": 0.001
     }
   },
   "critical_nodes": [
     {
-      "id": "inslaw_30bfdce22f38",
+      "id": "inslaw_bb3db8060b05",
       "type": "law",
-      "centrality": 0.125,
+      "centrality": 0.1111,
       "tension_contribution": 0.4063,
       "cluster_core": false,
       "strength": 0.78
@@ -37,34 +37,34 @@
       "strength": 0.78
     },
     {
-      "id": "inslaw_e787a86b8835",
+      "id": "inslaw_30bfdce22f38",
       "type": "law",
-      "centrality": 0.125,
+      "centrality": 0.0,
+      "tension_contribution": 0.4063,
+      "cluster_core": false,
+      "strength": 0.78
+    },
+    {
+      "id": "inslaw_24477f334017",
+      "type": "law",
+      "centrality": 0.1111,
       "tension_contribution": 0.4037,
       "cluster_core": false,
       "strength": 0.76
     },
     {
-      "id": "inslaw_9a55f8a2eda4",
+      "id": "inslaw_cfc657c687e3",
       "type": "law",
-      "centrality": 0.125,
+      "centrality": 0.1111,
       "tension_contribution": 0.4037,
       "cluster_core": false,
       "strength": 0.76
-    },
-    {
-      "id": "inslaw_77e8094f083a",
-      "type": "law",
-      "centrality": 0.125,
-      "tension_contribution": 0.3995,
-      "cluster_core": false,
-      "strength": 0.73
     }
   ],
   "recommended_actions": [
-    "Repair cluster inslaw_30bfdce22f38 を優先的に強化せよ。",
+    "Repair cluster inslaw_bb3db8060b05 を優先的に強化せよ。",
     "Signal vector を +0.000 に向ける Insight を生成せよ。",
     "Novelty は抑制しつつ、Critical Node への集中を維持せよ。"
   ],
-  "generated_utc": "2026-02-21T01:20:02.626787+00:00"
+  "generated_utc": "2026-02-23T01:20:03.187038+00:00"
 }

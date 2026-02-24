@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-02-20T22:50:02.337323+00:00",
-  "status": "warning",
+  "timestamp": "2026-02-23T22:50:02.729781+00:00",
+  "status": "degraded",
   "lines": {
     "APILaw": {
       "ok": false,
@@ -31,8 +31,8 @@
       "reason": "missing_or_stale(no_stall\\research\\causal_adoption_dashboard.html)"
     },
     "HyperLaw": {
-      "ok": true,
-      "reason": ""
+      "ok": false,
+      "reason": "missing_or_stale(no_stall\\research\\hyper_dashboard.html)"
     },
     "LawLifecycle": {
       "ok": true,
@@ -48,10 +48,10 @@
     }
   },
   "metrics": {
-    "dashboard_fresh_count": 9,
+    "dashboard_fresh_count": 8,
     "dashboard_total": 11,
     "mini_math_new_sequences": 12,
-    "concept_new_units": 0,
+    "concept_new_units": 14,
     "hyper_count": 47,
     "hyper_count_delta": 0,
     "accepted_recent": 0,
@@ -59,18 +59,18 @@
     "regression_spike": false,
     "stable_count": 0,
     "deprecated_count": 0,
-    "lineage_factor": 0.05,
-    "lineage_delta": 0.0,
+    "lineage_factor": 0.03,
+    "lineage_delta": -0.01,
     "predictor_law_nodes": 9,
-    "history_7d_events": 1,
-    "mini_math_count": 24,
-    "concept_count": 20
+    "history_7d_events": 4,
+    "mini_math_count": 60,
+    "concept_count": 46
   },
   "overall": {
-    "status": "warning",
-    "fail_count": 2,
+    "status": "degraded",
+    "fail_count": 3,
     "recommendation": [
-      "No major issue detected. keep monitoring daily trend."
+      "Check Hyper pipeline output and source logs."
     ]
   }
 }

@@ -4,6 +4,7 @@ Drift Forecast v0.1
 """
 import json
 from pathlib import Path
+from datetime import datetime, timezone
 import numpy as np
 from typing import List, Dict
 
@@ -48,10 +49,15 @@ def forecast_drift(history: List[Dict]) -> Dict:
         bias = float(st.get("bias_correction", 0.0))
     except Exception:
         bias = 0.0
+    # incorporate law-based bias (if PoC law vector available)
+    try:
+        law_bias = _load_law_bias()
+    except Exception:
+        law_bias = 0.0
     # bias is average(actual - forecast); to correct, add bias to forecast
-    # dampen factor to avoid over-correction
+    # dampen factor to avoid over-correction; law_bias has smaller influence
     correction_weight = 0.6
-    drift_score = drift_score + bias * correction_weight
+    drift_score = drift_score + bias * correction_weight + law_bias * 0.5
     # clamp to sensible range
     drift_score = max(0.0, min(1.0, float(drift_score)))
 
@@ -80,12 +86,23 @@ def forecast_drift(history: List[Dict]) -> Dict:
     except Exception:
         pass
 
+    # expose model introspection values for logging
+    last_alpha_used = None
+    try:
+        last_alpha_used = float(st.get("last_alpha_used", None)) if isinstance(st, dict) else None
+    except Exception:
+        last_alpha_used = None
+
     return {
         'forecast_drift': round(drift_score, 3),
         'forecast_confidence': round(confidence, 3),
         'risk_level': risk_level,
         'recommended_mode': recommended_mode,
-        'recommended_heal_factor': recommended_heal_factor
+        'recommended_heal_factor': recommended_heal_factor,
+        'bias_correction': float(bias) if bias is not None else 0.0,
+        'law_bias': float(law_bias) if law_bias is not None else 0.0,
+        'model_last_alpha': last_alpha_used,
+        'timestamp': datetime.now(timezone.utc).isoformat(),
     }
 
 
@@ -93,6 +110,24 @@ FEEDBACK_PATH = Path("no_stall/scheduler/forecast_feedback.jsonl")
 
 # Small persistent state for online correction
 MODEL_STATE_PATH = Path("no_stall/scheduler/drift_forecast_state.json")
+
+LAW_PATH = Path("artifacts/poc_5x3_law.json")
+DEFAULT_LAW_SCALE = 0.25
+
+
+def _load_law_bias() -> float:
+    """Load law vector summary if present and return a small bias scalar.
+    Use `proj_scalar` from the PoC law JSON, clamp and scale to a safe influence range.
+    """
+    try:
+        if not LAW_PATH.exists():
+            return 0.0
+        j = json.loads(LAW_PATH.read_text(encoding="utf-8"))
+        ps = float(j.get("proj_scalar", 0.0))
+        ps = max(-1.0, min(1.0, ps))
+        return float(ps * DEFAULT_LAW_SCALE)
+    except Exception:
+        return 0.0
 
 
 def _load_model_state() -> Dict:

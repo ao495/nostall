@@ -2,3 +2,5 @@
 {"timestamp": "2026-02-19T03:30:02.990539+00:00", "structural_score": 0.3928, "structure_pattern": "Linear-Stack", "weak_points_count": 4, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2646}
 {"timestamp": "2026-02-20T03:30:04.777914+00:00", "structural_score": 0.4186, "structure_pattern": "Fragmented", "weak_points_count": 3, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2875}
 {"timestamp": "2026-02-21T03:30:03.068890+00:00", "structural_score": 0.4136, "structure_pattern": "Fragmented", "weak_points_count": 3, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2819}
+{"timestamp": "2026-02-22T03:30:02.704333+00:00", "structural_score": 0.3901, "structure_pattern": "Fragmented", "weak_points_count": 3, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2671}
+{"timestamp": "2026-02-23T03:30:02.814687+00:00", "structural_score": 0.3965, "structure_pattern": "Fragmented", "weak_points_count": 3, "top_action": "patch_causal_gaps", "expected_ci_gain": 0.2644}

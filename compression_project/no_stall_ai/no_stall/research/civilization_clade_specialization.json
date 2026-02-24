@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-02-21T06:10:02.747562+00:00",
+  "timestamp": "2026-02-23T06:10:02.606085+00:00",
   "specialization_phase": "early_specialization",
-  "specialization_index": 0.3807,
+  "specialization_index": 0.3801,
   "source": {
-    "clade_adaptation_index": 0.3509,
+    "clade_adaptation_index": 0.3503,
     "clade_divergence_gain": 0.218,
     "speciation_index": 0.2892,
-    "environment_evolution_index": 0.3951
+    "environment_evolution_index": 0.3949
   },
   "specialization_axis_score": {
-    "exploration_drive": 0.2662,
-    "resource_concentration": 0.4986,
-    "defensive_coherence": 0.135,
-    "mutation_openness": 0.1002
+    "exploration_drive": 0.2659,
+    "resource_concentration": 0.4992,
+    "defensive_coherence": 0.1348,
+    "mutation_openness": 0.1001
   },
   "top_axis": "resource_concentration",
   "top_action": "increase_clade_role_strength",
@@ -21,10 +21,10 @@
       "clade_id": "clade_1",
       "member_count": 4,
       "specialization_vector": {
-        "exploration_drive": 0.2662,
-        "resource_concentration": 0.4986,
-        "defensive_coherence": 0.135,
-        "mutation_openness": 0.1002
+        "exploration_drive": 0.2659,
+        "resource_concentration": 0.4992,
+        "defensive_coherence": 0.1348,
+        "mutation_openness": 0.1001
       },
       "dominant_axis": "resource_concentration"
     }
@@ -32,7 +32,7 @@
   "actions": [
     {
       "action": "increase_clade_role_strength",
-      "strength": 0.6807,
+      "strength": 0.6801,
       "reason": "early_specialization"
     },
     {

@@ -1,16 +1,21 @@
 {
-  "generated_utc": "2026-02-21T00:20:02.905425+00:00",
-  "count": 0,
+  "generated_utc": "2026-02-24T00:20:03.167588+00:00",
+  "count": 4,
   "type_breakdown": {
     "priority": 0,
     "novelty": 0,
-    "repair": 0
+    "repair": 4
   },
-  "cluster_distribution": {},
+  "cluster_distribution": {
+    "DECLINE:trend_down": 1,
+    "DECLINE:action_recommendation": 1,
+    "DECLINE:trend_up": 1,
+    "DECLINE:risk_flags": 1
+  },
   "novelty_histogram": {
-    "ge_0_8": 0,
-    "lt_0_8": 13
+    "ge_0_8": 2,
+    "lt_0_8": 10
   },
-  "average_injection_weight": 0.0,
+  "average_injection_weight": 0.440625,
   "decline_ratio": 1.0
 }

@@ -1,31 +1,32 @@
 {
-  "timestamp": "2026-02-20T23:00:02.237710+00:00",
+  "timestamp": "2026-02-23T23:00:04.166879+00:00",
   "risk": {
-    "anomaly_risk": "green",
-    "drift_risk": "green",
-    "bucket": "low",
-    "anomaly_score": 0.3,
-    "drift_score": 0.135
+    "anomaly_risk": "yellow",
+    "drift_risk": "yellow",
+    "bucket": "mid",
+    "anomaly_score": 0.476908,
+    "drift_score": 0.457037
   },
   "before": {
-    "lineage_factor": 0.05,
-    "mutation_rate": 0.1,
-    "selection_pressure": 0.5,
-    "population_cap_step": 500.0
+    "lineage_factor": 0.03,
+    "mutation_rate": 0.08,
+    "selection_pressure": 0.52,
+    "population_cap_step": 300.0
   },
   "after": {
-    "lineage_factor": 0.05,
-    "mutation_rate": 0.1,
-    "selection_pressure": 0.5,
-    "population_cap_step": 500.0
+    "lineage_factor": 0.02,
+    "mutation_rate": 0.07,
+    "selection_pressure": 0.53,
+    "population_cap_step": 200.0
   },
   "delta": {
-    "lineage_factor": 0.0,
-    "mutation_rate": 0.0,
-    "selection_pressure": 0.0,
-    "population_cap_step": 0.0
+    "lineage_factor": -0.01,
+    "mutation_rate": -0.01,
+    "selection_pressure": 0.01,
+    "population_cap_step": -100.0
   },
   "recommendation": [
-    "Keep current schedule and continue monitoring."
+    "Lower lineage learning rate (k) temporarily.",
+    "Watch reject and fail trends next cycle."
   ]
 }

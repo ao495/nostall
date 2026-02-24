@@ -1,13 +1,13 @@
 {
-  "timestamp": "2026-02-21T05:50:02.862191+00:00",
+  "timestamp": "2026-02-23T05:50:02.581252+00:00",
   "environment_evolution_phase": "delta_amplification",
   "environment_count": 4,
   "delta_amplification": 0.3529,
-  "environment_evolution_index": 0.3951,
-  "environment_speciation_score": 0.248,
-  "environment_extinction_risk": 0.5012,
-  "multiworld_resilience": 0.5719,
-  "evolution_energy": 0.3087,
+  "environment_evolution_index": 0.3949,
+  "environment_speciation_score": 0.2483,
+  "environment_extinction_risk": 0.5003,
+  "multiworld_resilience": 0.5711,
+  "evolution_energy": 0.3092,
   "selection_pressure": 1.0,
   "environment_rows": [
     {
@@ -21,15 +21,15 @@
         "noise": 0.3738
       },
       "constraint_pressure": 0.51,
-      "avg_civilization_fitness": 0.4315,
+      "avg_civilization_fitness": 0.4385,
       "evolution_vector": {
-        "signal": 0.3625,
-        "constraint": 0.2693,
-        "delta": 0.2852
+        "signal": 0.364,
+        "constraint": 0.2696,
+        "delta": 0.2851
       },
-      "environment_attractor_strength": 0.6357,
-      "speciation_score": 0.2437,
-      "extinction_risk": 0.5153
+      "environment_attractor_strength": 0.6359,
+      "speciation_score": 0.2439,
+      "extinction_risk": 0.5143
     },
     {
       "environment": "communication_delay",
@@ -42,15 +42,15 @@
         "noise": 0.3762
       },
       "constraint_pressure": 0.5117,
-      "avg_civilization_fitness": 0.4312,
+      "avg_civilization_fitness": 0.4382,
       "evolution_vector": {
-        "signal": 0.362,
-        "constraint": 0.2693,
-        "delta": 0.2852
+        "signal": 0.3635,
+        "constraint": 0.2696,
+        "delta": 0.2851
       },
-      "environment_attractor_strength": 0.6352,
-      "speciation_score": 0.2435,
-      "extinction_risk": 0.516
+      "environment_attractor_strength": 0.6354,
+      "speciation_score": 0.2437,
+      "extinction_risk": 0.5151
     },
     {
       "environment": "high_noise_flux",
@@ -63,15 +63,15 @@
         "noise": 0.6138
       },
       "constraint_pressure": 0.5167,
-      "avg_civilization_fitness": 0.4302,
+      "avg_civilization_fitness": 0.4372,
       "evolution_vector": {
-        "signal": 0.3605,
-        "constraint": 0.2693,
-        "delta": 0.2852
+        "signal": 0.362,
+        "constraint": 0.2696,
+        "delta": 0.2851
       },
-      "environment_attractor_strength": 0.6337,
-      "speciation_score": 0.2428,
-      "extinction_risk": 0.5183
+      "environment_attractor_strength": 0.6339,
+      "speciation_score": 0.243,
+      "extinction_risk": 0.5174
     },
     {
       "environment": "balanced_baseline",
@@ -84,15 +84,15 @@
         "noise": 0.2162
       },
       "constraint_pressure": 0.3767,
-      "avg_civilization_fitness": 0.4582,
+      "avg_civilization_fitness": 0.4652,
       "evolution_vector": {
-        "signal": 0.4011,
-        "constraint": 0.2693,
-        "delta": 0.2852
+        "signal": 0.4026,
+        "constraint": 0.2696,
+        "delta": 0.2851
       },
-      "environment_attractor_strength": 0.6757,
-      "speciation_score": 0.2622,
-      "extinction_risk": 0.4553
+      "environment_attractor_strength": 0.6759,
+      "speciation_score": 0.2624,
+      "extinction_risk": 0.4544
     }
   ],
   "actions": [

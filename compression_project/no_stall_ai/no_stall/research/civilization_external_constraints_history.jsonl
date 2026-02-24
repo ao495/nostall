@@ -2,3 +2,5 @@
 {"timestamp": "2026-02-19T05:00:03.022863+00:00", "constraint_phase": "high_pressure", "constraint_pressure": 0.7182, "constraint_resilience": 0.5177, "adaptive_constraint_index": 0.3997, "top_action": "reduce_resource_load"}
 {"timestamp": "2026-02-20T05:00:04.431317+00:00", "constraint_phase": "high_pressure", "constraint_pressure": 0.7182, "constraint_resilience": 0.5387, "adaptive_constraint_index": 0.4103, "top_action": "reduce_resource_load"}
 {"timestamp": "2026-02-21T05:00:02.471889+00:00", "constraint_phase": "high_pressure", "constraint_pressure": 0.7182, "constraint_resilience": 0.5404, "adaptive_constraint_index": 0.4111, "top_action": "reduce_resource_load"}
+{"timestamp": "2026-02-22T05:00:03.139043+00:00", "constraint_phase": "high_pressure", "constraint_pressure": 0.7182, "constraint_resilience": 0.5316, "adaptive_constraint_index": 0.4067, "top_action": "reduce_resource_load"}
+{"timestamp": "2026-02-23T05:00:02.928406+00:00", "constraint_phase": "high_pressure", "constraint_pressure": 0.7182, "constraint_resilience": 0.539, "adaptive_constraint_index": 0.4104, "top_action": "reduce_resource_load"}

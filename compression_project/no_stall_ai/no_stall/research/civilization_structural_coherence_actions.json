@@ -1,23 +1,23 @@
 {
-  "timestamp": "2026-02-21T03:50:02.290664+00:00",
+  "timestamp": "2026-02-23T03:50:03.011629+00:00",
   "coherence_phase": "Rebalance",
   "top_actions": [
     {
       "action": "redistribute_navigation_axes",
       "target": "signal_constraint_delta",
-      "strength": 0.997,
+      "strength": 0.9971,
       "reason": "axis_skew"
     },
     {
       "action": "rebalance_weight_distribution",
       "target": "cluster_weights",
-      "strength": 0.2,
+      "strength": 0.3913,
       "reason": "weight_imbalance"
     },
     {
       "action": "shift_causal_center",
       "target": "causal_core",
-      "strength": 0.0393,
+      "strength": 0.109,
       "reason": "causal_mismatch"
     }
   ],

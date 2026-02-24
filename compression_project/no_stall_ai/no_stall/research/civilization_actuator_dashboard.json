@@ -1,21 +1,21 @@
 {
   "phase": "Stabilize",
   "actuator_mode": "normal",
-  "target_generation": 7,
+  "target_generation": 6,
   "insight_mix": {
     "priority": 0.0,
-    "novelty": 0.1135,
-    "repair": 0.8865
+    "novelty": 0.1131,
+    "repair": 0.8869
   },
   "steering_before": {
-    "signal": 0.395,
-    "constraint": 0.2171,
-    "delta": 0.2944
+    "signal": 0.4068,
+    "constraint": 0.2227,
+    "delta": 0.2941
   },
   "steering_after": {
-    "signal_target": 0.395,
-    "constraint_target": 0.2171,
-    "delta_target": 0.2953
+    "signal_target": 0.4068,
+    "constraint_target": 0.2227,
+    "delta_target": 0.295
   },
   "stabilizer_adjustment": {
     "repair_boost": 0.0,
@@ -24,7 +24,7 @@
     "delta_adjust": 0.0,
     "novelty_boost": 0.0
   },
-  "expected_ci_gain": 0.0041,
+  "expected_ci_gain": 0.0045,
   "phase_next": "Stabilize",
   "safety_guard": {
     "steering_delta_limit_ok": true,

@@ -4,8 +4,8 @@
   "expected_phase_next": "Stabilize",
   "mix_before": {
     "priority": 0.0,
-    "novelty": 0.0248,
-    "repair": 0.9752
+    "novelty": 0.0244,
+    "repair": 0.9756
   },
   "mix_after": {
     "priority": 0.0,
@@ -13,17 +13,17 @@
     "repair": 1.0
   },
   "steering_before": {
-    "signal": 0.395,
-    "constraint": 0.2171,
-    "delta": 0.2944
+    "signal": 0.4068,
+    "constraint": 0.2227,
+    "delta": 0.2941
   },
   "steering_after": {
-    "signal_target": 0.195,
-    "constraint_target": 0.2671,
-    "delta_target": 0.2968
+    "signal_target": 0.2068,
+    "constraint_target": 0.2727,
+    "delta_target": 0.2965
   },
-  "generation_before": 6,
-  "generation_after": 6,
+  "generation_before": 5,
+  "generation_after": 5,
   "stabilizer_adjustment": {
     "repair_boost": 0.0252,
     "signal_boost": 0.0,
@@ -32,12 +32,12 @@
   },
   "expected_ci_gain": 0.0923,
   "inputs": {
-    "flow_rate": 0.4724,
+    "flow_rate": 0.4742,
     "tension": 1.0,
-    "cohesion": 0.0615,
-    "entropy": 0.1175,
+    "cohesion": 0.0608,
+    "entropy": 0.1168,
     "growth_probability": 0.0,
-    "decline_risk": 0.168
+    "decline_risk": 0.1681
   },
   "safety_guard": {
     "novelty_locked": false,

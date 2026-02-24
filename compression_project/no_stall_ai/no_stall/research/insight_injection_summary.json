@@ -1,18 +1,18 @@
 {
-  "generated_utc": "2026-02-21T00:20:02.905425+00:00",
-  "count_recent": 11,
-  "count_total": 11,
+  "generated_utc": "2026-02-24T00:20:03.167588+00:00",
+  "count_recent": 23,
+  "count_total": 23,
   "type_breakdown_recent": {
-    "repair": 10,
-    "priority": 1
+    "repair": 21,
+    "priority": 2
   },
   "cluster_distribution_recent": {
-    "DECLINE:risk_flags": 3,
-    "DECLINE:trend_down": 2,
-    "DECLINE:action_recommendation": 4,
-    "DECLINE:trend_up": 2
+    "DECLINE:risk_flags": 8,
+    "DECLINE:trend_down": 4,
+    "DECLINE:action_recommendation": 7,
+    "DECLINE:trend_up": 4
   },
-  "average_injection_weight": 0.492864,
+  "average_injection_weight": 0.476435,
   "top_weight_rows": [
     {
       "timestamp": "2026-02-20T00:20:03.753005+00:00",
@@ -39,6 +39,30 @@
       "score": 0.51175
     },
     {
+      "timestamp": "2026-02-22T00:20:03.188031+00:00",
+      "injection_type": "priority",
+      "origin_concept": "insight_concept_5f3c61ab4cfd",
+      "cluster_id": "DECLINE:risk_flags",
+      "concept_status": "DECLINE",
+      "category": "risk_flags",
+      "signal": "Health fail_count=2",
+      "injection_weight": 0.5545,
+      "generated_insight": "Health fail_count=2 の再発条件を分解し、risk_flags 向けの予防制約を段階化する。",
+      "score": 0.48175
+    },
+    {
+      "timestamp": "2026-02-22T00:20:03.188048+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_5f3c61ab4cfd",
+      "cluster_id": "DECLINE:risk_flags",
+      "concept_status": "DECLINE",
+      "category": "risk_flags",
+      "signal": "Health fail_count=2",
+      "injection_weight": 0.5545,
+      "generated_insight": "Health fail_count=2 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.51175
+    },
+    {
       "timestamp": "2026-02-12T12:50:33.418014+00:00",
       "injection_type": "repair",
       "origin_concept": "insight_concept_c94f48395564",
@@ -54,6 +78,30 @@
       "timestamp": "2026-02-20T00:20:03.753044+00:00",
       "injection_type": "repair",
       "origin_concept": "insight_concept_76afd7c08bef",
+      "cluster_id": "DECLINE:trend_down",
+      "concept_status": "DECLINE",
+      "category": "action_recommendation",
+      "signal": "hyper_zero",
+      "injection_weight": 0.532,
+      "generated_insight": "hyper_zero の退潮要因を逆向きに検証し、trend_down の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.478
+    },
+    {
+      "timestamp": "2026-02-22T00:20:03.188060+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_2813af592a14",
+      "cluster_id": "DECLINE:trend_down",
+      "concept_status": "DECLINE",
+      "category": "action_recommendation",
+      "signal": "hyper_zero",
+      "injection_weight": 0.532,
+      "generated_insight": "hyper_zero の退潮要因を逆向きに検証し、trend_down の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.478
+    },
+    {
+      "timestamp": "2026-02-24T00:20:03.167522+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_aea244d16f57",
       "cluster_id": "DECLINE:trend_down",
       "concept_status": "DECLINE",
       "category": "action_recommendation",
@@ -87,9 +135,45 @@
       "score": 0.45775
     },
     {
+      "timestamp": "2026-02-22T00:20:03.188070+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_1315e7e04231",
+      "cluster_id": "DECLINE:action_recommendation",
+      "concept_status": "DECLINE",
+      "category": "action_recommendation",
+      "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。",
+      "injection_weight": 0.5185,
+      "generated_insight": "risk_flags に該当したラインの閾値と入力データを確認してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.45775
+    },
+    {
       "timestamp": "2026-02-20T00:20:03.753063+00:00",
       "injection_type": "repair",
       "origin_concept": "insight_concept_01c998a62c1f",
+      "cluster_id": "DECLINE:action_recommendation",
+      "concept_status": "DECLINE",
+      "category": "action_recommendation",
+      "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。",
+      "injection_weight": 0.514,
+      "generated_insight": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.451
+    },
+    {
+      "timestamp": "2026-02-22T00:20:03.188082+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_a7a4cfe22aae",
+      "cluster_id": "DECLINE:action_recommendation",
+      "concept_status": "DECLINE",
+      "category": "action_recommendation",
+      "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。",
+      "injection_weight": 0.514,
+      "generated_insight": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.451
+    },
+    {
+      "timestamp": "2026-02-24T00:20:03.167547+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_f142c46b4c29",
       "cluster_id": "DECLINE:action_recommendation",
       "concept_status": "DECLINE",
       "category": "action_recommendation",
@@ -123,9 +207,69 @@
       "score": 0.4375
     },
     {
+      "timestamp": "2026-02-23T00:20:03.127650+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_e54b8164b492",
+      "cluster_id": "DECLINE:risk_flags",
+      "concept_status": "DECLINE",
+      "category": "risk_flags",
+      "signal": "Anomaly risk=yellow, score=0.465",
+      "injection_weight": 0.384,
+      "generated_insight": "Anomaly risk=yellow, score=0.465 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.381
+    },
+    {
+      "timestamp": "2026-02-23T00:20:03.127675+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_17615b7eb45e",
+      "cluster_id": "DECLINE:risk_flags",
+      "concept_status": "DECLINE",
+      "category": "risk_flags",
+      "signal": "stabilizer bucket=mid",
+      "injection_weight": 0.3795,
+      "generated_insight": "stabilizer bucket=mid の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.37425
+    },
+    {
+      "timestamp": "2026-02-24T00:20:03.167568+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_3e86a7829698",
+      "cluster_id": "DECLINE:risk_flags",
+      "concept_status": "DECLINE",
+      "category": "risk_flags",
+      "signal": "Health fail_count=3",
+      "injection_weight": 0.3795,
+      "generated_insight": "Health fail_count=3 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.37425
+    },
+    {
       "timestamp": "2026-02-20T00:20:03.753070+00:00",
       "injection_type": "repair",
       "origin_concept": "insight_concept_c0d21764766f",
+      "cluster_id": "DECLINE:trend_up",
+      "concept_status": "DECLINE",
+      "category": "action_recommendation",
+      "signal": "daily_comment",
+      "injection_weight": 0.337,
+      "generated_insight": "daily_comment の退潮要因を逆向きに検証し、trend_up の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.3605
+    },
+    {
+      "timestamp": "2026-02-22T00:20:03.188089+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_38aecc4ebe2e",
+      "cluster_id": "DECLINE:trend_up",
+      "concept_status": "DECLINE",
+      "category": "action_recommendation",
+      "signal": "daily_comment",
+      "injection_weight": 0.337,
+      "generated_insight": "daily_comment の退潮要因を逆向きに検証し、trend_up の制約過多を緩和する改善仮説を投入する。",
+      "score": 0.3605
+    },
+    {
+      "timestamp": "2026-02-24T00:20:03.167556+00:00",
+      "injection_type": "repair",
+      "origin_concept": "insight_concept_f6136a2d3b8d",
       "cluster_id": "DECLINE:trend_up",
       "concept_status": "DECLINE",
       "category": "action_recommendation",
@@ -148,19 +292,24 @@
     }
   ],
   "engine_summary": {
-    "generated_utc": "2026-02-21T00:20:02.905425+00:00",
-    "count": 0,
+    "generated_utc": "2026-02-24T00:20:03.167588+00:00",
+    "count": 4,
     "type_breakdown": {
       "priority": 0,
       "novelty": 0,
-      "repair": 0
+      "repair": 4
     },
-    "cluster_distribution": {},
+    "cluster_distribution": {
+      "DECLINE:trend_down": 1,
+      "DECLINE:action_recommendation": 1,
+      "DECLINE:trend_up": 1,
+      "DECLINE:risk_flags": 1
+    },
     "novelty_histogram": {
-      "ge_0_8": 0,
-      "lt_0_8": 13
+      "ge_0_8": 2,
+      "lt_0_8": 10
     },
-    "average_injection_weight": 0.0,
+    "average_injection_weight": 0.440625,
     "decline_ratio": 1.0
   }
 }

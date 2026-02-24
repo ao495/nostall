@@ -2,12 +2,12 @@
   "policy_phase": "Exploration",
   "policy_window": 55,
   "policy_targets": {
-    "ci_target": 0.2711,
+    "ci_target": 0.2748,
     "drift_target": 0.9816,
     "insight_mix_target": {
       "priority": 0.0369,
       "novelty": 0.1106,
-      "repair": 0.8526
+      "repair": 0.8525
     },
     "steering_target": {
       "signal": 0.03,
@@ -15,7 +15,7 @@
       "delta": 0.01
     },
     "generation_plan": {
-      "target_generation": 7,
+      "target_generation": 6,
       "reason": "upgrade after stabilization window"
     }
   },
@@ -34,14 +34,14 @@
     "steering の delta を +signal 方向に誘導せよ。",
     "generation の成長は 1 以内に抑えよ。",
     "drift が 0.15 を超えた場合、強制 Stabilizer を発動せよ。",
-    "CI target=0.2711, drift target=0.9816 を目標とせよ。"
+    "CI target=0.2748, drift target=0.9816 を目標とせよ。"
   ],
-  "meta_confidence_score": 0.3686,
+  "meta_confidence_score": 0.3687,
   "warnings": [
     "drift_instability_high",
     "low_ci",
     "high_tension",
     "drift_instability"
   ],
-  "timestamp": "2026-02-21T02:00:02.643485+00:00"
+  "timestamp": "2026-02-23T02:00:03.223776+00:00"
 }

@@ -1,9 +1,9 @@
 {
   "co_evolution_phase": "moderate_coupling",
-  "co_evolution_coupling": 0.472,
+  "co_evolution_coupling": 0.4716,
   "evolution_drift": 0.3581,
-  "dual_pressure_vector": 0.4801,
-  "civilization_pressure": 0.4476,
-  "mini_pressure": 0.5126,
+  "dual_pressure_vector": 0.4804,
+  "civilization_pressure": 0.4471,
+  "mini_pressure": 0.5136,
   "top_action": "couple_specialization_paths"
 }

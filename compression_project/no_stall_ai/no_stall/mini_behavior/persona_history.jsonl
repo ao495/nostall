@@ -10,3 +10,11 @@
 {"timestamp": "2026-02-21T19:30:03.329650+00:00", "mini_id": "mini_beta", "primary_persona": "Stable", "Stable": 0.898015, "Deep": 0.529412, "Fast": 0.521604, "Robust": 0.83918}
 {"timestamp": "2026-02-21T19:30:03.329650+00:00", "mini_id": "mini_delta", "primary_persona": "Robust", "Stable": 0.850964, "Deep": 0.488889, "Fast": 0.544588, "Robust": 0.857311}
 {"timestamp": "2026-02-21T19:30:03.329650+00:00", "mini_id": "mini_gamma", "primary_persona": "Stable", "Stable": 0.889529, "Deep": 0.613636, "Fast": 0.603355, "Robust": 0.851735}
+{"timestamp": "2026-02-22T19:30:03.000745+00:00", "mini_id": "mini_alpha", "primary_persona": "Stable", "Stable": 0.870962, "Deep": 0.520833, "Fast": 0.501907, "Robust": 0.832646}
+{"timestamp": "2026-02-22T19:30:03.000745+00:00", "mini_id": "mini_beta", "primary_persona": "Stable", "Stable": 0.902391, "Deep": 0.531746, "Fast": 0.522049, "Robust": 0.831427}
+{"timestamp": "2026-02-22T19:30:03.000745+00:00", "mini_id": "mini_delta", "primary_persona": "Robust", "Stable": 0.851037, "Deep": 0.509259, "Fast": 0.546281, "Robust": 0.865024}
+{"timestamp": "2026-02-22T19:30:03.000745+00:00", "mini_id": "mini_gamma", "primary_persona": "Stable", "Stable": 0.901236, "Deep": 0.558824, "Fast": 0.633586, "Robust": 0.840749}
+{"timestamp": "2026-02-23T19:30:02.632035+00:00", "mini_id": "mini_alpha", "primary_persona": "Stable", "Stable": 0.870068, "Deep": 0.544444, "Fast": 0.543217, "Robust": 0.836488}
+{"timestamp": "2026-02-23T19:30:02.632035+00:00", "mini_id": "mini_beta", "primary_persona": "Stable", "Stable": 0.893908, "Deep": 0.494253, "Fast": 0.505354, "Robust": 0.830263}
+{"timestamp": "2026-02-23T19:30:02.632035+00:00", "mini_id": "mini_delta", "primary_persona": "Robust", "Stable": 0.85788, "Deep": 0.5, "Fast": 0.544644, "Robust": 0.866478}
+{"timestamp": "2026-02-23T19:30:02.632035+00:00", "mini_id": "mini_gamma", "primary_persona": "Stable", "Stable": 0.8922, "Deep": 0.545833, "Fast": 0.644022, "Robust": 0.83543}

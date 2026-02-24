@@ -1,29 +1,29 @@
 {
-  "timestamp": "2026-02-21T06:40:03.050127+00:00",
+  "timestamp": "2026-02-23T06:40:02.671530+00:00",
   "co_evolution_phase": "moderate_coupling",
-  "co_evolution_coupling": 0.472,
+  "co_evolution_coupling": 0.4716,
   "evolution_drift": 0.3581,
   "dual_pressure_vector": {
-    "civilization_pressure": 0.4476,
-    "mini_pressure": 0.5126,
-    "combined": 0.4801
+    "civilization_pressure": 0.4471,
+    "mini_pressure": 0.5136,
+    "combined": 0.4804
   },
   "pressure_channels": {
-    "evolutionary_pressure_index": 0.4922,
-    "adaptive_evolution_boost": 0.3963,
-    "internal_adaptation_shift": 0.6887,
-    "environment_evolution_shift": 0.4947,
-    "specialization_index": 0.3807,
-    "clade_adaptation_index": 0.3509
+    "evolutionary_pressure_index": 0.4918,
+    "adaptive_evolution_boost": 0.3961,
+    "internal_adaptation_shift": 0.6883,
+    "environment_evolution_shift": 0.4943,
+    "specialization_index": 0.3801,
+    "clade_adaptation_index": 0.3503
   },
   "constraints": {
     "constraint_pressure": 0.7182,
-    "internal_adaptation_index": 0.4852
+    "internal_adaptation_index": 0.4815
   },
   "actions": [
     {
       "action": "couple_specialization_paths",
-      "strength": 0.472,
+      "strength": 0.4716,
       "reason": "moderate_coupling"
     },
     {

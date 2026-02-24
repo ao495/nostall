@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-21T02:50:02.979054+00:00",
+  "timestamp": "2026-02-23T02:50:03.595352+00:00",
   "consensus_factor": 0.0,
   "conflict_matrix": {
     "insight_agent": {
@@ -26,7 +26,7 @@
       "navigation_agent": 0.0,
       "risk_agent": 0.1666,
       "policy_agent": 1.0,
-      "structure_agent": 0.0035,
+      "structure_agent": 0.0034,
       "causality_agent": 1.0
     },
     "risk_agent": {
@@ -50,7 +50,7 @@
     "structure_agent": {
       "insight_agent": 0.0808,
       "drift_agent": 0.1457,
-      "navigation_agent": 0.0035,
+      "navigation_agent": 0.0034,
       "risk_agent": 0.1666,
       "policy_agent": 1.0,
       "structure_agent": 0.0,

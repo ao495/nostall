@@ -1,48 +1,48 @@
 {
-  "timestamp": "2026-02-21T02:30:03.003844+00:00",
+  "timestamp": "2026-02-23T02:30:03.173638+00:00",
   "dominant_factor": "generation",
   "causal_priority": [
     "generation",
-    "priority_strength",
     "novelty_mix",
-    "stability",
-    "ci",
-    "judge_score",
     "diversity",
-    "nav_signal"
+    "judge_score",
+    "ci",
+    "decline_pressure",
+    "priority_strength",
+    "novelty_rate"
   ],
-  "edge_count": 136,
+  "edge_count": 103,
   "node_count": 16,
   "top_rules": [
     {
-      "rule": "generation -> priority_strength",
-      "causality": 0.8558,
-      "confidence": 0.7668,
-      "recommendation": "generation を調整して priority_strength を最適化"
+      "rule": "generation -> decline_pressure",
+      "causality": 0.7414,
+      "confidence": 0.7391,
+      "recommendation": "generation を調整して decline_pressure を最適化"
+    },
+    {
+      "rule": "generation -> judge_score",
+      "causality": 0.7125,
+      "confidence": 0.7157,
+      "recommendation": "generation を調整して judge_score を最適化"
+    },
+    {
+      "rule": "generation -> diversity",
+      "causality": 0.7094,
+      "confidence": 0.6751,
+      "recommendation": "generation を調整して diversity を最適化"
+    },
+    {
+      "rule": "generation -> ci",
+      "causality": 0.7027,
+      "confidence": 0.7077,
+      "recommendation": "generation を 抑制して CI を改善"
     },
     {
       "rule": "nav_signal -> nav_constraint",
-      "causality": 0.7385,
-      "confidence": 0.84,
+      "causality": 0.6947,
+      "confidence": 0.8267,
       "recommendation": "nav_signal を調整して nav_constraint を最適化"
-    },
-    {
-      "rule": "nav_signal -> nav_delta",
-      "causality": 0.7385,
-      "confidence": 0.84,
-      "recommendation": "nav_signal を調整して nav_delta を最適化"
-    },
-    {
-      "rule": "nav_delta -> nav_signal",
-      "causality": 0.7065,
-      "confidence": 0.84,
-      "recommendation": "nav_delta を調整して nav_signal を最適化"
-    },
-    {
-      "rule": "nav_delta -> nav_constraint",
-      "causality": 0.7065,
-      "confidence": 0.84,
-      "recommendation": "nav_delta を調整して nav_constraint を最適化"
     }
   ],
   "recommended_policy_adjustment": {
@@ -111,130 +111,91 @@
   "edges": [
     {
       "source": "generation",
-      "target": "priority_strength",
-      "causality": 0.8558,
-      "sign": "negative",
-      "confidence": 0.7668,
+      "target": "decline_pressure",
+      "causality": 0.7414,
+      "sign": "positive",
+      "confidence": 0.7391,
       "evidence": {
-        "corr": -0.9447,
-        "impact": 0.9447,
-        "counterfactual": 0.5
+        "corr": 0.8452,
+        "impact": 0.6761,
+        "counterfactual": 0.58
       },
-      "recommendation": "generation を調整して priority_strength を最適化"
+      "recommendation": "generation を調整して decline_pressure を最適化"
+    },
+    {
+      "source": "generation",
+      "target": "judge_score",
+      "causality": 0.7125,
+      "sign": "negative",
+      "confidence": 0.7157,
+      "evidence": {
+        "corr": -0.8061,
+        "impact": 0.6449,
+        "counterfactual": 0.58
+      },
+      "recommendation": "generation を調整して judge_score を最適化"
+    },
+    {
+      "source": "generation",
+      "target": "diversity",
+      "causality": 0.7094,
+      "sign": "negative",
+      "confidence": 0.6751,
+      "evidence": {
+        "corr": -0.8452,
+        "impact": 0.6761,
+        "counterfactual": 0.42
+      },
+      "recommendation": "generation を調整して diversity を最適化"
+    },
+    {
+      "source": "generation",
+      "target": "ci",
+      "causality": 0.7027,
+      "sign": "negative",
+      "confidence": 0.7077,
+      "evidence": {
+        "corr": -0.7929,
+        "impact": 0.6343,
+        "counterfactual": 0.58
+      },
+      "recommendation": "generation を 抑制して CI を改善"
     },
     {
       "source": "nav_signal",
       "target": "nav_constraint",
-      "causality": 0.7385,
+      "causality": 0.6947,
       "sign": "positive",
-      "confidence": 0.84,
+      "confidence": 0.8267,
       "evidence": {
         "corr": 1.0,
-        "impact": 0.395,
-        "counterfactual": 0.6
+        "impact": 0.2712,
+        "counterfactual": 0.5667
       },
       "recommendation": "nav_signal を調整して nav_constraint を最適化"
     },
     {
       "source": "nav_signal",
       "target": "nav_delta",
-      "causality": 0.7385,
+      "causality": 0.6947,
       "sign": "positive",
-      "confidence": 0.84,
+      "confidence": 0.8267,
       "evidence": {
         "corr": 1.0,
-        "impact": 0.395,
-        "counterfactual": 0.6
+        "impact": 0.2712,
+        "counterfactual": 0.5667
       },
       "recommendation": "nav_signal を調整して nav_delta を最適化"
     },
     {
-      "source": "nav_delta",
-      "target": "nav_signal",
-      "causality": 0.7065,
-      "sign": "positive",
-      "confidence": 0.84,
-      "evidence": {
-        "corr": 1.0,
-        "impact": 0.2883,
-        "counterfactual": 0.6
-      },
-      "recommendation": "nav_delta を調整して nav_signal を最適化"
-    },
-    {
-      "source": "nav_delta",
-      "target": "nav_constraint",
-      "causality": 0.7065,
-      "sign": "positive",
-      "confidence": 0.84,
-      "evidence": {
-        "corr": 1.0,
-        "impact": 0.2883,
-        "counterfactual": 0.6
-      },
-      "recommendation": "nav_delta を調整して nav_constraint を最適化"
-    },
-    {
-      "source": "priority_strength",
-      "target": "ci",
-      "causality": 0.6888,
-      "sign": "positive",
-      "confidence": 0.9579,
-      "evidence": {
-        "corr": 0.9966,
-        "impact": 0.035,
-        "counterfactual": 0.9
-      },
-      "recommendation": "priority_strength を 増加して CI を改善"
-    },
-    {
-      "source": "priority_strength",
-      "target": "judge_score",
-      "causality": 0.6871,
-      "sign": "positive",
-      "confidence": 0.9559,
-      "evidence": {
-        "corr": 0.9932,
-        "impact": 0.0349,
-        "counterfactual": 0.9
-      },
-      "recommendation": "priority_strength を調整して judge_score を最適化"
-    },
-    {
-      "source": "nav_constraint",
-      "target": "nav_signal",
-      "causality": 0.6851,
-      "sign": "positive",
-      "confidence": 0.84,
-      "evidence": {
-        "corr": 1.0,
-        "impact": 0.2171,
-        "counterfactual": 0.6
-      },
-      "recommendation": "nav_constraint を調整して nav_signal を最適化"
-    },
-    {
-      "source": "nav_constraint",
-      "target": "nav_delta",
-      "causality": 0.6851,
-      "sign": "positive",
-      "confidence": 0.84,
-      "evidence": {
-        "corr": 1.0,
-        "impact": 0.2171,
-        "counterfactual": 0.6
-      },
-      "recommendation": "nav_constraint を調整して nav_delta を最適化"
-    },
-    {
       "source": "ci",
       "target": "judge_score",
-      "causality": 0.6814,
+      "causality": 0.6798,
       "sign": "positive",
-      "confidence": 0.9597,
+      "confidence": 0.9595,
       "evidence": {
-        "corr": 0.9994,
-        "impact": 0.0057,
+        "corr": 0.9992,
+        "impact": 0.0005,
         "counterfactual": 0.9
       },
       "recommendation": "ci を調整して judge_score を最適化"
@@ -242,314 +203,184 @@
     {
       "source": "judge_score",
       "target": "ci",
-      "causality": 0.6801,
+      "causality": 0.6797,
       "sign": "positive",
-      "confidence": 0.9597,
+      "confidence": 0.9595,
       "evidence": {
-        "corr": 0.9994,
-        "impact": 0.0013,
+        "corr": 0.9992,
+        "impact": 0.0002,
         "counterfactual": 0.9
       },
       "recommendation": "judge_score を 増加して CI を改善"
     },
     {
-      "source": "ci",
-      "target": "priority_strength",
-      "causality": 0.68,
+      "source": "nav_delta",
+      "target": "nav_signal",
+      "causality": 0.6709,
       "sign": "positive",
-      "confidence": 0.9579,
-      "evidence": {
-        "corr": 0.9966,
-        "impact": 0.0057,
-        "counterfactual": 0.9
-      },
-      "recommendation": "ci を調整して priority_strength を最適化"
-    },
-    {
-      "source": "judge_score",
-      "target": "priority_strength",
-      "causality": 0.677,
-      "sign": "positive",
-      "confidence": 0.9559,
-      "evidence": {
-        "corr": 0.9932,
-        "impact": 0.0013,
-        "counterfactual": 0.9
-      },
-      "recommendation": "judge_score を調整して priority_strength を最適化"
-    },
-    {
-      "source": "decline_pressure",
-      "target": "generation",
-      "causality": 0.6533,
-      "sign": "positive",
-      "confidence": 0.9067,
+      "confidence": 0.8267,
       "evidence": {
         "corr": 1.0,
-        "impact": 0.0,
-        "counterfactual": 0.7667
+        "impact": 0.1921,
+        "counterfactual": 0.5667
       },
-      "recommendation": "decline_pressure を調整して generation を最適化"
+      "recommendation": "nav_delta を調整して nav_signal を最適化"
     },
     {
-      "source": "generation",
-      "target": "decline_pressure",
-      "causality": 0.6533,
+      "source": "nav_delta",
+      "target": "nav_constraint",
+      "causality": 0.6709,
       "sign": "positive",
-      "confidence": 0.9067,
+      "confidence": 0.8267,
       "evidence": {
         "corr": 1.0,
-        "impact": 0.0,
-        "counterfactual": 0.7667
+        "impact": 0.1921,
+        "counterfactual": 0.5667
       },
-      "recommendation": "generation を調整して decline_pressure を最適化"
+      "recommendation": "nav_delta を調整して nav_constraint を最適化"
+    },
+    {
+      "source": "nav_constraint",
+      "target": "nav_signal",
+      "causality": 0.6579,
+      "sign": "positive",
+      "confidence": 0.8267,
+      "evidence": {
+        "corr": 1.0,
+        "impact": 0.1485,
+        "counterfactual": 0.5667
+      },
+      "recommendation": "nav_constraint を調整して nav_signal を最適化"
+    },
+    {
+      "source": "nav_constraint",
+      "target": "nav_delta",
+      "causality": 0.6579,
+      "sign": "positive",
+      "confidence": 0.8267,
+      "evidence": {
+        "corr": 1.0,
+        "impact": 0.1485,
+        "counterfactual": 0.5667
+      },
+      "recommendation": "nav_constraint を調整して nav_delta を最適化"
     },
     {
       "source": "diversity",
       "target": "novelty_mix",
-      "causality": 0.6524,
+      "causality": 0.6301,
       "sign": "positive",
-      "confidence": 0.9056,
+      "confidence": 0.8618,
       "evidence": {
-        "corr": 0.9982,
+        "corr": 0.9963,
         "impact": 0.0,
-        "counterfactual": 0.7667
+        "counterfactual": 0.66
       },
       "recommendation": "diversity を調整して novelty_mix を最適化"
     },
     {
       "source": "diversity",
       "target": "judge_score",
-      "causality": 0.6379,
+      "causality": 0.6161,
       "sign": "positive",
-      "confidence": 0.8882,
+      "confidence": 0.8449,
       "evidence": {
-        "corr": 0.9692,
+        "corr": 0.9681,
         "impact": 0.0,
-        "counterfactual": 0.7667
+        "counterfactual": 0.66
       },
       "recommendation": "diversity を調整して judge_score を最適化"
     },
     {
+      "source": "repair_mix",
+      "target": "flow_efficiency",
+      "causality": 0.6128,
+      "sign": "positive",
+      "confidence": 0.841,
+      "evidence": {
+        "corr": 0.9471,
+        "impact": 0.0096,
+        "counterfactual": 0.6818
+      },
+      "recommendation": "repair_mix を調整して flow_efficiency を最適化"
+    },
+    {
+      "source": "flow_efficiency",
+      "target": "repair_mix",
+      "causality": 0.6111,
+      "sign": "positive",
+      "confidence": 0.841,
+      "evidence": {
+        "corr": 0.9471,
+        "impact": 0.004,
+        "counterfactual": 0.6818
+      },
+      "recommendation": "flow_efficiency を調整して repair_mix を最適化"
+    },
+    {
       "source": "diversity",
       "target": "ci",
-      "causality": 0.6335,
+      "causality": 0.6111,
       "sign": "positive",
-      "confidence": 0.8829,
+      "confidence": 0.8389,
       "evidence": {
-        "corr": 0.9604,
+        "corr": 0.9582,
         "impact": 0.0,
-        "counterfactual": 0.7667
+        "counterfactual": 0.66
       },
       "recommendation": "diversity を 増加して CI を改善"
     },
     {
-      "source": "nav_signal",
-      "target": "stability",
-      "causality": 0.6331,
-      "sign": "negative",
-      "confidence": 0.6861,
-      "evidence": {
-        "corr": -0.8101,
-        "impact": 0.4267,
-        "counterfactual": 0.5
-      },
-      "recommendation": "nav_signal を調整して stability を最適化"
-    },
-    {
       "source": "novelty_mix",
       "target": "judge_score",
-      "causality": 0.6316,
+      "causality": 0.6069,
       "sign": "positive",
-      "confidence": 0.8782,
+      "confidence": 0.8324,
       "evidence": {
-        "corr": 0.9526,
-        "impact": 0.0067,
-        "counterfactual": 0.7667
+        "corr": 0.9473,
+        "impact": 0.0043,
+        "counterfactual": 0.66
       },
       "recommendation": "novelty_mix を調整して judge_score を最適化"
     },
     {
       "source": "judge_score",
       "target": "novelty_mix",
-      "causality": 0.63,
+      "causality": 0.6057,
       "sign": "positive",
-      "confidence": 0.8782,
+      "confidence": 0.8324,
       "evidence": {
-        "corr": 0.9526,
-        "impact": 0.0013,
-        "counterfactual": 0.7667
+        "corr": 0.9473,
+        "impact": 0.0002,
+        "counterfactual": 0.66
       },
       "recommendation": "judge_score を調整して novelty_mix を最適化"
     },
     {
-      "source": "novelty_mix",
-      "target": "diversity",
-      "causality": 0.6279,
-      "sign": "positive",
-      "confidence": 0.8522,
-      "evidence": {
-        "corr": 0.9982,
-        "impact": 0.0071,
-        "counterfactual": 0.6333
-      },
-      "recommendation": "novelty_mix を調整して diversity を最適化"
-    },
-    {
-      "source": "novelty_mix",
-      "target": "ci",
-      "causality": 0.6262,
-      "sign": "positive",
-      "confidence": 0.8717,
-      "evidence": {
-        "corr": 0.9418,
-        "impact": 0.0067,
-        "counterfactual": 0.7667
-      },
-      "recommendation": "novelty_mix を 増加して CI を改善"
-    },
-    {
-      "source": "ci",
-      "target": "novelty_mix",
-      "causality": 0.6258,
-      "sign": "positive",
-      "confidence": 0.8717,
-      "evidence": {
-        "corr": 0.9418,
-        "impact": 0.0054,
-        "counterfactual": 0.7667
-      },
-      "recommendation": "ci を調整して novelty_mix を最適化"
-    },
-    {
-      "source": "diversity",
-      "target": "priority_strength",
-      "causality": 0.6203,
-      "sign": "positive",
-      "confidence": 0.867,
-      "evidence": {
-        "corr": 0.9339,
-        "impact": 0.0,
-        "counterfactual": 0.7667
-      },
-      "recommendation": "diversity を調整して priority_strength を最適化"
-    },
-    {
-      "source": "repair_mix",
-      "target": "flow_efficiency",
-      "causality": 0.6177,
-      "sign": "positive",
-      "confidence": 0.8339,
-      "evidence": {
-        "corr": 0.9803,
-        "impact": 0.0156,
-        "counterfactual": 0.6143
-      },
-      "recommendation": "repair_mix を調整して flow_efficiency を最適化"
-    },
-    {
       "source": "novelty_rate",
       "target": "priority_mix",
-      "causality": 0.6147,
+      "causality": 0.6041,
       "sign": "positive",
-      "confidence": 0.8359,
+      "confidence": 0.8165,
       "evidence": {
-        "corr": 0.9836,
+        "corr": 0.979,
         "impact": 0.0,
-        "counterfactual": 0.6143
+        "counterfactual": 0.5727
       },
       "recommendation": "novelty_rate を調整して priority_mix を最適化"
     },
     {
-      "source": "flow_efficiency",
-      "target": "repair_mix",
-      "causality": 0.6146,
+      "source": "novelty_mix",
+      "target": "ci",
+      "causality": 0.6005,
       "sign": "positive",
-      "confidence": 0.8339,
+      "confidence": 0.8246,
       "evidence": {
-        "corr": 0.9803,
-        "impact": 0.0054,
-        "counterfactual": 0.6143
+        "corr": 0.9344,
+        "impact": 0.0043,
+        "counterfactual": 0.66
       },
-      "recommendation": "flow_efficiency を調整して repair_mix を最適化"
-    },
-    {
-      "source": "judge_score",
-      "target": "diversity",
-      "causality": 0.6117,
-      "sign": "positive",
-      "confidence": 0.8349,
-      "evidence": {
-        "corr": 0.9692,
-        "impact": 0.0013,
-        "counterfactual": 0.6333
-      },
-      "recommendation": "judge_score を調整して diversity を最適化"
-    },
-    {
-      "source": "priority_mix",
-      "target": "novelty_rate",
-      "causality": 0.6109,
-      "sign": "positive",
-      "confidence": 0.813,
-      "evidence": {
-        "corr": 0.9836,
-        "impact": 0.0255,
-        "counterfactual": 0.5571
-      },
-      "recommendation": "priority_mix を調整して novelty_rate を最適化"
-    },
-    {
-      "source": "ci",
-      "target": "diversity",
-      "causality": 0.6085,
-      "sign": "positive",
-      "confidence": 0.8295,
-      "evidence": {
-        "corr": 0.9604,
-        "impact": 0.0055,
-        "counterfactual": 0.6333
-      },
-      "recommendation": "ci を調整して diversity を最適化"
-    },
-    {
-      "source": "priority_strength",
-      "target": "stability",
-      "causality": 0.6074,
-      "sign": "positive",
-      "confidence": 0.8623,
-      "evidence": {
-        "corr": 0.8371,
-        "impact": 0.0294,
-        "counterfactual": 0.9
-      },
-      "recommendation": "priority_strength を調整して stability を最適化"
-    },
-    {
-      "source": "stability",
-      "target": "priority_strength",
-      "causality": 0.6049,
-      "sign": "positive",
-      "confidence": 0.8623,
-      "evidence": {
-        "corr": 0.8371,
-        "impact": 0.021,
-        "counterfactual": 0.9
-      },
-      "recommendation": "stability を調整して priority_strength を最適化"
-    },
-    {
-      "source": "priority_strength",
-      "target": "diversity",
-      "causality": 0.6035,
-      "sign": "positive",
-      "confidence": 0.8137,
-      "evidence": {
-        "corr": 0.9339,
-        "impact": 0.0328,
-        "counterfactual": 0.6333
-      },
-      "recommendation": "priority_strength を調整して diversity を最適化"
+      "recommendation": "novelty_mix を 増加して CI を改善"
     },
     {
       "source": "diversity",
@@ -565,19 +396,6 @@
       "recommendation": "diversity を調整して decline_pressure を最適化"
     },
     {
-      "source": "diversity",
-      "target": "generation",
-      "causality": 0.6,
-      "sign": "negative",
-      "confidence": 0.8,
-      "evidence": {
-        "corr": -1.0,
-        "impact": 0.0,
-        "counterfactual": 0.5
-      },
-      "recommendation": "diversity を調整して generation を最適化"
-    },
-    {
       "source": "decline_pressure",
       "target": "diversity",
       "causality": 0.6,
@@ -591,26 +409,26 @@
       "recommendation": "decline_pressure を調整して diversity を最適化"
     },
     {
-      "source": "generation",
-      "target": "diversity",
-      "causality": 0.6,
-      "sign": "negative",
-      "confidence": 0.8,
+      "source": "ci",
+      "target": "novelty_mix",
+      "causality": 0.5993,
+      "sign": "positive",
+      "confidence": 0.8246,
       "evidence": {
-        "corr": -1.0,
-        "impact": 0.0,
-        "counterfactual": 0.5
+        "corr": 0.9344,
+        "impact": 0.0004,
+        "counterfactual": 0.66
       },
-      "recommendation": "generation を調整して diversity を最適化"
+      "recommendation": "ci を調整して novelty_mix を最適化"
     },
     {
       "source": "novelty_rate",
       "target": "repair_mix",
-      "causality": 0.5994,
+      "causality": 0.5993,
       "sign": "negative",
-      "confidence": 0.7993,
+      "confidence": 0.7992,
       "evidence": {
-        "corr": -0.9988,
+        "corr": -0.9986,
         "impact": 0.0,
         "counterfactual": 0.5
       },
@@ -619,535 +437,717 @@
     {
       "source": "decline_pressure",
       "target": "novelty_mix",
-      "causality": 0.5991,
+      "causality": 0.5981,
       "sign": "negative",
-      "confidence": 0.7989,
+      "confidence": 0.7978,
       "evidence": {
-        "corr": -0.9982,
+        "corr": -0.9963,
         "impact": 0.0,
         "counterfactual": 0.5
       },
       "recommendation": "decline_pressure を調整して novelty_mix を最適化"
     },
     {
-      "source": "nav_delta",
-      "target": "stability",
-      "causality": 0.5985,
-      "sign": "negative",
-      "confidence": 0.6861,
-      "evidence": {
-        "corr": -0.8101,
-        "impact": 0.3114,
-        "counterfactual": 0.5
-      },
-      "recommendation": "nav_delta を調整して stability を最適化"
-    },
-    {
-      "source": "priority_mix",
-      "target": "repair_mix",
-      "causality": 0.5973,
-      "sign": "negative",
-      "confidence": 0.8027,
-      "evidence": {
-        "corr": -0.9561,
-        "impact": 0.0158,
-        "counterfactual": 0.5727
-      },
-      "recommendation": "priority_mix を調整して repair_mix を最適化"
-    },
-    {
       "source": "priority_mix",
       "target": "flow_efficiency",
-      "causality": 0.5963,
+      "causality": 0.5907,
       "sign": "negative",
-      "confidence": 0.7864,
+      "confidence": 0.789,
       "evidence": {
-        "corr": -0.9773,
-        "impact": 0.0254,
-        "counterfactual": 0.5
+        "corr": -0.9574,
+        "impact": 0.0158,
+        "counterfactual": 0.5364
       },
       "recommendation": "priority_mix を調整して flow_efficiency を最適化"
     },
     {
+      "source": "priority_mix",
+      "target": "repair_mix",
+      "causality": 0.5895,
+      "sign": "negative",
+      "confidence": 0.7913,
+      "evidence": {
+        "corr": -0.9541,
+        "impact": 0.0102,
+        "counterfactual": 0.5471
+      },
+      "recommendation": "priority_mix を調整して repair_mix を最適化"
+    },
+    {
       "source": "repair_mix",
       "target": "priority_mix",
-      "causality": 0.5948,
+      "causality": 0.5879,
       "sign": "negative",
-      "confidence": 0.7882,
+      "confidence": 0.7818,
       "evidence": {
-        "corr": -0.9561,
-        "impact": 0.0316,
-        "counterfactual": 0.5364
+        "corr": -0.9541,
+        "impact": 0.0204,
+        "counterfactual": 0.5235
       },
       "recommendation": "repair_mix を調整して priority_mix を最適化"
     },
     {
-      "source": "novelty_rate",
-      "target": "flow_efficiency",
-      "causality": 0.5928,
-      "sign": "negative",
-      "confidence": 0.7913,
-      "evidence": {
-        "corr": -0.9855,
-        "impact": 0.0,
-        "counterfactual": 0.5
-      },
-      "recommendation": "novelty_rate を調整して flow_efficiency を最適化"
-    },
-    {
-      "source": "repair_mix",
-      "target": "novelty_rate",
-      "causality": 0.5927,
-      "sign": "negative",
-      "confidence": 0.7764,
-      "evidence": {
-        "corr": -0.9988,
-        "impact": 0.0159,
-        "counterfactual": 0.4429
-      },
-      "recommendation": "repair_mix を調整して novelty_rate を最適化"
-    },
-    {
       "source": "flow_efficiency",
       "target": "priority_mix",
-      "causality": 0.5903,
+      "causality": 0.5872,
       "sign": "negative",
-      "confidence": 0.7864,
+      "confidence": 0.789,
       "evidence": {
-        "corr": -0.9773,
-        "impact": 0.0054,
-        "counterfactual": 0.5
+        "corr": -0.9574,
+        "impact": 0.004,
+        "counterfactual": 0.5364
       },
       "recommendation": "flow_efficiency を調整して priority_mix を最適化"
     },
     {
-      "source": "priority_strength",
-      "target": "generation",
-      "causality": 0.5856,
-      "sign": "negative",
-      "confidence": 0.7268,
+      "source": "priority_mix",
+      "target": "novelty_rate",
+      "causality": 0.5871,
+      "sign": "positive",
+      "confidence": 0.7729,
       "evidence": {
-        "corr": -0.9447,
-        "impact": 0.1107,
-        "counterfactual": 0.4
+        "corr": 0.979,
+        "impact": 0.0162,
+        "counterfactual": 0.4636
       },
-      "recommendation": "priority_strength を調整して generation を最適化"
+      "recommendation": "priority_mix を調整して novelty_rate を最適化"
     },
     {
       "source": "decline_pressure",
       "target": "judge_score",
-      "causality": 0.5846,
+      "causality": 0.5841,
       "sign": "negative",
-      "confidence": 0.7815,
+      "confidence": 0.7809,
       "evidence": {
-        "corr": -0.9692,
+        "corr": -0.9681,
         "impact": 0.0,
         "counterfactual": 0.5
       },
       "recommendation": "decline_pressure を調整して judge_score を最適化"
     },
     {
-      "source": "generation",
-      "target": "judge_score",
-      "causality": 0.5846,
-      "sign": "negative",
-      "confidence": 0.7815,
-      "evidence": {
-        "corr": -0.9692,
-        "impact": 0.0,
-        "counterfactual": 0.5
-      },
-      "recommendation": "generation を調整して judge_score を最適化"
-    },
-    {
-      "source": "flow_efficiency",
-      "target": "novelty_rate",
-      "causality": 0.5829,
-      "sign": "negative",
-      "confidence": 0.7684,
-      "evidence": {
-        "corr": -0.9855,
-        "impact": 0.0054,
-        "counterfactual": 0.4429
-      },
-      "recommendation": "flow_efficiency を調整して novelty_rate を最適化"
-    },
-    {
-      "source": "stability",
-      "target": "ci",
-      "causality": 0.5804,
+      "source": "novelty_mix",
+      "target": "diversity",
+      "causality": 0.5835,
       "sign": "positive",
-      "confidence": 0.8333,
+      "confidence": 0.7658,
       "evidence": {
-        "corr": 0.7889,
-        "impact": 0.0198,
-        "counterfactual": 0.9
+        "corr": 0.9963,
+        "impact": 0.0045,
+        "counterfactual": 0.42
       },
-      "recommendation": "stability を 増加して CI を改善"
+      "recommendation": "novelty_mix を調整して diversity を最適化"
+    },
+    {
+      "source": "repair_mix",
+      "target": "novelty_rate",
+      "causality": 0.5805,
+      "sign": "negative",
+      "confidence": 0.7555,
+      "evidence": {
+        "corr": -0.9986,
+        "impact": 0.0101,
+        "counterfactual": 0.3909
+      },
+      "recommendation": "repair_mix を調整して novelty_rate を最適化"
     },
     {
       "source": "decline_pressure",
       "target": "ci",
-      "causality": 0.5802,
+      "causality": 0.5791,
       "sign": "negative",
-      "confidence": 0.7762,
+      "confidence": 0.7749,
       "evidence": {
-        "corr": -0.9604,
+        "corr": -0.9582,
         "impact": 0.0,
         "counterfactual": 0.5
       },
       "recommendation": "decline_pressure を 抑制して CI を改善"
     },
     {
-      "source": "generation",
-      "target": "ci",
-      "causality": 0.5802,
+      "source": "novelty_rate",
+      "target": "flow_efficiency",
+      "causality": 0.5739,
       "sign": "negative",
-      "confidence": 0.7762,
+      "confidence": 0.7687,
       "evidence": {
-        "corr": -0.9604,
+        "corr": -0.9478,
         "impact": 0.0,
         "counterfactual": 0.5
       },
-      "recommendation": "generation を 抑制して CI を改善"
+      "recommendation": "novelty_rate を調整して flow_efficiency を最適化"
+    },
+    {
+      "source": "judge_score",
+      "target": "diversity",
+      "causality": 0.5681,
+      "sign": "positive",
+      "confidence": 0.7489,
+      "evidence": {
+        "corr": 0.9681,
+        "impact": 0.0002,
+        "counterfactual": 0.42
+      },
+      "recommendation": "judge_score を調整して diversity を最適化"
     },
     {
       "source": "ci",
-      "target": "stability",
-      "causality": 0.5758,
+      "target": "diversity",
+      "causality": 0.5632,
       "sign": "positive",
-      "confidence": 0.8333,
+      "confidence": 0.7429,
       "evidence": {
-        "corr": 0.7889,
-        "impact": 0.0045,
-        "counterfactual": 0.9
+        "corr": 0.9582,
+        "impact": 0.0005,
+        "counterfactual": 0.42
       },
-      "recommendation": "ci を調整して stability を最適化"
+      "recommendation": "ci を調整して diversity を最適化"
     },
     {
-      "source": "nav_constraint",
-      "target": "stability",
-      "causality": 0.5754,
-      "sign": "negative",
-      "confidence": 0.6861,
+      "source": "decline_pressure",
+      "target": "generation",
+      "causality": 0.5546,
+      "sign": "positive",
+      "confidence": 0.7711,
       "evidence": {
-        "corr": -0.8101,
-        "impact": 0.2345,
-        "counterfactual": 0.5
+        "corr": 0.8452,
+        "impact": 0.0,
+        "counterfactual": 0.66
       },
-      "recommendation": "nav_constraint を調整して stability を最適化"
+      "recommendation": "decline_pressure を調整して generation を最適化"
+    },
+    {
+      "source": "flow_efficiency",
+      "target": "novelty_rate",
+      "causality": 0.5533,
+      "sign": "negative",
+      "confidence": 0.725,
+      "evidence": {
+        "corr": -0.9478,
+        "impact": 0.004,
+        "counterfactual": 0.3909
+      },
+      "recommendation": "flow_efficiency を調整して novelty_rate を最適化"
     },
     {
       "source": "novelty_mix",
       "target": "decline_pressure",
-      "causality": 0.5745,
+      "causality": 0.5515,
       "sign": "negative",
-      "confidence": 0.7456,
+      "confidence": 0.7018,
       "evidence": {
-        "corr": -0.9982,
-        "impact": 0.0071,
-        "counterfactual": 0.3667
+        "corr": -0.9963,
+        "impact": 0.0045,
+        "counterfactual": 0.26
       },
       "recommendation": "novelty_mix を調整して decline_pressure を最適化"
     },
     {
       "source": "stability",
-      "target": "judge_score",
-      "causality": 0.5696,
+      "target": "ci",
+      "causality": 0.5371,
       "sign": "positive",
-      "confidence": 0.8206,
+      "confidence": 0.7579,
       "evidence": {
-        "corr": 0.7677,
-        "impact": 0.0192,
-        "counterfactual": 0.9
+        "corr": 0.7699,
+        "impact": 0.0137,
+        "counterfactual": 0.74
+      },
+      "recommendation": "stability を 増加して CI を改善"
+    },
+    {
+      "source": "judge_score",
+      "target": "decline_pressure",
+      "causality": 0.5361,
+      "sign": "negative",
+      "confidence": 0.6849,
+      "evidence": {
+        "corr": -0.9681,
+        "impact": 0.0002,
+        "counterfactual": 0.26
+      },
+      "recommendation": "judge_score を調整して decline_pressure を最適化"
+    },
+    {
+      "source": "ci",
+      "target": "stability",
+      "causality": 0.5331,
+      "sign": "positive",
+      "confidence": 0.7579,
+      "evidence": {
+        "corr": 0.7699,
+        "impact": 0.0004,
+        "counterfactual": 0.74
+      },
+      "recommendation": "ci を調整して stability を最適化"
+    },
+    {
+      "source": "ci",
+      "target": "decline_pressure",
+      "causality": 0.5312,
+      "sign": "negative",
+      "confidence": 0.6789,
+      "evidence": {
+        "corr": -0.9582,
+        "impact": 0.0005,
+        "counterfactual": 0.26
+      },
+      "recommendation": "ci を調整して decline_pressure を最適化"
+    },
+    {
+      "source": "stability",
+      "target": "judge_score",
+      "causality": 0.5284,
+      "sign": "positive",
+      "confidence": 0.7476,
+      "evidence": {
+        "corr": 0.7527,
+        "impact": 0.0134,
+        "counterfactual": 0.74
       },
       "recommendation": "stability を調整して judge_score を最適化"
     },
     {
+      "source": "judge_score",
+      "target": "stability",
+      "causality": 0.5244,
+      "sign": "positive",
+      "confidence": 0.7476,
+      "evidence": {
+        "corr": 0.7527,
+        "impact": 0.0001,
+        "counterfactual": 0.74
+      },
+      "recommendation": "judge_score を調整して stability を最適化"
+    },
+    {
+      "source": "diversity",
+      "target": "generation",
+      "causality": 0.5226,
+      "sign": "negative",
+      "confidence": 0.7071,
+      "evidence": {
+        "corr": -0.8452,
+        "impact": 0.0,
+        "counterfactual": 0.5
+      },
+      "recommendation": "diversity を調整して generation を最適化"
+    },
+    {
+      "source": "diversity",
+      "target": "priority_strength",
+      "causality": 0.4995,
+      "sign": "positive",
+      "confidence": 0.705,
+      "evidence": {
+        "corr": 0.735,
+        "impact": 0.0,
+        "counterfactual": 0.66
+      },
+      "recommendation": "diversity を調整して priority_strength を最適化"
+    },
+    {
+      "source": "generation",
+      "target": "stability",
+      "causality": 0.4993,
+      "sign": "negative",
+      "confidence": 0.5238,
+      "evidence": {
+        "corr": -0.5396,
+        "impact": 0.4317,
+        "counterfactual": 0.5
+      },
+      "recommendation": "generation を調整して stability を最適化"
+    },
+    {
+      "source": "generation",
+      "target": "priority_strength",
+      "causality": 0.4973,
+      "sign": "negative",
+      "confidence": 0.5557,
+      "evidence": {
+        "corr": -0.5485,
+        "impact": 0.3656,
+        "counterfactual": 0.5667
+      },
+      "recommendation": "generation を調整して priority_strength を最適化"
+    },
+    {
+      "source": "judge_score",
+      "target": "generation",
+      "causality": 0.4871,
+      "sign": "negative",
+      "confidence": 0.6517,
+      "evidence": {
+        "corr": -0.8061,
+        "impact": 0.0001,
+        "counterfactual": 0.42
+      },
+      "recommendation": "judge_score を調整して generation を最適化"
+    },
+    {
+      "source": "ci",
+      "target": "generation",
+      "causality": 0.4806,
+      "sign": "negative",
+      "confidence": 0.6437,
+      "evidence": {
+        "corr": -0.7929,
+        "impact": 0.0004,
+        "counterfactual": 0.42
+      },
+      "recommendation": "ci を調整して generation を最適化"
+    },
+    {
       "source": "decline_pressure",
       "target": "priority_strength",
-      "causality": 0.567,
+      "causality": 0.4675,
       "sign": "negative",
-      "confidence": 0.7604,
+      "confidence": 0.641,
       "evidence": {
-        "corr": -0.9339,
+        "corr": -0.735,
         "impact": 0.0,
         "counterfactual": 0.5
       },
       "recommendation": "decline_pressure を調整して priority_strength を最適化"
     },
     {
-      "source": "judge_score",
-      "target": "stability",
-      "causality": 0.5642,
+      "source": "priority_strength",
+      "target": "judge_score",
+      "causality": 0.4632,
       "sign": "positive",
-      "confidence": 0.8206,
+      "confidence": 0.6703,
       "evidence": {
-        "corr": 0.7677,
-        "impact": 0.001,
-        "counterfactual": 0.9
+        "corr": 0.6238,
+        "impact": 0.0109,
+        "counterfactual": 0.74
       },
-      "recommendation": "judge_score を調整して stability を最適化"
+      "recommendation": "priority_strength を調整して judge_score を最適化"
     },
     {
       "source": "judge_score",
-      "target": "decline_pressure",
-      "causality": 0.5583,
-      "sign": "negative",
-      "confidence": 0.7282,
+      "target": "priority_strength",
+      "causality": 0.4599,
+      "sign": "positive",
+      "confidence": 0.6703,
       "evidence": {
-        "corr": -0.9692,
-        "impact": 0.0013,
-        "counterfactual": 0.3667
+        "corr": 0.6238,
+        "impact": 0.0001,
+        "counterfactual": 0.74
       },
-      "recommendation": "judge_score を調整して decline_pressure を最適化"
+      "recommendation": "judge_score を調整して priority_strength を最適化"
     },
     {
-      "source": "judge_score",
+      "source": "priority_strength",
+      "target": "diversity",
+      "causality": 0.4554,
+      "sign": "positive",
+      "confidence": 0.609,
+      "evidence": {
+        "corr": 0.735,
+        "impact": 0.0129,
+        "counterfactual": 0.42
+      },
+      "recommendation": "priority_strength を調整して diversity を最適化"
+    },
+    {
+      "source": "priority_strength",
+      "target": "ci",
+      "causality": 0.4518,
+      "sign": "positive",
+      "confidence": 0.6568,
+      "evidence": {
+        "corr": 0.6013,
+        "impact": 0.0105,
+        "counterfactual": 0.74
+      },
+      "recommendation": "priority_strength を 増加して CI を改善"
+    },
+    {
+      "source": "decline_risk",
       "target": "generation",
-      "causality": 0.5583,
-      "sign": "negative",
-      "confidence": 0.7282,
+      "causality": 0.4511,
+      "sign": "positive",
+      "confidence": 0.6125,
       "evidence": {
-        "corr": -0.9692,
-        "impact": 0.0013,
-        "counterfactual": 0.3667
+        "corr": 0.6633,
+        "impact": 0.0405,
+        "counterfactual": 0.5364
       },
-      "recommendation": "judge_score を調整して generation を最適化"
+      "recommendation": "decline_risk を調整して generation を最適化"
     },
     {
-      "source": "generation",
+      "source": "ci",
+      "target": "priority_strength",
+      "causality": 0.4488,
+      "sign": "positive",
+      "confidence": 0.6568,
+      "evidence": {
+        "corr": 0.6013,
+        "impact": 0.0003,
+        "counterfactual": 0.74
+      },
+      "recommendation": "ci を調整して priority_strength を最適化"
+    },
+    {
+      "source": "stability",
       "target": "novelty_mix",
-      "causality": 0.557,
-      "sign": "negative",
-      "confidence": 0.621,
-      "evidence": {
-        "corr": -0.6636,
-        "impact": 0.3792,
-        "counterfactual": 0.5571
-      },
-      "recommendation": "generation を調整して novelty_mix を最適化"
-    },
-    {
-      "source": "ci",
-      "target": "decline_pressure",
-      "causality": 0.5552,
-      "sign": "negative",
-      "confidence": 0.7229,
-      "evidence": {
-        "corr": -0.9604,
-        "impact": 0.0055,
-        "counterfactual": 0.3667
-      },
-      "recommendation": "ci を調整して decline_pressure を最適化"
-    },
-    {
-      "source": "ci",
-      "target": "generation",
-      "causality": 0.5552,
-      "sign": "negative",
-      "confidence": 0.7229,
-      "evidence": {
-        "corr": -0.9604,
-        "impact": 0.0055,
-        "counterfactual": 0.3667
-      },
-      "recommendation": "ci を調整して generation を最適化"
-    },
-    {
-      "source": "generation",
-      "target": "repair_mix",
-      "causality": 0.5543,
+      "causality": 0.4359,
       "sign": "positive",
-      "confidence": 0.6186,
+      "confidence": 0.6509,
       "evidence": {
-        "corr": 0.6595,
-        "impact": 0.3769,
-        "counterfactual": 0.5571
+        "corr": 0.5381,
+        "impact": 0.0096,
+        "counterfactual": 0.82
       },
-      "recommendation": "generation を調整して repair_mix を最適化"
+      "recommendation": "stability を調整して novelty_mix を最適化"
+    },
+    {
+      "source": "novelty_mix",
+      "target": "stability",
+      "causality": 0.4338,
+      "sign": "positive",
+      "confidence": 0.6509,
+      "evidence": {
+        "corr": 0.5381,
+        "impact": 0.0025,
+        "counterfactual": 0.82
+      },
+      "recommendation": "novelty_mix を調整して stability を最適化"
     },
     {
       "source": "priority_strength",
       "target": "decline_pressure",
-      "causality": 0.5501,
+      "causality": 0.4234,
       "sign": "negative",
-      "confidence": 0.707,
+      "confidence": 0.545,
       "evidence": {
-        "corr": -0.9339,
-        "impact": 0.0328,
-        "counterfactual": 0.3667
+        "corr": -0.735,
+        "impact": 0.0129,
+        "counterfactual": 0.26
       },
       "recommendation": "priority_strength を調整して decline_pressure を最適化"
     },
     {
-      "source": "generation",
-      "target": "flow_efficiency",
-      "causality": 0.5164,
-      "sign": "positive",
-      "confidence": 0.5721,
-      "evidence": {
-        "corr": 0.6202,
-        "impact": 0.3544,
-        "counterfactual": 0.5
-      },
-      "recommendation": "generation を調整して flow_efficiency を最適化"
-    },
-    {
-      "source": "generation",
-      "target": "novelty_rate",
-      "causality": 0.508,
-      "sign": "negative",
-      "confidence": 0.5393,
-      "evidence": {
-        "corr": -0.6417,
-        "impact": 0.3667,
-        "counterfactual": 0.3857
-      },
-      "recommendation": "generation を調整して novelty_rate を最適化"
-    },
-    {
-      "source": "generation",
-      "target": "priority_mix",
-      "causality": 0.4618,
-      "sign": "negative",
-      "confidence": 0.5107,
-      "evidence": {
-        "corr": -0.5559,
-        "impact": 0.3176,
-        "counterfactual": 0.4429
-      },
-      "recommendation": "generation を調整して priority_mix を最適化"
-    },
-    {
-      "source": "stability",
-      "target": "nav_signal",
-      "causality": 0.4578,
-      "sign": "negative",
-      "confidence": 0.5794,
-      "evidence": {
-        "corr": -0.8101,
-        "impact": 0.0203,
-        "counterfactual": 0.2333
-      },
-      "recommendation": "stability を調整して nav_signal を最適化"
-    },
-    {
-      "source": "stability",
-      "target": "nav_constraint",
-      "causality": 0.4578,
-      "sign": "negative",
-      "confidence": 0.5794,
-      "evidence": {
-        "corr": -0.8101,
-        "impact": 0.0203,
-        "counterfactual": 0.2333
-      },
-      "recommendation": "stability を調整して nav_constraint を最適化"
-    },
-    {
-      "source": "stability",
-      "target": "nav_delta",
-      "causality": 0.4578,
-      "sign": "negative",
-      "confidence": 0.5794,
-      "evidence": {
-        "corr": -0.8101,
-        "impact": 0.0203,
-        "counterfactual": 0.2333
-      },
-      "recommendation": "stability を調整して nav_delta を最適化"
-    },
-    {
-      "source": "repair_mix",
-      "target": "generation",
-      "causality": 0.4558,
-      "sign": "positive",
-      "confidence": 0.6414,
-      "evidence": {
-        "corr": 0.6595,
-        "impact": 0.0105,
-        "counterfactual": 0.6143
-      },
-      "recommendation": "repair_mix を調整して generation を最適化"
-    },
-    {
       "source": "diversity",
       "target": "stability",
-      "causality": 0.4465,
+      "causality": 0.4222,
       "sign": "positive",
-      "confidence": 0.6584,
+      "confidence": 0.6122,
       "evidence": {
-        "corr": 0.5863,
+        "corr": 0.5804,
         "impact": 0.0,
-        "counterfactual": 0.7667
+        "counterfactual": 0.66
       },
       "recommendation": "diversity を調整して stability を最適化"
     },
     {
-      "source": "novelty_mix",
-      "target": "generation",
-      "causality": 0.4447,
+      "source": "generation",
+      "target": "nav_signal",
+      "causality": 0.4022,
       "sign": "negative",
-      "confidence": 0.5982,
+      "confidence": 0.4133,
       "evidence": {
-        "corr": -0.6636,
-        "impact": 0.043,
+        "corr": -0.4889,
+        "impact": 0.3259,
+        "counterfactual": 0.3
+      },
+      "recommendation": "generation を調整して nav_signal を最適化"
+    },
+    {
+      "source": "generation",
+      "target": "nav_constraint",
+      "causality": 0.4022,
+      "sign": "negative",
+      "confidence": 0.4133,
+      "evidence": {
+        "corr": -0.4889,
+        "impact": 0.3259,
+        "counterfactual": 0.3
+      },
+      "recommendation": "generation を調整して nav_constraint を最適化"
+    },
+    {
+      "source": "generation",
+      "target": "nav_delta",
+      "causality": 0.4022,
+      "sign": "negative",
+      "confidence": 0.4133,
+      "evidence": {
+        "corr": -0.4889,
+        "impact": 0.3259,
+        "counterfactual": 0.3
+      },
+      "recommendation": "generation を調整して nav_delta を最適化"
+    },
+    {
+      "source": "generation",
+      "target": "decline_risk",
+      "causality": 0.3953,
+      "sign": "positive",
+      "confidence": 0.5253,
+      "evidence": {
+        "corr": 0.6633,
+        "impact": 0.0,
+        "counterfactual": 0.3182
+      },
+      "recommendation": "generation を 抑制して decline_risk を低減"
+    },
+    {
+      "source": "priority_mix",
+      "target": "novelty_mix",
+      "causality": 0.392,
+      "sign": "positive",
+      "confidence": 0.547,
+      "evidence": {
+        "corr": 0.5784,
+        "impact": 0.0096,
         "counterfactual": 0.5
       },
-      "recommendation": "novelty_mix を調整して generation を最適化"
+      "recommendation": "priority_mix を調整して novelty_mix を最適化"
+    },
+    {
+      "source": "decline_pressure",
+      "target": "stability",
+      "causality": 0.3902,
+      "sign": "negative",
+      "confidence": 0.5482,
+      "evidence": {
+        "corr": -0.5804,
+        "impact": 0.0,
+        "counterfactual": 0.5
+      },
+      "recommendation": "decline_pressure を調整して stability を最適化"
     },
     {
       "source": "priority_strength",
       "target": "novelty_mix",
-      "causality": 0.4371,
+      "causality": 0.385,
       "sign": "positive",
-      "confidence": 0.6131,
+      "confidence": 0.5727,
       "evidence": {
-        "corr": 0.5551,
-        "impact": 0.065,
-        "counterfactual": 0.7
+        "corr": 0.4434,
+        "impact": 0.0333,
+        "counterfactual": 0.7667
       },
       "recommendation": "priority_strength を調整して novelty_mix を最適化"
     },
     {
       "source": "novelty_mix",
       "target": "priority_strength",
-      "causality": 0.4365,
+      "causality": 0.385,
       "sign": "positive",
-      "confidence": 0.6131,
+      "confidence": 0.5727,
       "evidence": {
-        "corr": 0.5551,
-        "impact": 0.063,
-        "counterfactual": 0.7
+        "corr": 0.4434,
+        "impact": 0.0334,
+        "counterfactual": 0.7667
       },
       "recommendation": "novelty_mix を調整して priority_strength を最適化"
     },
     {
-      "source": "stability",
-      "target": "novelty_mix",
-      "causality": 0.4255,
-      "sign": "positive",
-      "confidence": 0.6285,
+      "source": "nav_signal",
+      "target": "generation",
+      "causality": 0.3842,
+      "sign": "negative",
+      "confidence": 0.4933,
       "evidence": {
-        "corr": 0.5363,
-        "impact": 0.0134,
-        "counterfactual": 0.7667
+        "corr": -0.4889,
+        "impact": 0.1326,
+        "counterfactual": 0.5
       },
-      "recommendation": "stability を調整して novelty_mix を最適化"
+      "recommendation": "nav_signal を調整して generation を最適化"
+    },
+    {
+      "source": "novelty_mix",
+      "target": "priority_mix",
+      "causality": 0.3818,
+      "sign": "positive",
+      "confidence": 0.5179,
+      "evidence": {
+        "corr": 0.5784,
+        "impact": 0.0238,
+        "counterfactual": 0.4273
+      },
+      "recommendation": "novelty_mix を調整して priority_mix を最適化"
     },
     {
       "source": "stability",
       "target": "diversity",
-      "causality": 0.4242,
+      "causality": 0.3773,
       "sign": "positive",
-      "confidence": 0.6051,
+      "confidence": 0.5162,
       "evidence": {
-        "corr": 0.5863,
-        "impact": 0.0147,
-        "counterfactual": 0.6333
+        "corr": 0.5804,
+        "impact": 0.0104,
+        "counterfactual": 0.42
       },
       "recommendation": "stability を調整して diversity を最適化"
+    },
+    {
+      "source": "novelty_rate",
+      "target": "novelty_mix",
+      "causality": 0.3734,
+      "sign": "positive",
+      "confidence": 0.5397,
+      "evidence": {
+        "corr": 0.5177,
+        "impact": 0.0,
+        "counterfactual": 0.5727
+      },
+      "recommendation": "novelty_rate を調整して novelty_mix を最適化"
+    },
+    {
+      "source": "priority_strength",
+      "target": "generation",
+      "causality": 0.3733,
+      "sign": "negative",
+      "confidence": 0.5024,
+      "evidence": {
+        "corr": -0.5485,
+        "impact": 0.0412,
+        "counterfactual": 0.4333
+      },
+      "recommendation": "priority_strength を調整して generation を最適化"
+    },
+    {
+      "source": "nav_delta",
+      "target": "generation",
+      "causality": 0.3726,
+      "sign": "negative",
+      "confidence": 0.4933,
+      "evidence": {
+        "corr": -0.4889,
+        "impact": 0.0939,
+        "counterfactual": 0.5
+      },
+      "recommendation": "nav_delta を調整して generation を最適化"
+    },
+    {
+      "source": "nav_constraint",
+      "target": "generation",
+      "causality": 0.3662,
+      "sign": "negative",
+      "confidence": 0.4933,
+      "evidence": {
+        "corr": -0.4889,
+        "impact": 0.0726,
+        "counterfactual": 0.5
+      },
+      "recommendation": "nav_constraint を調整して generation を最適化"
+    },
+    {
+      "source": "repair_mix",
+      "target": "generation",
+      "causality": 0.3458,
+      "sign": "positive",
+      "confidence": 0.499,
+      "evidence": {
+        "corr": 0.4741,
+        "impact": 0.0048,
+        "counterfactual": 0.5364
+      },
+      "recommendation": "repair_mix を調整して generation を最適化"
     }
   ],
   "context": {

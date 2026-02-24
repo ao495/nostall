@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-21T03:40:03.201597+00:00",
+  "timestamp": "2026-02-23T03:40:02.875615+00:00",
   "evolution_phase": "Contract",
   "top_actions": [
     {
@@ -8,7 +8,7 @@
     },
     {
       "action": "compact_overdense_regions",
-      "weight": 0.6864
+      "weight": 0.7035
     }
   ],
   "generation_shift_suggestion": -1.0,

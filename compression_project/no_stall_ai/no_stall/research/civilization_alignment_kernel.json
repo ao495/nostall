@@ -1,14 +1,14 @@
 {
   "kernel_version": "1.0",
-  "timestamp": "2026-02-21T02:20:03.042670+00:00",
-  "ci_baseline": 0.2158,
+  "timestamp": "2026-02-23T02:20:03.217200+00:00",
+  "ci_baseline": 0.2195,
   "risk_ceiling": 0.8,
   "tension_ceiling": 1.25,
   "entropy_floor": 0.08,
   "invariants": {
-    "ci_drop_guard": "WARN",
+    "ci_drop_guard": "PASS",
     "ci_floor_guard": "PASS",
-    "ci_trend_guard": "PASS",
+    "ci_trend_guard": "WARN",
     "tension_guard": "PASS",
     "entropy_floor_guard": "PASS",
     "cohesion_guard": "PASS",
@@ -34,7 +34,7 @@
   "warnings": [
     "invariant_fail_count=1",
     "invariant_warn_count=2",
-    "ci_drop_over_0.05_3cycles"
+    "ci_negative_5cycle_trend"
   ],
   "recommendations": {
     "mode": "cautious",
@@ -43,12 +43,12 @@
     "steering_delta_cap": 0.01
   },
   "metrics": {
-    "ci": 0.2158,
+    "ci": 0.2195,
     "tension": 1.0,
-    "cohesion": 0.0615,
-    "entropy": 0.1175,
-    "decline_risk": 0.168,
-    "flow_rate": 0.4724,
+    "cohesion": 0.0608,
+    "entropy": 0.1168,
+    "decline_risk": 0.1681,
+    "flow_rate": 0.4742,
     "repair_ratio": 0.9091,
     "novelty_ratio": 0.0455
   }

@@ -1,79 +1,79 @@
 {
-  "generated_utc": "2026-02-21T19:30:03.329650+00:00",
+  "generated_utc": "2026-02-23T19:30:02.632035+00:00",
   "mini_profiles": [
     {
       "mini_id": "mini_alpha",
-      "samples": 17,
+      "samples": 30,
       "avg_metrics": {
-        "latency": 0.311677,
-        "drift_sensitivity": 0.155427,
-        "retry_count": 0.764706,
-        "reasoning_depth": 6.588235,
-        "redundant_step_ratio": 0.257777,
-        "outcome_variability": 0.145746
+        "latency": 0.27407,
+        "drift_sensitivity": 0.163511,
+        "retry_count": 0.8,
+        "reasoning_depth": 6.533333,
+        "redundant_step_ratio": 0.244562,
+        "outcome_variability": 0.129932
       },
       "persona_scores": {
-        "Stable": 0.854254,
-        "Deep": 0.54902,
-        "Fast": 0.480538,
-        "Robust": 0.844573
+        "Stable": 0.870068,
+        "Deep": 0.544444,
+        "Fast": 0.543217,
+        "Robust": 0.836488
       },
       "primary_persona": "Stable"
     },
     {
       "mini_id": "mini_beta",
-      "samples": 17,
+      "samples": 29,
       "avg_metrics": {
-        "latency": 0.287037,
-        "drift_sensitivity": 0.16082,
-        "retry_count": 0.647059,
-        "reasoning_depth": 6.352941,
-        "redundant_step_ratio": 0.225858,
-        "outcome_variability": 0.101985
+        "latency": 0.296788,
+        "drift_sensitivity": 0.169737,
+        "retry_count": 0.793103,
+        "reasoning_depth": 5.931034,
+        "redundant_step_ratio": 0.230061,
+        "outcome_variability": 0.106092
       },
       "persona_scores": {
-        "Stable": 0.898015,
-        "Deep": 0.529412,
-        "Fast": 0.521604,
-        "Robust": 0.83918
+        "Stable": 0.893908,
+        "Deep": 0.494253,
+        "Fast": 0.505354,
+        "Robust": 0.830263
       },
       "primary_persona": "Stable"
     },
     {
       "mini_id": "mini_delta",
-      "samples": 15,
+      "samples": 21,
       "avg_metrics": {
-        "latency": 0.273247,
-        "drift_sensitivity": 0.142689,
-        "retry_count": 0.533333,
-        "reasoning_depth": 5.866667,
-        "redundant_step_ratio": 0.252265,
-        "outcome_variability": 0.149036
+        "latency": 0.273214,
+        "drift_sensitivity": 0.133522,
+        "retry_count": 0.666667,
+        "reasoning_depth": 6.0,
+        "redundant_step_ratio": 0.239078,
+        "outcome_variability": 0.14212
       },
       "persona_scores": {
-        "Stable": 0.850964,
-        "Deep": 0.488889,
-        "Fast": 0.544588,
-        "Robust": 0.857311
+        "Stable": 0.85788,
+        "Deep": 0.5,
+        "Fast": 0.544644,
+        "Robust": 0.866478
       },
       "primary_persona": "Robust"
     },
     {
       "mini_id": "mini_gamma",
-      "samples": 11,
+      "samples": 20,
       "avg_metrics": {
-        "latency": 0.237987,
-        "drift_sensitivity": 0.148265,
-        "retry_count": 0.818182,
-        "reasoning_depth": 7.363636,
-        "redundant_step_ratio": 0.238887,
-        "outcome_variability": 0.110471
+        "latency": 0.213586,
+        "drift_sensitivity": 0.16457,
+        "retry_count": 0.9,
+        "reasoning_depth": 6.55,
+        "redundant_step_ratio": 0.254583,
+        "outcome_variability": 0.1078
       },
       "persona_scores": {
-        "Stable": 0.889529,
-        "Deep": 0.613636,
-        "Fast": 0.603355,
-        "Robust": 0.851735
+        "Stable": 0.8922,
+        "Deep": 0.545833,
+        "Fast": 0.644022,
+        "Robust": 0.83543
       },
       "primary_persona": "Stable"
     }
@@ -82,5 +82,5 @@
     "Stable": 3,
     "Robust": 1
   },
-  "source_rows": 60
+  "source_rows": 100
 }

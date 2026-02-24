@@ -3,7 +3,7 @@
   "repair_target_count": 10,
   "concept_targets": 10,
   "law_targets": 10,
-  "ci_before": 0.2158,
+  "ci_before": 0.2465,
   "expectation": "文明は安定化段階。探索を微増し、Decline圧を軽減します。",
   "repair_vector": {
     "repair_boost": 0.2,
@@ -11,5 +11,5 @@
     "constraint_boost": 0.02,
     "delta_adjust": 0.0
   },
-  "timestamp": "2026-02-21T00:55:02.968756+00:00"
+  "timestamp": "2026-02-24T00:55:02.545065+00:00"
 }

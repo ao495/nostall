@@ -7,11 +7,11 @@
     "repair": 1.0
   },
   "steering_after": {
-    "signal_target": 0.195,
-    "constraint_target": 0.2671,
-    "delta_target": 0.2968
+    "signal_target": 0.2068,
+    "constraint_target": 0.2727,
+    "delta_target": 0.2965
   },
-  "generation_after": 6,
+  "generation_after": 5,
   "stabilizer_adjustment": {
     "repair_boost": 0.0252,
     "signal_boost": 0.0,

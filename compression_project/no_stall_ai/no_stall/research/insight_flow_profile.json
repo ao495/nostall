@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-02-21T00:30:02.954560+00:00",
-  "flow_rate": 0.472361,
-  "generated_count": 6,
+  "generated_utc": "2026-02-24T00:30:03.318008+00:00",
+  "flow_rate": 0.471252,
+  "generated_count": 5,
   "ratio": {
     "priority": 0.045455,
     "novelty": 0.045455,
@@ -11,12 +11,12 @@
     "decline_ratio": 1.0,
     "growing_ratio": 0.0,
     "unlinked_ratio": 0.0,
-    "density_balance": 0.723615
+    "density_balance": 0.71252
   },
   "diagnosis": {
     "state": "Recovery Mode",
-    "node_count": 12,
-    "priority_count": 13,
+    "node_count": 11,
+    "priority_count": 12,
     "top_cluster_count": 4
   }
 }

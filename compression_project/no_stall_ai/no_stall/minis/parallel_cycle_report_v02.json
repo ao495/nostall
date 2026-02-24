@@ -263,7 +263,7 @@
   },
   "global": {
     "global_summary": "[abstract] トピック 'abstract' を分解し、サブタスク解決後に辞書へ永続化する。\n[implementation] トピック 'implementation' を分解し、サブタスク解決後に辞書へ永続化する。\n[counterexample] トピック 'counterexample' を分解し、サブタスク解決後に辞書へ永続化する。\n[drift_probe] トピック 'drift_probe' を分解し、サブタスク解決後に辞書へ永続化する。\n[constraint_hard] トピック 'constraint_hard' を分解し、サブタスク解決後に辞書へ永続化する。\n[multiview_logic] トピック 'multiview_logic' を分解し、サブタスク解決後に辞書へ永続化する。",
-    "global_c_index": 0.6974,
+    "global_c_index": 1292.7974,
     "fuse_details": {
       "views_used": [
         "abstract",

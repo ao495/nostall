@@ -1,6 +1,6 @@
 {
   "specialization_phase": "early_specialization",
-  "specialization_index": 0.3807,
+  "specialization_index": 0.3801,
   "clade_count": 1,
   "top_axis": "resource_concentration",
   "top_action": "increase_clade_role_strength"

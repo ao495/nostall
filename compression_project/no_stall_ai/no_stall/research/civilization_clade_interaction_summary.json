@@ -1,9 +1,9 @@
 {
   "interaction_phase": "light_competition",
-  "competition_pressure": 0.4104,
-  "cooperation_gain": 0.7547,
+  "competition_pressure": 0.4102,
+  "cooperation_gain": 0.7539,
   "interference_index": 0.2002,
-  "hybridization_potential": 0.655,
-  "clade_influence_balance": 0.3984,
+  "hybridization_potential": 0.6546,
+  "clade_influence_balance": 0.3991,
   "top_action": "rebalance_clade_roles"
 }

@@ -52,6 +52,19 @@ try:
 except Exception:
     drift_forecast = None
 
+# optional law vector for reasoning bias
+_LAW_PATH = _Path(__file__).parent.parent / "artifacts" / "poc_5x3_law.json"
+DEFAULT_LAW_SCALE = 0.25
+
+
+def _load_law_for_reasoning() -> dict:
+    try:
+        if not _LAW_PATH.exists():
+            return {}
+        return json.loads(_LAW_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
 
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -392,6 +405,18 @@ def run_civilization_loop_v01(
             if s_signals:
                 # drift_forecast は dict で期待される
                 goal_signals["drift_forecast"] = s_signals.get("drift_forecast", s_signals.get("drift_forecast", {}))
+                # inject law vector if available to bias goal evolution signals
+                try:
+                    law = _load_law_for_reasoning()
+                    if isinstance(law, dict) and law:
+                        # expose minimal summary
+                        goal_signals["law_vector"] = law.get("law_vector")
+                        proj = float(law.get("proj_scalar", 0.0))
+                        # normalized proj scalar exposure and scaled effect
+                        goal_signals["law_proj_scalar"] = proj
+                        goal_signals["law_effect"] = float(proj * DEFAULT_LAW_SCALE)
+                except Exception:
+                    pass
     except Exception:
         # 非致命：単に注入しない
         pass
@@ -450,6 +475,19 @@ def run_civilization_loop_v01(
         "safe_mode": safe_mode,
         "policy_version": "v0.7",
     }
+    # Compact forecast summary for easy analytics (one-line per cycle)
+    try:
+        df = goal_signals.get("drift_forecast") if isinstance(goal_signals.get("drift_forecast"), dict) else goal_signals.get("drift_forecast", {})
+        row["forecast_summary"] = {
+            "drift": df.get("forecast_drift") if isinstance(df, dict) else None,
+            "heal_factor": df.get("recommended_heal_factor") if isinstance(df, dict) else None,
+            "mode": df.get("recommended_mode") if isinstance(df, dict) else None,
+            "bias": df.get("bias_correction") if isinstance(df, dict) else None,
+            "confidence": df.get("forecast_confidence") if isinstance(df, dict) else None,
+            "law_bias": df.get("law_bias") if isinstance(df, dict) else goal_signals.get("law_proj_scalar"),
+        }
+    except Exception:
+        pass
     _append_history(history_file, row)
 
     new_state = {

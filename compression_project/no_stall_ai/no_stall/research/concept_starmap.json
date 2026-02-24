@@ -1,33 +1,13 @@
 {
   "nodes": [
     {
-      "id": "insight_concept_5f3c61ab4cfd",
-      "signal": "Health fail_count=2",
+      "id": "insight_concept_e59ebcb86b5e",
+      "signal": "Anomaly risk=yellow, score=0.465 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
       "constraint": {
         "category": "risk_flags",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green"
-      },
-      "density": 1,
-      "avg_delta": -0.2,
-      "category": "risk_flags",
-      "view": "causal",
-      "laws_linked": [
-        "inslaw_77e8094f083a"
-      ],
-      "status": "DECLINE",
-      "color": "#ffb347",
-      "cluster_id": "DECLINE:risk_flags"
-    },
-    {
-      "id": "insight_concept_7e4f2a7faced",
-      "signal": "Health fail_count=7 の再発条件を分解し、risk_flags 向けの予防制約を段階化する。",
-      "constraint": {
-        "category": "risk_flags",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green",
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow",
         "requires_guard": true
       },
       "density": 1,
@@ -35,20 +15,20 @@
       "category": "risk_flags",
       "view": "causal",
       "laws_linked": [
-        "inslaw_e787a86b8835"
+        "inslaw_94a6b9e0fe07"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
       "cluster_id": "DECLINE:risk_flags"
     },
     {
-      "id": "insight_concept_c3b9085b403f",
-      "signal": "Health fail_count=7 の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
+      "id": "insight_concept_5ece1e630f1c",
+      "signal": "Anomaly risk=yellow, score=0.532",
       "constraint": {
         "category": "risk_flags",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green",
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow",
         "requires_guard": true
       },
       "density": 1,
@@ -56,160 +36,141 @@
       "category": "risk_flags",
       "view": "causal",
       "laws_linked": [
-        "inslaw_9a55f8a2eda4"
+        "inslaw_40f9c134ca28"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
       "cluster_id": "DECLINE:risk_flags"
     },
     {
-      "id": "insight_concept_396da6829932",
-      "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
+      "id": "insight_concept_e3e29802d731",
+      "signal": "Drift risk=yellow, score=0.436",
       "constraint": {
-        "category": "action_recommendation",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green"
+        "category": "risk_flags",
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow",
+        "requires_guard": true
       },
       "density": 1,
-      "avg_delta": -0.02,
-      "category": "action_recommendation",
-      "view": "phenomenon",
+      "avg_delta": -0.2,
+      "category": "risk_flags",
+      "view": "causal",
       "laws_linked": [
-        "inslaw_f92549363e47"
+        "inslaw_f4746d1cc4a7"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
-      "cluster_id": "DECLINE:action_recommendation"
+      "cluster_id": "DECLINE:risk_flags"
     },
     {
-      "id": "insight_concept_a7a4cfe22aae",
+      "id": "insight_concept_3e86a7829698",
+      "signal": "Health fail_count=3",
+      "constraint": {
+        "category": "risk_flags",
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow"
+      },
+      "density": 1,
+      "avg_delta": -0.2,
+      "category": "risk_flags",
+      "view": "causal",
+      "laws_linked": [
+        "inslaw_0bd3c0396949"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:risk_flags"
+    },
+    {
+      "id": "insight_concept_f142c46b4c29",
       "signal": "concept供給を増やすか、mix/hyper閾値を一時的に緩和してください。",
       "constraint": {
         "category": "action_recommendation",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green"
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow"
       },
       "density": 1,
       "avg_delta": -0.02,
       "category": "action_recommendation",
       "view": "phenomenon",
       "laws_linked": [
-        "inslaw_dadc97f54d57"
+        "inslaw_7e4045dad312"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
       "cluster_id": "DECLINE:action_recommendation"
     },
     {
-      "id": "insight_concept_7a7cee417e2b",
-      "signal": "daily_comment の退潮要因を逆向きに検証し、trend_up の制約過多を緩和する改善仮説を投入する。",
-      "constraint": {
-        "category": "action_recommendation",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green"
-      },
-      "density": 1,
-      "avg_delta": -0.02,
-      "category": "action_recommendation",
-      "view": "phenomenon",
-      "laws_linked": [
-        "inslaw_cac0f6cdc6c8"
-      ],
-      "status": "DECLINE",
-      "color": "#ffb347",
-      "cluster_id": "DECLINE:action_recommendation"
-    },
-    {
-      "id": "insight_concept_38aecc4ebe2e",
+      "id": "insight_concept_f6136a2d3b8d",
       "signal": "daily_comment",
       "constraint": {
         "category": "trend_up",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green"
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow"
       },
       "density": 2,
       "avg_delta": 0.1,
       "category": "trend_up",
       "view": "structure",
       "laws_linked": [
-        "inslaw_30bfdce22f38"
+        "inslaw_85811f41ecf6"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
       "cluster_id": "DECLINE:trend_up"
     },
     {
-      "id": "insight_concept_a16b69c8a928",
-      "signal": "hyper_zero の退潮要因を逆向きに検証し、trend_down の制約過多を緩和する改善仮説を投入する。",
-      "constraint": {
-        "category": "action_recommendation",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green"
-      },
-      "density": 1,
-      "avg_delta": -0.02,
-      "category": "action_recommendation",
-      "view": "phenomenon",
-      "laws_linked": [
-        "inslaw_dde5b4ba53e5"
-      ],
-      "status": "DECLINE",
-      "color": "#ffb347",
-      "cluster_id": "DECLINE:action_recommendation"
-    },
-    {
-      "id": "insight_concept_2813af592a14",
+      "id": "insight_concept_aea244d16f57",
       "signal": "hyper_zero",
       "constraint": {
         "category": "trend_down",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green"
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow"
       },
       "density": 1,
       "avg_delta": -0.1,
       "category": "trend_down",
       "view": "causal",
       "laws_linked": [
-        "inslaw_c7859a492bf8"
+        "inslaw_e51ceeb48c29"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
       "cluster_id": "DECLINE:trend_down"
     },
     {
-      "id": "insight_concept_e032a5584785",
+      "id": "insight_concept_9d2fa4e44467",
       "signal": "law_stability",
       "constraint": {
         "category": "trend_up",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green"
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow"
       },
       "density": 1,
       "avg_delta": 0.1,
       "category": "trend_up",
       "view": "structure",
       "laws_linked": [
-        "inslaw_0bfaa852f1c5"
+        "inslaw_f4e2d6932d9a"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
       "cluster_id": "DECLINE:trend_up"
     },
     {
-      "id": "insight_concept_302f45d095bd",
-      "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。 の退潮要因を逆向きに検証し、action_recommendation の制約過多を緩和する改善仮説を投入する。",
+      "id": "insight_concept_966f4c39f45b",
+      "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。",
       "constraint": {
         "category": "action_recommendation",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green",
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow",
         "requires_guard": true
       },
       "density": 1,
@@ -217,236 +178,160 @@
       "category": "action_recommendation",
       "view": "phenomenon",
       "laws_linked": [
-        "inslaw_5ca35955dadc"
+        "inslaw_e1cd71bd4471"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
       "cluster_id": "DECLINE:action_recommendation"
     },
     {
-      "id": "insight_concept_1315e7e04231",
-      "signal": "risk_flags に該当したラインの閾値と入力データを確認してください。",
+      "id": "insight_concept_24b43b4f5284",
+      "signal": "stabilizer bucket=mid の退潮要因を逆向きに検証し、risk_flags の制約過多を緩和する改善仮説を投入する。",
       "constraint": {
-        "category": "action_recommendation",
-        "health_status": "warning",
-        "anomaly_risk": "green",
-        "drift_risk": "green",
+        "category": "risk_flags",
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow",
         "requires_guard": true
       },
       "density": 1,
-      "avg_delta": -0.02,
-      "category": "action_recommendation",
-      "view": "phenomenon",
+      "avg_delta": -0.2,
+      "category": "risk_flags",
+      "view": "causal",
       "laws_linked": [
-        "inslaw_2e0cdeda9c52"
+        "inslaw_e692d2474f65"
       ],
       "status": "DECLINE",
       "color": "#ffb347",
-      "cluster_id": "DECLINE:action_recommendation"
+      "cluster_id": "DECLINE:risk_flags"
+    },
+    {
+      "id": "insight_concept_6df64cd384f8",
+      "signal": "stabilizer bucket=mid",
+      "constraint": {
+        "category": "risk_flags",
+        "health_status": "degraded",
+        "anomaly_risk": "yellow",
+        "drift_risk": "yellow"
+      },
+      "density": 1,
+      "avg_delta": -0.2,
+      "category": "risk_flags",
+      "view": "causal",
+      "laws_linked": [
+        "inslaw_6df0222ed883"
+      ],
+      "status": "DECLINE",
+      "color": "#ffb347",
+      "cluster_id": "DECLINE:risk_flags"
     }
   ],
   "edges": [
     {
-      "source": "insight_concept_5f3c61ab4cfd",
-      "target": "insight_concept_7e4f2a7faced",
-      "weight": 0.59,
-      "signal_similarity": 0.3,
-      "constraint_similarity": 0.8,
-      "delta_similarity": 1.0
-    },
-    {
-      "source": "insight_concept_5f3c61ab4cfd",
-      "target": "insight_concept_c3b9085b403f",
-      "weight": 0.59,
-      "signal_similarity": 0.3,
-      "constraint_similarity": 0.8,
-      "delta_similarity": 1.0
-    },
-    {
-      "source": "insight_concept_7e4f2a7faced",
-      "target": "insight_concept_c3b9085b403f",
-      "weight": 0.8,
-      "signal_similarity": 0.6,
+      "source": "insight_concept_e59ebcb86b5e",
+      "target": "insight_concept_5ece1e630f1c",
+      "weight": 0.666667,
+      "signal_similarity": 0.333333,
       "constraint_similarity": 1.0,
       "delta_similarity": 1.0
     },
     {
-      "source": "insight_concept_7e4f2a7faced",
-      "target": "insight_concept_302f45d095bd",
+      "source": "insight_concept_e59ebcb86b5e",
+      "target": "insight_concept_e3e29802d731",
+      "weight": 0.65,
+      "signal_similarity": 0.3,
+      "constraint_similarity": 1.0,
+      "delta_similarity": 1.0
+    },
+    {
+      "source": "insight_concept_e59ebcb86b5e",
+      "target": "insight_concept_966f4c39f45b",
       "weight": 0.554,
       "signal_similarity": 0.3,
       "constraint_similarity": 0.8,
       "delta_similarity": 0.82
     },
     {
-      "source": "insight_concept_7e4f2a7faced",
-      "target": "insight_concept_1315e7e04231",
-      "weight": 0.554,
-      "signal_similarity": 0.3,
-      "constraint_similarity": 0.8,
-      "delta_similarity": 0.82
-    },
-    {
-      "source": "insight_concept_c3b9085b403f",
-      "target": "insight_concept_396da6829932",
-      "weight": 0.544,
-      "signal_similarity": 0.4,
-      "constraint_similarity": 0.6,
-      "delta_similarity": 0.82
-    },
-    {
-      "source": "insight_concept_c3b9085b403f",
-      "target": "insight_concept_7a7cee417e2b",
-      "weight": 0.544,
-      "signal_similarity": 0.4,
-      "constraint_similarity": 0.6,
-      "delta_similarity": 0.82
-    },
-    {
-      "source": "insight_concept_c3b9085b403f",
-      "target": "insight_concept_a16b69c8a928",
-      "weight": 0.544,
-      "signal_similarity": 0.4,
-      "constraint_similarity": 0.6,
-      "delta_similarity": 0.82
-    },
-    {
-      "source": "insight_concept_c3b9085b403f",
-      "target": "insight_concept_302f45d095bd",
-      "weight": 0.704,
-      "signal_similarity": 0.6,
-      "constraint_similarity": 0.8,
-      "delta_similarity": 0.82
-    },
-    {
-      "source": "insight_concept_c3b9085b403f",
-      "target": "insight_concept_1315e7e04231",
-      "weight": 0.554,
-      "signal_similarity": 0.3,
-      "constraint_similarity": 0.8,
-      "delta_similarity": 0.82
-    },
-    {
-      "source": "insight_concept_396da6829932",
-      "target": "insight_concept_a7a4cfe22aae",
-      "weight": 0.8,
-      "signal_similarity": 0.6,
-      "constraint_similarity": 1.0,
-      "delta_similarity": 1.0
-    },
-    {
-      "source": "insight_concept_396da6829932",
-      "target": "insight_concept_7a7cee417e2b",
-      "weight": 0.7,
-      "signal_similarity": 0.4,
-      "constraint_similarity": 1.0,
-      "delta_similarity": 1.0
-    },
-    {
-      "source": "insight_concept_396da6829932",
-      "target": "insight_concept_a16b69c8a928",
-      "weight": 0.7,
-      "signal_similarity": 0.4,
-      "constraint_similarity": 1.0,
-      "delta_similarity": 1.0
-    },
-    {
-      "source": "insight_concept_396da6829932",
-      "target": "insight_concept_302f45d095bd",
-      "weight": 0.74,
-      "signal_similarity": 0.6,
-      "constraint_similarity": 0.8,
-      "delta_similarity": 1.0
-    },
-    {
-      "source": "insight_concept_a7a4cfe22aae",
-      "target": "insight_concept_7a7cee417e2b",
-      "weight": 0.5,
-      "signal_similarity": 0.0,
-      "constraint_similarity": 1.0,
-      "delta_similarity": 1.0
-    },
-    {
-      "source": "insight_concept_a7a4cfe22aae",
-      "target": "insight_concept_a16b69c8a928",
-      "weight": 0.5,
-      "signal_similarity": 0.0,
-      "constraint_similarity": 1.0,
-      "delta_similarity": 1.0
-    },
-    {
-      "source": "insight_concept_7a7cee417e2b",
-      "target": "insight_concept_38aecc4ebe2e",
-      "weight": 0.701,
-      "signal_similarity": 0.6,
-      "constraint_similarity": 0.75,
-      "delta_similarity": 0.88
-    },
-    {
-      "source": "insight_concept_7a7cee417e2b",
-      "target": "insight_concept_a16b69c8a928",
+      "source": "insight_concept_e59ebcb86b5e",
+      "target": "insight_concept_24b43b4f5284",
       "weight": 0.75,
       "signal_similarity": 0.5,
       "constraint_similarity": 1.0,
       "delta_similarity": 1.0
     },
     {
-      "source": "insight_concept_7a7cee417e2b",
-      "target": "insight_concept_302f45d095bd",
-      "weight": 0.64,
-      "signal_similarity": 0.4,
-      "constraint_similarity": 0.8,
+      "source": "insight_concept_5ece1e630f1c",
+      "target": "insight_concept_e3e29802d731",
+      "weight": 0.666667,
+      "signal_similarity": 0.333333,
+      "constraint_similarity": 1.0,
       "delta_similarity": 1.0
     },
     {
-      "source": "insight_concept_38aecc4ebe2e",
-      "target": "insight_concept_e032a5584785",
+      "source": "insight_concept_5ece1e630f1c",
+      "target": "insight_concept_24b43b4f5284",
       "weight": 0.5,
       "signal_similarity": 0.0,
       "constraint_similarity": 1.0,
       "delta_similarity": 1.0
     },
     {
-      "source": "insight_concept_a16b69c8a928",
-      "target": "insight_concept_2813af592a14",
-      "weight": 0.709,
-      "signal_similarity": 0.6,
-      "constraint_similarity": 0.75,
-      "delta_similarity": 0.92
-    },
-    {
-      "source": "insight_concept_a16b69c8a928",
-      "target": "insight_concept_302f45d095bd",
-      "weight": 0.64,
-      "signal_similarity": 0.4,
-      "constraint_similarity": 0.8,
+      "source": "insight_concept_e3e29802d731",
+      "target": "insight_concept_24b43b4f5284",
+      "weight": 0.5,
+      "signal_similarity": 0.0,
+      "constraint_similarity": 1.0,
       "delta_similarity": 1.0
     },
     {
-      "source": "insight_concept_302f45d095bd",
-      "target": "insight_concept_1315e7e04231",
-      "weight": 0.8,
-      "signal_similarity": 0.6,
+      "source": "insight_concept_3e86a7829698",
+      "target": "insight_concept_6df64cd384f8",
+      "weight": 0.5,
+      "signal_similarity": 0.0,
       "constraint_similarity": 1.0,
+      "delta_similarity": 1.0
+    },
+    {
+      "source": "insight_concept_f6136a2d3b8d",
+      "target": "insight_concept_9d2fa4e44467",
+      "weight": 0.5,
+      "signal_similarity": 0.0,
+      "constraint_similarity": 1.0,
+      "delta_similarity": 1.0
+    },
+    {
+      "source": "insight_concept_966f4c39f45b",
+      "target": "insight_concept_24b43b4f5284",
+      "weight": 0.554,
+      "signal_similarity": 0.3,
+      "constraint_similarity": 0.8,
+      "delta_similarity": 0.82
+    },
+    {
+      "source": "insight_concept_24b43b4f5284",
+      "target": "insight_concept_6df64cd384f8",
+      "weight": 0.74,
+      "signal_similarity": 0.6,
+      "constraint_similarity": 0.8,
       "delta_similarity": 1.0
     }
   ],
   "meta": {
-    "generated_utc": "2026-02-21T00:00:02.252256+00:00",
-    "concept_count": 12,
-    "edge_count": 23,
+    "generated_utc": "2026-02-24T00:00:03.358909+00:00",
+    "concept_count": 11,
+    "edge_count": 11,
     "edge_threshold": 0.45,
-    "avg_similarity": 0.468379,
+    "avg_similarity": 0.419606,
     "status_counts": {
       "GROWING": 0,
       "STABLE": 0,
-      "DECLINE": 12,
+      "DECLINE": 11,
       "RETIRED": 0,
       "UNLINKED": 0
     },
     "cluster_counts": {
-      "DECLINE:risk_flags": 3,
-      "DECLINE:action_recommendation": 6,
+      "DECLINE:risk_flags": 6,
+      "DECLINE:action_recommendation": 2,
       "DECLINE:trend_up": 2,
       "DECLINE:trend_down": 1
     }
