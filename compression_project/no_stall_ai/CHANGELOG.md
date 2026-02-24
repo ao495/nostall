@@ -22,3 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Corrected various bugs during the development of beta features, including unicode errors on Windows and state management issues in the example runner.
+
+## [1.1.0] - 2026-02-24
+
+### Changed
+- **Drift coupling default:** `drift_coupling.mode` defaulted to `exp` and `drift_coupling.k` set to `1.05` based on long A/B evaluation (100 cycles) showing improved drift reduction and stable dynamics compared to previous linear default. See `artifacts/ab_long_exp_k1_05/` for analysis artifacts.
+

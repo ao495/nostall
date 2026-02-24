@@ -86,4 +86,5 @@ updates:
 
 # Experimental/default tuning values
 defaults:
-  drift_coupling_k: 0.055
+  drift_coupling_mode: exp
+  drift_coupling_k: 1.05

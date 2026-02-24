@@ -730,14 +730,70 @@ def build_scheduler_plan(
     except Exception:
         drift_coupling_k = 0.0
 
-    # compute coupled drift_after if enabled (linear coupling)
+    # compute coupled drift_after if enabled (supports linear and exponential modes)
     drift_after_coupled = None
     drift_delta_coupled = None
+    # prefer explicit env var; otherwise fall back to config.yaml defaults (if present)
+    env_mode = os.environ.get("NO_STALL_DRIFT_COUPLING_MODE")
+    if env_mode is not None and str(env_mode).strip() != "":
+        drift_coupling_mode = str(env_mode).strip().lower()
+    else:
+        try:
+            from pathlib import Path
+            p0 = Path(__file__).resolve()
+            cfgp = None
+            for i in range(1, 6):
+                cand = p0.parents[i] if i < len(p0.parents) else None
+                if cand is None:
+                    continue
+                cp = cand / 'config.yaml'
+                if cp.exists():
+                    cfgp = cp
+                    break
+            if cfgp is not None:
+                try:
+                    import yaml
+                    cfg = yaml.safe_load(cfgp.read_text(encoding='utf-8')) or {}
+                    v = None
+                    if isinstance(cfg, dict):
+                        v = cfg.get('defaults', {}).get('drift_coupling_mode') if isinstance(cfg.get('defaults'), dict) else None
+                        if v is None:
+                            v = cfg.get('drift_coupling_mode')
+                    if v is not None:
+                        drift_coupling_mode = str(v).strip().lower()
+                    else:
+                        drift_coupling_mode = "linear"
+                except Exception:
+                    try:
+                        import re
+                        txt = cfgp.read_text(encoding='utf-8')
+                        m = re.search(r'^\s*defaults:\s*$[\s\S]*?^\s*drift_coupling_mode\s*:\s*([a-zA-Z0-9_\-]+)', txt, flags=re.M)
+                        if not m:
+                            m = re.search(r'^\s*drift_coupling_mode\s*:\s*([a-zA-Z0-9_\-]+)', txt, flags=re.M)
+                        if m:
+                            drift_coupling_mode = m.group(1).strip().lower()
+                        else:
+                            drift_coupling_mode = "linear"
+                    except Exception:
+                        drift_coupling_mode = "linear"
+            else:
+                drift_coupling_mode = "linear"
+        except Exception:
+            drift_coupling_mode = "linear"
     try:
         if drift_coupling_k > 0.0 and drift_initial >= 0.0:
             base = float(drift_initial)
-            # linear: drift_after = max(0, drift_initial - k * heal_priority)
-            drift_after_coupled = max(0.0, base - float(drift_coupling_k) * float(heal_priority))
+            k = float(drift_coupling_k)
+            hp = float(heal_priority)
+            if drift_coupling_mode == 'exp' or drift_coupling_mode == 'exponential':
+                try:
+                    import math
+                    drift_after_coupled = max(0.0, base * math.exp(-k * hp))
+                except Exception:
+                    drift_after_coupled = max(0.0, base - k * hp)
+            else:
+                # linear fallback
+                drift_after_coupled = max(0.0, base - k * hp)
             drift_delta_coupled = base - drift_after_coupled
     except Exception:
         drift_after_coupled = None
@@ -918,6 +974,7 @@ def build_scheduler_plan(
             payload["inputs"]["local_heal_model_extra"] = round(float(local_model_extra), 6)
             # drift coupling debug fields
             payload["inputs"]["drift_coupling_k"] = round(float(drift_coupling_k), 6) if drift_coupling_k is not None else 0.0
+            payload["inputs"]["drift_coupling_mode"] = str(drift_coupling_mode)
             payload["inputs"]["drift_after_coupled"] = round(float(drift_after_coupled), 6) if drift_after_coupled is not None else None
             payload["inputs"]["drift_delta_coupled"] = round(float(drift_delta_coupled), 6) if drift_delta_coupled is not None else None
         except Exception:
@@ -934,6 +991,7 @@ def build_scheduler_plan(
             "local_model_extra": round(float(local_model_extra), 6),
             # drift coupling outputs
             "drift_coupling_k": round(float(drift_coupling_k), 6) if drift_coupling_k is not None else 0.0,
+            "drift_coupling_mode": str(drift_coupling_mode),
             "drift_after_coupled": round(float(drift_after_coupled), 6) if drift_after_coupled is not None else None,
             "drift_delta_coupled": round(float(drift_delta_coupled), 6) if drift_delta_coupled is not None else None,
         }
