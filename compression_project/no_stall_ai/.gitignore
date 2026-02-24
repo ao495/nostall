@@ -1,3 +1,24 @@
+# Ignore artifacts and large generated files
+artifacts/
+dist/
+build/
+*.png
+*.mp4
+*.gif
+*.jsonl
+media/
+*.exe
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
 # Environment
 .venv/
 venv/
