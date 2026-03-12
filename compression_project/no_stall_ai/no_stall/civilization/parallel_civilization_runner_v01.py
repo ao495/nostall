@@ -880,6 +880,9 @@ def run_parallel_civilizations_v01(
     sandbox_breaker_score_blend_alpha: float = 0.25,
     sandbox_breaker_migration_rate: float = 0.20,
     sandbox_breaker_max_destructions_per_cycle: int = 2,
+    sandbox_breaker_post_switch_settling_cycles: int = 0,
+    sandbox_breaker_post_switch_destruction_scale: float = 0.30,
+    sandbox_breaker_post_switch_migration_scale: float = 0.50,
     sandbox_breaker_event_log_jsonl: str = "no_stall/research/sandbox_breaker_event_log_v01.jsonl",
 ) -> Dict[str, Any]:
     run_id = f"multi_civ_{uuid.uuid4().hex[:10]}"
@@ -918,6 +921,9 @@ def run_parallel_civilizations_v01(
             score_blend_alpha=float(sandbox_breaker_score_blend_alpha),
             migration_rate=float(sandbox_breaker_migration_rate),
             max_destructions_per_cycle=int(sandbox_breaker_max_destructions_per_cycle),
+            post_switch_settling_cycles=int(sandbox_breaker_post_switch_settling_cycles),
+            post_switch_destruction_scale=float(sandbox_breaker_post_switch_destruction_scale),
+            post_switch_migration_scale=float(sandbox_breaker_post_switch_migration_scale),
         )
         if bool(sandbox_breaker_enabled)
         else None
@@ -1530,6 +1536,9 @@ def run_parallel_civilizations_v01(
             "sandbox_breaker_score_blend_alpha": float(sandbox_breaker_score_blend_alpha),
             "sandbox_breaker_migration_rate": float(sandbox_breaker_migration_rate),
             "sandbox_breaker_max_destructions_per_cycle": int(sandbox_breaker_max_destructions_per_cycle),
+            "sandbox_breaker_post_switch_settling_cycles": int(sandbox_breaker_post_switch_settling_cycles),
+            "sandbox_breaker_post_switch_destruction_scale": float(sandbox_breaker_post_switch_destruction_scale),
+            "sandbox_breaker_post_switch_migration_scale": float(sandbox_breaker_post_switch_migration_scale),
             "sandbox_breaker_event_log_jsonl": str(sandbox_breaker_event_path),
         },
     }
@@ -1755,6 +1764,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sandbox-breaker-score-blend-alpha", type=float, default=0.25)
     p.add_argument("--sandbox-breaker-migration-rate", type=float, default=0.20)
     p.add_argument("--sandbox-breaker-max-destructions-per-cycle", type=int, default=2)
+    p.add_argument("--sandbox-breaker-post-switch-settling-cycles", type=int, default=0)
+    p.add_argument("--sandbox-breaker-post-switch-destruction-scale", type=float, default=0.30)
+    p.add_argument("--sandbox-breaker-post-switch-migration-scale", type=float, default=0.50)
     p.add_argument("--sandbox-breaker-event-log-jsonl", default="no_stall/research/sandbox_breaker_event_log_v01.jsonl")
     return p
 
@@ -1836,6 +1848,9 @@ def main() -> None:
         sandbox_breaker_score_blend_alpha=args.sandbox_breaker_score_blend_alpha,
         sandbox_breaker_migration_rate=args.sandbox_breaker_migration_rate,
         sandbox_breaker_max_destructions_per_cycle=args.sandbox_breaker_max_destructions_per_cycle,
+        sandbox_breaker_post_switch_settling_cycles=args.sandbox_breaker_post_switch_settling_cycles,
+        sandbox_breaker_post_switch_destruction_scale=args.sandbox_breaker_post_switch_destruction_scale,
+        sandbox_breaker_post_switch_migration_scale=args.sandbox_breaker_post_switch_migration_scale,
         sandbox_breaker_event_log_jsonl=args.sandbox_breaker_event_log_jsonl,
     )
     print(

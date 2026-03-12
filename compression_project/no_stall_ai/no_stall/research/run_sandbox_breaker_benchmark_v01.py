@@ -237,6 +237,9 @@ def run_sandbox_breaker_benchmark_v01(
     sandbox_breaker_score_blend_alpha: float = 0.25,
     sandbox_breaker_migration_rate: float = 0.20,
     sandbox_breaker_max_destructions_per_cycle: int = 2,
+    sandbox_breaker_post_switch_settling_cycles: int = 2,
+    sandbox_breaker_post_switch_destruction_scale: float = 0.30,
+    sandbox_breaker_post_switch_migration_scale: float = 0.50,
     jump_threshold: float = 0.05,
     micro_jump_threshold: float = 0.001,
     workers: int = 5,
@@ -244,6 +247,7 @@ def run_sandbox_breaker_benchmark_v01(
     branch_run_limit: int = 0,
     branch_time_limit_sec: float = 0.0,
     fast_benchmark: bool = False,
+    ultra_fast: bool = False,
 ) -> Dict[str, Any]:
     out_root = Path(output_dir)
     out_root.mkdir(parents=True, exist_ok=True)
@@ -256,7 +260,14 @@ def run_sandbox_breaker_benchmark_v01(
     effective_top_k = max(1, int(top_k))
     effective_branch_run_limit = max(0, int(branch_run_limit))
     effective_branch_time_limit_sec = max(0.0, float(branch_time_limit_sec))
-    if bool(fast_benchmark):
+    if bool(ultra_fast):
+        effective_civilization_count = min(effective_civilization_count, 3)
+        effective_max_parallel = 1
+        effective_workers = 1
+        effective_top_k = min(effective_top_k, 2)
+        effective_branch_run_limit = 1
+        effective_branch_time_limit_sec = 3.0
+    elif bool(fast_benchmark):
         effective_civilization_count = min(effective_civilization_count, 3)
         effective_max_parallel = 1
         effective_workers = 1
@@ -292,6 +303,9 @@ def run_sandbox_breaker_benchmark_v01(
                 sandbox_breaker_score_blend_alpha=float(sandbox_breaker_score_blend_alpha),
                 sandbox_breaker_migration_rate=float(sandbox_breaker_migration_rate),
                 sandbox_breaker_max_destructions_per_cycle=int(sandbox_breaker_max_destructions_per_cycle),
+                sandbox_breaker_post_switch_settling_cycles=int(sandbox_breaker_post_switch_settling_cycles),
+                sandbox_breaker_post_switch_destruction_scale=float(sandbox_breaker_post_switch_destruction_scale),
+                sandbox_breaker_post_switch_migration_scale=float(sandbox_breaker_post_switch_migration_scale),
                 sandbox_breaker_event_log_jsonl=str(run_dir / "sandbox_breaker_event_log_v01.jsonl"),
             )
 
@@ -412,6 +426,7 @@ def run_sandbox_breaker_benchmark_v01(
             "branch_run_limit": int(branch_run_limit),
             "branch_time_limit_sec": float(branch_time_limit_sec),
             "fast_benchmark": bool(fast_benchmark),
+            "ultra_fast": bool(ultra_fast),
             "effective_civilization_count": int(effective_civilization_count),
             "effective_max_parallel": int(effective_max_parallel),
             "effective_workers": int(effective_workers),
@@ -422,6 +437,9 @@ def run_sandbox_breaker_benchmark_v01(
             "sandbox_breaker_score_blend_alpha": float(sandbox_breaker_score_blend_alpha),
             "sandbox_breaker_migration_rate": float(sandbox_breaker_migration_rate),
             "sandbox_breaker_max_destructions_per_cycle": int(sandbox_breaker_max_destructions_per_cycle),
+            "sandbox_breaker_post_switch_settling_cycles": int(sandbox_breaker_post_switch_settling_cycles),
+            "sandbox_breaker_post_switch_destruction_scale": float(sandbox_breaker_post_switch_destruction_scale),
+            "sandbox_breaker_post_switch_migration_scale": float(sandbox_breaker_post_switch_migration_scale),
             "jump_threshold": float(jump_threshold),
             "micro_jump_threshold": float(micro_jump_threshold),
         },
@@ -458,6 +476,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sandbox-breaker-score-blend-alpha", type=float, default=0.25)
     p.add_argument("--sandbox-breaker-migration-rate", type=float, default=0.20)
     p.add_argument("--sandbox-breaker-max-destructions-per-cycle", type=int, default=2)
+    p.add_argument("--sandbox-breaker-post-switch-settling-cycles", type=int, default=2)
+    p.add_argument("--sandbox-breaker-post-switch-destruction-scale", type=float, default=0.30)
+    p.add_argument("--sandbox-breaker-post-switch-migration-scale", type=float, default=0.50)
     p.add_argument("--jump-threshold", type=float, default=0.05)
     p.add_argument("--micro-jump-threshold", type=float, default=0.001)
     p.add_argument("--workers", type=int, default=5)
@@ -465,6 +486,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--branch-run-limit", type=int, default=0)
     p.add_argument("--branch-time-limit-sec", type=float, default=0.0)
     p.add_argument("--fast-benchmark", action=argparse.BooleanOptionalAction, default=False)
+    p.add_argument("--ultra-fast", action=argparse.BooleanOptionalAction, default=False)
     return p
 
 
@@ -483,6 +505,9 @@ def main() -> None:
         sandbox_breaker_score_blend_alpha=args.sandbox_breaker_score_blend_alpha,
         sandbox_breaker_migration_rate=args.sandbox_breaker_migration_rate,
         sandbox_breaker_max_destructions_per_cycle=args.sandbox_breaker_max_destructions_per_cycle,
+        sandbox_breaker_post_switch_settling_cycles=args.sandbox_breaker_post_switch_settling_cycles,
+        sandbox_breaker_post_switch_destruction_scale=args.sandbox_breaker_post_switch_destruction_scale,
+        sandbox_breaker_post_switch_migration_scale=args.sandbox_breaker_post_switch_migration_scale,
         jump_threshold=args.jump_threshold,
         micro_jump_threshold=args.micro_jump_threshold,
         workers=args.workers,
@@ -490,6 +515,7 @@ def main() -> None:
         branch_run_limit=args.branch_run_limit,
         branch_time_limit_sec=args.branch_time_limit_sec,
         fast_benchmark=bool(args.fast_benchmark),
+        ultra_fast=bool(args.ultra_fast),
     )
     print(json.dumps(payload.get("comparison", {}), ensure_ascii=False))
 

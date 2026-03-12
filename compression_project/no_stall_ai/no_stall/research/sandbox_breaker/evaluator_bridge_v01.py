@@ -114,6 +114,9 @@ class SandboxEvaluatorConfigV01:
     migration_rate: float = 0.20
     migration_elite_count: int = 1
     max_destructions_per_cycle: int = 2
+    post_switch_settling_cycles: int = 0
+    post_switch_destruction_scale: float = 0.30
+    post_switch_migration_scale: float = 0.50
     profiles: List[SandboxProfileV01] | None = None
 
 
@@ -169,6 +172,8 @@ class SandboxPopulationEvaluatorV01:
                 mutation_rate=float(p.mutation_rate),
                 branch_count=int(p.branch_count),
             )
+        self._previous_dominance = ""
+        self._settling_cycles_remaining = 0
 
     def _sandbox_for_row(self, row: Dict[str, Any], idx: int) -> str:
         civ_id = str(row.get("civilization_id", "")).strip() or f"idx_{idx}"
@@ -246,6 +251,24 @@ class SandboxPopulationEvaluatorV01:
 
         destruction_budget = max(0, int(self.config.max_destructions_per_cycle))
         destruction_count_cycle = 0
+        current_dominance = ""
+        if out_rows:
+            best_now = max(out_rows, key=lambda r: _safe_float(r.get("selection_score", 0.0), 0.0))
+            current_dominance = str(best_now.get("sandbox_id", ""))
+        dominance_changed = bool(
+            current_dominance and self._previous_dominance and current_dominance != self._previous_dominance
+        )
+        if dominance_changed:
+            self._settling_cycles_remaining = max(0, int(self.config.post_switch_settling_cycles))
+        in_settling_window = self._settling_cycles_remaining > 0
+        effective_destruction_budget = destruction_budget
+        if in_settling_window:
+            effective_destruction_budget = max(
+                0,
+                int(round(destruction_budget * max(0.0, float(self.config.post_switch_destruction_scale)))),
+            )
+            if destruction_budget > 0 and effective_destruction_budget == 0:
+                effective_destruction_budget = 1
         for sid, rows in sandbox_rows.items():
             state = self._states[sid]
             if rows:
@@ -257,7 +280,7 @@ class SandboxPopulationEvaluatorV01:
                 state.memory_best_scores.append(local_best)
                 state.memory_best_scores = state.memory_best_scores[-20:]
 
-            if destruction_budget <= 0:
+            if effective_destruction_budget <= 0:
                 continue
             stagnation = detect_stagnation_v01(
                 state.score_history,
@@ -277,13 +300,19 @@ class SandboxPopulationEvaluatorV01:
                 kind = profile.destruction_kind if profile is not None else "normal"
                 apply_destruction_v01(state, kind, self.rng)
                 destruction_count_cycle += 1
-                destruction_budget -= 1
+                effective_destruction_budget -= 1
 
         migrations = []
+        effective_migration_rate = float(self.config.migration_rate)
+        if in_settling_window:
+            effective_migration_rate = max(
+                0.0,
+                effective_migration_rate * max(0.0, float(self.config.post_switch_migration_scale)),
+            )
         if int(self.config.migration_interval) > 0 and cycle > 0 and cycle % int(self.config.migration_interval) == 0:
             migrations = migrate_policies_v01(
                 states=list(self._states.values()),
-                migration_rate=float(self.config.migration_rate),
+                migration_rate=effective_migration_rate,
                 elite_count=max(1, int(self.config.migration_elite_count)),
                 rng=self.rng,
             )
@@ -297,6 +326,10 @@ class SandboxPopulationEvaluatorV01:
         if out_rows:
             best_row = max(out_rows, key=lambda r: _safe_float(r.get("selection_score", 0.0), 0.0))
             dominance = str(best_row.get("sandbox_id", ""))
+        if current_dominance:
+            self._previous_dominance = current_dominance
+        if in_settling_window and self._settling_cycles_remaining > 0:
+            self._settling_cycles_remaining -= 1
 
         sandbox_metrics: List[Dict[str, Any]] = []
         for sid, state in self._states.items():
@@ -322,6 +355,11 @@ class SandboxPopulationEvaluatorV01:
             "destruction_count_cycle": int(destruction_count_cycle),
             "destruction_count_total": int(sum(s["destruction_count"] for s in sandbox_metrics)),
             "migration_events": int(len(migrations)),
+            "dominance_change": bool(dominance_changed),
+            "settling_window_active": bool(in_settling_window),
+            "settling_cycles_remaining": int(self._settling_cycles_remaining),
+            "effective_destruction_budget": int(effective_destruction_budget),
+            "effective_migration_rate": round(effective_migration_rate, 6),
             "sandbox_rows": sandbox_metrics,
         }
         return out_rows, metrics
@@ -334,6 +372,9 @@ def build_population_evaluator_v01(
     score_blend_alpha: float = 0.25,
     migration_rate: float = 0.20,
     max_destructions_per_cycle: int = 2,
+    post_switch_settling_cycles: int = 0,
+    post_switch_destruction_scale: float = 0.30,
+    post_switch_migration_scale: float = 0.50,
 ) -> SandboxPopulationEvaluatorV01:
     profiles = _load_profiles_from_json(config_path) if str(config_path).strip() else list(DEFAULT_PROFILES_V01)
     cfg = SandboxEvaluatorConfigV01(
@@ -341,6 +382,9 @@ def build_population_evaluator_v01(
         score_blend_alpha=float(score_blend_alpha),
         migration_rate=float(migration_rate),
         max_destructions_per_cycle=int(max_destructions_per_cycle),
+        post_switch_settling_cycles=int(post_switch_settling_cycles),
+        post_switch_destruction_scale=float(post_switch_destruction_scale),
+        post_switch_migration_scale=float(post_switch_migration_scale),
         profiles=profiles,
     )
     return SandboxPopulationEvaluatorV01(cfg)

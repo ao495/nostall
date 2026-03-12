@@ -100,9 +100,37 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
 
     assert fast_payload["config"]["fast_benchmark"] is True
     assert fast_payload["config"]["micro_jump_threshold"] == 0.001
+    assert fast_payload["config"]["sandbox_breaker_post_switch_settling_cycles"] == 2
     fast_calls = [c for c in captured if "sandbox_breaker_enabled" in c][-2:]
     assert all(int(c["civilization_count"]) == 3 for c in fast_calls)
     assert all(int(c["max_parallel"]) == 1 for c in fast_calls)
     assert all(int(c["workers"]) == 1 for c in fast_calls)
     assert all(int(c["top_k"]) == 2 for c in fast_calls)
     assert all(int(c["branch_run_limit"]) == 2 for c in fast_calls)
+    assert all(int(c["sandbox_breaker_post_switch_settling_cycles"]) == 2 for c in fast_calls)
+    assert all(abs(float(c["sandbox_breaker_post_switch_destruction_scale"]) - 0.3) < 1e-9 for c in fast_calls)
+    assert all(abs(float(c["sandbox_breaker_post_switch_migration_scale"]) - 0.5) < 1e-9 for c in fast_calls)
+
+    ultra_payload = mod.run_sandbox_breaker_benchmark_v01(
+        output_dir=str(tmp_path / "bench_ultra"),
+        cycles=4,
+        seed_count=1,
+        base_seed=10,
+        civilization_count=9,
+        max_parallel=4,
+        workers=6,
+        top_k=7,
+        branch_run_limit=9,
+        branch_time_limit_sec=20.0,
+        max_cycles=1,
+        ultra_fast=True,
+    )
+
+    assert ultra_payload["config"]["ultra_fast"] is True
+    ultra_calls = [c for c in captured if "sandbox_breaker_enabled" in c][-2:]
+    assert all(int(c["civilization_count"]) == 3 for c in ultra_calls)
+    assert all(int(c["max_parallel"]) == 1 for c in ultra_calls)
+    assert all(int(c["workers"]) == 1 for c in ultra_calls)
+    assert all(int(c["top_k"]) == 2 for c in ultra_calls)
+    assert all(int(c["branch_run_limit"]) == 1 for c in ultra_calls)
+    assert all(abs(float(c["branch_time_limit_sec"]) - 3.0) < 1e-9 for c in ultra_calls)
