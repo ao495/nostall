@@ -49,6 +49,58 @@ def _entropy(values: Sequence[float]) -> float:
     return out
 
 
+def _sandbox_role_v01(sandbox_id: str) -> str:
+    sid = str(sandbox_id).strip().lower()
+    if sid == "normal":
+        return "performance"
+    if sid == "threshold_break":
+        return "novelty"
+    if sid == "memory_reset":
+        return "diversity"
+    if sid == "random_policy":
+        return "law_discovery"
+    if sid == "weight_mutation":
+        return "mutation_heavy"
+    return "performance"
+
+
+def _specialize_features_v01(
+    *,
+    sandbox_id: str,
+    performance: float,
+    novelty: float,
+    diversity: float,
+    law_discovery: float,
+    mutation_tag: str,
+) -> Dict[str, float]:
+    role = _sandbox_role_v01(sandbox_id)
+    features = {
+        "performance": _clip01(performance),
+        "novelty": _clip01(novelty),
+        "diversity": _clip01(diversity),
+        "law_discovery": _clip01(law_discovery),
+    }
+    if role == "performance":
+        features["performance"] = _clip01(features["performance"] * 1.15)
+        features["novelty"] = _clip01(features["novelty"] * 0.85)
+    elif role == "novelty":
+        features["novelty"] = _clip01((features["novelty"] * 1.20) + 0.05)
+        features["performance"] = _clip01(features["performance"] * 0.90)
+    elif role == "diversity":
+        features["diversity"] = _clip01((features["diversity"] * 1.20) + 0.05)
+        features["performance"] = _clip01(features["performance"] * 0.92)
+    elif role == "law_discovery":
+        features["law_discovery"] = _clip01((features["law_discovery"] * 1.25) + 0.05)
+        features["novelty"] = _clip01(features["novelty"] * 0.95)
+    elif role == "mutation_heavy":
+        mutation_bonus = 0.12 if mutation_tag in {"merge", "migration"} else 0.05
+        features["novelty"] = _clip01((features["novelty"] * 1.10) + mutation_bonus)
+        features["diversity"] = _clip01((features["diversity"] * 1.05) + 0.03)
+        # Keep this sandbox exploratory instead of globally dominant.
+        features["performance"] = _clip01(features["performance"] * 0.78)
+    return features
+
+
 @dataclass
 class SandboxEvaluatorConfigV01:
     seed: int = 7
@@ -161,23 +213,33 @@ class SandboxPopulationEvaluatorV01:
             novelty = _clip01(novelty + self.rng.uniform(-0.07, 0.07))
             diversity = _clip01(_safe_float(row.get("validated_rate", 0.0), 0.0) * 0.7 + novelty * 0.3)
             law_discovery = _clip01(_safe_float(row.get("law_candidate_count", 0), 0.0) / max_law)
+            mutation_tag = str(row.get("mutation_tag", "")).strip()
+            features = _specialize_features_v01(
+                sandbox_id=sid,
+                performance=performance,
+                novelty=novelty,
+                diversity=diversity,
+                law_discovery=law_discovery,
+                mutation_tag=mutation_tag,
+            )
             sb_score = (
-                state.score_weights.get("performance", 0.0) * performance
-                + state.score_weights.get("novelty", 0.0) * novelty
-                + state.score_weights.get("diversity", 0.0) * diversity
-                + state.score_weights.get("law_discovery", 0.0) * law_discovery
+                state.score_weights.get("performance", 0.0) * features["performance"]
+                + state.score_weights.get("novelty", 0.0) * features["novelty"]
+                + state.score_weights.get("diversity", 0.0) * features["diversity"]
+                + state.score_weights.get("law_discovery", 0.0) * features["law_discovery"]
             )
             blended = ((1.0 - alpha) * base_score) + (alpha * sb_score)
             mod_row = dict(row)
             mod_row["selection_score_pre_sandbox"] = round(base_score, 6)
             mod_row["selection_score"] = round(blended, 6)
             mod_row["sandbox_id"] = sid
+            mod_row["sandbox_role"] = _sandbox_role_v01(sid)
             mod_row["sandbox_score"] = round(sb_score, 6)
             mod_row["sandbox_features"] = {
-                "performance": round(performance, 6),
-                "novelty": round(novelty, 6),
-                "diversity": round(diversity, 6),
-                "law_discovery": round(law_discovery, 6),
+                "performance": round(features["performance"], 6),
+                "novelty": round(features["novelty"], 6),
+                "diversity": round(features["diversity"], 6),
+                "law_discovery": round(features["law_discovery"], 6),
             }
             out_rows.append(mod_row)
             sandbox_rows.setdefault(sid, []).append(mod_row)
@@ -241,6 +303,7 @@ class SandboxPopulationEvaluatorV01:
             sandbox_metrics.append(
                 {
                     "sandbox_id": sid,
+                    "sandbox_role": _sandbox_role_v01(sid),
                     "destruction_count": int(state.destruction_count),
                     "migration_count": int(state.migration_count),
                     "policy_entropy": round(_entropy(list(state.policy.values())), 6),

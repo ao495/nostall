@@ -46,6 +46,21 @@ def _append_jsonl(path: Path, payload: Dict[str, Any]) -> None:
         fp.write(json.dumps(payload, ensure_ascii=False) + "\n")
 
 
+def _sandbox_role_v01(sandbox_id: str) -> str:
+    sid = str(sandbox_id).strip().lower()
+    if sid == "normal":
+        return "performance"
+    if sid == "threshold_break":
+        return "novelty"
+    if sid == "memory_reset":
+        return "diversity"
+    if sid == "random_policy":
+        return "law_discovery"
+    if sid == "weight_mutation":
+        return "mutation_heavy"
+    return "performance"
+
+
 @dataclass
 class SandboxProfileV01:
     sandbox_id: str
@@ -155,6 +170,31 @@ def _evaluate_candidate(
     }
 
 
+def _specialize_features_v01(
+    *,
+    sandbox_id: str,
+    features: Dict[str, float],
+) -> Dict[str, float]:
+    role = _sandbox_role_v01(sandbox_id)
+    out = {k: _clip01(v) for k, v in features.items()}
+    if role == "performance":
+        out["performance"] = _clip01(out["performance"] * 1.15)
+        out["novelty"] = _clip01(out["novelty"] * 0.85)
+    elif role == "novelty":
+        out["novelty"] = _clip01((out["novelty"] * 1.20) + 0.05)
+        out["performance"] = _clip01(out["performance"] * 0.90)
+    elif role == "diversity":
+        out["diversity"] = _clip01((out["diversity"] * 1.20) + 0.05)
+        out["performance"] = _clip01(out["performance"] * 0.92)
+    elif role == "law_discovery":
+        out["law_discovery"] = _clip01((out["law_discovery"] * 1.25) + 0.05)
+    elif role == "mutation_heavy":
+        out["novelty"] = _clip01((out["novelty"] * 1.10) + 0.08)
+        out["diversity"] = _clip01((out["diversity"] * 1.05) + 0.03)
+        out["performance"] = _clip01(out["performance"] * 0.78)
+    return out
+
+
 def _run_one_cycle_for_state(
     *,
     state: SandboxStateV01,
@@ -172,10 +212,13 @@ def _run_one_cycle_for_state(
             key: _clip01(base + rng.uniform(-mutation_rate, mutation_rate))
             for key, base in state.policy.items()
         }
-        features = _evaluate_candidate(
+        features = _specialize_features_v01(
+            sandbox_id=state.sandbox_id,
+            features=_evaluate_candidate(
             candidate=candidate,
             objective_center=objective_center,
             memory_anchor=memory_anchor,
+            ),
         )
         score = 0.0
         for key, w in state.score_weights.items():
@@ -232,6 +275,7 @@ def run_parallel_sandbox_breaker_v01(config: SandboxBreakerConfigV01 | None = No
                 {
                     "cycle": cycle,
                     "sandbox_id": state.sandbox_id,
+                    "sandbox_role": _sandbox_role_v01(state.sandbox_id),
                     "sandbox_name": state.name,
                     "score": metrics["score"],
                     "diversity_score_std": state.diversity_history[-1],

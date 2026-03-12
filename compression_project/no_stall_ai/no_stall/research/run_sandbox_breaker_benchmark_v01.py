@@ -190,20 +190,40 @@ def run_sandbox_breaker_benchmark_v01(
     sandbox_breaker_migration_rate: float = 0.20,
     sandbox_breaker_max_destructions_per_cycle: int = 2,
     jump_threshold: float = 0.05,
+    workers: int = 5,
+    top_k: int = 5,
+    branch_run_limit: int = 0,
+    branch_time_limit_sec: float = 0.0,
+    fast_benchmark: bool = False,
 ) -> Dict[str, Any]:
     out_root = Path(output_dir)
     out_root.mkdir(parents=True, exist_ok=True)
     seeds = _parse_seeds(seed_count=seed_count, base_seed=base_seed, seed_list=seed_list)
     all_rows: List[Dict[str, Any]] = []
     all_jump_events: List[Dict[str, Any]] = []
+    effective_civilization_count = max(1, int(civilization_count))
+    effective_max_parallel = max(1, int(max_parallel))
+    effective_workers = max(1, int(workers))
+    effective_top_k = max(1, int(top_k))
+    effective_branch_run_limit = max(0, int(branch_run_limit))
+    effective_branch_time_limit_sec = max(0.0, float(branch_time_limit_sec))
+    if bool(fast_benchmark):
+        effective_civilization_count = min(effective_civilization_count, 3)
+        effective_max_parallel = 1
+        effective_workers = 1
+        effective_top_k = min(effective_top_k, 2)
+        effective_branch_run_limit = 2 if effective_branch_run_limit <= 0 else min(effective_branch_run_limit, 2)
+        effective_branch_time_limit_sec = 5.0 if effective_branch_time_limit_sec <= 0.0 else min(
+            effective_branch_time_limit_sec, 5.0
+        )
 
     for mode in ("baseline", "sandbox_breaker"):
         enabled = mode == "sandbox_breaker"
         for seed in seeds:
             run_dir = out_root / mode / f"seed_{int(seed):03d}"
             summary = run_parallel_civilizations_v01(
-                civilization_count=max(1, int(civilization_count)),
-                max_parallel=max(1, int(max_parallel)),
+                civilization_count=effective_civilization_count,
+                max_parallel=effective_max_parallel,
                 generations=max(1, int(cycles)),
                 mutation_enabled=True,
                 mutation_rate=0.10,
@@ -213,6 +233,10 @@ def run_sandbox_breaker_benchmark_v01(
                 dashboard_html=str(run_dir / "parallel_civilizations_dashboard_v01.html"),
                 dashboard_json=str(run_dir / "parallel_civilizations_dashboard_v01.json"),
                 max_cycles=max(1, int(max_cycles)),
+                workers=effective_workers,
+                top_k=effective_top_k,
+                branch_run_limit=effective_branch_run_limit,
+                branch_time_limit_sec=effective_branch_time_limit_sec,
                 sandbox_breaker_enabled=bool(enabled),
                 sandbox_breaker_config_path=str(sandbox_breaker_config_path),
                 sandbox_breaker_seed=int(seed),
@@ -309,6 +333,17 @@ def run_sandbox_breaker_benchmark_v01(
             "civilization_count": int(civilization_count),
             "max_parallel": int(max_parallel),
             "max_cycles": int(max_cycles),
+            "workers": int(workers),
+            "top_k": int(top_k),
+            "branch_run_limit": int(branch_run_limit),
+            "branch_time_limit_sec": float(branch_time_limit_sec),
+            "fast_benchmark": bool(fast_benchmark),
+            "effective_civilization_count": int(effective_civilization_count),
+            "effective_max_parallel": int(effective_max_parallel),
+            "effective_workers": int(effective_workers),
+            "effective_top_k": int(effective_top_k),
+            "effective_branch_run_limit": int(effective_branch_run_limit),
+            "effective_branch_time_limit_sec": float(effective_branch_time_limit_sec),
             "sandbox_breaker_config_path": str(sandbox_breaker_config_path),
             "sandbox_breaker_score_blend_alpha": float(sandbox_breaker_score_blend_alpha),
             "sandbox_breaker_migration_rate": float(sandbox_breaker_migration_rate),
@@ -349,6 +384,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sandbox-breaker-migration-rate", type=float, default=0.20)
     p.add_argument("--sandbox-breaker-max-destructions-per-cycle", type=int, default=2)
     p.add_argument("--jump-threshold", type=float, default=0.05)
+    p.add_argument("--workers", type=int, default=5)
+    p.add_argument("--top-k", type=int, default=5)
+    p.add_argument("--branch-run-limit", type=int, default=0)
+    p.add_argument("--branch-time-limit-sec", type=float, default=0.0)
+    p.add_argument("--fast-benchmark", action=argparse.BooleanOptionalAction, default=False)
     return p
 
 
@@ -368,6 +408,11 @@ def main() -> None:
         sandbox_breaker_migration_rate=args.sandbox_breaker_migration_rate,
         sandbox_breaker_max_destructions_per_cycle=args.sandbox_breaker_max_destructions_per_cycle,
         jump_threshold=args.jump_threshold,
+        workers=args.workers,
+        top_k=args.top_k,
+        branch_run_limit=args.branch_run_limit,
+        branch_time_limit_sec=args.branch_time_limit_sec,
+        fast_benchmark=bool(args.fast_benchmark),
     )
     print(json.dumps(payload.get("comparison", {}), ensure_ascii=False))
 

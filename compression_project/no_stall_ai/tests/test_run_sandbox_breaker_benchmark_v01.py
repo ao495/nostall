@@ -6,7 +6,10 @@ import no_stall_ai.no_stall.research.run_sandbox_breaker_benchmark_v01 as mod
 
 
 def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path, monkeypatch) -> None:
+    captured = []
+
     def _fake_run_parallel_civilizations_v01(**kwargs):
+        captured.append(dict(kwargs))
         enabled = bool(kwargs.get("sandbox_breaker_enabled", False))
         seed = int(kwargs.get("sandbox_breaker_seed", 0))
         best = 0.60 + (0.01 * (seed % 3)) + (0.05 if enabled else 0.0)
@@ -68,3 +71,29 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
     assert payload["comparison"]["destruction_rate_mean_delta"] > 0.0
     assert payload["comparison"]["exploration_entropy_mean_delta"] > 0.0
     assert payload["comparison"]["jump_frequency_mean_delta"] > 0.0
+    sb_rows = [row for row in payload["rows"] if row["mode"] == "sandbox_breaker"]
+    assert sb_rows
+    assert sb_rows[0]["sandbox_dominance"] == "novelty"
+
+    fast_payload = mod.run_sandbox_breaker_benchmark_v01(
+        output_dir=str(tmp_path / "bench_fast"),
+        cycles=4,
+        seed_count=1,
+        base_seed=10,
+        civilization_count=9,
+        max_parallel=4,
+        workers=6,
+        top_k=7,
+        branch_run_limit=9,
+        branch_time_limit_sec=20.0,
+        max_cycles=1,
+        fast_benchmark=True,
+    )
+
+    assert fast_payload["config"]["fast_benchmark"] is True
+    fast_calls = [c for c in captured if "sandbox_breaker_enabled" in c][-2:]
+    assert all(int(c["civilization_count"]) == 3 for c in fast_calls)
+    assert all(int(c["max_parallel"]) == 1 for c in fast_calls)
+    assert all(int(c["workers"]) == 1 for c in fast_calls)
+    assert all(int(c["top_k"]) == 2 for c in fast_calls)
+    assert all(int(c["branch_run_limit"]) == 2 for c in fast_calls)
