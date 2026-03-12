@@ -50,6 +50,68 @@ def _extract_entropy_series(summary: Dict[str, Any]) -> List[float]:
     return [ent_map.get(i, 0.0) for i in range(1, cycles + 1)]
 
 
+def _extract_overlay_markers(summary: Dict[str, Any], jump_events: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
+    sb = summary.get("sandbox_breaker", {})
+    if not isinstance(sb, dict):
+        sb = {}
+    gens = sb.get("generations", [])
+    if not isinstance(gens, list):
+        gens = []
+
+    destruction: List[Dict[str, Any]] = []
+    dominance_change: List[Dict[str, Any]] = []
+    previous_sid = ""
+    for row in gens:
+        if not isinstance(row, dict):
+            continue
+        generation = int(_safe_float(row.get("generation", 0), 0.0))
+        entropy = _safe_float(row.get("exploration_entropy", 0.0), 0.0)
+        sid = str(row.get("sandbox_dominance", "")).strip()
+        if int(_safe_float(row.get("destruction_count_cycle", 0), 0.0)) > 0:
+            destruction.append(
+                {
+                    "generation": generation,
+                    "entropy": entropy,
+                    "label": "D",
+                    "count": int(_safe_float(row.get("destruction_count_cycle", 0), 0.0)),
+                }
+            )
+        if sid and previous_sid and sid != previous_sid:
+            dominance_change.append(
+                {
+                    "generation": generation,
+                    "entropy": entropy,
+                    "label": "C",
+                    "from": previous_sid,
+                    "to": sid,
+                }
+            )
+        if sid:
+            previous_sid = sid
+
+    jumps: List[Dict[str, Any]] = []
+    for row in jump_events:
+        if not isinstance(row, dict):
+            continue
+        generation = int(_safe_float(row.get("cycle", 0), 0.0))
+        entropy = _safe_float(row.get("post_entropy", 0.0), 0.0)
+        jumps.append(
+            {
+                "generation": generation,
+                "entropy": entropy,
+                "label": "J",
+                "jump_magnitude": _safe_float(row.get("jump_magnitude", 0.0), 0.0),
+                "sandbox": str(row.get("sandbox", "")).strip(),
+            }
+        )
+
+    return {
+        "destruction": destruction,
+        "dominance_change": dominance_change,
+        "jump": jumps,
+    }
+
+
 def _aggregate_mean_series(series_list: List[List[float]]) -> List[float]:
     if not series_list:
         return []
@@ -97,6 +159,7 @@ def _render_html(payload: Dict[str, Any]) -> str:
     const ctx = canvas.getContext("2d");
     const baseline = (DATA.series && DATA.series.baseline_mean_entropy) || [];
     const breaker = (DATA.series && DATA.series.sandbox_breaker_mean_entropy) || [];
+    const overlay = (DATA.overlay && DATA.overlay.sandbox_breaker) || {{}};
     const maxLen = Math.max(baseline.length, breaker.length, 1);
     const allVals = baseline.concat(breaker);
     const maxY = Math.max(1e-6, ...allVals, 1.0);
@@ -127,9 +190,25 @@ def _render_html(payload: Dict[str, Any]) -> str:
       for (let i = 1; i < arr.length; i++) ctx.lineTo(x(i), y(arr[i]));
       ctx.stroke();
     }}
+    function drawMarkers(items, color) {{
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color;
+      ctx.font = "12px Segoe UI";
+      for (const item of items || []) {{
+        const px = x(Math.max(0, Number(item.generation || 1) - 1));
+        const py = y(Number(item.entropy || 0));
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillText(String(item.label || ""), px + 6, py - 6);
+      }}
+    }}
     drawAxes();
     drawLine(baseline, "#5f6368");
     drawLine(breaker, "#0b84f3");
+    drawMarkers(overlay.destruction, "#c0392b");
+    drawMarkers(overlay.dominance_change, "#f39c12");
+    drawMarkers(overlay.jump, "#16a085");
     const cmp = DATA.comparison || {{}};
     document.getElementById("meta").textContent =
       `delta_entropy_mean=${{Number(cmp.exploration_entropy_mean_delta || 0).toFixed(4)}}, ` +
@@ -151,6 +230,11 @@ def build_sandbox_breaker_entropy_plot_v01(
     if not isinstance(rows, list):
         rows = []
     mode_series: Dict[str, List[List[float]]] = {"baseline": [], "sandbox_breaker": []}
+    representative_overlay: Dict[str, List[Dict[str, Any]]] = {
+        "destruction": [],
+        "dominance_change": [],
+        "jump": [],
+    }
     for row in rows:
         if not isinstance(row, dict):
             continue
@@ -162,6 +246,12 @@ def build_sandbox_breaker_entropy_plot_v01(
             continue
         run_summary = _read_json(run_summary_path)
         mode_series[mode].append(_extract_entropy_series(run_summary))
+        if mode == "sandbox_breaker" and not representative_overlay["destruction"] and not representative_overlay["dominance_change"] and not representative_overlay["jump"]:
+            jump_payload = _read_json(Path(run_summary_path).with_name("jump_events_v01.json"))
+            jump_events = jump_payload.get("events", []) if isinstance(jump_payload, dict) else []
+            if not isinstance(jump_events, list):
+                jump_events = []
+            representative_overlay = _extract_overlay_markers(run_summary, jump_events)
 
     baseline_mean = _aggregate_mean_series(mode_series["baseline"])
     breaker_mean = _aggregate_mean_series(mode_series["sandbox_breaker"])
@@ -171,6 +261,9 @@ def build_sandbox_breaker_entropy_plot_v01(
         "series": {
             "baseline_mean_entropy": baseline_mean,
             "sandbox_breaker_mean_entropy": breaker_mean,
+        },
+        "overlay": {
+            "sandbox_breaker": representative_overlay,
         },
         "comparison": bench.get("comparison", {}),
     }

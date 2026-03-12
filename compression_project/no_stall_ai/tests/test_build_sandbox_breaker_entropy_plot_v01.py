@@ -29,9 +29,9 @@ def test_build_sandbox_breaker_entropy_plot_v01_outputs_files(tmp_path: Path) ->
         ],
         "sandbox_breaker": {
             "generations": [
-                {"generation": 1, "exploration_entropy": 0.4},
-                {"generation": 2, "exploration_entropy": 0.8},
-                {"generation": 3, "exploration_entropy": 0.6},
+                {"generation": 1, "exploration_entropy": 0.4, "sandbox_dominance": "novelty", "destruction_count_cycle": 0},
+                {"generation": 2, "exploration_entropy": 0.8, "sandbox_dominance": "performance", "destruction_count_cycle": 1},
+                {"generation": 3, "exploration_entropy": 0.6, "sandbox_dominance": "performance", "destruction_count_cycle": 0},
             ]
         },
     }
@@ -43,9 +43,9 @@ def test_build_sandbox_breaker_entropy_plot_v01_outputs_files(tmp_path: Path) ->
         ],
         "sandbox_breaker": {
             "generations": [
-                {"generation": 1, "exploration_entropy": 0.5},
-                {"generation": 2, "exploration_entropy": 0.7},
-                {"generation": 3, "exploration_entropy": 0.7},
+                {"generation": 1, "exploration_entropy": 0.5, "sandbox_dominance": "novelty", "destruction_count_cycle": 0},
+                {"generation": 2, "exploration_entropy": 0.7, "sandbox_dominance": "novelty", "destruction_count_cycle": 0},
+                {"generation": 3, "exploration_entropy": 0.7, "sandbox_dominance": "performance", "destruction_count_cycle": 0},
             ]
         },
     }
@@ -53,6 +53,14 @@ def test_build_sandbox_breaker_entropy_plot_v01_outputs_files(tmp_path: Path) ->
     run_base_2.write_text(json.dumps(base_summary, ensure_ascii=False), encoding="utf-8")
     run_sb_1.write_text(json.dumps(sb_summary_1, ensure_ascii=False), encoding="utf-8")
     run_sb_2.write_text(json.dumps(sb_summary_2, ensure_ascii=False), encoding="utf-8")
+    (run_sb_1.parent / "jump_events_v01.json").write_text(
+        json.dumps({"events": [{"cycle": 2, "jump_magnitude": 0.2, "sandbox": "performance", "post_entropy": 0.8}]}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (run_sb_2.parent / "jump_events_v01.json").write_text(
+        json.dumps({"events": []}, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
     benchmark = {
         "rows": [
@@ -78,3 +86,6 @@ def test_build_sandbox_breaker_entropy_plot_v01_outputs_files(tmp_path: Path) ->
     assert out_html.exists()
     assert payload["series"]["baseline_mean_entropy"] == [0.0, 0.0, 0.0]
     assert payload["series"]["sandbox_breaker_mean_entropy"] == [0.45, 0.75, 0.6499999999999999]
+    assert len(payload["overlay"]["sandbox_breaker"]["destruction"]) == 1
+    assert len(payload["overlay"]["sandbox_breaker"]["dominance_change"]) == 1
+    assert len(payload["overlay"]["sandbox_breaker"]["jump"]) == 1
