@@ -29,6 +29,8 @@ def migrate_policies_v01(
             donor_v = donor.policy.get(key, 0.5)
             target_v = target.policy.get(key, 0.5)
             target.policy[key] = ((1.0 - migration_rate) * target_v) + (migration_rate * donor_v)
+        donor.migration_count += 1
+        target.migration_count += 1
         target.last_event = f"migration:{donor.sandbox_id}->{target.sandbox_id}"
         events.append((donor.sandbox_id, target.sandbox_id))
     return events

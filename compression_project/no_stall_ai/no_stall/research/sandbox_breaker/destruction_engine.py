@@ -18,6 +18,7 @@ class SandboxStateV01:
     diversity_history: List[float] = field(default_factory=list)
     destruction_count: int = 0
     law_count: int = 0
+    migration_count: int = 0
     last_event: str = "init"
 
 

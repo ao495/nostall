@@ -32,6 +32,10 @@ def test_parallel_sandbox_breaker_v01_runs_and_writes_artifacts(tmp_path: Path) 
 
     history_rows = [line for line in history_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert len(history_rows) == (12 * 5)
+    first_history = json.loads(history_rows[0])
+    assert "exploration_entropy" in first_history
+    assert "policy_entropy" in first_history
+    assert "migration_count" in first_history
 
     event_rows = [json.loads(line) for line in events_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     assert len(event_rows) >= 1

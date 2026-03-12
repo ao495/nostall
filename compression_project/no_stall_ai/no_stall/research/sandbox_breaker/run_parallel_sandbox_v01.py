@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import statistics
 from dataclasses import asdict, dataclass, field
@@ -24,6 +25,19 @@ def _now_iso() -> str:
 
 def _clip01(v: float) -> float:
     return max(0.0, min(1.0, float(v)))
+
+
+def _shannon_entropy(values: Sequence[float]) -> float:
+    cleaned = [max(0.0, float(v)) for v in values]
+    s = sum(cleaned)
+    if s <= 0.0:
+        return 0.0
+    probs = [v / s for v in cleaned]
+    out = 0.0
+    for p in probs:
+        if p > 0.0:
+            out -= p * math.log(p)
+    return float(out)
 
 
 def _append_jsonl(path: Path, payload: Dict[str, Any]) -> None:
@@ -285,8 +299,16 @@ def run_parallel_sandbox_breaker_v01(config: SandboxBreakerConfigV01 | None = No
                 total_migrations += 1
 
         global_diversity = policy_diversity_v01(states)
+        exploration_entropy = _shannon_entropy(
+            [state.score_history[-1] if state.score_history else 0.0 for state in states]
+        )
         for row in cycle_rows:
             row["global_policy_diversity"] = global_diversity
+            state = next((s for s in states if s.sandbox_id == row["sandbox_id"]), None)
+            policy_entropy = _shannon_entropy(list(state.policy.values())) if state is not None else 0.0
+            row["policy_entropy"] = policy_entropy
+            row["exploration_entropy"] = exploration_entropy
+            row["migration_count"] = int(state.migration_count) if state is not None else 0
             _append_jsonl(history_path, row)
 
     per_sandbox = []
@@ -301,6 +323,7 @@ def run_parallel_sandbox_breaker_v01(config: SandboxBreakerConfigV01 | None = No
                 "final_score": round(float(final_score), 6),
                 "law_count": int(state.law_count),
                 "destruction_count": int(state.destruction_count),
+                "migration_count": int(state.migration_count),
                 "last_event": state.last_event,
                 "policy": {k: round(float(v), 6) for k, v in state.policy.items()},
             }
