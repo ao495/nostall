@@ -1,0 +1,81 @@
+{
+  "cycles": 50,
+  "seed": 7,
+  "stagnation_window": 5,
+  "stagnation_min_improvement": 0.015,
+  "convergence_window": 4,
+  "convergence_min_diversity": 0.045,
+  "time_trigger_interval": 10,
+  "migration_interval": 5,
+  "migration_rate": 0.25,
+  "migration_elite_count": 1,
+  "max_destructions_per_cycle": 2,
+  "output_dir": "no_stall/research/sandbox_breaker/output_v01",
+  "profiles": [
+    {
+      "sandbox_id": "normal",
+      "name": "Normal",
+      "destruction_kind": "normal",
+      "score_weights": {
+        "performance": 0.6,
+        "novelty": 0.1,
+        "diversity": 0.15,
+        "law_discovery": 0.15
+      },
+      "mutation_rate": 0.12,
+      "branch_count": 8
+    },
+    {
+      "sandbox_id": "threshold_break",
+      "name": "Threshold Break",
+      "destruction_kind": "threshold_break",
+      "score_weights": {
+        "performance": 0.45,
+        "novelty": 0.15,
+        "diversity": 0.25,
+        "law_discovery": 0.15
+      },
+      "mutation_rate": 0.12,
+      "branch_count": 8
+    },
+    {
+      "sandbox_id": "memory_reset",
+      "name": "Memory Reset",
+      "destruction_kind": "memory_reset",
+      "score_weights": {
+        "performance": 0.5,
+        "novelty": 0.05,
+        "diversity": 0.2,
+        "law_discovery": 0.25
+      },
+      "mutation_rate": 0.12,
+      "branch_count": 8
+    },
+    {
+      "sandbox_id": "weight_mutation",
+      "name": "Weight Mutation",
+      "destruction_kind": "weight_mutation",
+      "score_weights": {
+        "performance": 0.4,
+        "novelty": 0.25,
+        "diversity": 0.2,
+        "law_discovery": 0.15
+      },
+      "mutation_rate": 0.12,
+      "branch_count": 8
+    },
+    {
+      "sandbox_id": "random_policy",
+      "name": "Random Policy",
+      "destruction_kind": "random_policy",
+      "score_weights": {
+        "performance": 0.3,
+        "novelty": 0.3,
+        "diversity": 0.2,
+        "law_discovery": 0.2
+      },
+      "mutation_rate": 0.12,
+      "branch_count": 8
+    }
+  ]
+}
