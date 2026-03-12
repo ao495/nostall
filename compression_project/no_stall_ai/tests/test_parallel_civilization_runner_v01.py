@@ -215,6 +215,10 @@ def test_run_parallel_civilizations_v01_sandbox_breaker_hook(tmp_path: Path, mon
     assert len(summary["sandbox_breaker"]["generations"]) == 2
     assert "exploration_entropy" in summary["sandbox_breaker"]["generations"][0]
     assert "sandbox_dominance" in summary["sandbox_breaker"]["generations"][0]
+    assert "destruction_count_cycle" in summary["sandbox_breaker"]["generations"][0]
+    assert "destruction_rate" in summary["sandbox_breaker"]
+    assert "dominance_counts" in summary["sandbox_breaker"]
+    assert "sandbox_dominance" in summary["sandbox_breaker"]
     assert any("sandbox_id" in row for row in summary["civilizations"])
     assert any("selection_score_pre_sandbox" in row for row in summary["civilizations"])
     assert Path(summary["sandbox_breaker"]["sandbox_breaker_event_log_jsonl"]).exists()

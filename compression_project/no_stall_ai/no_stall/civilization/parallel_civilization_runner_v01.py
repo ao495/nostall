@@ -1416,6 +1416,45 @@ def run_parallel_civilizations_v01(
                 max([_safe_int(g.get("migration_count", 0), 0) for g in sandbox_breaker_generation_kpi], default=0)
             ),
             "dominance_history": [str(g.get("sandbox_dominance", "")) for g in sandbox_breaker_generation_kpi],
+            "dominance_counts": {
+                sid: sum(
+                    1
+                    for g in sandbox_breaker_generation_kpi
+                    if str(g.get("sandbox_dominance", "")).strip() == sid
+                )
+                for sid in sorted(
+                    {
+                        str(g.get("sandbox_dominance", "")).strip()
+                        for g in sandbox_breaker_generation_kpi
+                        if str(g.get("sandbox_dominance", "")).strip()
+                    }
+                )
+            },
+            "sandbox_dominance": (
+                max(
+                    [
+                        str(g.get("sandbox_dominance", "")).strip()
+                        for g in sandbox_breaker_generation_kpi
+                        if str(g.get("sandbox_dominance", "")).strip()
+                    ],
+                    key=lambda sid: sum(
+                        1
+                        for g in sandbox_breaker_generation_kpi
+                        if str(g.get("sandbox_dominance", "")).strip() == sid
+                    ),
+                )
+                if sandbox_breaker_generation_kpi
+                else ""
+            ),
+            "destruction_rate": round(
+                (
+                    sum(_safe_float(g.get("destruction_count_cycle", 0.0), 0.0) for g in sandbox_breaker_generation_kpi)
+                    / len(sandbox_breaker_generation_kpi)
+                )
+                if sandbox_breaker_generation_kpi
+                else 0.0,
+                6,
+            ),
             "sandbox_breaker_event_log_jsonl": str(sandbox_breaker_event_path),
         },
         "observation_logs": {

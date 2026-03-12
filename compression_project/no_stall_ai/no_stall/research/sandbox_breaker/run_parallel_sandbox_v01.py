@@ -330,6 +330,26 @@ def run_parallel_sandbox_breaker_v01(config: SandboxBreakerConfigV01 | None = No
         )
 
     per_sandbox.sort(key=lambda row: row["best_score"], reverse=True)
+    dominance_counts: Dict[str, int] = {}
+    for state in states:
+        dominance_counts[state.sandbox_id] = 0
+    by_cycle: Dict[int, List[Dict[str, Any]]] = {}
+    for line in history_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        row = json.loads(line)
+        by_cycle.setdefault(int(row.get("cycle", 0)), []).append(row)
+    for rows in by_cycle.values():
+        if not rows:
+            continue
+        winner = max(rows, key=lambda r: _clip01(r.get("score", 0.0)))
+        sid = str(winner.get("sandbox_id", "")).strip()
+        if sid:
+            dominance_counts[sid] = int(dominance_counts.get(sid, 0)) + 1
+    sandbox_dominance = ""
+    if dominance_counts:
+        sandbox_dominance = max(dominance_counts.keys(), key=lambda sid: dominance_counts[sid])
     summary = {
         "version": "v0.1",
         "generated_at": _now_iso(),
@@ -342,6 +362,9 @@ def run_parallel_sandbox_breaker_v01(config: SandboxBreakerConfigV01 | None = No
             "sandbox_count": len(states),
             "total_migrations": total_migrations,
             "total_destructions": total_destructions,
+            "destruction_rate": round(total_destructions / float(max(1, total_cycles)), 6),
+            "sandbox_dominance": sandbox_dominance,
+            "dominance_counts": dominance_counts,
             "winner_sandbox_id": per_sandbox[0]["sandbox_id"] if per_sandbox else "",
             "sandboxes": per_sandbox,
         },

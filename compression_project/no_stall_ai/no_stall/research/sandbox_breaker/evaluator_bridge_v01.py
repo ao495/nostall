@@ -183,6 +183,7 @@ class SandboxPopulationEvaluatorV01:
             sandbox_rows.setdefault(sid, []).append(mod_row)
 
         destruction_budget = max(0, int(self.config.max_destructions_per_cycle))
+        destruction_count_cycle = 0
         for sid, rows in sandbox_rows.items():
             state = self._states[sid]
             if rows:
@@ -213,6 +214,7 @@ class SandboxPopulationEvaluatorV01:
                 profile = self._profile_map.get(sid)
                 kind = profile.destruction_kind if profile is not None else "normal"
                 apply_destruction_v01(state, kind, self.rng)
+                destruction_count_cycle += 1
                 destruction_budget -= 1
 
         migrations = []
@@ -254,6 +256,7 @@ class SandboxPopulationEvaluatorV01:
             "policy_entropy": round(policy_entropy, 6),
             "migration_count": migration_count,
             "sandbox_dominance": dominance,
+            "destruction_count_cycle": int(destruction_count_cycle),
             "destruction_count_total": int(sum(s["destruction_count"] for s in sandbox_metrics)),
             "migration_events": int(len(migrations)),
             "sandbox_rows": sandbox_metrics,

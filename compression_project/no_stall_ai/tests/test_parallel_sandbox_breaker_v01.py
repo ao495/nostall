@@ -22,6 +22,9 @@ def test_parallel_sandbox_breaker_v01_runs_and_writes_artifacts(tmp_path: Path) 
     assert summary["result"]["sandbox_count"] == 5
     assert len(summary["result"]["sandboxes"]) == 5
     assert summary["result"]["winner_sandbox_id"]
+    assert "sandbox_dominance" in summary["result"]
+    assert "dominance_counts" in summary["result"]
+    assert "destruction_rate" in summary["result"]
 
     summary_path = out_dir / "summary.json"
     history_path = out_dir / "history.jsonl"
