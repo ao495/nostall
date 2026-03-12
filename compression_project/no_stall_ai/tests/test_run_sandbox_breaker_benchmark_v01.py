@@ -10,8 +10,30 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
         enabled = bool(kwargs.get("sandbox_breaker_enabled", False))
         seed = int(kwargs.get("sandbox_breaker_seed", 0))
         best = 0.60 + (0.01 * (seed % 3)) + (0.05 if enabled else 0.0)
+        if enabled:
+            generation_competition = [
+                {"generation": 1, "winner_selection_score": 0.50},
+                {"generation": 2, "winner_selection_score": 0.51},
+                {"generation": 3, "winner_selection_score": 0.76},
+                {"generation": 4, "winner_selection_score": 0.77},
+            ]
+            sb_gens = [
+                {"generation": 1, "exploration_entropy": 0.45, "destruction_count_cycle": 0, "sandbox_dominance": "novelty"},
+                {"generation": 2, "exploration_entropy": 0.30, "destruction_count_cycle": 1, "sandbox_dominance": "mutation"},
+                {"generation": 3, "exploration_entropy": 0.80, "destruction_count_cycle": 0, "sandbox_dominance": "performance"},
+                {"generation": 4, "exploration_entropy": 0.70, "destruction_count_cycle": 0, "sandbox_dominance": "performance"},
+            ]
+        else:
+            generation_competition = [
+                {"generation": 1, "winner_selection_score": 0.50},
+                {"generation": 2, "winner_selection_score": 0.52},
+                {"generation": 3, "winner_selection_score": 0.53},
+                {"generation": 4, "winner_selection_score": 0.54},
+            ]
+            sb_gens = []
         return {
             "kpi": {"best_selection_score": best},
+            "generation_competition": generation_competition,
             "civilizations": [
                 {"law_candidate_count": 2},
                 {"law_candidate_count": 1},
@@ -21,6 +43,7 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
                 "total_migration_count": 10 if enabled else 0,
                 "destruction_rate": 0.4 if enabled else 0.0,
                 "sandbox_dominance": "novelty" if enabled else "",
+                "generations": sb_gens,
             },
         }
 
@@ -39,7 +62,9 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
     out_dir = tmp_path / "bench"
     assert (out_dir / "benchmark_summary.json").exists()
     assert (out_dir / "benchmark_table.csv").exists()
+    assert (out_dir / "jump_events.json").exists()
     assert payload["by_mode"]["baseline"]["run_count"] == 2
     assert payload["by_mode"]["sandbox_breaker"]["run_count"] == 2
     assert payload["comparison"]["destruction_rate_mean_delta"] > 0.0
     assert payload["comparison"]["exploration_entropy_mean_delta"] > 0.0
+    assert payload["comparison"]["jump_frequency_mean_delta"] > 0.0
