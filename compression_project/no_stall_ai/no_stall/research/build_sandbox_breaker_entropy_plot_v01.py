@@ -50,7 +50,11 @@ def _extract_entropy_series(summary: Dict[str, Any]) -> List[float]:
     return [ent_map.get(i, 0.0) for i in range(1, cycles + 1)]
 
 
-def _extract_overlay_markers(summary: Dict[str, Any], jump_events: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
+def _extract_overlay_markers(
+    summary: Dict[str, Any],
+    jump_events: List[Dict[str, Any]],
+    micro_jump_events: List[Dict[str, Any]],
+) -> Dict[str, List[Dict[str, Any]]]:
     sb = summary.get("sandbox_breaker", {})
     if not isinstance(sb, dict):
         sb = {}
@@ -105,10 +109,27 @@ def _extract_overlay_markers(summary: Dict[str, Any], jump_events: List[Dict[str
             }
         )
 
+    micro_jumps: List[Dict[str, Any]] = []
+    for row in micro_jump_events:
+        if not isinstance(row, dict):
+            continue
+        generation = int(_safe_float(row.get("cycle", 0), 0.0))
+        entropy = _safe_float(row.get("entropy", 0.0), 0.0)
+        micro_jumps.append(
+            {
+                "generation": generation,
+                "entropy": entropy,
+                "label": "M",
+                "gain": _safe_float(row.get("gain", 0.0), 0.0),
+                "sandbox": str(row.get("sandbox", "")).strip(),
+            }
+        )
+
     return {
         "destruction": destruction,
         "dominance_change": dominance_change,
         "jump": jumps,
+        "micro_jump": micro_jumps,
     }
 
 
@@ -209,10 +230,12 @@ def _render_html(payload: Dict[str, Any]) -> str:
     drawMarkers(overlay.destruction, "#c0392b");
     drawMarkers(overlay.dominance_change, "#f39c12");
     drawMarkers(overlay.jump, "#16a085");
+    drawMarkers(overlay.micro_jump, "#8e44ad");
     const cmp = DATA.comparison || {{}};
     document.getElementById("meta").textContent =
       `delta_entropy_mean=${{Number(cmp.exploration_entropy_mean_delta || 0).toFixed(4)}}, ` +
-      `delta_jump_freq_mean=${{Number(cmp.jump_frequency_mean_delta || 0).toFixed(4)}}`;
+      `delta_jump_freq_mean=${{Number(cmp.jump_frequency_mean_delta || 0).toFixed(4)}}, ` +
+      `delta_micro_jump_freq_mean=${{Number(cmp.micro_jump_frequency_mean_delta || 0).toFixed(4)}}`;
   </script>
 </body>
 </html>
@@ -234,6 +257,7 @@ def build_sandbox_breaker_entropy_plot_v01(
         "destruction": [],
         "dominance_change": [],
         "jump": [],
+        "micro_jump": [],
     }
     for row in rows:
         if not isinstance(row, dict):
@@ -246,12 +270,21 @@ def build_sandbox_breaker_entropy_plot_v01(
             continue
         run_summary = _read_json(run_summary_path)
         mode_series[mode].append(_extract_entropy_series(run_summary))
-        if mode == "sandbox_breaker" and not representative_overlay["destruction"] and not representative_overlay["dominance_change"] and not representative_overlay["jump"]:
+        if (
+            mode == "sandbox_breaker"
+            and not representative_overlay["destruction"]
+            and not representative_overlay["dominance_change"]
+            and not representative_overlay["jump"]
+            and not representative_overlay["micro_jump"]
+        ):
             jump_payload = _read_json(Path(run_summary_path).with_name("jump_events_v01.json"))
             jump_events = jump_payload.get("events", []) if isinstance(jump_payload, dict) else []
+            micro_jump_events = jump_payload.get("micro_events", []) if isinstance(jump_payload, dict) else []
             if not isinstance(jump_events, list):
                 jump_events = []
-            representative_overlay = _extract_overlay_markers(run_summary, jump_events)
+            if not isinstance(micro_jump_events, list):
+                micro_jump_events = []
+            representative_overlay = _extract_overlay_markers(run_summary, jump_events, micro_jump_events)
 
     baseline_mean = _aggregate_mean_series(mode_series["baseline"])
     breaker_mean = _aggregate_mean_series(mode_series["sandbox_breaker"])

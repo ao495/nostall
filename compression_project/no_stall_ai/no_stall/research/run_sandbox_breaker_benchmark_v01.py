@@ -60,6 +60,9 @@ def _write_csv(path: Path, rows: List[Dict[str, Any]]) -> None:
         "destruction_rate",
         "jump_event_count",
         "jump_frequency",
+        "micro_jump_count",
+        "micro_jump_frequency",
+        "micro_jump_mean_gain",
         "sandbox_dominance",
         "summary_json",
     ]
@@ -79,6 +82,9 @@ def _summarize_by_mode(rows: List[Dict[str, Any]], mode: str) -> Dict[str, Any]:
     des = [_safe_float(r.get("destruction_rate", 0.0), 0.0) for r in mrows]
     jumps = [_safe_float(r.get("jump_event_count", 0.0), 0.0) for r in mrows]
     jump_freqs = [_safe_float(r.get("jump_frequency", 0.0), 0.0) for r in mrows]
+    micro_jumps = [_safe_float(r.get("micro_jump_count", 0.0), 0.0) for r in mrows]
+    micro_jump_freqs = [_safe_float(r.get("micro_jump_frequency", 0.0), 0.0) for r in mrows]
+    micro_jump_gains = [_safe_float(r.get("micro_jump_mean_gain", 0.0), 0.0) for r in mrows]
     return {
         "mode": mode,
         "run_count": len(mrows),
@@ -90,6 +96,9 @@ def _summarize_by_mode(rows: List[Dict[str, Any]], mode: str) -> Dict[str, Any]:
         "destruction_rate_mean": round(_mean(des), 6),
         "jump_event_count_mean": round(_mean(jumps), 6),
         "jump_frequency_mean": round(_mean(jump_freqs), 6),
+        "micro_jump_count_mean": round(_mean(micro_jumps), 6),
+        "micro_jump_frequency_mean": round(_mean(micro_jump_freqs), 6),
+        "micro_jump_mean_gain": round(_mean(micro_jump_gains), 6),
     }
 
 
@@ -175,6 +184,45 @@ def _detect_jump_events(
     return events
 
 
+def _detect_micro_jump_events(
+    *,
+    series: List[Dict[str, Any]],
+    micro_jump_threshold: float,
+) -> List[Dict[str, Any]]:
+    events: List[Dict[str, Any]] = []
+    if len(series) < 2:
+        return events
+    for idx in range(1, len(series)):
+        prev_row = series[idx - 1]
+        row = series[idx]
+        gain = _safe_float(row.get("best_score", 0.0), 0.0) - _safe_float(prev_row.get("best_score", 0.0), 0.0)
+        if gain <= float(micro_jump_threshold):
+            continue
+        prev_sid = str(prev_row.get("sandbox_dominance", "")).strip()
+        sid = str(row.get("sandbox_dominance", "")).strip()
+        has_regime_signal = (
+            int(prev_row.get("destruction_count_cycle", 0)) > 0
+            or int(row.get("destruction_count_cycle", 0)) > 0
+            or (prev_sid and sid and prev_sid != sid)
+        )
+        if not has_regime_signal:
+            continue
+        events.append(
+            {
+                "cycle": int(row.get("generation", 0)),
+                "gain": round(gain, 6),
+                "sandbox": sid,
+                "entropy": round(_safe_float(row.get("exploration_entropy", 0.0), 0.0), 6),
+                "after_destruction": bool(
+                    int(prev_row.get("destruction_count_cycle", 0)) > 0
+                    or int(row.get("destruction_count_cycle", 0)) > 0
+                ),
+                "after_dominance_change": bool(prev_sid and sid and prev_sid != sid),
+            }
+        )
+    return events
+
+
 def run_sandbox_breaker_benchmark_v01(
     *,
     output_dir: str = "no_stall/research/sandbox_breaker/benchmarks/benchmark_v01",
@@ -190,6 +238,7 @@ def run_sandbox_breaker_benchmark_v01(
     sandbox_breaker_migration_rate: float = 0.20,
     sandbox_breaker_max_destructions_per_cycle: int = 2,
     jump_threshold: float = 0.05,
+    micro_jump_threshold: float = 0.001,
     workers: int = 5,
     top_k: int = 5,
     branch_run_limit: int = 0,
@@ -253,6 +302,10 @@ def run_sandbox_breaker_benchmark_v01(
             sb = summary.get("sandbox_breaker", {}) if isinstance(summary.get("sandbox_breaker", {}), dict) else {}
             series = _build_generation_series(summary, int(cycles))
             jump_events = _detect_jump_events(series=series, jump_threshold=float(jump_threshold))
+            micro_jump_events = _detect_micro_jump_events(
+                series=series,
+                micro_jump_threshold=float(micro_jump_threshold),
+            )
             jump_file = run_dir / "jump_events_v01.json"
             _write_json(
                 jump_file,
@@ -260,7 +313,9 @@ def run_sandbox_breaker_benchmark_v01(
                     "mode": mode,
                     "seed": int(seed),
                     "jump_threshold": float(jump_threshold),
+                    "micro_jump_threshold": float(micro_jump_threshold),
                     "events": jump_events,
+                    "micro_events": micro_jump_events,
                 },
             )
             for ev in jump_events:
@@ -271,6 +326,7 @@ def run_sandbox_breaker_benchmark_v01(
                         **ev,
                     }
                 )
+            micro_jump_gains = [_safe_float(ev.get("gain", 0.0), 0.0) for ev in micro_jump_events]
             all_rows.append(
                 {
                     "mode": mode,
@@ -283,6 +339,9 @@ def run_sandbox_breaker_benchmark_v01(
                     "destruction_rate": round(_safe_float(sb.get("destruction_rate", 0.0), 0.0), 6),
                     "jump_event_count": int(len(jump_events)),
                     "jump_frequency": round(len(jump_events) / float(max(1, int(cycles))), 6),
+                    "micro_jump_count": int(len(micro_jump_events)),
+                    "micro_jump_frequency": round(len(micro_jump_events) / float(max(1, int(cycles))), 6),
+                    "micro_jump_mean_gain": round(_mean(micro_jump_gains), 6),
                     "sandbox_dominance": str(sb.get("sandbox_dominance", "")),
                     "summary_json": str(run_dir / "multi_civ_summary_v01.json"),
                 }
@@ -324,6 +383,21 @@ def run_sandbox_breaker_benchmark_v01(
             - _safe_float(baseline.get("jump_frequency_mean", 0.0), 0.0),
             6,
         ),
+        "micro_jump_count_mean_delta": round(
+            _safe_float(breaker.get("micro_jump_count_mean", 0.0), 0.0)
+            - _safe_float(baseline.get("micro_jump_count_mean", 0.0), 0.0),
+            6,
+        ),
+        "micro_jump_frequency_mean_delta": round(
+            _safe_float(breaker.get("micro_jump_frequency_mean", 0.0), 0.0)
+            - _safe_float(baseline.get("micro_jump_frequency_mean", 0.0), 0.0),
+            6,
+        ),
+        "micro_jump_mean_gain_delta": round(
+            _safe_float(breaker.get("micro_jump_mean_gain", 0.0), 0.0)
+            - _safe_float(baseline.get("micro_jump_mean_gain", 0.0), 0.0),
+            6,
+        ),
     }
     summary_payload = {
         "version": "v0.1",
@@ -349,6 +423,7 @@ def run_sandbox_breaker_benchmark_v01(
             "sandbox_breaker_migration_rate": float(sandbox_breaker_migration_rate),
             "sandbox_breaker_max_destructions_per_cycle": int(sandbox_breaker_max_destructions_per_cycle),
             "jump_threshold": float(jump_threshold),
+            "micro_jump_threshold": float(micro_jump_threshold),
         },
         "by_mode": {
             "baseline": baseline,
@@ -384,6 +459,7 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sandbox-breaker-migration-rate", type=float, default=0.20)
     p.add_argument("--sandbox-breaker-max-destructions-per-cycle", type=int, default=2)
     p.add_argument("--jump-threshold", type=float, default=0.05)
+    p.add_argument("--micro-jump-threshold", type=float, default=0.001)
     p.add_argument("--workers", type=int, default=5)
     p.add_argument("--top-k", type=int, default=5)
     p.add_argument("--branch-run-limit", type=int, default=0)
@@ -408,6 +484,7 @@ def main() -> None:
         sandbox_breaker_migration_rate=args.sandbox_breaker_migration_rate,
         sandbox_breaker_max_destructions_per_cycle=args.sandbox_breaker_max_destructions_per_cycle,
         jump_threshold=args.jump_threshold,
+        micro_jump_threshold=args.micro_jump_threshold,
         workers=args.workers,
         top_k=args.top_k,
         branch_run_limit=args.branch_run_limit,

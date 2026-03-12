@@ -54,11 +54,17 @@ def test_build_sandbox_breaker_entropy_plot_v01_outputs_files(tmp_path: Path) ->
     run_sb_1.write_text(json.dumps(sb_summary_1, ensure_ascii=False), encoding="utf-8")
     run_sb_2.write_text(json.dumps(sb_summary_2, ensure_ascii=False), encoding="utf-8")
     (run_sb_1.parent / "jump_events_v01.json").write_text(
-        json.dumps({"events": [{"cycle": 2, "jump_magnitude": 0.2, "sandbox": "performance", "post_entropy": 0.8}]}, ensure_ascii=False),
+        json.dumps(
+            {
+                "events": [{"cycle": 2, "jump_magnitude": 0.2, "sandbox": "performance", "post_entropy": 0.8}],
+                "micro_events": [{"cycle": 3, "gain": 0.03, "sandbox": "performance", "entropy": 0.6}],
+            },
+            ensure_ascii=False,
+        ),
         encoding="utf-8",
     )
     (run_sb_2.parent / "jump_events_v01.json").write_text(
-        json.dumps({"events": []}, ensure_ascii=False),
+        json.dumps({"events": [], "micro_events": []}, ensure_ascii=False),
         encoding="utf-8",
     )
 
@@ -89,3 +95,4 @@ def test_build_sandbox_breaker_entropy_plot_v01_outputs_files(tmp_path: Path) ->
     assert len(payload["overlay"]["sandbox_breaker"]["destruction"]) == 1
     assert len(payload["overlay"]["sandbox_breaker"]["dominance_change"]) == 1
     assert len(payload["overlay"]["sandbox_breaker"]["jump"]) == 1
+    assert len(payload["overlay"]["sandbox_breaker"]["micro_jump"]) == 1

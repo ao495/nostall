@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import no_stall_ai.no_stall.research.run_sandbox_breaker_benchmark_v01 as mod
@@ -71,9 +72,16 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
     assert payload["comparison"]["destruction_rate_mean_delta"] > 0.0
     assert payload["comparison"]["exploration_entropy_mean_delta"] > 0.0
     assert payload["comparison"]["jump_frequency_mean_delta"] > 0.0
+    assert payload["comparison"]["micro_jump_count_mean_delta"] > 0.0
+    assert payload["comparison"]["micro_jump_frequency_mean_delta"] > 0.0
+    assert payload["comparison"]["micro_jump_mean_gain_delta"] >= 0.0
     sb_rows = [row for row in payload["rows"] if row["mode"] == "sandbox_breaker"]
     assert sb_rows
     assert sb_rows[0]["sandbox_dominance"] == "novelty"
+    assert sb_rows[0]["micro_jump_count"] > 0
+    assert sb_rows[0]["micro_jump_mean_gain"] > 0.0
+    jump_payload = json.loads((out_dir / "sandbox_breaker" / "seed_010" / "jump_events_v01.json").read_text(encoding="utf-8"))
+    assert len(jump_payload["micro_events"]) > 0
 
     fast_payload = mod.run_sandbox_breaker_benchmark_v01(
         output_dir=str(tmp_path / "bench_fast"),
@@ -91,6 +99,7 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
     )
 
     assert fast_payload["config"]["fast_benchmark"] is True
+    assert fast_payload["config"]["micro_jump_threshold"] == 0.001
     fast_calls = [c for c in captured if "sandbox_breaker_enabled" in c][-2:]
     assert all(int(c["civilization_count"]) == 3 for c in fast_calls)
     assert all(int(c["max_parallel"]) == 1 for c in fast_calls)
