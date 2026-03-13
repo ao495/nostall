@@ -243,6 +243,8 @@ def run_sandbox_breaker_benchmark_v01(
     sandbox_breaker_post_switch_refinement_cycles: int = 0,
     sandbox_breaker_post_switch_refinement_mutation_scale: float = 0.50,
     sandbox_breaker_post_switch_refinement_branch_bonus: int = 1,
+    sandbox_breaker_post_switch_threshold_break_bias_cycles: int = 0,
+    sandbox_breaker_post_switch_threshold_break_score_bonus: float = 0.0,
     jump_threshold: float = 0.05,
     micro_jump_threshold: float = 0.001,
     workers: int = 5,
@@ -315,6 +317,12 @@ def run_sandbox_breaker_benchmark_v01(
                 ),
                 sandbox_breaker_post_switch_refinement_branch_bonus=int(
                     sandbox_breaker_post_switch_refinement_branch_bonus
+                ),
+                sandbox_breaker_post_switch_threshold_break_bias_cycles=int(
+                    sandbox_breaker_post_switch_threshold_break_bias_cycles
+                ),
+                sandbox_breaker_post_switch_threshold_break_score_bonus=float(
+                    sandbox_breaker_post_switch_threshold_break_score_bonus
                 ),
                 sandbox_breaker_event_log_jsonl=str(run_dir / "sandbox_breaker_event_log_v01.jsonl"),
             )
@@ -457,6 +465,12 @@ def run_sandbox_breaker_benchmark_v01(
             "sandbox_breaker_post_switch_refinement_branch_bonus": int(
                 sandbox_breaker_post_switch_refinement_branch_bonus
             ),
+            "sandbox_breaker_post_switch_threshold_break_bias_cycles": int(
+                sandbox_breaker_post_switch_threshold_break_bias_cycles
+            ),
+            "sandbox_breaker_post_switch_threshold_break_score_bonus": float(
+                sandbox_breaker_post_switch_threshold_break_score_bonus
+            ),
             "jump_threshold": float(jump_threshold),
             "micro_jump_threshold": float(micro_jump_threshold),
         },
@@ -499,6 +513,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sandbox-breaker-post-switch-refinement-cycles", type=int, default=0)
     p.add_argument("--sandbox-breaker-post-switch-refinement-mutation-scale", type=float, default=0.50)
     p.add_argument("--sandbox-breaker-post-switch-refinement-branch-bonus", type=int, default=1)
+    p.add_argument("--sandbox-breaker-post-switch-threshold-break-bias-cycles", type=int, default=0)
+    p.add_argument("--sandbox-breaker-post-switch-threshold-break-score-bonus", type=float, default=0.0)
     p.add_argument("--jump-threshold", type=float, default=0.05)
     p.add_argument("--micro-jump-threshold", type=float, default=0.001)
     p.add_argument("--workers", type=int, default=5)
@@ -531,6 +547,8 @@ def main() -> None:
         sandbox_breaker_post_switch_refinement_cycles=args.sandbox_breaker_post_switch_refinement_cycles,
         sandbox_breaker_post_switch_refinement_mutation_scale=args.sandbox_breaker_post_switch_refinement_mutation_scale,
         sandbox_breaker_post_switch_refinement_branch_bonus=args.sandbox_breaker_post_switch_refinement_branch_bonus,
+        sandbox_breaker_post_switch_threshold_break_bias_cycles=args.sandbox_breaker_post_switch_threshold_break_bias_cycles,
+        sandbox_breaker_post_switch_threshold_break_score_bonus=args.sandbox_breaker_post_switch_threshold_break_score_bonus,
         jump_threshold=args.jump_threshold,
         micro_jump_threshold=args.micro_jump_threshold,
         workers=args.workers,

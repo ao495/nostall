@@ -214,6 +214,8 @@ def test_run_parallel_civilizations_v01_sandbox_breaker_hook(tmp_path: Path, mon
         sandbox_breaker_post_switch_refinement_cycles=2,
         sandbox_breaker_post_switch_refinement_mutation_scale=0.5,
         sandbox_breaker_post_switch_refinement_branch_bonus=1,
+        sandbox_breaker_post_switch_threshold_break_bias_cycles=2,
+        sandbox_breaker_post_switch_threshold_break_score_bonus=0.2,
         sandbox_breaker_event_log_jsonl=str(tmp_path / "sandbox_breaker_event_log_v01.jsonl"),
     )
 
@@ -230,6 +232,8 @@ def test_run_parallel_civilizations_v01_sandbox_breaker_hook(tmp_path: Path, mon
     assert summary["config"]["sandbox_breaker_post_switch_refinement_cycles"] == 2
     assert abs(float(summary["config"]["sandbox_breaker_post_switch_refinement_mutation_scale"]) - 0.5) < 1e-9
     assert summary["config"]["sandbox_breaker_post_switch_refinement_branch_bonus"] == 1
+    assert summary["config"]["sandbox_breaker_post_switch_threshold_break_bias_cycles"] == 2
+    assert abs(float(summary["config"]["sandbox_breaker_post_switch_threshold_break_score_bonus"]) - 0.2) < 1e-9
     assert "destruction_rate" in summary["sandbox_breaker"]
     assert "dominance_counts" in summary["sandbox_breaker"]
     assert "sandbox_dominance" in summary["sandbox_breaker"]

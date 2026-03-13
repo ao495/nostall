@@ -886,6 +886,8 @@ def run_parallel_civilizations_v01(
     sandbox_breaker_post_switch_refinement_cycles: int = 0,
     sandbox_breaker_post_switch_refinement_mutation_scale: float = 0.50,
     sandbox_breaker_post_switch_refinement_branch_bonus: int = 1,
+    sandbox_breaker_post_switch_threshold_break_bias_cycles: int = 0,
+    sandbox_breaker_post_switch_threshold_break_score_bonus: float = 0.0,
     sandbox_breaker_event_log_jsonl: str = "no_stall/research/sandbox_breaker_event_log_v01.jsonl",
 ) -> Dict[str, Any]:
     run_id = f"multi_civ_{uuid.uuid4().hex[:10]}"
@@ -930,6 +932,8 @@ def run_parallel_civilizations_v01(
             post_switch_refinement_cycles=int(sandbox_breaker_post_switch_refinement_cycles),
             post_switch_refinement_mutation_scale=float(sandbox_breaker_post_switch_refinement_mutation_scale),
             post_switch_refinement_branch_bonus=int(sandbox_breaker_post_switch_refinement_branch_bonus),
+            post_switch_threshold_break_bias_cycles=int(sandbox_breaker_post_switch_threshold_break_bias_cycles),
+            post_switch_threshold_break_score_bonus=float(sandbox_breaker_post_switch_threshold_break_score_bonus),
         )
         if bool(sandbox_breaker_enabled)
         else None
@@ -1552,6 +1556,12 @@ def run_parallel_civilizations_v01(
             "sandbox_breaker_post_switch_refinement_branch_bonus": int(
                 sandbox_breaker_post_switch_refinement_branch_bonus
             ),
+            "sandbox_breaker_post_switch_threshold_break_bias_cycles": int(
+                sandbox_breaker_post_switch_threshold_break_bias_cycles
+            ),
+            "sandbox_breaker_post_switch_threshold_break_score_bonus": float(
+                sandbox_breaker_post_switch_threshold_break_score_bonus
+            ),
             "sandbox_breaker_event_log_jsonl": str(sandbox_breaker_event_path),
         },
     }
@@ -1783,6 +1793,8 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sandbox-breaker-post-switch-refinement-cycles", type=int, default=0)
     p.add_argument("--sandbox-breaker-post-switch-refinement-mutation-scale", type=float, default=0.50)
     p.add_argument("--sandbox-breaker-post-switch-refinement-branch-bonus", type=int, default=1)
+    p.add_argument("--sandbox-breaker-post-switch-threshold-break-bias-cycles", type=int, default=0)
+    p.add_argument("--sandbox-breaker-post-switch-threshold-break-score-bonus", type=float, default=0.0)
     p.add_argument("--sandbox-breaker-event-log-jsonl", default="no_stall/research/sandbox_breaker_event_log_v01.jsonl")
     return p
 
@@ -1870,6 +1882,8 @@ def main() -> None:
         sandbox_breaker_post_switch_refinement_cycles=args.sandbox_breaker_post_switch_refinement_cycles,
         sandbox_breaker_post_switch_refinement_mutation_scale=args.sandbox_breaker_post_switch_refinement_mutation_scale,
         sandbox_breaker_post_switch_refinement_branch_bonus=args.sandbox_breaker_post_switch_refinement_branch_bonus,
+        sandbox_breaker_post_switch_threshold_break_bias_cycles=args.sandbox_breaker_post_switch_threshold_break_bias_cycles,
+        sandbox_breaker_post_switch_threshold_break_score_bonus=args.sandbox_breaker_post_switch_threshold_break_score_bonus,
         sandbox_breaker_event_log_jsonl=args.sandbox_breaker_event_log_jsonl,
     )
     print(

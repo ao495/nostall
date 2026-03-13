@@ -91,6 +91,8 @@ def test_run_adaptive_civilization_v01_passes_sandbox_breaker_flags(tmp_path: Pa
         sandbox_breaker_post_switch_refinement_cycles=2,
         sandbox_breaker_post_switch_refinement_mutation_scale=0.5,
         sandbox_breaker_post_switch_refinement_branch_bonus=1,
+        sandbox_breaker_post_switch_threshold_break_bias_cycles=2,
+        sandbox_breaker_post_switch_threshold_break_score_bonus=0.2,
         sandbox_breaker_event_log_jsonl=str(tmp_path / "sandbox_breaker_event_log_v01.jsonl"),
         output_root_dir=str(tmp_path / "adaptive_runs"),
         control_event_log_jsonl=str(tmp_path / "control_event_log_v01.jsonl"),
@@ -108,6 +110,8 @@ def test_run_adaptive_civilization_v01_passes_sandbox_breaker_flags(tmp_path: Pa
     assert captured["sandbox_breaker_post_switch_refinement_cycles"] == 2
     assert abs(float(captured["sandbox_breaker_post_switch_refinement_mutation_scale"]) - 0.5) < 1e-9
     assert captured["sandbox_breaker_post_switch_refinement_branch_bonus"] == 1
+    assert captured["sandbox_breaker_post_switch_threshold_break_bias_cycles"] == 2
+    assert abs(float(captured["sandbox_breaker_post_switch_threshold_break_score_bonus"]) - 0.2) < 1e-9
     assert payload["config"]["sandbox_breaker_enabled"] is True
 
 

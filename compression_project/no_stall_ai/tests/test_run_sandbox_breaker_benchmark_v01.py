@@ -102,6 +102,7 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
     assert fast_payload["config"]["micro_jump_threshold"] == 0.001
     assert fast_payload["config"]["sandbox_breaker_post_switch_settling_cycles"] == 2
     assert fast_payload["config"]["sandbox_breaker_post_switch_refinement_cycles"] == 0
+    assert fast_payload["config"]["sandbox_breaker_post_switch_threshold_break_bias_cycles"] == 0
     fast_calls = [c for c in captured if "sandbox_breaker_enabled" in c][-2:]
     assert all(int(c["civilization_count"]) == 3 for c in fast_calls)
     assert all(int(c["max_parallel"]) == 1 for c in fast_calls)
@@ -114,6 +115,8 @@ def test_run_sandbox_breaker_benchmark_v01_writes_summary_and_csv(tmp_path: Path
     assert all(int(c["sandbox_breaker_post_switch_refinement_cycles"]) == 0 for c in fast_calls)
     assert all(abs(float(c["sandbox_breaker_post_switch_refinement_mutation_scale"]) - 0.5) < 1e-9 for c in fast_calls)
     assert all(int(c["sandbox_breaker_post_switch_refinement_branch_bonus"]) == 1 for c in fast_calls)
+    assert all(int(c["sandbox_breaker_post_switch_threshold_break_bias_cycles"]) == 0 for c in fast_calls)
+    assert all(abs(float(c["sandbox_breaker_post_switch_threshold_break_score_bonus"]) - 0.0) < 1e-9 for c in fast_calls)
 
     ultra_payload = mod.run_sandbox_breaker_benchmark_v01(
         output_dir=str(tmp_path / "bench_ultra"),

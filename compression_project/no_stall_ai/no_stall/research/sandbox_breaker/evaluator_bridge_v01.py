@@ -120,6 +120,8 @@ class SandboxEvaluatorConfigV01:
     post_switch_refinement_cycles: int = 0
     post_switch_refinement_mutation_scale: float = 0.50
     post_switch_refinement_branch_bonus: int = 1
+    post_switch_threshold_break_bias_cycles: int = 0
+    post_switch_threshold_break_score_bonus: float = 0.0
     profiles: List[SandboxProfileV01] | None = None
 
 
@@ -180,6 +182,7 @@ class SandboxPopulationEvaluatorV01:
         self._settling_cycles_remaining = 0
         self._refinement_target = ""
         self._refinement_cycles_remaining = 0
+        self._threshold_break_bias_cycles_remaining = 0
 
     def _sandbox_for_row(self, row: Dict[str, Any], idx: int) -> str:
         civ_id = str(row.get("civilization_id", "")).strip() or f"idx_{idx}"
@@ -245,6 +248,8 @@ class SandboxPopulationEvaluatorV01:
                 + state.score_weights.get("diversity", 0.0) * features["diversity"]
                 + state.score_weights.get("law_discovery", 0.0) * features["law_discovery"]
             )
+            if sid == "threshold_break" and self._threshold_break_bias_cycles_remaining > 0:
+                sb_score = _clip01(sb_score + max(0.0, float(self.config.post_switch_threshold_break_score_bonus)))
             blended = ((1.0 - alpha) * base_score) + (alpha * sb_score)
             mod_row = dict(row)
             mod_row["selection_score_pre_sandbox"] = round(base_score, 6)
@@ -274,6 +279,10 @@ class SandboxPopulationEvaluatorV01:
             self._settling_cycles_remaining = max(0, int(self.config.post_switch_settling_cycles))
             self._refinement_target = current_dominance
             self._refinement_cycles_remaining = max(0, int(self.config.post_switch_refinement_cycles))
+            self._threshold_break_bias_cycles_remaining = max(
+                0,
+                int(self.config.post_switch_threshold_break_bias_cycles),
+            )
         in_settling_window = self._settling_cycles_remaining > 0
         effective_destruction_budget = destruction_budget
         if in_settling_window:
@@ -346,6 +355,8 @@ class SandboxPopulationEvaluatorV01:
             self._refinement_cycles_remaining -= 1
         if self._refinement_cycles_remaining <= 0:
             self._refinement_target = ""
+        if self._threshold_break_bias_cycles_remaining > 0:
+            self._threshold_break_bias_cycles_remaining -= 1
 
         sandbox_metrics: List[Dict[str, Any]] = []
         for sid, state in self._states.items():
@@ -379,6 +390,8 @@ class SandboxPopulationEvaluatorV01:
             "refinement_bonus_active": bool(refinement_active),
             "refinement_target": str(self._refinement_target),
             "refinement_cycles_remaining": int(self._refinement_cycles_remaining),
+            "threshold_break_bias_active": bool(self._threshold_break_bias_cycles_remaining > 0),
+            "threshold_break_bias_cycles_remaining": int(self._threshold_break_bias_cycles_remaining),
             "sandbox_rows": sandbox_metrics,
         }
         return out_rows, metrics
@@ -418,6 +431,8 @@ def build_population_evaluator_v01(
     post_switch_refinement_cycles: int = 0,
     post_switch_refinement_mutation_scale: float = 0.50,
     post_switch_refinement_branch_bonus: int = 1,
+    post_switch_threshold_break_bias_cycles: int = 0,
+    post_switch_threshold_break_score_bonus: float = 0.0,
 ) -> SandboxPopulationEvaluatorV01:
     profiles = _load_profiles_from_json(config_path) if str(config_path).strip() else list(DEFAULT_PROFILES_V01)
     cfg = SandboxEvaluatorConfigV01(
@@ -431,6 +446,8 @@ def build_population_evaluator_v01(
         post_switch_refinement_cycles=int(post_switch_refinement_cycles),
         post_switch_refinement_mutation_scale=float(post_switch_refinement_mutation_scale),
         post_switch_refinement_branch_bonus=int(post_switch_refinement_branch_bonus),
+        post_switch_threshold_break_bias_cycles=int(post_switch_threshold_break_bias_cycles),
+        post_switch_threshold_break_score_bonus=float(post_switch_threshold_break_score_bonus),
         profiles=profiles,
     )
     return SandboxPopulationEvaluatorV01(cfg)
