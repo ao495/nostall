@@ -281,8 +281,6 @@ class SandboxPopulationEvaluatorV01:
                 0,
                 int(round(destruction_budget * max(0.0, float(self.config.post_switch_destruction_scale)))),
             )
-            if destruction_budget > 0 and effective_destruction_budget == 0:
-                effective_destruction_budget = 1
         for sid, rows in sandbox_rows.items():
             state = self._states[sid]
             if rows:
