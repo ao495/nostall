@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import random
@@ -189,7 +190,9 @@ class SandboxPopulationEvaluatorV01:
         sids = [p.sandbox_id for p in self._profiles]
         if not sids:
             return "normal"
-        return sids[abs(hash(civ_id)) % len(sids)]
+        digest = hashlib.sha1(civ_id.encode("utf-8")).digest()
+        key = int.from_bytes(digest[:8], byteorder="big", signed=False)
+        return sids[key % len(sids)]
 
     def evaluate_population(
         self,
