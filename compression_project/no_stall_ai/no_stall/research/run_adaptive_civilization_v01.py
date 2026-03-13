@@ -170,6 +170,9 @@ def run_adaptive_civilization_v01(
     sandbox_breaker_post_switch_settling_cycles: int = 0,
     sandbox_breaker_post_switch_destruction_scale: float = 0.30,
     sandbox_breaker_post_switch_migration_scale: float = 0.50,
+    sandbox_breaker_post_switch_refinement_cycles: int = 0,
+    sandbox_breaker_post_switch_refinement_mutation_scale: float = 0.50,
+    sandbox_breaker_post_switch_refinement_branch_bonus: int = 1,
     sandbox_breaker_event_log_jsonl: str = "no_stall/research/sandbox_breaker_event_log_v01.jsonl",
     branch_output_root_dir: str = "no_stall/research/branch_explorer_adaptive_v01",
     output_root_dir: str = "no_stall/research/adaptive_civilization_v01",
@@ -253,6 +256,11 @@ def run_adaptive_civilization_v01(
             sandbox_breaker_post_switch_settling_cycles=int(sandbox_breaker_post_switch_settling_cycles),
             sandbox_breaker_post_switch_destruction_scale=float(sandbox_breaker_post_switch_destruction_scale),
             sandbox_breaker_post_switch_migration_scale=float(sandbox_breaker_post_switch_migration_scale),
+            sandbox_breaker_post_switch_refinement_cycles=int(sandbox_breaker_post_switch_refinement_cycles),
+            sandbox_breaker_post_switch_refinement_mutation_scale=float(
+                sandbox_breaker_post_switch_refinement_mutation_scale
+            ),
+            sandbox_breaker_post_switch_refinement_branch_bonus=int(sandbox_breaker_post_switch_refinement_branch_bonus),
             sandbox_breaker_event_log_jsonl=str(sandbox_breaker_event_log_jsonl),
         )
 
@@ -975,6 +983,13 @@ def run_adaptive_civilization_v01(
             "sandbox_breaker_post_switch_settling_cycles": int(sandbox_breaker_post_switch_settling_cycles),
             "sandbox_breaker_post_switch_destruction_scale": float(sandbox_breaker_post_switch_destruction_scale),
             "sandbox_breaker_post_switch_migration_scale": float(sandbox_breaker_post_switch_migration_scale),
+            "sandbox_breaker_post_switch_refinement_cycles": int(sandbox_breaker_post_switch_refinement_cycles),
+            "sandbox_breaker_post_switch_refinement_mutation_scale": float(
+                sandbox_breaker_post_switch_refinement_mutation_scale
+            ),
+            "sandbox_breaker_post_switch_refinement_branch_bonus": int(
+                sandbox_breaker_post_switch_refinement_branch_bonus
+            ),
             "sandbox_breaker_event_log_jsonl": str(sandbox_breaker_event_log_jsonl),
             "branch_output_root_dir": str(branch_output_root_dir),
             "civilization_count": int(civilization_count),
@@ -1057,6 +1072,9 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sandbox-breaker-post-switch-settling-cycles", type=int, default=0)
     p.add_argument("--sandbox-breaker-post-switch-destruction-scale", type=float, default=0.30)
     p.add_argument("--sandbox-breaker-post-switch-migration-scale", type=float, default=0.50)
+    p.add_argument("--sandbox-breaker-post-switch-refinement-cycles", type=int, default=0)
+    p.add_argument("--sandbox-breaker-post-switch-refinement-mutation-scale", type=float, default=0.50)
+    p.add_argument("--sandbox-breaker-post-switch-refinement-branch-bonus", type=int, default=1)
     p.add_argument("--sandbox-breaker-event-log-jsonl", default="no_stall/research/sandbox_breaker_event_log_v01.jsonl")
     p.add_argument("--branch-output-root-dir", default="no_stall/research/branch_explorer_adaptive_v01")
     p.add_argument("--output-root-dir", default="no_stall/research/adaptive_civilization_v01")
@@ -1125,6 +1143,9 @@ def main() -> None:
         sandbox_breaker_post_switch_settling_cycles=args.sandbox_breaker_post_switch_settling_cycles,
         sandbox_breaker_post_switch_destruction_scale=args.sandbox_breaker_post_switch_destruction_scale,
         sandbox_breaker_post_switch_migration_scale=args.sandbox_breaker_post_switch_migration_scale,
+        sandbox_breaker_post_switch_refinement_cycles=args.sandbox_breaker_post_switch_refinement_cycles,
+        sandbox_breaker_post_switch_refinement_mutation_scale=args.sandbox_breaker_post_switch_refinement_mutation_scale,
+        sandbox_breaker_post_switch_refinement_branch_bonus=args.sandbox_breaker_post_switch_refinement_branch_bonus,
         sandbox_breaker_event_log_jsonl=args.sandbox_breaker_event_log_jsonl,
         branch_output_root_dir=args.branch_output_root_dir,
         output_root_dir=args.output_root_dir,

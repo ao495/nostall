@@ -117,6 +117,9 @@ class SandboxEvaluatorConfigV01:
     post_switch_settling_cycles: int = 0
     post_switch_destruction_scale: float = 0.30
     post_switch_migration_scale: float = 0.50
+    post_switch_refinement_cycles: int = 0
+    post_switch_refinement_mutation_scale: float = 0.50
+    post_switch_refinement_branch_bonus: int = 1
     profiles: List[SandboxProfileV01] | None = None
 
 
@@ -157,6 +160,7 @@ class SandboxPopulationEvaluatorV01:
         profiles = config.profiles or list(DEFAULT_PROFILES_V01)
         self._profiles = profiles
         self._profile_map = {p.sandbox_id: p for p in profiles}
+        self._base_profile_map = {p.sandbox_id: p for p in profiles}
         self._states: Dict[str, SandboxStateV01] = {}
         for p in profiles:
             self._states[p.sandbox_id] = SandboxStateV01(
@@ -174,6 +178,8 @@ class SandboxPopulationEvaluatorV01:
             )
         self._previous_dominance = ""
         self._settling_cycles_remaining = 0
+        self._refinement_target = ""
+        self._refinement_cycles_remaining = 0
 
     def _sandbox_for_row(self, row: Dict[str, Any], idx: int) -> str:
         civ_id = str(row.get("civilization_id", "")).strip() or f"idx_{idx}"
@@ -200,6 +206,12 @@ class SandboxPopulationEvaluatorV01:
                 "sandbox_dominance": "",
                 "sandbox_rows": [],
             }
+
+        refinement_active = bool(self._refinement_target) and self._refinement_cycles_remaining > 0
+        for sid in list(self._states.keys()):
+            self._reset_state_to_profile_defaults(sid)
+        if refinement_active:
+            self._apply_refinement_bonus(self._refinement_target)
 
         max_law = max(_safe_float(row.get("law_candidate_count", 0.0), 0.0) for row in population)
         if max_law <= 0.0:
@@ -260,6 +272,8 @@ class SandboxPopulationEvaluatorV01:
         )
         if dominance_changed:
             self._settling_cycles_remaining = max(0, int(self.config.post_switch_settling_cycles))
+            self._refinement_target = current_dominance
+            self._refinement_cycles_remaining = max(0, int(self.config.post_switch_refinement_cycles))
         in_settling_window = self._settling_cycles_remaining > 0
         effective_destruction_budget = destruction_budget
         if in_settling_window:
@@ -330,6 +344,10 @@ class SandboxPopulationEvaluatorV01:
             self._previous_dominance = current_dominance
         if in_settling_window and self._settling_cycles_remaining > 0:
             self._settling_cycles_remaining -= 1
+        if refinement_active and self._refinement_cycles_remaining > 0:
+            self._refinement_cycles_remaining -= 1
+        if self._refinement_cycles_remaining <= 0:
+            self._refinement_target = ""
 
         sandbox_metrics: List[Dict[str, Any]] = []
         for sid, state in self._states.items():
@@ -360,9 +378,33 @@ class SandboxPopulationEvaluatorV01:
             "settling_cycles_remaining": int(self._settling_cycles_remaining),
             "effective_destruction_budget": int(effective_destruction_budget),
             "effective_migration_rate": round(effective_migration_rate, 6),
+            "refinement_bonus_active": bool(refinement_active),
+            "refinement_target": str(self._refinement_target),
+            "refinement_cycles_remaining": int(self._refinement_cycles_remaining),
             "sandbox_rows": sandbox_metrics,
         }
         return out_rows, metrics
+
+    def _reset_state_to_profile_defaults(self, sandbox_id: str) -> None:
+        state = self._states.get(sandbox_id)
+        profile = self._base_profile_map.get(sandbox_id)
+        if state is None or profile is None:
+            return
+        state.mutation_rate = float(profile.mutation_rate)
+        state.branch_count = int(profile.branch_count)
+
+    def _apply_refinement_bonus(self, sandbox_id: str) -> None:
+        state = self._states.get(sandbox_id)
+        if state is None:
+            return
+        state.mutation_rate = max(
+            0.01,
+            float(state.mutation_rate) * max(0.0, float(self.config.post_switch_refinement_mutation_scale)),
+        )
+        state.branch_count = max(
+            2,
+            int(state.branch_count) + max(0, int(self.config.post_switch_refinement_branch_bonus)),
+        )
 
 
 def build_population_evaluator_v01(
@@ -375,6 +417,9 @@ def build_population_evaluator_v01(
     post_switch_settling_cycles: int = 0,
     post_switch_destruction_scale: float = 0.30,
     post_switch_migration_scale: float = 0.50,
+    post_switch_refinement_cycles: int = 0,
+    post_switch_refinement_mutation_scale: float = 0.50,
+    post_switch_refinement_branch_bonus: int = 1,
 ) -> SandboxPopulationEvaluatorV01:
     profiles = _load_profiles_from_json(config_path) if str(config_path).strip() else list(DEFAULT_PROFILES_V01)
     cfg = SandboxEvaluatorConfigV01(
@@ -385,6 +430,9 @@ def build_population_evaluator_v01(
         post_switch_settling_cycles=int(post_switch_settling_cycles),
         post_switch_destruction_scale=float(post_switch_destruction_scale),
         post_switch_migration_scale=float(post_switch_migration_scale),
+        post_switch_refinement_cycles=int(post_switch_refinement_cycles),
+        post_switch_refinement_mutation_scale=float(post_switch_refinement_mutation_scale),
+        post_switch_refinement_branch_bonus=int(post_switch_refinement_branch_bonus),
         profiles=profiles,
     )
     return SandboxPopulationEvaluatorV01(cfg)
