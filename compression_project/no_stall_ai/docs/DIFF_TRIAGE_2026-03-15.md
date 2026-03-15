@@ -112,3 +112,11 @@
 - 残タスク方針:
   - `ui-failure-analysis` は引き続き「1文で説明できる束」単位で小コミット化する。
   - 束が大きくなる場合は `research-loop-expansion` 着手前にここへ分類理由を追記する。
+
+## 8. Progress Log (research-loop-expansion)
+- `80df587` `feat: add research memory engine baseline for top chain rows`
+  - 追加: `no_stall/research/memory_engine_v01.py` / `tests/test_memory_engine_v01.py`
+  - 束の説明: 「top chains payload を memory row へ正規化し、保存用スキーマへ載せる基盤」
+  - テスト: `python -m pytest -q tests/test_memory_engine_v01.py` (`2 passed`)
+- 残タスク方針:
+  - 次束も `research-loop-expansion` 内で「1文で説明できる最小機能」単位を維持する。
