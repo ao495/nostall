@@ -133,3 +133,19 @@
   - テスト: `python -m pytest -q tests/test_ui_action_payload_v01.py tests/test_build_top_research_chains_dashboard_v01.py` (`6 passed`)
 - 残タスク方針:
   - 次束も `research-loop-expansion` 内で「1文で説明できる最小機能」単位を維持する。
+
+## 9. Checkpoint (research-loop-expansion)
+- 現在の骨格:
+  - `build` : `eacc32c` top research chain builder
+  - `normalize` : `80df587` memory engine baseline
+  - `ingest` : `5c15d75` memory ingest runner
+  - `summarize/read` : `c99e721` top chains summary dashboard + action payload
+- 現時点の到達:
+  - 研究ループの下地は「生成→保存→参照→次アクション生成」まで一連で到達。
+- 未接続ポイント:
+  - action payload の queue/validate 実行側への接続
+  - summary の review/export 導線の明示
+- 次の分岐候補:
+  - A) 接続先強化（queue/validate 実行導線）
+  - B) 出力強化（review/export）
+  - C) 別テーマへ移行（`ui-failure-analysis` 続き or 他）
