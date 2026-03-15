@@ -149,12 +149,14 @@
   - `normalize` : `80df587` memory engine baseline
   - `ingest` : `5c15d75` memory ingest runner
   - `summarize/read` : `c99e721` top chains summary dashboard + action payload
+  - `queue bridge` : `d14866d` research queue + approved backlog bridge
+  - `validate` : `7569606` law validation runner baseline
 - 現時点の到達:
-  - 研究ループの下地は「生成→保存→参照→次アクション生成」まで一連で到達。
+  - 研究ループの下地は「生成→保存→参照→queue投入→validation実行」まで一連で到達。
 - 未接続ポイント:
-  - action payload の queue/validate 実行側への接続
-  - summary の review/export 導線の明示
+  - validation 結果の review/export 導線の明示
+  - summary と validation の統合出力（再利用しやすい JSON/MD）の定義
 - 次の分岐候補:
-  - A) 接続先強化（queue/validate 実行導線）
-  - B) 出力強化（review/export）
+  - A) 出力強化（review/export）
+  - B) summary/validation の統合要約強化
   - C) 別テーマへ移行（`ui-failure-analysis` 続き or 他）
