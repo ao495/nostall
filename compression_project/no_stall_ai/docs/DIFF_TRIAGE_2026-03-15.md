@@ -122,5 +122,9 @@
   - 追加: `no_stall/research/build_top_research_chains_v01.py` / `tests/test_build_top_research_chains_v01.py`
   - 束の説明: 「research_map.jsonl の task/law イベントから top chains を抽出して JSON/MD を生成する基盤」
   - テスト: `python -m pytest -q tests/test_build_top_research_chains_v01.py` (`1 passed`)
+- `5c15d75` `feat: add memory ingest runner for top chain rows`
+  - 追加: `no_stall/research/run_memory_ingest_v01.py` / `tests/test_run_memory_ingest_v01.py`
+  - 束の説明: 「top chains 由来の memory rows を DuckDB へ ingest する最小実行導線」
+  - テスト: `python -m pytest -q tests/test_run_memory_ingest_v01.py` (`1 passed`)
 - 残タスク方針:
   - 次束も `research-loop-expansion` 内で「1文で説明できる最小機能」単位を維持する。
