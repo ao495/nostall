@@ -136,6 +136,10 @@
   - 追加: `tests/test_research_queue_v01.py` / `tests/test_approved_backlog_to_research_queue_v01.py`
   - 束の説明: 「summary/action で決めた候補を research queue へ投入し、approved backlog を queue 実行導線へ接続する最小基盤」
   - テスト: `python -m pytest -q tests/test_research_queue_v01.py tests/test_approved_backlog_to_research_queue_v01.py` (`10 passed`)
+- `7569606` `feat: add law validation runner baseline`
+  - 追加: `no_stall/research/law_validation_runner_v01.py` / `tests/test_law_validation_runner_v01.py`
+  - 束の説明: 「research queue 由来の law candidate を validation 実行へ接続し、validation result を JSONL へ返す最小導線」
+  - テスト: `python -m pytest -q tests/test_law_validation_runner_v01.py` (`2 passed`)
 - 残タスク方針:
   - 次束も `research-loop-expansion` 内で「1文で説明できる最小機能」単位を維持する。
 
