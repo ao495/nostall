@@ -140,6 +140,10 @@
   - 追加: `no_stall/research/law_validation_runner_v01.py` / `tests/test_law_validation_runner_v01.py`
   - 束の説明: 「research queue 由来の law candidate を validation 実行へ接続し、validation result を JSONL へ返す最小導線」
   - テスト: `python -m pytest -q tests/test_law_validation_runner_v01.py` (`2 passed`)
+- `c4f0fb0` `feat: add research loop summary export baseline`
+  - 追加: `no_stall/research/build_research_loop_summary_v01.py` / `tests/test_build_research_loop_summary_v01.py`
+  - 束の説明: 「validation/queue を含む research loop 指標を JSON/MD へ要約出力する review/export 最小導線」
+  - テスト: `python -m pytest -q tests/test_build_research_loop_summary_v01.py` (`1 passed`)
 - 残タスク方針:
   - 次束も `research-loop-expansion` 内で「1文で説明できる最小機能」単位を維持する。
 
