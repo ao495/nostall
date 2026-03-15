@@ -118,5 +118,9 @@
   - 追加: `no_stall/research/memory_engine_v01.py` / `tests/test_memory_engine_v01.py`
   - 束の説明: 「top chains payload を memory row へ正規化し、保存用スキーマへ載せる基盤」
   - テスト: `python -m pytest -q tests/test_memory_engine_v01.py` (`2 passed`)
+- `eacc32c` `feat: add top research chain builder from research map`
+  - 追加: `no_stall/research/build_top_research_chains_v01.py` / `tests/test_build_top_research_chains_v01.py`
+  - 束の説明: 「research_map.jsonl の task/law イベントから top chains を抽出して JSON/MD を生成する基盤」
+  - テスト: `python -m pytest -q tests/test_build_top_research_chains_v01.py` (`1 passed`)
 - 残タスク方針:
   - 次束も `research-loop-expansion` 内で「1文で説明できる最小機能」単位を維持する。
