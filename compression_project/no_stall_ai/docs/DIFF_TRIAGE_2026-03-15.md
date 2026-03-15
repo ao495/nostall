@@ -131,6 +131,11 @@
   - 追加: `tests/test_ui_action_payload_v01.py` / `tests/test_build_top_research_chains_dashboard_v01.py`
   - 束の説明: 「ingest 済み top chains/memory を参照して要約表示し、次アクション payload を生成する最小導線」
   - テスト: `python -m pytest -q tests/test_ui_action_payload_v01.py tests/test_build_top_research_chains_dashboard_v01.py` (`6 passed`)
+- `d14866d` `feat: add research queue baseline and approved backlog bridge`
+  - 追加: `no_stall/research/research_queue_v01.py` / `no_stall/research/approved_backlog_to_research_queue_v01.py`
+  - 追加: `tests/test_research_queue_v01.py` / `tests/test_approved_backlog_to_research_queue_v01.py`
+  - 束の説明: 「summary/action で決めた候補を research queue へ投入し、approved backlog を queue 実行導線へ接続する最小基盤」
+  - テスト: `python -m pytest -q tests/test_research_queue_v01.py tests/test_approved_backlog_to_research_queue_v01.py` (`10 passed`)
 - 残タスク方針:
   - 次束も `research-loop-expansion` 内で「1文で説明できる最小機能」単位を維持する。
 
