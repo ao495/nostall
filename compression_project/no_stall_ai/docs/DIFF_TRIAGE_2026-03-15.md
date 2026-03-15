@@ -164,3 +164,14 @@
   - A) 出力強化（review/export）
   - B) summary/validation の統合要約強化
   - C) 別テーマへ移行（`ui-failure-analysis` 続き or 他）
+
+## 10. Milestone Fixed (research-loop-expansion)
+- 固定日: `2026-03-15`
+- 固定範囲:
+  - `build -> normalize -> ingest -> summarize/read -> queue bridge -> validate -> review/export`
+- 固定理由:
+  - 最小束 + テスト + triage 記録の3点で導線が一周し、研究ループの実運用下地として十分成立。
+- 次着手の優先順（別途小束で実施）:
+  - 1) `review/export` の受け手強化（review ドキュメント整形や比較表示）
+  - 2) `summary/validation` の統合出力
+  - 3) 別テーマ（`ui-failure-analysis` / `runtime-scheduler-refactor` 残件）
