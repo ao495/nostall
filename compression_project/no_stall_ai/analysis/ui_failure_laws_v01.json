@@ -1,0 +1,95 @@
+{
+  "version": "ui_failure_laws_v01",
+  "laws": {
+    "LAW_AMBIGUITY_DUPLICATE_IDENTITY": {
+      "title": "Ambiguity Duplicate Identity",
+      "summary": "同一 intent の複数候補が存在し、正しい対象の識別が必要な失敗パターン。"
+    },
+    "LAW_AMBIGUITY_PROCEDURAL_MODAL": {
+      "title": "Ambiguity Procedural Modal",
+      "summary": "modal を跨ぐ save/confirm 手順の分岐が原因の手続き的 ambiguity。"
+    },
+    "LAW_AMBIGUITY_PROCEDURAL_SINGLE_SAVE": {
+      "title": "Ambiguity Procedural Single Save",
+      "summary": "単発の save->confirm 手順に収束する最小プロシージャ型 ambiguity。"
+    },
+    "LAW_AMBIGUITY_PROCEDURAL_TOGGLE_SAVE": {
+      "title": "Ambiguity Procedural Toggle Save",
+      "summary": "toggle や tab 遷移の後に save が続く手順型 ambiguity。"
+    },
+    "LAW_IDENTITY_DRIFT_RELABEL": {
+      "title": "Identity Drift Relabel",
+      "summary": "同一ノードや周辺 UI の意味が save 後に confirm/review へ再ラベル化する drift。"
+    },
+    "LAW_DELAYED_STATE_ENABLE": {
+      "title": "Delayed State Enable",
+      "summary": "enabled/disabled の状態遷移が遅れる state-delay 型。"
+    },
+    "LAW_DELAYED_CONTENT_READY": {
+      "title": "Delayed Content Ready",
+      "summary": "label/option/translation など content の準備遅延が支配的な型。"
+    },
+    "LAW_DELAYED_SUBTREE_READY": {
+      "title": "Delayed Subtree Ready",
+      "summary": "subtree や iframe-like な構造出現が遅れる DOM-delay 型。"
+    },
+    "LAW_DELAYED_PROCEDURAL_FLOW": {
+      "title": "Delayed Procedural Flow",
+      "summary": "modal/review/confirm など手続き段階の進行が遅れる flow-delay 型。"
+    },
+    "LAW_FLICKER_VISIBILITY": {
+      "title": "Flicker Visibility",
+      "summary": "可視性や候補数が短周期で揺れる flicker 型。"
+    },
+    "LAW_SHADOW_OBSERVATION_BOUNDARY": {
+      "title": "Shadow Observation Boundary",
+      "summary": "shadow-like な観測境界により UI が薄く見える型。"
+    }
+  },
+  "subtype_to_laws": {
+    "duplicate_tab": [
+      "LAW_AMBIGUITY_DUPLICATE_IDENTITY"
+    ],
+    "duplicate_save_buttons": [
+      "LAW_AMBIGUITY_DUPLICATE_IDENTITY"
+    ],
+    "transient_duplicate_subtree": [
+      "LAW_AMBIGUITY_DUPLICATE_IDENTITY",
+      "LAW_DELAYED_SUBTREE_READY"
+    ],
+    "modal_save_flow": [
+      "LAW_AMBIGUITY_PROCEDURAL_MODAL"
+    ],
+    "single_save_confirm": [
+      "LAW_AMBIGUITY_PROCEDURAL_SINGLE_SAVE"
+    ],
+    "toggle_then_save": [
+      "LAW_AMBIGUITY_PROCEDURAL_TOGGLE_SAVE"
+    ],
+    "dynamic_relabel_after_save": [
+      "LAW_IDENTITY_DRIFT_RELABEL"
+    ],
+    "iframe_like_relabel": [
+      "LAW_IDENTITY_DRIFT_RELABEL",
+      "LAW_DELAYED_SUBTREE_READY"
+    ],
+    "delayed_state_enable": [
+      "LAW_DELAYED_STATE_ENABLE"
+    ],
+    "delayed_content_ready": [
+      "LAW_DELAYED_CONTENT_READY"
+    ],
+    "delayed_subtree_ready": [
+      "LAW_DELAYED_SUBTREE_READY"
+    ],
+    "delayed_procedural_flow": [
+      "LAW_DELAYED_PROCEDURAL_FLOW"
+    ],
+    "flicker_select_visibility": [
+      "LAW_FLICKER_VISIBILITY"
+    ],
+    "shadow_like_subtree": [
+      "LAW_SHADOW_OBSERVATION_BOUNDARY"
+    ]
+  }
+}
