@@ -101,3 +101,14 @@
 ## 6. Active Next
 - active: `runtime-scheduler-refactor`
 - 実行計画: `docs/NEXT_RUNTIME_SCHEDULER_REFACTOR_2026-03-15.md`
+
+## 7. Progress Log (ui-failure-analysis)
+- `1d7bb64` `feat: add ui failure compare and classifier v01 baseline`
+  - 追加: `ui_failure_compare_v01` / `ui_failure_feature_extractor_v01` / `ui_failure_classifier_v01`
+  - テスト: `python -m pytest -q tests/test_ui_failure_compare_v01.py tests/test_ui_failure_classifier_v01.py` (`8 passed`)
+- `b0c8b0e` `feat: add ui failure law mapping and report baseline`
+  - 追加: `ui_failure_law_mapper_v01` / `ui_failure_law_report_v01` / `ui_failure_laws_v01.json`
+  - テスト: `python -m pytest -q tests/test_ui_failure_law_mapper_v01.py tests/test_ui_failure_law_report_v01.py` (`2 passed`)
+- 残タスク方針:
+  - `ui-failure-analysis` は引き続き「1文で説明できる束」単位で小コミット化する。
+  - 束が大きくなる場合は `research-loop-expansion` 着手前にここへ分類理由を追記する。
