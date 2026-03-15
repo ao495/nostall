@@ -40,6 +40,7 @@
 - `no_stall/zero_inference/*.py`（推論実装変更の一部）
 - `tests/test_execution_sandbox_v01.py`
 - `tests/test_parallel_decision_pipeline_v061.py`
+- `tests/test_runtime_search_events_v01.py`（`sandbox.runtime.search.events` の共通正規化テスト。現時点では D1/D2/D3 への所属を確定しないため保留）
 
 ### 破棄
 - `temp/**`（すべて一時生成物）
