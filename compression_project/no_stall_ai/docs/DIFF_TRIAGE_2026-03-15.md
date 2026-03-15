@@ -1,0 +1,102 @@
+# DIFF_TRIAGE_2026-03-15
+
+## 0. 方針
+- 目的: 残差分を `保留 / 破棄 / 後回し` に機械分類し、次アクションを固定する。
+- 対象: `git status --short` 時点の未コミット差分。
+- 注意: この文書は「分類のみ」。削除・退避は未実行。
+
+## 1. サマリ（上位ディレクトリ）
+- `no_stall`: 490
+- `tests`: 179
+- `scripts`: 113
+- `temp`: 55
+- `docs`: 44
+- `analysis`: 25
+- その他: 7
+
+## 2. 機械分類ルール
+- 保留:
+  - 近いうちに触る可能性が高い未完成コード。
+  - 削除すると痛いが、今は主線に混ぜないもの。
+- 破棄:
+  - 再生成可能な一時生成物、実行ログ、ローカル一時ファイル。
+- 後回し:
+  - 価値はあるが P0 主線とは別テーマでまとめるべきもの。
+
+## 3. 分類結果（パターン単位）
+
+### 主線対象外（このrepoの整理対象外）
+- `../../VirtualDesktop` — 別ワークツリー差分。NoStall主線の管理対象外。
+- `../nostall-clean-tmp` — 一時検証用ワークツリー。主線対象外。
+- `../../excel_analyzer` — 別プロジェクト。主線対象外。
+- `../../no-stall` — 別プロジェクト。主線対象外。
+- `../../wordsercher` — 別プロジェクト。主線対象外。
+- `nostall-cursor` — 別ワークツリー扱い。主線対象外。
+- 方針: 「削除」ではなく「見ない」を決める。NoStall主線の差分判断から除外する。
+
+### 保留
+- `no_stall/sandbox/*.py`（実行環境系の変更）
+- `no_stall/scheduler/*.py`（スケジューラ実装変更）
+- `no_stall/zero_inference/*.py`（推論実装変更の一部）
+- `tests/test_execution_sandbox_v01.py`
+- `tests/test_parallel_decision_pipeline_v061.py`
+
+### 破棄
+- `temp/**`（すべて一時生成物）
+- `artifacts/p0_batch_last.json`
+- `artifacts/p0_batch_last.md`
+- `artifacts/p0_batch_history.jsonl`
+- `artifacts/law001_dashboard_last.json`
+- `artifacts/law001_dashboard_last.md`
+- `artifacts/law002_monitor_last.json`
+- `artifacts/law003_alert_last.json`
+- `artifacts/law_monitor_events.jsonl`
+- `artifacts/law_alert_events.jsonl`
+- `../../VirtualDesktop`（外部ワークツリー差分）
+- `../nostall-clean-tmp`（外部ワークツリー差分）
+- `../../excel_analyzer`（外部ワークツリー差分）
+- `../../no-stall`（外部ワークツリー差分）
+- `../../wordsercher`（外部ワークツリー差分）
+
+### 後回し
+- `ui-failure-analysis`
+  - `analysis/ui_failure_*`
+  - `analysis/driver/**`
+  - `tests/test_ui_failure_*`
+  - 次の独立コミット候補: `next: ui-failure-analysis`
+- `research-loop-expansion`
+  - `no_stall/research/**` の大量差分
+  - `docs/*.md` のうち研究設計系（`UI_*`, `V20_*`, `V21_*`, `adapter_*` など）
+  - `scripts/*research*`, `scripts/*selection*`, `scripts/*physics*` 系の追加群
+  - `tests/test_build_*`, `tests/test_run_*` の研究拡張群
+  - 次の独立コミット候補: `next: research-loop-expansion`
+- `runtime-scheduler-refactor`
+  - `no_stall/scheduler/**` の変更群
+  - `no_stall/sandbox/**` の変更群
+  - `no_stall/zero_inference/**` の変更群
+  - `scripts/*scheduler*`, `scripts/*runtime*`, `scripts/*ui_plan*` 系の追加群
+  - `tests/test_scheduler_*`, `tests/test_runtime_*` の拡張群
+  - 次の独立コミット候補: `next: runtime-scheduler-refactor`
+- その他後回し
+  - `goals` 配下差分
+  - `scripts` / `tests` のテーマ未確定分
+
+## 4. 次アクション（推奨順）
+1. 破棄候補のうち `temp/**` と `artifacts/law*`, `artifacts/p0_batch_*` を先に削除。
+2. 外部ワークツリー差分（`../..` など）はこの repo の整理対象外として除外管理。
+3. 後回しをテーマ別に分割:
+   - `next: ui-failure-analysis`
+   - `next: research-loop-expansion`
+   - `next: runtime-scheduler-refactor`
+4. 保留は現状維持し、次着手時に小さな救出コミットへ昇格。
+
+## 5. 実施ログ
+- [x] `artifacts/law*` と `artifacts/p0_batch_*` を削除（再生成可能分のみ）
+- [x] `temp/**` を削除
+- [x] 外部ワークツリー差分を `主線対象外` として定義
+- [x] 後回しを3テーマへ束ね
+- [x] 次着手テーマを `runtime-scheduler-refactor` に固定
+
+## 6. Active Next
+- active: `runtime-scheduler-refactor`
+- 実行計画: `docs/NEXT_RUNTIME_SCHEDULER_REFACTOR_2026-03-15.md`
