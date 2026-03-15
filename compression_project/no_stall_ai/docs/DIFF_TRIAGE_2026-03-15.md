@@ -126,5 +126,10 @@
   - 追加: `no_stall/research/run_memory_ingest_v01.py` / `tests/test_run_memory_ingest_v01.py`
   - 束の説明: 「top chains 由来の memory rows を DuckDB へ ingest する最小実行導線」
   - テスト: `python -m pytest -q tests/test_run_memory_ingest_v01.py` (`1 passed`)
+- `c99e721` `feat: add top chains summary dashboard with action payloads`
+  - 追加: `no_stall/research/ui_action_payload_v01.py` / `no_stall/research/build_top_research_chains_dashboard_v01.py`
+  - 追加: `tests/test_ui_action_payload_v01.py` / `tests/test_build_top_research_chains_dashboard_v01.py`
+  - 束の説明: 「ingest 済み top chains/memory を参照して要約表示し、次アクション payload を生成する最小導線」
+  - テスト: `python -m pytest -q tests/test_ui_action_payload_v01.py tests/test_build_top_research_chains_dashboard_v01.py` (`6 passed`)
 - 残タスク方針:
   - 次束も `research-loop-expansion` 内で「1文で説明できる最小機能」単位を維持する。
