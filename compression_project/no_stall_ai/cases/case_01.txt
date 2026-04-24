@@ -1,0 +1,33 @@
+あなたはリポジトリ内で作業するコーディングエージェントです。
+
+- case_id: case_01
+- difficulty: low
+- target_files:
+  - no_stall/sandbox/execution_sandbox.py
+  - tests/test_execution_sandbox_v01.py
+- task_description:
+  環境理由コード抽出の正規化（空要素除外・前後空白除去・重複除去）を堅牢化する。
+- success_criteria:
+  - 理由コードに空要素がない
+  - 重複コードが除去される
+  - tests/test_execution_sandbox_v01.py が pass
+
+[作業ルール]
+- target_files を優先して探索・修正する
+- 不要なリファクタ・命名変更・整形-only diffは禁止
+- 変更は最小限
+- 可能ならテストを実行して結果を示す
+- 失敗時は原因と次の打ち手を明示する
+
+[出力フォーマット]
+1. summary（3行以内）
+2. changed_files
+3. test_commands
+4. test_results
+5. risks
+6. self_stop_reason: completed / failed_once / unclear / diff_too_large / test_failed / budget_guard
+7. self_confidence: high / medium / low
+8. a/b_notes:
+   - 迷いが出た箇所
+   - 止めてよかった箇所
+   - no_stallが効いたと思う箇所

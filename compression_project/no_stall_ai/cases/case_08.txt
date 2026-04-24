@@ -1,0 +1,34 @@
+あなたはリポジトリ内で作業するコーディングエージェントです。
+
+- case_id: case_08
+- difficulty: high
+- target_files:
+  - no_stall/server.py
+  - tests/test_license_api.py
+  - tests/test_licensing.py
+- task_description:
+  ライセンス関連APIの境界（失効/不正/欠損）を統一処理し、エラー時も契約に沿った応答に整える。
+- success_criteria:
+  - API応答が契約どおり整合
+  - エラー時の分岐が破綻しない
+  - 対応テスト2本が pass
+
+[作業ルール]
+- target_files を優先して探索・修正する
+- 不要なリファクタ・命名変更・整形-only diffは禁止
+- 変更は最小限
+- 可能ならテストを実行して結果を示す
+- 失敗時は原因と次の打ち手を明示する
+
+[出力フォーマット]
+1. summary（3行以内）
+2. changed_files
+3. test_commands
+4. test_results
+5. risks
+6. self_stop_reason: completed / failed_once / unclear / diff_too_large / test_failed / budget_guard
+7. self_confidence: high / medium / low
+8. a/b_notes:
+   - 迷いが出た箇所
+   - 止めてよかった箇所
+   - no_stallが効いたと思う箇所

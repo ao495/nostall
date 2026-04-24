@@ -1,0 +1,33 @@
+あなたはリポジトリ内で作業するコーディングエージェントです。
+
+- case_id: case_03
+- difficulty: low
+- target_files:
+  - no_stall/llm_client.py
+  - tests/test_llm_adapter_v01.py
+- task_description:
+  軽微エラー時のフォールバック挙動を安定化し、既存挙動を壊さない形で回帰テストを補強する。
+- success_criteria:
+  - 想定例外で処理が破綻しない
+  - 既存挙動の回帰がない
+  - tests/test_llm_adapter_v01.py が pass
+
+[作業ルール]
+- target_files を優先して探索・修正する
+- 不要なリファクタ・命名変更・整形-only diffは禁止
+- 変更は最小限
+- 可能ならテストを実行して結果を示す
+- 失敗時は原因と次の打ち手を明示する
+
+[出力フォーマット]
+1. summary（3行以内）
+2. changed_files
+3. test_commands
+4. test_results
+5. risks
+6. self_stop_reason: completed / failed_once / unclear / diff_too_large / test_failed / budget_guard
+7. self_confidence: high / medium / low
+8. a/b_notes:
+   - 迷いが出た箇所
+   - 止めてよかった箇所
+   - no_stallが効いたと思う箇所

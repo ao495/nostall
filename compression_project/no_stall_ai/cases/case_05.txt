@@ -1,0 +1,34 @@
+あなたはリポジトリ内で作業するコーディングエージェントです。
+
+- case_id: case_05
+- difficulty: mid
+- target_files:
+  - no_stall/router.py
+  - no_stall/anomaly_engine_v1.py
+  - tests/test_router_light_retry_v11.py
+- task_description:
+  bool解釈（None/空文字/"true"/"false"/"1"/"0"）の整合を router と anomaly で統一し、回帰テストを追加する。
+- success_criteria:
+  - router/anomaly の bool 解釈が一致
+  - 追加した境界テストが通る
+  - tests/test_router_light_retry_v11.py が pass
+
+[作業ルール]
+- target_files を優先して探索・修正する
+- 不要なリファクタ・命名変更・整形-only diffは禁止
+- 変更は最小限
+- 可能ならテストを実行して結果を示す
+- 失敗時は原因と次の打ち手を明示する
+
+[出力フォーマット]
+1. summary（3行以内）
+2. changed_files
+3. test_commands
+4. test_results
+5. risks
+6. self_stop_reason: completed / failed_once / unclear / diff_too_large / test_failed / budget_guard
+7. self_confidence: high / medium / low
+8. a/b_notes:
+   - 迷いが出た箇所
+   - 止めてよかった箇所
+   - no_stallが効いたと思う箇所

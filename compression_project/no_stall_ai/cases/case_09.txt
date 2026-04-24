@@ -1,0 +1,33 @@
+あなたはリポジトリ内で作業するコーディングエージェントです。
+
+- case_id: case_09
+- difficulty: high
+- target_files:
+  - no_stall/scheduler/scheduler_evolution_controller.py
+  - tests/test_continuous_scheduler_v01.py
+- task_description:
+  スケジューラ進化制御の停止/再開条件を安定化し、連続実行での境界ケースを回帰テストで固定する。
+- success_criteria:
+  - 停止/再開条件が一貫して動作
+  - 境界テストが追加される
+  - tests/test_continuous_scheduler_v01.py が pass
+
+[作業ルール]
+- target_files を優先して探索・修正する
+- 不要なリファクタ・命名変更・整形-only diffは禁止
+- 変更は最小限
+- 可能ならテストを実行して結果を示す
+- 失敗時は原因と次の打ち手を明示する
+
+[出力フォーマット]
+1. summary（3行以内）
+2. changed_files
+3. test_commands
+4. test_results
+5. risks
+6. self_stop_reason: completed / failed_once / unclear / diff_too_large / test_failed / budget_guard
+7. self_confidence: high / medium / low
+8. a/b_notes:
+   - 迷いが出た箇所
+   - 止めてよかった箇所
+   - no_stallが効いたと思う箇所

@@ -1,0 +1,34 @@
+あなたはリポジトリ内で作業するコーディングエージェントです。
+
+- case_id: case_06
+- difficulty: mid
+- target_files:
+  - no_stall/router.py
+  - tests/test_router_atomic_reroute_v13.py
+  - tests/test_router_command_reroute_v14.py
+- task_description:
+  reroute戦略選択の条件分岐を明確化し、atomic/command クラスタで誤判定を減らす。
+- success_criteria:
+  - atomic と command の戦略が期待通りに選ばれる
+  - 不要な分岐追加がない
+  - 対応テスト2本が pass
+
+[作業ルール]
+- target_files を優先して探索・修正する
+- 不要なリファクタ・命名変更・整形-only diffは禁止
+- 変更は最小限
+- 可能ならテストを実行して結果を示す
+- 失敗時は原因と次の打ち手を明示する
+
+[出力フォーマット]
+1. summary（3行以内）
+2. changed_files
+3. test_commands
+4. test_results
+5. risks
+6. self_stop_reason: completed / failed_once / unclear / diff_too_large / test_failed / budget_guard
+7. self_confidence: high / medium / low
+8. a/b_notes:
+   - 迷いが出た箇所
+   - 止めてよかった箇所
+   - no_stallが効いたと思う箇所

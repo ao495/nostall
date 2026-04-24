@@ -1,0 +1,33 @@
+あなたはリポジトリ内で作業するコーディングエージェントです。
+
+- case_id: case_07
+- difficulty: mid
+- target_files:
+  - no_stall/memory/memory_manager.py
+  - tests/test_memory_manager_resolve_v01.py
+- task_description:
+  resolve時の候補優先順位と重複排除を安定化し、境界ケースの回帰テストを補強する。
+- success_criteria:
+  - 優先順位が一貫する
+  - 重複候補が安定して除去される
+  - tests/test_memory_manager_resolve_v01.py が pass
+
+[作業ルール]
+- target_files を優先して探索・修正する
+- 不要なリファクタ・命名変更・整形-only diffは禁止
+- 変更は最小限
+- 可能ならテストを実行して結果を示す
+- 失敗時は原因と次の打ち手を明示する
+
+[出力フォーマット]
+1. summary（3行以内）
+2. changed_files
+3. test_commands
+4. test_results
+5. risks
+6. self_stop_reason: completed / failed_once / unclear / diff_too_large / test_failed / budget_guard
+7. self_confidence: high / medium / low
+8. a/b_notes:
+   - 迷いが出た箇所
+   - 止めてよかった箇所
+   - no_stallが効いたと思う箇所
