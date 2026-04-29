@@ -20,6 +20,7 @@ Key design principles:
 
 import json
 import sys
+import uuid
 from pathlib import Path
 from collections import defaultdict, Counter
 from typing import Dict, List, Any, Tuple
@@ -199,9 +200,13 @@ def detect_silent_degradation(logs: List[Dict]) -> Dict[str, Any]:
 
     This is a CRITICAL blind spot: system appears healthy (low fallback)
     but is actually heavily relying on fallback.
+
+    Enhanced detection (v02 prep):
+      - fallback_ratio > 30%: WARNING (masking failure)
+      - fallback_ratio > 70%: CRITICAL (system mostly broken, hiding it)
     """
     if not logs:
-        return {"risk_score": 0.0, "masking_failure": False}
+        return {"risk_score": 0.0, "masking_failure": False, "critical_severity": False}
 
     # Group by operation: count fallback vs execute
     op_stats = defaultdict(lambda: {"execute": 0, "fallback": 0})
@@ -216,6 +221,7 @@ def detect_silent_degradation(logs: List[Dict]) -> Dict[str, Any]:
     # Detect: operation with high fallback ratio but low overall visibility
     risk_score = 0.0
     masking_ops = []
+    critical_operations = []
 
     for op, stats in op_stats.items():
         total = stats["execute"] + stats["fallback"]
@@ -224,21 +230,36 @@ def detect_silent_degradation(logs: List[Dict]) -> Dict[str, Any]:
 
         fallback_ratio = stats["fallback"] / total
 
-        # If fallback ratio > 30% and operation is used, it's masking failure
+        # Enhanced detection: distinguish WARNING vs CRITICAL
         if fallback_ratio > 0.3:
             # Score based on how much fallback is being used
             risk_contribution = min(1.0, (fallback_ratio - 0.3) * 2)
             risk_score = max(risk_score, risk_contribution)
-            masking_ops.append({
-                "operation": op,
-                "fallback_ratio": round(fallback_ratio, 2),
-                "total_requests": total
-            })
+
+            severity = "WARNING"
+            if fallback_ratio > 0.7:
+                severity = "CRITICAL"
+                critical_operations.append({
+                    "operation": op,
+                    "fallback_ratio": round(fallback_ratio, 2),
+                    "total_requests": total,
+                    "severity": severity,
+                    "reason": "Primary operation failing >70% of time, system mostly hidden"
+                })
+            else:
+                masking_ops.append({
+                    "operation": op,
+                    "fallback_ratio": round(fallback_ratio, 2),
+                    "total_requests": total,
+                    "severity": severity
+                })
 
     return {
         "risk_score": risk_score,
-        "masking_failure": len(masking_ops) > 0,
+        "masking_failure": len(masking_ops) > 0 or len(critical_operations) > 0,
         "affected_operations": masking_ops,
+        "critical_severity": len(critical_operations) > 0,
+        "critical_operations": critical_operations,
     }
 
 
@@ -382,17 +403,21 @@ def get_suggestions(pattern_name: str, metrics: Dict, logs: List[Dict] = None) -
 # HEALTH SCORE CALCULATION
 # ============================================================================
 
-def calculate_health_score(anomalies: Dict, metrics: Dict) -> int:
+def calculate_health_score(anomalies: Dict, metrics: Dict, critical_degradation: bool = False) -> int:
     """
     Calculate health score 0-100.
 
     Design principle: Use hard caps for CRITICAL anomalies.
+    - Critical silent degradation (>70% fallback) = CAP at 25 (SEVERE)
     - Escalation or repeated_fallback triggered = IMMEDIATE CAP at 60 or 40
     - Other anomalies use weighted reduction
     """
     score = 100
 
     # IMMEDIATE CAPS (system breakdown)
+    if critical_degradation:
+        return 25  # SEVERE: system mostly broken, hiding it via fallback
+
     if metrics["escalation_rate"] > 0:
         return 60  # CRITICAL: system gave up on fallback
 
@@ -507,6 +532,7 @@ def generate_json_report(
         ],
 
         "fallback_is_masking_failure": degradation["masking_failure"],
+        "critical_degradation_severity": degradation.get("critical_severity", False),
         "degradation_details": degradation,
 
         "logs_analyzed": metrics["total_logs"],
@@ -575,9 +601,20 @@ def generate_markdown_report(
 **fallback_is_masking_failure:** {str(degradation['masking_failure']).upper()}
 
 """
-    if degradation['masking_failure']:
+    if degradation.get('critical_severity', False) and degradation.get('critical_operations'):
         report += f"""
-⚠️ **ALERT:** System is HIDING failures via fallback.
+[SEVERE] System is MOSTLY BROKEN but hiding it via fallback
+
+Critical operations (>70% fallback):
+"""
+        for op_info in degradation['critical_operations']:
+            report += f"  - {op_info['operation']}: {op_info['fallback_ratio']*100:.0f}% fallback (n={op_info['total_requests']})\n"
+            report += f"    Reason: {op_info['reason']}\n"
+        report += "\n"
+
+    if degradation['affected_operations']:
+        report += f"""
+⚠️ **WARNING:** System is HIDING failures via fallback.
 
 Affected operations:
 """
@@ -613,6 +650,70 @@ Affected operations:
 
 
 # ============================================================================
+# DECISION LOGGING (for governance + v02 learning)
+# ============================================================================
+
+def log_decision(
+    health_score: int,
+    decision: Dict[str, Any],
+    metrics: Dict[str, Any],
+    anomalies: Dict[str, Any],
+    patterns: List[Tuple[str, float]],
+    degradation: Dict[str, Any],
+    log_path: str
+) -> None:
+    """
+    Log every self-check decision to decision log.
+
+    Enables:
+      - Audit trail for all tuning decisions
+      - False positive rate measurement (was CAUTION decision justified?)
+      - v02 learning data (what decisions led to good outcomes?)
+      - Compliance tracking (show governance)
+    """
+    decision_id = str(uuid.uuid4())
+
+    decision_log_entry = {
+        "decision_id": decision_id,
+        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "health_score": health_score,
+        "status": score_to_status(health_score),
+        "decision": decision["recommendation"],
+        "priority": decision["priority"],
+
+        "detected_patterns": [
+            {"pattern": name, "confidence": round(confidence, 2)}
+            for name, confidence in patterns[:3]
+        ],
+
+        "metrics": {
+            "circuit_open_rate": round(metrics["circuit_open_rate"], 2),
+            "fallback_rate": round(metrics["fallback_rate"], 4),
+            "escalation_rate": metrics["escalation_rate"],
+            "repeated_fallback_count": metrics["repeated_fallback_count"],
+            "false_positive_opens": round(metrics["false_positive_opens"], 2),
+            "recovery_success": metrics["recovery_success"],
+            "total_logs": metrics["total_logs"],
+        },
+
+        "anomalies": {k: round(v, 2) for k, v in anomalies.items()},
+
+        "fallback_is_masking_failure": degradation["masking_failure"],
+        "affected_operations": degradation.get("affected_operations", []),
+
+        "reason": decision["next_steps"],
+    }
+
+    # Append to decision log
+    decision_log_path = Path(log_path).parent / "self_check_decisions_v01.jsonl"
+    try:
+        with open(decision_log_path, 'a', encoding='utf-8') as f:
+            f.write(json.dumps(decision_log_entry) + '\n')
+    except Exception as e:
+        print(f"[WARN] Failed to write decision log: {e}", file=sys.stderr)
+
+
+# ============================================================================
 # MAIN
 # ============================================================================
 
@@ -630,10 +731,10 @@ def build_report(log_path: str) -> Dict[str, Any]:
 
     metrics = compute_metrics(logs)
     anomalies = detect_anomalies(metrics, logs)
-    patterns = match_patterns(anomalies, metrics)
-    health_score = calculate_health_score(anomalies, metrics)
-    decision = generate_decision(health_score, patterns)
     degradation = detect_silent_degradation(logs)
+    patterns = match_patterns(anomalies, metrics)
+    health_score = calculate_health_score(anomalies, metrics, critical_degradation=degradation.get("critical_severity", False))
+    decision = generate_decision(health_score, patterns)
 
     json_report = generate_json_report(logs, metrics, anomalies, health_score, patterns, decision)
     markdown_report = generate_markdown_report(metrics, anomalies, health_score, patterns, decision, degradation)
@@ -642,7 +743,12 @@ def build_report(log_path: str) -> Dict[str, Any]:
         "status": "OK",
         "json_report": json_report,
         "markdown_report": markdown_report,
-        "health_score": health_score
+        "health_score": health_score,
+        "decision": decision,
+        "metrics": metrics,
+        "anomalies": anomalies,
+        "patterns": patterns,
+        "degradation": degradation
     }
 
 
@@ -659,6 +765,17 @@ def main():
         print(f"[ERROR] {result['message']}")
         return
 
+    # Log decision for governance + v02 learning
+    log_decision(
+        health_score=result["health_score"],
+        decision=result["decision"],
+        metrics=result["metrics"],
+        anomalies=result["anomalies"],
+        patterns=result["patterns"],
+        degradation=result["degradation"],
+        log_path=log_path
+    )
+
     # Print markdown to console
     print(result["markdown_report"])
 
@@ -667,6 +784,10 @@ def main():
     with open(report_path, 'w', encoding='utf-8') as f:
         json.dump(result["json_report"], f, indent=2)
     print(f"\n[INFO] JSON report written to: {report_path}")
+
+    # Inform about decision log
+    decision_log_path = Path(log_path).parent / "self_check_decisions_v01.jsonl"
+    print(f"[INFO] Decision logged to: {decision_log_path}")
 
 
 if __name__ == "__main__":

@@ -165,7 +165,7 @@ class TestSilentDegradation:
     def test_multiple_operations(self):
         """Multiple operations tracked separately."""
         logs = []
-        # op1: 80% fallback (masking)
+        # op1: 80% fallback (CRITICAL - enhanced detection)
         for i in range(2):
             logs.append({"original_operation": "op1", "should_execute": True})
         for i in range(8):
@@ -179,8 +179,10 @@ class TestSilentDegradation:
 
         result = detect_silent_degradation(logs)
         assert result["masking_failure"] == True
-        assert len(result["affected_operations"]) == 1
-        assert result["affected_operations"][0]["operation"] == "op1"
+        # 80% fallback now goes to critical_operations (>70%)
+        assert result["critical_severity"] == True
+        assert len(result["critical_operations"]) == 1
+        assert result["critical_operations"][0]["operation"] == "op1"
 
 
 class TestAnomalyDetection:
