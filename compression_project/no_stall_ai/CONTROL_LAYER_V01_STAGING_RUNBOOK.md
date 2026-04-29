@@ -29,13 +29,37 @@ CONTROL_LAYER_V01 is an **error classification + routing + escalation system** t
 
 ---
 
+## 🤖 Self-Check Tool Overview
+
+**What it is:**
+- **NOT** a monitoring tool (just showing what's wrong)
+- **YES** a decision engine (telling you what to do)
+
+**What it does:**
+```
+Input: logs/routing_decisions_v01.jsonl (24h of observations)
+        ↓
+   [Auto-diagnosis]
+        ↓
+Output: 
+  - Health Score (0-100)
+  - Decision (Continue / Adjust / Stop)
+  - Root causes (operation X, error type Y, duration Z)
+  - Suggestions (5-10 actionable fixes)
+  - Critical flags (is fallback masking failure?)
+```
+
+---
+
 ## How to Deploy
 
 ### Prerequisites
 
-1. Code deployed to staging from commit: `control_layer_v01_fixed`
+1. Code deployed to staging from commit: `control_layer_v01_fixed_with_selfcheck`
 2. `logs/` directory exists with write permissions
-3. `scripts/build_control_layer_observation_metrics_v01.py` available
+3. Scripts available:
+   - `scripts/build_control_layer_observation_metrics_v01.py` (6 core metrics)
+   - `scripts/build_control_layer_self_check_v01.py` (decision engine)
 
 ### Initial Setup
 
@@ -46,8 +70,9 @@ mkdir -p logs/
 # Start clean (or preserve previous run for rollover analysis)
 # touch logs/routing_decisions_v01.jsonl
 
-# Generate baseline metrics (should be empty at start)
-python scripts/build_control_layer_observation_metrics_v01.py logs/routing_decisions_v01.jsonl
+# Verify self-check tool works
+python scripts/build_control_layer_self_check_v01.py logs/routing_decisions_v01.jsonl
+# (Will show "No logs found" at start, which is OK)
 ```
 
 ---
@@ -188,8 +213,42 @@ python scripts/build_control_layer_observation_metrics_v01.py logs/routing_decis
 
 ## Daily Checklist
 
-### Morning (Day 1-7)
+### Morning (Day 1-7) - Self-Check Workflow
 
+**QUICK CHECK (5 minutes):**
+
+```bash
+# Step 1: Generate self-check report (automatic diagnosis)
+python scripts/build_control_layer_self_check_v01.py logs/routing_decisions_v01.jsonl
+
+# Output:
+#  - Health Score 0-100
+#  - Decision: Continue / Adjust / Stop
+#  - Root causes + suggestions
+#  - Critical flags (fallback_is_masking_failure)
+```
+
+**DECISION (1 minute):**
+
+Look at the DECISION section in the report. It tells you exactly what to do:
+
+```
+[ ] Continue staging     ← health_score >= 70, no critical issues
+[ ] Adjust configuration ← health_score 50-70, tuning needed
+[ ] Stop and investigate ← health_score < 50, critical issues
+```
+
+**DETAILED REVIEW (if needed):**
+
+If decision is "Adjust" or "Stop":
+1. Read the "ISSUES DETECTED" section
+2. Review "Suggested Actions" 
+3. Check "fallback_is_masking_failure" flag
+4. Report to dev team with the JSON report (self_check_report_v01.json)
+
+---
+
+**Old workflow (for reference):**
 ```
 [ ] Check logs exist and have new entries
 [ ] Run: python scripts/build_control_layer_observation_metrics_v01.py
@@ -197,6 +256,8 @@ python scripts/build_control_layer_observation_metrics_v01.py logs/routing_decis
 [ ] Check for any ALERT thresholds
 [ ] If alerts: escalate to dev team immediately
 ```
+
+**NEW workflow replaces this completely** - self-check tool does all the analysis.
 
 ### Each metric check
 
