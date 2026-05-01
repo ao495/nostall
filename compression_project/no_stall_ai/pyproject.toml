@@ -25,6 +25,10 @@ examples = []
 [project.scripts]
 mini-os = "mini_os_cli:main"
 nostall = "nostall_launcher:main"
+nostall-nl = "no_stall.nl_cli.cli_v01:main"
+nostall-repair = "no_stall.nl_cli.repair_cli_v01:main"
+nostall-mini = "no_stall.mini_orchestrator_cli:main"
+ns = "no_stall_launcher.cli:main"
 
 [project.entry-points."pytest11"]
 # no_stall_smoke = "no_stall.pytest_smoke"
@@ -34,5 +38,8 @@ minversion = "8.0"
 addopts = "-ra -p no:no-stall-ai-1.1.0"
 markers = [
     "smoke: Run smoke test subset",
+    "regression: Run regression-focused test subset",
+    "e2e: Run end-to-end tests that depend on external integrations",
+    "slow: Run tests with longer runtime",
 ]
 testpaths = ["tests"]
