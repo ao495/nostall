@@ -3,6 +3,7 @@ from .local_observer_v01 import build_local_observer_v01
 from .local_observer_v02 import build_local_observer_v02
 from .local_observer_v03 import build_local_observer_v03
 from .mini_daemon_v01 import run_mini_daemon_once_v01
+from .mini_daemon_v02 import run_mini_daemon_once_v02
 
 __all__ = [
     "ObservationLoggerV01",
@@ -10,4 +11,5 @@ __all__ = [
     "build_local_observer_v02",
     "build_local_observer_v03",
     "run_mini_daemon_once_v01",
+    "run_mini_daemon_once_v02",
 ]
