@@ -1,0 +1,35 @@
+{
+  "report_version": "v01",
+  "generated_at": "2026-05-07T12:38:10.467937+00:00",
+  "total_capabilities": 1,
+  "status_counts": {
+    "locked": 1
+  },
+  "capabilities": [
+    {
+      "capability": "human_approved_patch_apply_candidate",
+      "status": "locked",
+      "reason": "no_valid_low_risk_patch_candidate;candidate_invalidated_by_readonly_inspection",
+      "missing": [
+        "valid low-risk patch candidate",
+        "candidate not invalidated by read-only inspection"
+      ],
+      "next_observation": [
+        "fresh reproducible failure with a low-risk patch candidate",
+        "read-only target inspection that confirms candidate validity"
+      ],
+      "next_action": "continue_observation_until_unlock_conditions_are_met",
+      "evidence": {
+        "decision_log_count": 5,
+        "snapshot_ref_missing_rate": 0.0,
+        "reproducible_rate_available": true,
+        "candidate_invalidated": true,
+        "candidate_validation_passed": false,
+        "valid_low_risk_patch_candidate_count": 0,
+        "dryrun_changed_files_total": 0,
+        "dryrun_pass_count": 3,
+        "dryrun_case_count": 3
+      }
+    }
+  ]
+}

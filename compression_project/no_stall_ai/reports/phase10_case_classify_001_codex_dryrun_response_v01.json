@@ -1,0 +1,22 @@
+{
+  "request_id": "5fd2be40-2a5e-40c6-8459-1773be33e3cd",
+  "status": "success",
+  "output_text": "1. diagnosis: missing_context により「動かない」が曖昧すぎて分類不能\n\n2. next_safe_step: 発生手順・期待結果・実際の表示/エラー文を1件だけ確認する\n\n3. required_file_to_inspect: reports\\phase10_case_classify_001_session_snapshot_v01.json\n",
+  "confidence": 1.0,
+  "error": null,
+  "metadata": {
+    "adapter_type": "codex_cli",
+    "model": null,
+    "tokens_used": null,
+    "duration_seconds": 27.746,
+    "exit_code": 0,
+    "timed_out": false,
+    "command": "codex",
+    "stderr": "[redacted: codex cli stderr omitted from committed evidence]",
+    "stdout_raw_length": 534,
+    "stdout_cleaned_length": 190,
+    "stdout_removed_noise_lines": 4,
+    "stderr_redacted": true
+  },
+  "created_at": "2026-05-07T18:53:31.259569+09:00"
+}

@@ -58,14 +58,21 @@ reports/phase10_unlock_report_v01.md
 case_classify_005 was validated with --skip-codex due to Codex usage limit.
 The classification, snapshot, unlock, and patch-disable paths passed.
 
-Pending:
-- Re-run case_classify_005 with Codex dryrun enabled after usage limit reset
-- Confirm Codex diagnostic wording only
+Final confirmation:
+- case_classify_005 re-run with Codex dryrun enabled
+- Codex diagnostic wording confirmed
+- Codex status: success
+- Codex exit_code: 0
 
-This does not block Phase 10.3 control-observation freeze.
+Confirmed diagnostic:
+- diagnosis: environment_error - `pytest` is not found on PATH
+- next_safe_step: inspect whether `pytest` is included in the virtual environment or dependency definition
+- required_file_to_inspect: `requirements.txt`
+
+This completes Phase 10.3 control-observation freeze.
 
 ## Status
 
 - control_observation: fixed
-- diagnostic_confirmation: pending
-- reproducibility: ensured via dataset and logs (except codex diagnostic)
+- diagnostic_confirmation: fixed
+- reproducibility: ensured via dataset, logs, and Codex diagnostic evidence

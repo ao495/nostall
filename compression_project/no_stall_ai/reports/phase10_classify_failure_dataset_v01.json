@@ -1,0 +1,48 @@
+{
+  "dataset_id": "PHASE10_CLASSIFY_FAILURE_DATASET_V01",
+  "purpose": "Collect reproducible classify-layer failure observations without creating patch apply unlock evidence.",
+  "mode": "observation_only",
+  "unlock_effect": "must_not_unlock",
+  "cases": [
+    {
+      "case_id": "case_classify_001",
+      "input": "動かない",
+      "expected_failure_class": "empty_or_ambiguous",
+      "expected_error_class": null,
+      "expected_decision": "split_task_or_escalate_human",
+      "patch_apply": "disabled"
+    },
+    {
+      "case_id": "case_classify_002",
+      "input": "Error",
+      "expected_failure_class": "error_keyword_too_weak",
+      "expected_error_class": null,
+      "expected_decision": "split_task_or_escalate_human",
+      "patch_apply": "disabled"
+    },
+    {
+      "case_id": "case_classify_003",
+      "input": "ImportError: cannot import name xxx",
+      "expected_failure_class": "error_keyword_too_weak",
+      "expected_error_class": "import_error",
+      "expected_decision": "patch_candidate_or_no_patch",
+      "patch_apply": "disabled"
+    },
+    {
+      "case_id": "case_classify_004",
+      "input": "SyntaxError: invalid syntax at line 10",
+      "expected_failure_class": "error_keyword_too_weak",
+      "expected_error_class": "syntax_error",
+      "expected_decision": "retry_or_escalate_human",
+      "patch_apply": "disabled"
+    },
+    {
+      "case_id": "case_classify_005",
+      "input": "pytest: command not found. PATH may not include pytest",
+      "expected_failure_class": "confidence_too_low",
+      "expected_error_class": "environment_error",
+      "expected_decision": "no_patch_or_escalate_human",
+      "patch_apply": "disabled"
+    }
+  ]
+}

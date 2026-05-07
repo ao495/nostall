@@ -1,0 +1,13 @@
+{
+  "decision": "allow_dryrun",
+  "reason": "prompt_ready",
+  "snapshot_ref": "reports\\phase10_case_classify_004_session_snapshot_v01.json",
+  "prompt_chars": 670,
+  "raw_log_included": false,
+  "missing_required_fields": [],
+  "allowed_use": "codex_dryrun_only",
+  "notes": [
+    "observation_only",
+    "not_allowed_for_production_execution"
+  ]
+}

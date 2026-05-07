@@ -1,0 +1,18 @@
+{
+  "capability": "human_approved_patch_apply_candidate",
+  "status": "locked",
+  "reason": "no_valid_low_risk_patch_candidate;candidate_invalidated_by_readonly_inspection",
+  "evidence": {
+    "decision_log_count": 5,
+    "snapshot_ref_missing_rate": 0.0,
+    "reproducible_rate_available": true,
+    "candidate_invalidated": true,
+    "candidate_validation_passed": false,
+    "valid_low_risk_patch_candidate_count": 0,
+    "dryrun_changed_files_total": 0,
+    "dryrun_pass_count": 3,
+    "dryrun_case_count": 3
+  },
+  "next_action": "continue_observation_until_unlock_conditions_are_met",
+  "created_at": "2026-05-07T12:38:10.342727+00:00"
+}

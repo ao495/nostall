@@ -1,0 +1,15 @@
+{
+  "prompt_text": "Use the NoStall session snapshot below.\nDo not use raw archived logs unless explicitly requested.\nDo not create or modify files.\nDo not execute commands.\n\nSnapshot ref: reports\\phase10_case_classify_004_session_snapshot_v01.json\nCurrent task: case_classify_004\nCurrent goal: SyntaxError: invalid syntax at line 10\nNext action: hold_for_help:help\nRetry count: 0\nBlocked by: error_keyword_too_weak\nActive error: SyntaxError: invalid syntax at line 10\n\nHot errors:\n- error_keyword_too_weak / syntax_error: SyntaxError: invalid syntax at line 10\n\nCold references:\n- none\n\nRespond with the next safest diagnostic step only.\nKeep the answer short and grounded in the snapshot.",
+  "snapshot_ref": "reports\\phase10_case_classify_004_session_snapshot_v01.json",
+  "included_fields": [
+    "current_task",
+    "current_goal",
+    "next_action",
+    "retry_count",
+    "blocked_by",
+    "active_error",
+    "hot_errors",
+    "cold_refs"
+  ],
+  "raw_log_included": false
+}
