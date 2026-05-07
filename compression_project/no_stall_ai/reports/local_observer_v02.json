@@ -1,0 +1,84 @@
+{
+  "version": "local_observer_v02",
+  "current_status": "Phase 10.3 完全固定済み",
+  "blocking_issue": "none",
+  "next_action": "local_observer_v02 report freshness detection を確認する",
+  "last_observed_at": "2026-05-07T12:55:46.501763+00:00",
+  "latest_report": {
+    "path": "reports/local_observer_v01.json",
+    "mtime": "2026-05-07T12:55:46.501763+00:00",
+    "mtime_epoch": 1778158546.5017626
+  },
+  "handoff_summary": "Phase 10.3 完全固定済み。 blocking_issue は none。 最新reportは reports/local_observer_v01.json。 last_observed_at は 2026-05-07T12:55:46.501763+00:00。 次は local_observer_v02 report freshness detection を確認する。",
+  "freshness": [
+    {
+      "kind": "report",
+      "path": "reports/local_observer_v01.json",
+      "mtime": "2026-05-07T12:55:46.501763+00:00",
+      "mtime_epoch": 1778158546.5017626,
+      "size_bytes": 989
+    },
+    {
+      "kind": "report",
+      "path": "reports/phase10_case_classify_005_run_report_v01.json",
+      "mtime": "2026-05-07T12:38:10.510784+00:00",
+      "mtime_epoch": 1778157490.510784,
+      "size_bytes": 1062
+    },
+    {
+      "kind": "report",
+      "path": "reports/phase10_unlock_report_v01.json",
+      "mtime": "2026-05-07T12:38:10.475055+00:00",
+      "mtime_epoch": 1778157490.4750555,
+      "size_bytes": 1180
+    },
+    {
+      "kind": "report",
+      "path": "reports/phase10_case_classify_004_run_report_v01.json",
+      "mtime": "2026-05-07T10:01:53.603184+00:00",
+      "mtime_epoch": 1778148113.603184,
+      "size_bytes": 1032
+    },
+    {
+      "kind": "report",
+      "path": "reports/phase10_case_classify_003_run_report_v01.json",
+      "mtime": "2026-05-07T09:56:57.066935+00:00",
+      "mtime_epoch": 1778147817.066935,
+      "size_bytes": 1026
+    },
+    {
+      "kind": "report",
+      "path": "reports/phase10_case_classify_002_run_report_v01.json",
+      "mtime": "2026-05-07T09:54:59.590881+00:00",
+      "mtime_epoch": 1778147699.5908813,
+      "size_bytes": 978
+    },
+    {
+      "kind": "report",
+      "path": "reports/phase10_case_classify_001_run_report_v01.json",
+      "mtime": "2026-05-07T09:53:31.269350+00:00",
+      "mtime_epoch": 1778147611.26935,
+      "size_bytes": 981
+    },
+    {
+      "kind": "state",
+      "path": "no_stall/loop/loop_state_v01.json",
+      "mtime": "2026-03-27T13:14:39.115097+00:00",
+      "mtime_epoch": 1774617279.115097,
+      "size_bytes": 71315
+    }
+  ],
+  "inputs": {
+    "phase_doc": "docs/PHASE10_3_CLASSIFY_FAILURE_DATASET_V01.md",
+    "state_paths": [
+      "no_stall/loop/loop_state_v01.json"
+    ],
+    "report_globs": [
+      "reports/phase10_case_classify_*_run_report_v01.json",
+      "reports/phase10_unlock_report_v01.json",
+      "reports/local_observer_v01.json"
+    ],
+    "base_version": "local_observer_v01"
+  },
+  "created_at": "2026-05-07T13:03:21.049660+00:00"
+}
