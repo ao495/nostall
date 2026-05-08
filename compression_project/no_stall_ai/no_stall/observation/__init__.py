@@ -7,6 +7,7 @@ from .mini_daemon_v01 import run_mini_daemon_once_v01
 from .mini_daemon_v02 import run_mini_daemon_once_v02
 from .resume_command_v01 import build_resume_command_v01
 from .resume_command_v02 import build_resume_command_v02
+from .resume_command_v03 import build_resume_command_v03
 
 __all__ = [
     "ObservationLoggerV01",
@@ -18,4 +19,5 @@ __all__ = [
     "run_mini_daemon_once_v02",
     "build_resume_command_v01",
     "build_resume_command_v02",
+    "build_resume_command_v03",
 ]
