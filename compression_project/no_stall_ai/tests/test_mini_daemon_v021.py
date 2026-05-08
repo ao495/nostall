@@ -64,6 +64,8 @@ def test_corrupt_state_recovers_from_latest_log_row(tmp_path: Path) -> None:
     assert state["previous_latest_report_path"] == "reports/local_observer_v04.json"
     assert state["last_change_detected"] is True
     assert state["recovered_from_log"] is True
+    assert state["recovery_source"] == "mini_daemon_log"
+    assert state["recovery_entries_used"] == 1
 
 
 def test_wrong_version_recovers_from_log_instead_of_migrating(tmp_path: Path) -> None:
@@ -87,6 +89,7 @@ def test_wrong_version_recovers_from_log_instead_of_migrating(tmp_path: Path) ->
     state = load_mini_daemon_state_v021(state_json, log_jsonl=log_jsonl)
     assert state["version"] == STATE_VERSION_V021
     assert state["previous_latest_report_path"] == "reports/from_log.json"
+    assert state["recovery_entries_used"] == 1
 
 
 def test_run_once_uses_recovered_state_from_log(tmp_path: Path) -> None:

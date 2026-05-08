@@ -98,18 +98,29 @@ def save_mini_daemon_state_atomic_v021(path: Path, state: dict[str, Any]) -> Non
 
 
 def recover_mini_daemon_state_from_log_v021(path: Path) -> dict[str, Any] | None:
-    row = read_latest_mini_daemon_log_row_v021(path)
-    if row is None:
+    recovery = read_latest_mini_daemon_log_recovery_v021(path)
+    if recovery is None:
         return None
+    row, entries_used = recovery
     state = build_mini_daemon_state_v021(row)
     state["recovered_from_log"] = True
+    state["recovery_source"] = "mini_daemon_log"
+    state["recovery_entries_used"] = entries_used
     return state
 
 
 def read_latest_mini_daemon_log_row_v021(path: Path) -> dict[str, Any] | None:
+    recovery = read_latest_mini_daemon_log_recovery_v021(path)
+    if recovery is None:
+        return None
+    return recovery[0]
+
+
+def read_latest_mini_daemon_log_recovery_v021(path: Path) -> tuple[dict[str, Any], int] | None:
     if not path.exists() or not path.is_file():
         return None
     latest: dict[str, Any] | None = None
+    entries_used = 0
     try:
         with path.open("r", encoding="utf-8") as fp:
             for line in fp:
@@ -122,9 +133,12 @@ def read_latest_mini_daemon_log_row_v021(path: Path) -> dict[str, Any] | None:
                     continue
                 if isinstance(data, dict):
                     latest = data
+                    entries_used += 1
     except OSError:
         return None
-    return latest
+    if latest is None:
+        return None
+    return latest, entries_used
 
 
 def build_mini_daemon_state_v021(row: dict[str, Any]) -> dict[str, Any]:
@@ -134,6 +148,8 @@ def build_mini_daemon_state_v021(row: dict[str, Any]) -> dict[str, Any]:
         "last_observed_at": row.get("timestamp") or datetime.now(timezone.utc).isoformat(),
         "last_change_detected": bool(row.get("change_detected")),
         "recovered_from_log": False,
+        "recovery_source": None,
+        "recovery_entries_used": 0,
     }
 
 
@@ -144,6 +160,8 @@ def empty_mini_daemon_state_v021() -> dict[str, Any]:
         "last_observed_at": None,
         "last_change_detected": False,
         "recovered_from_log": False,
+        "recovery_source": None,
+        "recovery_entries_used": 0,
     }
 
 
