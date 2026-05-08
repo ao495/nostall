@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+from no_stall.observation.resume_command_v07 import (
+    build_resume_command_from_sources_v07,
+    limit_refresh_steps_v07,
+    render_human_summary_v07,
+)
+
+
+def test_resume_command_v07_adds_human_summary() -> None:
+    summary = build_resume_command_from_sources_v07(
+        observer={
+            "source": "mini_daemon_log",
+            "resume_summary": "latest report unchanged",
+            "last_observed_at": "2026-05-07T13:51:25Z",
+            "recommended_action": "keep current handoff_summary",
+        },
+        handoff={
+            "version": "local_observer_v01",
+            "handoff_summary": "次は local_observer_v01 PoC を最小スコープで進める。",
+        },
+        latest_commit={
+            "hash": "abc",
+            "short_hash": "abc",
+            "subject": "Add resume command v06 refresh checklist",
+            "committed_at": "2026-05-08T00:50:00+09:00",
+        },
+        latest_fixed_memo={"path": "docs/RESUME_COMMAND_V06_FIXED.md"},
+    )
+    assert summary["version"] == "resume_command_v07"
+    assert summary["human_summary"] == {
+        "status": "Resident Layer v1.3.1",
+        "last_seen": "2026-05-07T13:51:25Z",
+        "stale": (
+            "true (handoff_summary points to local_observer_v01, "
+            "but latest commit is resume_command_v06)"
+        ),
+        "next": (
+            "Rebuild handoff from RESIDENT_LAYER_V1_OVERVIEW.md and latest commits "
+            "(see checklist S1-S4)"
+        ),
+    }
+
+
+def test_render_human_summary_v07_outputs_four_lines() -> None:
+    summary = {
+        "human_summary": {
+            "status": "Resident Layer v1.3.1",
+            "last_seen": "2026-05-07T13:51:25Z",
+            "stale": "true (handoff vs latest commit)",
+            "next": "Rebuild handoff (see checklist S1-S4)",
+        }
+    }
+    assert render_human_summary_v07(summary) == (
+        "Status: Resident Layer v1.3.1\n"
+        "Last seen: 2026-05-07T13:51:25Z\n"
+        "Stale: true (handoff vs latest commit)\n"
+        "Next: Rebuild handoff (see checklist S1-S4)"
+    )
+
+
+def test_limit_refresh_steps_v07_limits_json_steps_without_mutating_original() -> None:
+    summary = {
+        "refresh_candidate": {
+            "steps": [
+                {"id": "S1"},
+                {"id": "S2"},
+                {"id": "S3"},
+            ]
+        },
+        "human_summary": {"next": "old"},
+        "next_action": "Refresh handoff_summary",
+    }
+    limited = limit_refresh_steps_v07(summary, 2)
+    assert limited["refresh_candidate"]["steps"] == [{"id": "S1"}, {"id": "S2"}]
+    assert limited["human_summary"]["next"] == "Refresh handoff_summary (see checklist S1-S2)"
+    assert summary["refresh_candidate"]["steps"] == [{"id": "S1"}, {"id": "S2"}, {"id": "S3"}]
