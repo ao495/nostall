@@ -5,6 +5,7 @@ from .local_observer_v03 import build_local_observer_v03
 from .local_observer_v04 import build_local_observer_v04
 from .mini_daemon_v01 import run_mini_daemon_once_v01
 from .mini_daemon_v02 import run_mini_daemon_once_v02
+from .mini_daemon_v021 import run_mini_daemon_once_v021
 from .resume_command_v01 import build_resume_command_v01
 from .resume_command_v02 import build_resume_command_v02
 from .resume_command_v03 import build_resume_command_v03
@@ -20,6 +21,7 @@ __all__ = [
     "build_local_observer_v04",
     "run_mini_daemon_once_v01",
     "run_mini_daemon_once_v02",
+    "run_mini_daemon_once_v021",
     "build_resume_command_v01",
     "build_resume_command_v02",
     "build_resume_command_v03",
