@@ -3,6 +3,7 @@ from __future__ import annotations
 from no_stall.observation.resume_command_v07 import (
     build_resume_command_from_sources_v07,
     limit_refresh_steps_v07,
+    render_explain_v07,
     render_human_summary_v07,
 )
 
@@ -75,3 +76,30 @@ def test_limit_refresh_steps_v07_limits_json_steps_without_mutating_original() -
     assert limited["refresh_candidate"]["steps"] == [{"id": "S1"}, {"id": "S2"}]
     assert limited["human_summary"]["next"] == "Refresh handoff_summary (see checklist S1-S2)"
     assert summary["refresh_candidate"]["steps"] == [{"id": "S1"}, {"id": "S2"}, {"id": "S3"}]
+
+
+def test_render_explain_v07_expands_stale_reason_and_evidence() -> None:
+    summary = {
+        "stale_handoff": True,
+        "stale_reason": (
+            "handoff_summary points to local_observer_v01, "
+            "but latest commit is resume_command_v07"
+        ),
+        "refresh_candidate": {
+            "evidence": "handoff points to local_observer_v01, latest commit is resume_command_v07"
+        },
+    }
+    assert render_explain_v07(summary) == (
+        "Why stale:\n"
+        "- handoff points to local_observer_v01\n"
+        "- latest commit is resume_command_v07\n"
+        "- mismatch detected in observer lineage\n"
+        "- evidence: handoff points to local_observer_v01, latest commit is resume_command_v07"
+    )
+
+
+def test_render_explain_v07_handles_non_stale_summary() -> None:
+    assert render_explain_v07({"stale_handoff": False}) == (
+        "Why stale:\n"
+        "- no stale handoff detected"
+    )

@@ -16,6 +16,7 @@ from no_stall.observation.resume_command_v02 import DEFAULT_FIXED_MEMO_DIR, DEFA
 from no_stall.observation.resume_command_v07 import (
     build_resume_command_v07,
     limit_refresh_steps_v07,
+    render_explain_v07,
     render_human_summary_v07,
 )
 
@@ -27,6 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--fixed-memo-dir", default=str(DEFAULT_FIXED_MEMO_DIR))
     parser.add_argument("--entries", type=int, default=DEFAULT_ENTRY_LIMIT)
     parser.add_argument("--pretty", action="store_true")
+    parser.add_argument("--explain", action="store_true")
     parser.add_argument("--max-steps", type=int, default=None)
     return parser
 
@@ -43,6 +45,8 @@ def main() -> int:
     output = limit_refresh_steps_v07(summary, args.max_steps)
     if args.pretty:
         print(render_human_summary_v07(output))
+    if args.explain:
+        print(render_explain_v07(output))
     print(json.dumps(output, ensure_ascii=False))
     return 0
 

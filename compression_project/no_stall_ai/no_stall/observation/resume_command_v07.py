@@ -85,6 +85,20 @@ def render_human_summary_v07(summary: dict[str, Any]) -> str:
     )
 
 
+def render_explain_v07(summary: dict[str, Any]) -> str:
+    candidate = summary.get("refresh_candidate")
+    evidence = None
+    if isinstance(candidate, dict):
+        evidence = candidate.get("evidence")
+    lines = ["Why stale:"]
+    lines.extend(split_stale_reason_v07(str(summary.get("stale_reason") or "")))
+    if evidence:
+        lines.append(f"- evidence: {evidence}")
+    if not bool(summary.get("stale_handoff")):
+        lines.append("- no stale handoff detected")
+    return "\n".join(lines)
+
+
 def limit_refresh_steps_v07(summary: dict[str, Any], max_steps: int | None) -> dict[str, Any]:
     if max_steps is None:
         return summary
@@ -103,3 +117,17 @@ def build_step_hint_v07(steps: list[Any]) -> str:
     if len(ids) == 1:
         return f" (see checklist {ids[0]})"
     return f" (see checklist {ids[0]}-{ids[-1]})"
+
+
+def split_stale_reason_v07(reason: str) -> list[str]:
+    if not reason:
+        return []
+    if ", but latest commit is " in reason and reason.startswith("handoff_summary points to "):
+        left, latest = reason.split(", but latest commit is ", 1)
+        handoff = left.removeprefix("handoff_summary points to ")
+        return [
+            f"- handoff points to {handoff}",
+            f"- latest commit is {latest}",
+            "- mismatch detected in observer lineage",
+        ]
+    return [f"- {reason}"]
