@@ -106,6 +106,7 @@ def infer_current_status_v02(
 
 def pick_resume_token_v02(text: str) -> str | None:
     known_tokens = [
+        "resume_command_v05",
         "resume_command_v04",
         "resume_command_v03",
         "resume_command_v02",

@@ -9,6 +9,7 @@ from .resume_command_v01 import build_resume_command_v01
 from .resume_command_v02 import build_resume_command_v02
 from .resume_command_v03 import build_resume_command_v03
 from .resume_command_v04 import build_resume_command_v04
+from .resume_command_v05 import build_resume_command_v05
 
 __all__ = [
     "ObservationLoggerV01",
@@ -22,4 +23,5 @@ __all__ = [
     "build_resume_command_v02",
     "build_resume_command_v03",
     "build_resume_command_v04",
+    "build_resume_command_v05",
 ]
