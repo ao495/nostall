@@ -1,18 +1,15 @@
 Fixed scope:
-- read strategy_history_v01 JSONL
-- output long-term best_strategy_frequency
-- output stability_trend over versions
-- output average_drift_trend over strategies
+- read strategy_history_v01 JSONL read-only
+- output best_strategy_frequency
+- output stability_trend
+- output average_drift_trend
 - output recommendation_trend
 - render JSON and Markdown
-- write report only when explicit output path is provided
-- read-only strategy history analysis
+- write only when explicit output path is provided
 
 Out of scope:
-- auto deployment
-- strategy deployment
+- deployment
 - adoption
 - rule update
-- history mutation
 - execution
 - mutation
