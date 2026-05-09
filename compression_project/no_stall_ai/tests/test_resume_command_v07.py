@@ -2,7 +2,9 @@ from __future__ import annotations
 
 from no_stall.observation.resume_command_v07 import (
     build_resume_command_from_sources_v07,
+    format_oneline_last_seen_v07,
     limit_refresh_steps_v07,
+    normalize_oneline_next_v07,
     render_explain_v07,
     render_human_summary_v07,
     render_oneline_v07,
@@ -64,6 +66,8 @@ def test_render_human_summary_v07_outputs_four_lines() -> None:
 def test_render_oneline_v07_outputs_copy_friendly_line() -> None:
     summary = {
         "stale_handoff": True,
+        "last_observed_at": "2026-05-07T13:51:25.804796+00:00",
+        "next_action": "Refresh handoff_summary from latest fixed commits.",
         "human_summary": {
             "status": "Resident Layer v1.3.1",
             "last_seen": "2026-05-07T13:51:25Z",
@@ -72,8 +76,7 @@ def test_render_oneline_v07_outputs_copy_friendly_line() -> None:
         },
     }
     assert render_oneline_v07(summary) == (
-        "Status: Resident Layer v1.3.1 | Last: 2026-05-07T13:51:25Z | "
-        "Stale: yes | Next: Rebuild handoff (see checklist S1-S2)"
+        "Status: v1.4 | Last: 2026-05-07T13:51Z | Stale: yes | Next: rebuild handoff"
     )
 
 
@@ -86,11 +89,27 @@ def test_render_oneline_v07_marks_non_stale_as_no() -> None:
                 "last_seen": "unknown",
                 "next": "keep current handoff_summary",
             },
+            "next_action": "keep current handoff_summary",
         }
     ) == (
-        "Status: Resident Layer v1.3.1 | Last: unknown | "
-        "Stale: no | Next: keep current handoff_summary"
+        "Status: v1.4 | Last: unknown | Stale: no | Next: keep handoff"
     )
+
+
+def test_format_oneline_last_seen_v07_shortens_to_minute() -> None:
+    assert format_oneline_last_seen_v07("2026-05-07T13:51:25.804796+00:00") == (
+        "2026-05-07T13:51Z"
+    )
+
+
+def test_normalize_oneline_next_v07_handles_common_actions() -> None:
+    assert normalize_oneline_next_v07({"stale_handoff": True}) == "rebuild handoff"
+    assert normalize_oneline_next_v07(
+        {"stale_handoff": False, "next_action": "keep current handoff_summary"}
+    ) == "keep handoff"
+    assert normalize_oneline_next_v07(
+        {"stale_handoff": False, "next_action": "Refresh handoff_summary from latest fixed commits."}
+    ) == "refresh handoff"
 
 
 def test_limit_refresh_steps_v07_limits_json_steps_without_mutating_original() -> None:

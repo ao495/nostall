@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -86,16 +87,12 @@ def render_human_summary_v07(summary: dict[str, Any]) -> str:
 
 
 def render_oneline_v07(summary: dict[str, Any]) -> str:
-    human = summary.get("human_summary")
-    if not isinstance(human, dict):
-        human = build_human_summary_v07(summary)
     stale_label = "yes" if bool(summary.get("stale_handoff")) else "no"
-    next_text = str(human.get("next") or "")
     return (
-        f"Status: {human.get('status')} | "
-        f"Last: {human.get('last_seen')} | "
+        "Status: v1.4 | "
+        f"Last: {format_oneline_last_seen_v07(summary.get('last_observed_at'))} | "
         f"Stale: {stale_label} | "
-        f"Next: {next_text}"
+        f"Next: {normalize_oneline_next_v07(summary)}"
     )
 
 
@@ -145,3 +142,26 @@ def split_stale_reason_v07(reason: str) -> list[str]:
             "- mismatch detected in observer lineage",
         ]
     return [f"- {reason}"]
+
+
+def format_oneline_last_seen_v07(value: Any) -> str:
+    if not value:
+        return "unknown"
+    text = str(value)
+    normalized = text.replace("Z", "+00:00")
+    try:
+        parsed = datetime.fromisoformat(normalized)
+    except ValueError:
+        return text[:16] + "Z" if len(text) >= 16 else text
+    return parsed.strftime("%Y-%m-%dT%H:%MZ")
+
+
+def normalize_oneline_next_v07(summary: dict[str, Any]) -> str:
+    if bool(summary.get("stale_handoff")):
+        return "rebuild handoff"
+    next_action = str(summary.get("next_action") or "")
+    if "keep current handoff_summary" in next_action:
+        return "keep handoff"
+    if "Refresh handoff_summary" in next_action:
+        return "refresh handoff"
+    return next_action or "unknown"
