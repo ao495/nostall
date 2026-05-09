@@ -8,8 +8,7 @@ Fixed scope:
 - record version_tag
 
 Out of scope:
-- auto deployment
-- strategy deployment
+- deployment
 - adoption
 - rule update
 - execution
