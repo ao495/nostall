@@ -5,6 +5,7 @@ from no_stall.observation.resume_command_v07 import (
     limit_refresh_steps_v07,
     render_explain_v07,
     render_human_summary_v07,
+    render_oneline_v07,
 )
 
 
@@ -57,6 +58,38 @@ def test_render_human_summary_v07_outputs_four_lines() -> None:
         "Last seen: 2026-05-07T13:51:25Z\n"
         "Stale: true (handoff vs latest commit)\n"
         "Next: Rebuild handoff (see checklist S1-S4)"
+    )
+
+
+def test_render_oneline_v07_outputs_copy_friendly_line() -> None:
+    summary = {
+        "stale_handoff": True,
+        "human_summary": {
+            "status": "Resident Layer v1.3.1",
+            "last_seen": "2026-05-07T13:51:25Z",
+            "stale": "true (handoff vs latest commit)",
+            "next": "Rebuild handoff (see checklist S1-S2)",
+        },
+    }
+    assert render_oneline_v07(summary) == (
+        "Status: Resident Layer v1.3.1 | Last: 2026-05-07T13:51:25Z | "
+        "Stale: yes | Next: Rebuild handoff (see checklist S1-S2)"
+    )
+
+
+def test_render_oneline_v07_marks_non_stale_as_no() -> None:
+    assert render_oneline_v07(
+        {
+            "stale_handoff": False,
+            "human_summary": {
+                "status": "Resident Layer v1.3.1",
+                "last_seen": "unknown",
+                "next": "keep current handoff_summary",
+            },
+        }
+    ) == (
+        "Status: Resident Layer v1.3.1 | Last: unknown | "
+        "Stale: no | Next: keep current handoff_summary"
     )
 
 

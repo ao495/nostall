@@ -85,6 +85,20 @@ def render_human_summary_v07(summary: dict[str, Any]) -> str:
     )
 
 
+def render_oneline_v07(summary: dict[str, Any]) -> str:
+    human = summary.get("human_summary")
+    if not isinstance(human, dict):
+        human = build_human_summary_v07(summary)
+    stale_label = "yes" if bool(summary.get("stale_handoff")) else "no"
+    next_text = str(human.get("next") or "")
+    return (
+        f"Status: {human.get('status')} | "
+        f"Last: {human.get('last_seen')} | "
+        f"Stale: {stale_label} | "
+        f"Next: {next_text}"
+    )
+
+
 def render_explain_v07(summary: dict[str, Any]) -> str:
     candidate = summary.get("refresh_candidate")
     evidence = None
