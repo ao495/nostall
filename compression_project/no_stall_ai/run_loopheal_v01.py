@@ -6,11 +6,39 @@ Consumes WatchDog alerts and automatically tunes parameters for improvement
 
 import json
 import sys
+import logging
 from pathlib import Path
 from typing import Dict, List, Any, Tuple, Optional
 from datetime import datetime, timezone
 from enum import Enum
 from dataclasses import dataclass, asdict
+
+
+# ============================================================================
+# Logging Setup
+# ============================================================================
+
+def setup_escalation_logger(log_dir: str = "reports/nostall_os/loopheal") -> logging.Logger:
+    """Setup logger for ESCALATE events"""
+    log_path = Path(log_dir)
+    log_path.mkdir(parents=True, exist_ok=True)
+
+    logger = logging.getLogger("loopheal_escalation")
+    logger.setLevel(logging.WARNING)
+
+    if not logger.handlers:
+        handler = logging.FileHandler(
+            log_path / "escalations.log",
+            encoding="utf-8"
+        )
+        formatter = logging.Formatter(
+            "[%(asctime)s] %(levelname)s: %(message)s",
+            datefmt="%Y-%m-%dT%H:%M:%SZ"
+        )
+        handler.setFormatter(formatter)
+        logger.addHandler(handler)
+
+    return logger
 
 
 # ============================================================================
@@ -150,12 +178,23 @@ def classify_alert_priority(alerts: List[Alert]) -> List[Alert]:
 # 2. 戦略選択 (Select Strategy Based on Alert Type)
 # ============================================================================
 
-def select_strategy(alert: Alert, metrics_history: List[Dict]) -> Strategy:
+def select_strategy(
+    alert: Alert,
+    metrics_history: List[Dict],
+    current_params: Optional[Dict[str, Any]] = None
+) -> Tuple[Strategy, Optional[str]]:
     """
     Alert type → 対応戦略を選択
-    Returns the primary strategy to try first
+    Returns: (strategy, escalation_reason if applicable)
     """
     alert_type = alert.alert_type
+
+    # Check if parameters are already at limits
+    if current_params:
+        is_at_limit, limit_reason = check_parameter_limits(current_params)
+        if is_at_limit:
+            # Already tuned to max, cannot improve further
+            return Strategy.ESCALATE_HUMAN, f"Parameters at limits: {limit_reason}"
 
     if alert_type == AlertType.LOW_SUCCESS_RATE.value:
         # Priority: Timeout → Retry → Escalate
@@ -168,29 +207,29 @@ def select_strategy(alert: Alert, metrics_history: List[Dict]) -> Strategy:
 
             if recent_latency and previous_latency:
                 if recent_latency < 10000:  # Not timeout-related
-                    return Strategy.INCREASE_RETRY
+                    return Strategy.INCREASE_RETRY, None
 
-        return Strategy.INCREASE_TIMEOUT
+        return Strategy.INCREASE_TIMEOUT, None
 
     elif alert_type == AlertType.HIGH_LATENCY.value:
         # Priority: Timeout → Reduce batch → Monitor
-        return Strategy.INCREASE_TIMEOUT
+        return Strategy.INCREASE_TIMEOUT, None
 
     elif alert_type == AlertType.NEW_ERROR_CATEGORY.value:
         # Depend on error type
         error_cat = alert.observed_value
         if error_cat == "runtime_error":
-            return Strategy.INCREASE_TIMEOUT
+            return Strategy.INCREASE_TIMEOUT, None
         elif error_cat == "tool_error":
-            return Strategy.INCREASE_RETRY
+            return Strategy.INCREASE_RETRY, None
         else:  # integration_error, unknown_error
-            return Strategy.ESCALATE_HUMAN
+            return Strategy.ESCALATE_HUMAN, f"Unhandled error category: {error_cat}"
 
     elif alert_type == AlertType.CONSECUTIVE_FAILURES.value:
         # Try fallback, then reset, then escalate
-        return Strategy.RESET_PARAMETERS
+        return Strategy.RESET_PARAMETERS, None
 
-    return Strategy.ESCALATE_HUMAN
+    return Strategy.ESCALATE_HUMAN, "Unknown alert type"
 
 
 def get_next_strategy(current_strategy: Strategy) -> Optional[Strategy]:
@@ -411,6 +450,39 @@ def load_current_parameters(
     return DEFAULT_PARAMS.copy()
 
 
+def check_parameter_limits(params: Dict[str, Any]) -> Tuple[bool, str]:
+    """
+    Check if parameters are at limits and cannot be tuned further
+    Returns: (is_at_limit, reason)
+    """
+    limits_hit = []
+
+    if params["timeout_sec"] >= PARAM_LIMITS["timeout_sec"]["max"]:
+        limits_hit.append("timeout_sec at max (120s)")
+
+    if params["max_retries"] >= PARAM_LIMITS["max_retries"]["max"]:
+        limits_hit.append("max_retries at max (10)")
+
+    if params["batch_size"] <= PARAM_LIMITS["batch_size"]["min"]:
+        limits_hit.append("batch_size at min (1)")
+
+    if limits_hit:
+        return True, "; ".join(limits_hit)
+
+    return False, ""
+
+
+def log_escalation(alert: Alert, reason: str, logger: logging.Logger) -> None:
+    """Log an escalation event with full context"""
+    logger.warning(
+        f"ESCALATE_HUMAN: alert={alert.alert_type} "
+        f"severity={alert.severity} "
+        f"reason={reason} "
+        f"observed={alert.observed_value} "
+        f"threshold={alert.threshold}"
+    )
+
+
 # ============================================================================
 # Main LoopHeal Workflow
 # ============================================================================
@@ -427,6 +499,9 @@ def run_loopheal(
     print("LoopHeal v01 - PDCA Automation System")
     print("=" * 80)
     print()
+
+    # Setup escalation logger
+    escalation_logger = setup_escalation_logger()
 
     # Phase 1: Load alerts
     alerts, raw_alerts = load_watchdog_report(watchdog_report)
@@ -467,9 +542,13 @@ def run_loopheal(
         print(f"  Message: {alert.message}")
         print()
 
-        # Phase 3: Select strategy
-        strategy = select_strategy(alert, metrics_history)
+        # Phase 3: Select strategy (with limit checking)
+        strategy, escalation_reason = select_strategy(alert, metrics_history, current_params)
         print(f"  Strategy: {strategy.value}")
+
+        if escalation_reason:
+            print(f"  Reason: {escalation_reason}")
+            log_escalation(alert, escalation_reason, escalation_logger)
 
         # Phase 4: Propose parameters
         proposal = propose_parameters(strategy, current_params)
@@ -478,21 +557,32 @@ def run_loopheal(
         print(f"  New params: {proposal.new_params}")
         print()
 
-        # Phase 5: Simulate execution and measure
-        previous_metric = metrics_history[-1] if metrics_history else {}
-        execution_result, improvements = execute_and_measure(
-            "test prompt",  # In production, get actual prompt
-            proposal.new_params,
-            previous_metric
-        )
+        # Handle ESCALATE_HUMAN directly
+        if strategy == Strategy.ESCALATE_HUMAN:
+            decision = Decision.ESCALATE
+            improvements = ImprovementMetrics(
+                success_rate_improved=False,
+                latency_improved=False,
+                no_regression=False,
+                overall_improved=False
+            )
+            print(f"  Decision: ESCALATE (requires human intervention)")
+        else:
+            # Phase 5: Simulate execution and measure
+            previous_metric = metrics_history[-1] if metrics_history else {}
+            execution_result, improvements = execute_and_measure(
+                "test prompt",  # In production, get actual prompt
+                proposal.new_params,
+                previous_metric
+            )
 
-        print(f"  Execution result:")
-        print(f"    Success: {execution_result.success}")
-        print(f"    Latency: {execution_result.latency_ms:.1f}ms")
+            print(f"  Execution result:")
+            print(f"    Success: {execution_result.success}")
+            print(f"    Latency: {execution_result.latency_ms:.1f}ms")
 
-        # Phase 6: Decide
-        decision = decide_action(improvements, strategy)
-        print(f"  Decision: {decision.value}")
+            # Phase 6: Decide
+            decision = decide_action(improvements, strategy)
+            print(f"  Decision: {decision.value}")
 
         # Phase 7: Create action record
         action = LoopHealAction(
@@ -514,6 +604,9 @@ def run_loopheal(
             persist_parameters(proposal.new_params, action)
             current_params = proposal.new_params
             print(f"  [~] Partial improvement accepted")
+        elif decision == Decision.ESCALATE:
+            persist_parameters(proposal.new_params, action)
+            print(f"  [!] ESCALATED - Logged to escalations.log")
         else:
             print(f"  [X] No improvement, will try next strategy on next alert")
 

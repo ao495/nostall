@@ -19,6 +19,7 @@ from run_loopheal_v01 import (
     decide_action,
     classify_alert_priority,
     DEFAULT_PARAMS,
+    check_parameter_limits,
 )
 
 
@@ -40,7 +41,7 @@ def test_strategy_selection_low_success_rate():
 
     # Metrics with low latency: should try retry
     metrics_low_latency = [{"latency_ms": 5000}, {"latency_ms": 6000}]
-    strategy = select_strategy(alert, metrics_low_latency)
+    strategy, reason = select_strategy(alert, metrics_low_latency, {"timeout_sec": 30, "max_retries": 3, "batch_size": 4})
 
     if strategy == Strategy.INCREASE_RETRY:
         print("  [OK] Low success + low latency → INCREASE_RETRY")
@@ -66,7 +67,7 @@ def test_strategy_selection_high_latency():
         observed_value=15000
     )
 
-    strategy = select_strategy(alert, [])
+    strategy, reason = select_strategy(alert, [], DEFAULT_PARAMS)
 
     if strategy == Strategy.INCREASE_TIMEOUT:
         print("  [OK] High latency → INCREASE_TIMEOUT")
@@ -93,7 +94,7 @@ def test_strategy_selection_new_error_category():
         observed_value="runtime_error"
     )
 
-    strategy = select_strategy(alert_runtime, [])
+    strategy, reason = select_strategy(alert_runtime, [], DEFAULT_PARAMS)
     if strategy != Strategy.INCREASE_TIMEOUT:
         print(f"  [FAIL] runtime_error: expected INCREASE_TIMEOUT, got {strategy.value}")
         return False
@@ -107,7 +108,7 @@ def test_strategy_selection_new_error_category():
         observed_value="tool_error"
     )
 
-    strategy = select_strategy(alert_tool, [])
+    strategy, reason = select_strategy(alert_tool, [], DEFAULT_PARAMS)
     if strategy != Strategy.INCREASE_RETRY:
         print(f"  [FAIL] tool_error: expected INCREASE_RETRY, got {strategy.value}")
         return False
@@ -132,7 +133,7 @@ def test_strategy_selection_consecutive_failures():
         observed_value=2
     )
 
-    strategy = select_strategy(alert, [])
+    strategy, reason = select_strategy(alert, [], DEFAULT_PARAMS)
 
     if strategy == Strategy.RESET_PARAMETERS:
         print("  [OK] Consecutive failures → RESET_PARAMETERS")
@@ -349,13 +350,81 @@ def test_parameter_bounds_enforcement():
 
 
 # ============================================================================
+# NEW Tests 13-14: Edge Case Handling
+# ============================================================================
+
+def test_parameter_limits_detection():
+    """Test that parameters at limits trigger ESCALATE"""
+    print("[TEST 13] Parameter Limits Detection - ESCALATE when at max")
+
+    alert = Alert(
+        alert_type=AlertType.HIGH_LATENCY.value,
+        severity="INFO",
+        message="Latency still high",
+        threshold=12000,
+        observed_value=15000
+    )
+
+    # Parameters already at limits
+    at_limit_params = {
+        "timeout_sec": 120,  # at max
+        "max_retries": 3,
+        "batch_size": 1,     # at min
+    }
+
+    strategy, reason = select_strategy(alert, [], at_limit_params)
+
+    if strategy == Strategy.ESCALATE_HUMAN and reason and "limits" in reason.lower():
+        print(f"  [OK] At-limit parameters → ESCALATE_HUMAN")
+        print(f"       Reason: {reason}")
+        return True
+    else:
+        print(f"  [FAIL] Expected ESCALATE_HUMAN with limit reason, got {strategy.value}")
+        return False
+
+
+def test_escalate_logging():
+    """Test that ESCALATE events are logged"""
+    print("[TEST 14] ESCALATE Event Logging")
+
+    from run_loopheal_v01 import setup_escalation_logger, log_escalation
+    import os
+
+    alert = Alert(
+        alert_type=AlertType.CONSECUTIVE_FAILURES.value,
+        severity="CRITICAL",
+        message="Multiple failures",
+        threshold="Max 1",
+        observed_value=3
+    )
+
+    logger = setup_escalation_logger()
+    log_dir = Path("reports/nostall_os/loopheal")
+    log_file = log_dir / "escalations.log"
+
+    # Log an escalation
+    log_escalation(alert, "Test escalation for verification", logger)
+
+    # Check if log file was created
+    if log_file.exists():
+        with open(log_file, "r", encoding="utf-8") as f:
+            content = f.read()
+            if "ESCALATE_HUMAN" in content and "consecutive_failures" in content:
+                print("  [OK] Escalation logged successfully")
+                return True
+
+    print(f"  [FAIL] Escalation log not created or incomplete")
+    return False
+
+
+# ============================================================================
 # Main Test Runner
 # ============================================================================
 
 def main():
     """Run all tests"""
     print("=" * 80)
-    print("LoopHeal v01 PDCA Automation Test Suite")
+    print("LoopHeal v01 PDCA Automation Test Suite (with Edge Case Handling)")
     print("=" * 80)
     print()
 
@@ -372,6 +441,8 @@ def main():
         test_improvement_detection_partial,
         test_alert_priority_classification,
         test_parameter_bounds_enforcement,
+        test_parameter_limits_detection,
+        test_escalate_logging,
     ]
 
     passed = 0
