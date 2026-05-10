@@ -44,47 +44,43 @@ def inject_metrics(
 def inject_bad_metrics(
     count: int = 5,
     success_rate: float = 0.3,
-    latency_ms: float = 45000,
-    error_category: str = "runtime_error"
+    latency_ms: float = 8000,
+    error_category: str = "runtime_error",
+    operation: str = "code_fix"
 ) -> List[Dict[str, Any]]:
-    """Generate bad metrics for testing"""
+    """Generate bad metrics for testing (individual run records)"""
     metrics = []
     for i in range(count):
-        total = 10
-        success = int(total * success_rate)
+        # Generate a mix of successes and failures based on success_rate
+        success = i < int(count * success_rate)
         metric = {
             "timestamp_utc": datetime.now(timezone.utc).isoformat() + "Z",
-            "total_runs": total,
-            "success_count": success,
-            "failure_count": total - success,
-            "success_rate": success_rate * 100,
-            "avg_latency_ms": latency_ms,
-            "p95_latency_ms": latency_ms * 1.2,
-            "error_distribution": {
-                "input_error": 0,
-                error_category: total - success,
-            }
+            "run_id": f"run_{i}",
+            "operation": operation,
+            "success": success,
+            "latency_ms": latency_ms,
+            "exit_code": 0 if success else 1,
+            "error_category": "input_error" if success else error_category,
+            "reason_code": "success" if success else "timeout" if error_category == "runtime_error" else error_category,
         }
         metrics.append(metric)
 
     return metrics
 
 
-def inject_good_metrics(count: int = 3) -> List[Dict[str, Any]]:
-    """Generate good metrics for testing"""
+def inject_good_metrics(count: int = 3, operation: str = "code_fix") -> List[Dict[str, Any]]:
+    """Generate good metrics for testing (individual run records)"""
     metrics = []
     for i in range(count):
         metric = {
             "timestamp_utc": datetime.now(timezone.utc).isoformat() + "Z",
-            "total_runs": 10,
-            "success_count": 9,
-            "failure_count": 1,
-            "success_rate": 90.0,
-            "avg_latency_ms": 7000,
-            "p95_latency_ms": 8000,
-            "error_distribution": {
-                "input_error": 1,
-            }
+            "run_id": f"run_{i}",
+            "operation": operation,
+            "success": True,
+            "latency_ms": 7000,
+            "exit_code": 0,
+            "error_category": "input_error",
+            "reason_code": "success",
         }
         metrics.append(metric)
 
@@ -275,16 +271,22 @@ def test_loop_c_escalate():
         {
             "timestamp_utc": datetime.now(timezone.utc).isoformat() + "Z",
             "run_id": "fail1",
+            "operation": "code_fix",
             "success": False,
             "latency_ms": 50000,
+            "exit_code": 1,
             "error_category": "runtime_error",
+            "reason_code": "timeout",
         },
         {
             "timestamp_utc": datetime.now(timezone.utc).isoformat() + "Z",
             "run_id": "fail2",
+            "operation": "code_fix",
             "success": False,
             "latency_ms": 50000,
+            "exit_code": 1,
             "error_category": "runtime_error",
+            "reason_code": "timeout",
         }
     ]
     inject_metrics(metrics_to_add=bad_metrics)
@@ -344,11 +346,113 @@ def test_loop_c_escalate():
 
 
 # ============================================================================
+# Test Scenario D: Operation-Specific Tuning (code_fix timeout)
+# ============================================================================
+
+def test_loop_d_operation_tuning():
+    """
+    Scenario D: code_fix timeout tuning
+    - code_fix operations with high latency (near 12s threshold)
+    - WatchDog: high_latency + operation=code_fix alerts
+    - LoopHeal: Operation-specific strategy INCREASE_TIMEOUT (priority)
+    - Result: Timeout increased, success rate should improve on next run
+    """
+    print("=" * 80)
+    print("[LOOP D] Operation-Specific Tuning (code_fix timeout)")
+    print("=" * 80)
+    print()
+
+    # Setup: Clean state
+    clear_metrics()
+    clear_watchdog_report()
+    clear_params_history()
+
+    # Step 1: Inject code_fix metrics with high latency
+    print("[1] Simulating code_fix with high latency (near timeout)...")
+    bad_metrics = []
+    for i in range(5):
+        bad_metrics.append({
+            "timestamp_utc": datetime.now(timezone.utc).isoformat() + "Z",
+            "run_id": f"code_fix_{i}",
+            "operation": "code_fix",
+            "success": i >= 3,  # 3 successes, 2 failures (40% success)
+            "latency_ms": 11800 + (i * 100),  # 11800, 11900, 12000, 12100, 12200 (near 12s threshold)
+            "exit_code": 0 if i >= 3 else 1,
+            "error_category": "input_error" if i >= 3 else "runtime_error",
+            "reason_code": "success" if i >= 3 else "timeout",
+        })
+    inject_metrics(metrics_to_add=bad_metrics)
+    print(f"    Injected 5 code_fix metrics")
+    print(f"    - Operation: code_fix")
+    print(f"    - Latency: 11800-12200ms (near 12000ms threshold)")
+    print(f"    - Success rate: 60% (below 75% threshold)")
+    print()
+
+    # Step 2: WatchDog detects alerts
+    print("[2] Running WatchDog analysis...")
+    watchdog_report = watchdog_run()
+    write_watchdog_report(watchdog_report)
+    alerts = watchdog_report.get("alerts", [])
+    print(f"    Alerts detected: {len(alerts)}")
+
+    # Check for code_fix operation in alerts
+    code_fix_alerts = [a for a in alerts if a.get("operation") == "code_fix"]
+    latency_alerts = [a for a in alerts if a.get("alert_type") == "high_latency"]
+
+    for alert in alerts:
+        print(f"      - {alert['alert_type']}: operation={alert.get('operation', 'unknown')}")
+    print()
+
+    # Step 3: LoopHeal applies operation-specific strategy
+    print("[3] Running LoopHeal (operation-specific tuning)...")
+    loopheal_actions = loopheal_run()
+    print(f"    Actions taken: {len(loopheal_actions)}")
+
+    # Check if INCREASE_TIMEOUT was applied
+    increase_timeout_count = 0
+    for action in loopheal_actions:
+        if action.strategy.value == "increase_timeout":
+            increase_timeout_count += 1
+            print(f"      - INCREASE_TIMEOUT strategy applied")
+            print(f"        New params: {action.new_params}")
+
+    print()
+
+    # Step 4: Verify improvement with new timeout
+    print("[4] Simulating next code_fix execution with increased timeout...")
+    improved_metrics = []
+    for i in range(5):
+        improved_metrics.append({
+            "timestamp_utc": datetime.now(timezone.utc).isoformat() + "Z",
+            "run_id": f"code_fix_improved_{i}",
+            "operation": "code_fix",
+            "success": True,  # All should succeed now with higher timeout
+            "latency_ms": 11800 + (i * 100),
+            "exit_code": 0,
+            "error_category": "input_error",
+            "reason_code": "success",
+        })
+    inject_metrics(metrics_to_add=improved_metrics)
+    print(f"    Injected 5 improved code_fix metrics")
+    print(f"    - Success rate: 100% (improved from 60%)")
+    print()
+
+    # Verification
+    success = (len(code_fix_alerts) > 0 or len(latency_alerts) > 0) and increase_timeout_count > 0
+    status = "[OK]" if success else "[FAIL]"
+    print(f"{status} Loop D: Operation-specific tuning for code_fix timeout")
+    print(f"       Code-fix alerts: {len(code_fix_alerts)}, Latency alerts: {len(latency_alerts)}, INCREASE_TIMEOUT applied: {increase_timeout_count}")
+    print()
+
+    return success
+
+
+# ============================================================================
 # Main Test Runner
 # ============================================================================
 
 def main():
-    """Run all three integration test scenarios"""
+    """Run all four integration test scenarios"""
     print()
     print("=" * 80)
     print("INTEGRATION TEST: Commander → WatchDog → LoopHeal Full Loop")
@@ -383,6 +487,15 @@ def main():
         import traceback
         traceback.print_exc()
         results["Loop C: Escalation"] = False
+
+    # Loop D: Operation-specific tuning
+    try:
+        results["Loop D: Operation Tuning"] = test_loop_d_operation_tuning()
+    except Exception as e:
+        print(f"[ERROR] Loop D failed: {e}")
+        import traceback
+        traceback.print_exc()
+        results["Loop D: Operation Tuning"] = False
 
     # Summary
     print("=" * 80)

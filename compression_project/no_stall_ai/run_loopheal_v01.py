@@ -95,6 +95,7 @@ class Alert:
     observed_value: Any
     run_id: str = ""
     metric_index: int = -1
+    operation: str = "unknown"
     timestamp: str = ""
 
 
@@ -159,6 +160,7 @@ def load_watchdog_report(report_file: str = "reports/nostall_os/watchdog/watchdo
                     observed_value=raw_alert.get("observed_value"),
                     run_id=raw_alert.get("run_id", ""),
                     metric_index=raw_alert.get("metric_index", -1),
+                    operation=raw_alert.get("operation", "unknown"),
                     timestamp=raw_alert.get("timestamp", ""),
                 )
                 alerts.append(alert)
@@ -184,10 +186,12 @@ def select_strategy(
     current_params: Optional[Dict[str, Any]] = None
 ) -> Tuple[Strategy, Optional[str]]:
     """
-    Alert type → 対応戦略を選択
+    Alert type + Operation → Select tuning strategy
+    Operation-specific tuning: code_fix + latency/timeout → INCREASE_TIMEOUT (priority)
     Returns: (strategy, escalation_reason if applicable)
     """
     alert_type = alert.alert_type
+    operation = alert.operation
 
     # Check if parameters are already at limits
     if current_params:
@@ -195,6 +199,12 @@ def select_strategy(
         if is_at_limit:
             # Already tuned to max, cannot improve further
             return Strategy.ESCALATE_HUMAN, f"Parameters at limits: {limit_reason}"
+
+    # Operation-specific tuning: code_fix with high latency
+    if operation == "code_fix" and alert_type == AlertType.HIGH_LATENCY.value:
+        # code_fix operations often hit timeout at ~12-13s latency
+        # Priority action: increase timeout to recover http_exception failures
+        return Strategy.INCREASE_TIMEOUT, None
 
     if alert_type == AlertType.LOW_SUCCESS_RATE.value:
         # Priority: Timeout → Retry → Escalate
