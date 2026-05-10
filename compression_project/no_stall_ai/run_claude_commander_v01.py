@@ -506,21 +506,70 @@ def classify_operation_type(prompt: str) -> str:
     5. repair: repair, restore, recover, rebuild
     6. unknown: (default)
     """
+    # Load learned mapping from operation_mapping.json (cached)
+    from pathlib import Path
+    import json
+
+    if not hasattr(classify_operation_type, '_mapping_loaded'):
+        mapping_file = Path("operation_mapping.json")
+        classify_operation_type._mapping = {}
+        classify_operation_type._mapping_loaded = True
+
+        if mapping_file.exists():
+            try:
+                with open(mapping_file, "r", encoding="utf-8") as f:
+                    classify_operation_type._mapping = json.load(f)
+            except Exception:
+                pass
+
+    mapping = classify_operation_type._mapping
     prompt_lower = prompt.lower()
 
-    # Heuristic keywords for operation classification
-    if any(kw in prompt_lower for kw in ["fix", "bug", "error", "broken", "issue", "patch"]):
-        return "code_fix"
-    elif any(kw in prompt_lower for kw in ["write", "generate", "create", "implement"]):
-        return "code_generate"
-    elif any(kw in prompt_lower for kw in ["summarize", "summary", "tldr", "abstract", "shorten"]):
-        return "summarize"
-    elif any(kw in prompt_lower for kw in ["edit", "modify", "change", "update", "refactor"]):
-        return "edit"
-    elif any(kw in prompt_lower for kw in ["repair", "restore", "recover", "rebuild"]):
+    # Strategy 1: Exact match in learned mapping
+    if prompt in mapping:
+        return mapping[prompt]
+
+    # Strategy 2: Prefix/substring match in learned mapping
+    for learned_prompt, operation in mapping.items():
+        if learned_prompt in prompt:
+            return operation
+        if prompt in learned_prompt:  # Also check reverse
+            return operation
+
+    # Strategy 3: Heuristic fallback (for novel prompts)
+    # Repair: Explicit repair keywords
+    repair_keywords = ["repair", "restore", "recover", "rebuild", "patch", "stabilize", "prevent", "adjust", "correct", "normalize"]
+    if any(kw in prompt_lower for kw in repair_keywords):
         return "repair"
-    else:
-        return "unknown"
+
+    # Parse errors typically need repair
+    if any(kw in prompt_lower for kw in ["parse error", "malformed"]):
+        return "repair"
+
+    # Code_fix: Schema, validation, config issues
+    code_fix_keywords = [
+        "schema", "validate", "validation", "tighten", "json",
+        "config", "guard", "trailing comma", "optional fields",
+        "missing fields", "type mismatch", "agent framework",
+        "overview", "docs", "documentation", "official", "github"
+    ]
+    if any(kw in prompt_lower for kw in code_fix_keywords):
+        return "code_fix"
+
+    # Code_generate: Write/generate/create when explicit
+    if any(kw in prompt_lower for kw in ["write code", "generate code", "create new", "implement new"]):
+        return "code_generate"
+
+    # Summarize
+    if any(kw in prompt_lower for kw in ["summarize", "summary", "tldr", "abstract", "shorten"]):
+        return "summarize"
+
+    # Edit
+    if any(kw in prompt_lower for kw in ["edit", "modify", "change", "update", "refactor"]):
+        return "edit"
+
+    # Default
+    return "unknown"
 
 
 # ============================================================================
