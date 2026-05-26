@@ -913,6 +913,310 @@ def reevaluate_pattern_with_pressure_history(
 
 ---
 
+## Advanced Operational Signals (Phase 7C Extensions)
+
+### 1. Trust Recovery Dynamics
+
+Not all degradation is permanent. Patterns that enter WATCH or REVIEW state should be able to recover if conditions stabilize.
+
+```python
+class TrustRecoveryEvaluator:
+    """Enable gradual trust recovery from degraded states"""
+    
+    def evaluate_recovery(pattern: PatternRecord) -> bool:
+        """
+        Can this pattern recover from WATCH/REVIEW?
+        Returns: True if recovery conditions met
+        """
+        
+        # Requirement 1: Last 10 executions must be clean
+        recent_10 = pattern.recent_executions[-10:]
+        pressures = [e.pressure for e in recent_10]
+        
+        if not all(p < pattern.pressure_baseline * 1.2 for p in pressures):
+            return False  # Still elevated
+        
+        # Requirement 2: No degradation signals in recent period
+        if pattern.degradation_signals:
+            return False  # Still degrading
+        
+        # Requirement 3: Pressure must be trending downward
+        pressure_trend = calculate_trend(pressures)
+        if pressure_trend > 0.0:
+            return False  # Not improving
+        
+        return True  # Ready to recover
+    
+    @staticmethod
+    def apply_recovery(pattern: PatternRecord) -> None:
+        """
+        Gradually restore trust from degraded state
+        """
+        
+        if not TrustRecoveryEvaluator.evaluate_recovery(pattern):
+            return  # Not ready
+        
+        # Gradual recovery: increase decay_factor slowly
+        recovery_increment = 0.05  # 5% per recovery cycle
+        new_decay = min(pattern.decay_factor + recovery_increment, 1.0)
+        
+        old_decay = pattern.decay_factor
+        old_rate = pattern.effective_success_rate
+        
+        pattern.decay_factor = new_decay
+        pattern.effective_success_rate = pattern.success_rate * new_decay
+        
+        # Log recovery
+        pattern.trust_status_history.append({
+            "timestamp": datetime.utcnow().isoformat(),
+            "status": "RECOVERY_IN_PROGRESS",
+            "reason": "Stable operation detected",
+            "decay_factor_old": old_decay,
+            "decay_factor_new": new_decay,
+            "effective_rate_old": old_rate,
+            "effective_rate_new": pattern.effective_success_rate
+        })
+        
+        # When full recovery reached
+        if pattern.decay_factor >= 0.99:
+            pattern.decay_factor = 1.0
+            pattern.trusted = True
+            pattern.can_auto_execute = True
+            pattern.trust_status_history.append({
+                "timestamp": datetime.utcnow().isoformat(),
+                "status": "TRUSTED",
+                "reason": "Full recovery achieved",
+                "decay_factor": 1.0
+            })
+```
+
+**Key Insight:** Trust recovery is incremental, not binary. A pattern showing stable low-pressure execution can gradually restore auto-execute capability.
+
+### 2. Cascading Failure Detection
+
+Not all degradation signals are equal. When multiple signals appear in sequence, system is approaching cascade failure point and must escalate immediately.
+
+```python
+class CascadingFailureDetector:
+    """
+    Detect failure chains: variance ↑ → retry ↑ → timeout ↑ → rollback ↑
+    
+    Each stage is early warning for next stage
+    Multiple stages = system saturation approaching
+    """
+    
+    # Stage thresholds
+    VARIANCE_SPIKE = 0.02          # Significant change per execution
+    RETRY_FREQUENCY = 0.15         # >15% of executions retry
+    TIMEOUT_RATE = 0.10            # >10% timeout rate
+    ROLLBACK_CASCADE = 0.05         # >5% rollbacks = critical
+    
+    @staticmethod
+    def detect_cascade(
+        execution_history: List[ExecutionRecord],
+        pattern_baselines: Dict
+    ) -> Dict[str, any]:
+        """
+        Analyze recent execution history for cascade signatures
+        """
+        
+        if len(execution_history) < 20:
+            return {"cascade_stage": None, "risk": "insufficient_data"}
+        
+        recent = execution_history[-20:]
+        signals = []
+        cascade_stage = "HEALTHY"
+        
+        # Stage 1: Variance spike (early warning)
+        variances = [e.variance for e in recent]
+        variance_trend = calculate_trend(variances)
+        if variance_trend > VARIANCE_SPIKE:
+            signals.append("variance_increasing")
+            cascade_stage = "STAGE_1_VARIANCE"
+        
+        # Stage 2: Retry frequency (system reacting)
+        retries = sum(1 for e in recent if e.retry_count > 0)
+        retry_rate = retries / 20
+        if retry_rate > RETRY_FREQUENCY:
+            signals.append("retry_frequency_up")
+            cascade_stage = "STAGE_2_RETRY"
+        
+        # Stage 3: Timeout accumulation (saturation)
+        timeouts = sum(1 for e in recent if e.timeout)
+        timeout_rate = timeouts / 20
+        baseline_timeout = pattern_baselines.get("timeout_rate", 0.05)
+        if timeout_rate > baseline_timeout * 2:  # 2x baseline
+            signals.append("timeout_rate_increasing")
+            cascade_stage = "STAGE_3_TIMEOUT"
+        
+        # Stage 4: Rollback cascade (too late, must stop)
+        rollbacks = sum(1 for e in recent if e.rollback_performed)
+        rollback_rate = rollbacks / 20
+        if rollback_rate > ROLLBACK_CASCADE:
+            signals.append("rollback_cascade")
+            cascade_stage = "STAGE_4_CRITICAL"
+            
+            return {
+                "cascade_stage": cascade_stage,
+                "risk": "critical",
+                "signals": signals,
+                "action": "ESCALATE_IMMEDIATELY",
+                "reason": "Rollback cascade detected - system saturation imminent"
+            }
+        
+        # Determine overall risk
+        risk_level = {
+            "HEALTHY": "low",
+            "STAGE_1_VARIANCE": "medium",
+            "STAGE_2_RETRY": "medium_high",
+            "STAGE_3_TIMEOUT": "high",
+            "STAGE_4_CRITICAL": "critical"
+        }.get(cascade_stage, "unknown")
+        
+        return {
+            "cascade_stage": cascade_stage,
+            "risk": risk_level,
+            "signals": signals,
+            "action": "REQUIRE_APPROVAL" if risk_level in ["high", "critical"] else "WATCH",
+            "recommendation": f"Pattern approaching {cascade_stage}"
+        }
+```
+
+**Key Insight:** Cascading failure has identifiable stages. Each stage detection enables earlier intervention. Rollback cascade is the failure point - earlier stages are preventive opportunities.
+
+### 3. Pressure Momentum (Acceleration Detection)
+
+Pressure trending upward is concerning. But pressure *accelerating* upward is critical - system degradation is not just happening, it's accelerating.
+
+```python
+class PressureMomentumAnalyzer:
+    """
+    Analyze pressure trajectory using calculus:
+    - Position: current pressure_score
+    - Velocity: rate of change (first derivative)
+    - Acceleration: rate of change of change (second derivative)
+    
+    High acceleration = rapid deterioration = high risk
+    """
+    
+    @staticmethod
+    def calculate_momentum(pressure_history: List[float]) -> Dict[str, any]:
+        """
+        Calculate pressure dynamics from recent history
+        """
+        
+        if len(pressure_history) < 5:
+            return {
+                "status": "insufficient_data",
+                "momentum": None
+            }
+        
+        recent = pressure_history[-5:]  # Last 5 readings
+        
+        # First derivative: velocity (change per step)
+        velocity = [recent[i+1] - recent[i] for i in range(len(recent)-1)]
+        # [0.02, 0.03, 0.04, 0.05] = trending up
+        
+        # Second derivative: acceleration (change of change)
+        acceleration = [velocity[i+1] - velocity[i] for i in range(len(velocity)-1)]
+        # [0.01, 0.01, 0.01] = accelerating
+        
+        avg_velocity = sum(velocity) / len(velocity)
+        avg_acceleration = sum(acceleration) / len(acceleration) if len(acceleration) > 0 else 0
+        
+        # Determine momentum status
+        if avg_acceleration > 0.02:
+            return {
+                "status": "accelerating_upward",
+                "position": recent[-1],
+                "velocity": avg_velocity,
+                "acceleration": avg_acceleration,
+                "risk": "critical",
+                "urgency": "immediate_escalation",
+                "interpretation": f"Pressure {recent[-1]:.2f} rising at {avg_velocity:.3f}/step, accelerating at {avg_acceleration:.3f}"
+            }
+        
+        elif avg_acceleration > 0.01:
+            return {
+                "status": "accelerating_upward",
+                "position": recent[-1],
+                "velocity": avg_velocity,
+                "acceleration": avg_acceleration,
+                "risk": "high",
+                "urgency": "review_immediately",
+                "interpretation": f"Pressure rising and accelerating - escalate before critical"
+            }
+        
+        elif avg_acceleration > -0.005:
+            return {
+                "status": "gradually_increasing",
+                "position": recent[-1],
+                "velocity": avg_velocity,
+                "acceleration": avg_acceleration,
+                "risk": "medium",
+                "urgency": "monitor_closely",
+                "interpretation": f"Pressure rising slowly - watch for acceleration"
+            }
+        
+        elif avg_acceleration < -0.01:
+            return {
+                "status": "improving",
+                "position": recent[-1],
+                "velocity": avg_velocity,
+                "acceleration": avg_acceleration,
+                "risk": "low",
+                "urgency": "recovery_in_progress",
+                "interpretation": f"Pressure declining and decelerating - recovery trajectory confirmed"
+            }
+        
+        else:
+            return {
+                "status": "stable",
+                "position": recent[-1],
+                "velocity": avg_velocity,
+                "acceleration": avg_acceleration,
+                "risk": "low",
+                "urgency": "none",
+                "interpretation": "Pressure stable - continue monitoring"
+            }
+    
+    @staticmethod
+    def integrate_with_trust_decay(
+        pattern: PatternRecord,
+        momentum: Dict[str, any]
+    ) -> None:
+        """
+        Apply momentum analysis to trust decay
+        """
+        
+        if momentum["risk"] == "critical":
+            # Apply emergency decay
+            pattern.decay_factor *= 0.80  # Aggressive reduction
+            pattern.can_auto_execute = False
+            pattern.trust_status_history.append({
+                "timestamp": datetime.utcnow().isoformat(),
+                "status": "ESCALATE",
+                "reason": f"Pressure momentum critical: {momentum['interpretation']}",
+                "decay_factor": pattern.decay_factor,
+                "momentum": momentum
+            })
+        
+        elif momentum["risk"] == "high" and momentum["status"] == "accelerating_upward":
+            # Apply additional decay beyond normal
+            pattern.decay_factor *= 0.90  # Extra reduction
+            pattern.can_auto_execute = False
+            pattern.trust_status_history.append({
+                "timestamp": datetime.utcnow().isoformat(),
+                "status": "REVIEW",
+                "reason": f"Pressure accelerating: {momentum['interpretation']}",
+                "decay_factor": pattern.decay_factor
+            })
+```
+
+**Key Insight:** Pressure *acceleration* (second derivative) is more predictive than pressure itself. A system with slowly rising pressure may stabilize. But accelerating pressure indicates system instability that will breach thresholds soon.
+
+---
+
 ## Implementation Roadmap
 
 ### Phase 7C Checkpoint 1: Pattern Registry (Extended)
@@ -931,6 +1235,26 @@ def reevaluate_pattern_with_pressure_history(
 - [ ] Implement decay factor application logic
 - [ ] Test decay logic with synthetic degradation scenarios
 - [ ] Implement trust status history tracking
+
+### Phase 7C Checkpoint 2b: Advanced Trust Management (NEW)
+- [ ] Implement TrustRecoveryEvaluator
+  - [ ] Stable period detection (last 10 clean executions)
+  - [ ] Gradual decay_factor restoration (5% per cycle)
+  - [ ] Recovery condition validation
+  - [ ] Full recovery to TRUSTED state
+- [ ] Implement CascadingFailureDetector
+  - [ ] Stage 1: Variance spike detection
+  - [ ] Stage 2: Retry frequency tracking
+  - [ ] Stage 3: Timeout accumulation monitoring
+  - [ ] Stage 4: Rollback cascade (critical) detection
+  - [ ] Cascade routing (WATCH → REVIEW → ESCALATE)
+- [ ] Implement PressureMomentumAnalyzer
+  - [ ] First derivative (velocity) calculation
+  - [ ] Second derivative (acceleration) calculation
+  - [ ] Momentum-based risk assessment
+  - [ ] Integration with trust decay system
+  - [ ] Emergency escalation on critical acceleration
+- [ ] Test all three systems with Phase 6 synthetic data
 
 ### Phase 7C Checkpoint 3: Pressure History Monitoring
 - [ ] Implement PressureHistoryMonitor class
@@ -1057,7 +1381,7 @@ else:
 
 ---
 
-## Comparison: Phase 7B vs Phase 7C
+## Comparison: Phase 7B vs Phase 7C (Enhanced)
 
 | Aspect | Phase 7B | Phase 7C |
 |--------|----------|---------|
@@ -1066,12 +1390,20 @@ else:
 | **Novel patterns** | Require approval | Require approval |
 | **Critical region** | Require approval | Always require approval |
 | **Safe region (A-C)** | Require approval | Auto-execute if trusted |
-| **Human involvement** | Always required | Required for novel/critical |
-| **Execution speed** | Slower (manual step) | Faster for trusted patterns |
-| **Audit trail** | Complete | Complete |
-| **Rollback** | Always available | Always available |
-| **Risk profile** | Lower | Higher (but constrained) |
-| **Operational overhead** | Higher | Lower for repeated patterns |
+| **Trust model** | Static (post-execution) | Dynamic (continuous evaluation) |
+| **Trust states** | N/A | TRUSTED → WATCH → REVIEW → UNTRUST |
+| **Trust recovery** | N/A | Gradual recovery if stabilized |
+| **Degradation detection** | After failure | Before failure (early warning) |
+| **Cascade detection** | N/A | Stage-by-stage (variance→retry→timeout→rollback) |
+| **Momentum analysis** | N/A | Acceleration-based urgency (position, velocity, acceleration) |
+| **Human involvement** | Always required | Required for novel/critical/degraded |
+| **Execution speed** | Slower (manual) | Faster for stable trusted patterns |
+| **Audit trail** | Complete | Complete + trust history |
+| **Rollback** | Always available | Always available + recovery-aware |
+| **Risk profile** | Lower | Higher (but continuously monitored) |
+| **Operational overhead** | Higher | Lower for repeated stable patterns |
+| **Adaptive capability** | Static routing | Dynamic routing + learning |
+| **System maturity** | Governed execution | Operational immune system |
 
 ---
 
@@ -1181,13 +1513,26 @@ Phase 7C should proceed when:
    - Pattern downgrade logic tested
    - Pattern recovery logic ready
 
-5. Operational readiness:
+5. Advanced Operational Systems Ready (NEW):
+   - TrustRecoveryEvaluator: Recovery from WATCH/REVIEW states
+   - CascadingFailureDetector: Stage detection (variance→retry→timeout→rollback)
+   - PressureMomentumAnalyzer: Acceleration-based urgency assessment
+   - Integration testing between decay, recovery, cascade, and momentum systems
+   - Tested with synthetic failure and recovery scenarios
+
+6. Operational readiness:
    - Monitoring infrastructure ready (real-time + historical)
    - Rollback mechanisms tested
    - Admin notification system ready
    - Pressure trajectory alerts configured
+   - Cascade stage alerts configured
+   - Momentum acceleration alerts configured
+   - Trust recovery monitoring in place
    - Documentation complete
-   - Dashboard for trust status and pressure trends
+   - Dashboard for:
+     * Trust status and pressure trends
+     * Cascade stages and recovery states
+     * Momentum analysis (position, velocity, acceleration)
 ```
 
 ---
