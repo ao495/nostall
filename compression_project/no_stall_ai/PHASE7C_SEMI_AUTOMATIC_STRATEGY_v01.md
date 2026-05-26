@@ -245,9 +245,9 @@ When to downgrade a pattern:
 
 ---
 
-## Execution Decision Logic
+## Execution Decision Logic (Enhanced with Trust Decay)
 
-### Decision Tree
+### Updated Decision Tree
 
 ```
 [Phase 7A Recommendation Generated]
@@ -257,60 +257,128 @@ When to downgrade a pattern:
     ├─ YES → Continue to [2]
     └─ NO  → ESCALATE (human review)
 
-[2. Check Pattern Registry]
+[2. Check Region]
+  - Is region in ["A-C"] (safe)?
+    ├─ NO  (D-E or boundary) → ESCALATE_TO_APPROVAL
+    └─ YES → Continue to [3]
+
+[3. Check Pattern Registry]
   - Is this a known pattern?
-    ├─ YES → Check if trusted
-    │   ├─ YES → Continue to [3]
-    │   └─ NO  → Continue to [4]
-    └─ NO  → Continue to [4]
+    ├─ NO  → NOVEL (require approval, record for learning)
+    └─ YES → Continue to [4]
 
-[3. Trusted Pattern Path]
-  - Auto-execute
-  - Log immediately
-  - Monitor for anomalies
-  - Rollback available
+[4. Reevaluate Pattern Trust (Dynamic)]
+  - Call TrustDecayEvaluator.evaluate_pattern()
+  - Update: decay_factor, effective_success_rate, can_auto_execute
+  - Check degradation_signals
+  
+  Pattern Status After Reevaluation:
+    ├─ TRUSTED: effective_rate >= 0.95, no signals
+    │   → Continue to [5] (Consider auto-execute)
+    │
+    ├─ WATCH: effective_rate 0.92-0.95 OR minor signals
+    │   → MONITOR_PATH (require approval, add to watch list)
+    │
+    ├─ REVIEW: effective_rate 0.85-0.92 OR multiple signals
+    │   → REVIEW_PATH (require approval, investigate)
+    │
+    └─ UNTRUST: effective_rate < 0.85
+        → ESCALATE (human review, pattern downgrade)
 
-[4. Novel Pattern Path]
-  - Create approval request
-  - Route to human
-  - Await approval
-  - Execute if approved
+[5a. TRUSTED Path → Check Pressure Trajectory]
+  - Call PressureHistoryMonitor.detect_trajectory()
+  - Any high-urgency warnings?
+    ├─ YES → Downgrade to WATCH_PATH
+    └─ NO  → Continue to [5b]
 
-[5. Post-Execution]
+[5b. Auto-Execute Decision]
+  - Can execute if:
+    ✓ effective_success_rate >= 0.95
+    ✓ no degradation_signals
+    ✓ pressure_trajectory stable or improving
+    ✓ region is A-C
+    ✓ action_type in AUTO_EXECUTE_ACTIONS
+    ✓ execution_scope = single_case_only
+  
+  Then:
+    - AUTO_EXECUTE
+    - Log execution immediately
+    - Monitor in real-time
+    - Rollback available
+
+[6. Post-Execution]
   - Update pattern statistics
-  - Check for adverse effects
-  - Update trust score
-  - Monitor rollback availability
+  - Check for execution anomalies
+  - Update pressure history
+  - Recalculate decay_factor
+  - Check if trust status changed
+  - If degradation detected: downgrade pattern
+  - If improving: potentially upgrade pattern
 ```
 
-### Pseudocode Implementation
+### Enhanced Pseudocode Implementation
 
 ```python
-def decide_execution_path(recommendation):
-    """Determine if auto-execute or require approval"""
+def decide_execution_path(recommendation, pattern_registry, pressure_monitor):
+    """
+    Determine execution path with dynamic trust decay
+    Returns: TRUSTED, WATCH, REVIEW, UNTRUST, NOVEL, ESCALATE
+    """
     
     # Step 1: Check confidence threshold
     if recommendation.confidence < 0.70:
-        return ESCALATE_FOR_REVIEW
+        return RouteDecision.ESCALATE
     
-    # Step 2: Check pattern registry
+    # Step 2: Check region (safe region only for auto)
+    if recommendation.operational_region not in ["A-C"]:
+        return RouteDecision.REQUIRE_APPROVAL
+    
+    # Step 3: Find matching pattern
     pattern = pattern_registry.find_matching_pattern(
-        recommendation.region,
-        recommendation.pressure,
-        recommendation.task_class,
-        recommendation.action_type
+        region=recommendation.operational_region,
+        pressure=recommendation.pressure_score,
+        task_class=recommendation.estimated_class,
+        action_type=recommendation.action_type
     )
     
     if pattern is None:
         # Novel pattern
-        return REQUIRE_HUMAN_APPROVAL
+        return RouteDecision.NOVEL_REQUIRE_APPROVAL
     
-    if pattern.trusted and pattern.success_rate >= 0.95:
-        # Trusted pattern
-        return AUTO_EXECUTE
+    # Step 4: Reevaluate pattern trust with decay
+    TrustDecayEvaluator.evaluate_pattern(pattern)
+    
+    # Determine route based on effective success rate and status
+    if pattern.effective_success_rate < 0.85 or pattern.degradation_signals:
+        if "pressure_increasing" in pattern.degradation_signals:
+            return RouteDecision.ESCALATE
+        else:
+            return RouteDecision.REVIEW_PATH
+    
+    # Step 5: Check pressure trajectory
+    trajectory = pressure_monitor.detect_trajectory()
+    if trajectory["warnings"]:
+        for warning in trajectory["warnings"]:
+            if warning["urgency"] == "high":
+                return RouteDecision.ESCALATE
+        return RouteDecision.WATCH_PATH
+    
+    # Step 5b: Final auto-execute check
+    can_auto_execute = (
+        pattern.can_auto_execute and
+        pattern.effective_success_rate >= 0.95 and
+        pattern.degradation_signals == [] and
+        recommendation.action_type in AUTO_EXECUTE_ACTIONS and
+        recommendation.operational_region == "A-C"
+    )
+    
+    if can_auto_execute:
+        return RouteDecision.AUTO_EXECUTE
     else:
-        # Known but not yet trusted
-        return REQUIRE_HUMAN_APPROVAL
+        if pattern.effective_success_rate >= 0.92:
+            return RouteDecision.WATCH_PATH
+        else:
+            return RouteDecision.REVIEW_PATH
 ```
 
 ---
@@ -463,42 +531,529 @@ Phase 7C: Auto-Executed (Future)
 
 ---
 
+## Dynamic Trust Decay System
+
+### Core Principle
+
+Trust is not binary or static. A pattern that has been successful may show degradation signals (rising pressure, increasing variance, rollback frequency). Phase 7C must detect these early and dynamically adjust trust before failures occur.
+
+```
+Pattern Status Over Time:
+
+Time 0-10:  [TRUSTED] ✓ stable execution
+            success: 10/10, pressure: 0.18 ± 0.02
+
+Time 11-20: [WATCH]   ⚠ slight pressure increase
+            success: 9/10, pressure: 0.22 ± 0.05
+            signal: pressure_increasing
+            decay_factor: 0.92
+
+Time 21-30: [REVIEW]  ⚠ degradation signals
+            success: 7/10, pressure: 0.28 ± 0.08
+            signals: pressure_increasing, variance_spike, rollback_needed
+            decay_factor: 0.85
+            effective_success_rate: 0.95 × 0.85 = 0.81
+
+Time 31-40: [UNTRUST] ✗ below threshold
+            success: 5/12, effective_rate: 0.42
+            action: auto_execute = false
+            route back to: require_approval
+```
+
+### Extended Pattern Registry Schema
+
+```python
+@dataclass
+class PatternRecord:
+    """Enhanced pattern with dynamic trust management"""
+    
+    # Identity
+    pattern_id: str
+    description: str
+    trigger_condition: Dict
+    action: Dict
+    
+    # Static Performance Metrics
+    execution_count: int
+    success_count: int
+    success_rate: float              # success_count / execution_count
+    rollback_count: int
+    confidence_score: float
+    
+    # NEW: Operational Baseline (from Phase 6)
+    pressure_baseline: float         # Normal expected pressure for this pattern
+    pressure_std: float              # Standard deviation (normal variance)
+    variance_baseline: float         # Expected output variance
+    timeout_baseline: float          # Expected timeout rate
+    recovery_latency_baseline: float # Expected recovery time
+    
+    # NEW: Recent History (for degradation detection)
+    recent_executions: List[ExecutionRecord]  # Last 20 executions
+    pressure_history: List[float]             # Recent pressure scores
+    variance_history: List[float]             # Recent variance measurements
+    rollback_history: List[datetime]          # When rollbacks occurred
+    
+    # NEW: Degradation Signals
+    degradation_signals: List[str]   # Reasons pattern should be downgraded
+    # e.g., ["pressure_increasing", "variance_spike", "rollback_frequency_up"]
+    
+    # NEW: Pressure Trend Analysis
+    pressure_trend: float            # Linear regression slope (-0.1 to +0.1)
+    # negative = improving, positive = degrading
+    variance_trend: float            # Same for variance
+    rollback_frequency: float        # Recent rollbacks / total recent execs
+    
+    # NEW: Dynamic Trust State
+    trust_decay_factor: float        # 0.70 to 1.0 (multiplier on success_rate)
+    effective_success_rate: float    # success_rate * trust_decay_factor
+    can_auto_execute: bool           # effective_success_rate >= 0.90 threshold
+    trusted: bool                    # Original trust status
+    
+    # NEW: Life Cycle Management
+    first_execution: datetime
+    last_execution: datetime
+    last_trust_reevaluation: datetime
+    trust_status_history: List[{     # Track trust status changes
+        "timestamp": datetime,
+        "status": str,               # TRUSTED, WATCH, REVIEW, UNTRUST
+        "reason": str,
+        "decay_factor": float
+    }]
+```
+
+### Trust Decay Evaluation Logic
+
+```python
+class TrustDecayEvaluator:
+    """Dynamically evaluate pattern trust based on operational signals"""
+    
+    # Thresholds
+    PRESSURE_INCREASE_THRESHOLD = 0.05      # Upward trend in pressure
+    VARIANCE_INCREASE_THRESHOLD = 0.02      # Upward trend in variance
+    ROLLBACK_FREQUENCY_THRESHOLD = 0.05     # >5% rollbacks
+    MIN_EFFECTIVE_SUCCESS_RATE = 0.90       # Minimum for auto-execute
+    MINIMUM_DECAY_FACTOR = 0.70             # Don't decay below this
+    
+    # Decay multipliers (applied in sequence)
+    PRESSURE_TREND_DECAY = 0.90              # Apply if pressure increasing
+    VARIANCE_TREND_DECAY = 0.92              # Apply if variance increasing
+    ROLLBACK_FREQ_DECAY = 0.85               # Apply if rollbacks frequent
+    TIMEOUT_INCREASE_DECAY = 0.88            # Apply if timeout rate rising
+    
+    @staticmethod
+    def evaluate_pattern(pattern: PatternRecord) -> None:
+        """
+        Re-evaluate pattern trust based on recent operational signals
+        Updates pattern in-place
+        """
+        decay_factor = 1.0
+        signals = []
+        status = "TRUSTED"
+        
+        # 1. Pressure trend analysis
+        recent_pressures = pattern.pressure_history[-20:]
+        pressure_trend = TrustDecayEvaluator._calculate_trend(recent_pressures)
+        pattern.pressure_trend = pressure_trend
+        
+        if pressure_trend > PRESSURE_INCREASE_THRESHOLD:
+            decay_factor *= PRESSURE_TREND_DECAY
+            signals.append("pressure_increasing")
+            status = "WATCH"
+        
+        # 2. Variance trend analysis
+        recent_variances = pattern.variance_history[-20:]
+        variance_trend = TrustDecayEvaluator._calculate_trend(recent_variances)
+        pattern.variance_trend = variance_trend
+        
+        if variance_trend > VARIANCE_INCREASE_THRESHOLD:
+            decay_factor *= VARIANCE_TREND_DECAY
+            signals.append("variance_increasing")
+            status = "WATCH"
+        
+        # 3. Rollback frequency
+        recent_rollbacks = len([r for r in pattern.rollback_history 
+                                if r > datetime.now() - timedelta(days=1)])
+        recent_total = len(pattern.recent_executions[-20:])
+        
+        rollback_freq = recent_rollbacks / max(recent_total, 1)
+        pattern.rollback_frequency = rollback_freq
+        
+        if rollback_freq > ROLLBACK_FREQUENCY_THRESHOLD:
+            decay_factor *= ROLLBACK_FREQ_DECAY
+            signals.append("rollback_frequency_increasing")
+            status = "REVIEW"
+        
+        # 4. Timeout rate trend
+        recent_timeouts = sum(1 for e in pattern.recent_executions[-20:] 
+                             if e.status == ExecutionStatus.FAILED)
+        timeout_rate = recent_timeouts / max(len(pattern.recent_executions[-20:]), 1)
+        baseline_timeout = pattern.timeout_baseline
+        
+        if timeout_rate > baseline_timeout * 1.5:  # 50% above baseline
+            decay_factor *= TIMEOUT_INCREASE_DECAY
+            signals.append("timeout_rate_increasing")
+            status = "REVIEW"
+        
+        # Clamp decay factor
+        decay_factor = max(decay_factor, MINIMUM_DECAY_FACTOR)
+        pattern.trust_decay_factor = decay_factor
+        
+        # Calculate effective success rate
+        pattern.effective_success_rate = pattern.success_rate * decay_factor
+        
+        # Determine final status and auto-execute capability
+        if pattern.effective_success_rate < 0.90:
+            status = "UNTRUST"
+            pattern.can_auto_execute = False
+            pattern.trusted = False
+        elif pattern.effective_success_rate < 0.95:
+            status = "REVIEW"
+            pattern.can_auto_execute = False  # Require approval until recovered
+        elif signals:
+            status = "WATCH"
+            pattern.can_auto_execute = True   # Still trusted, but watching
+        else:
+            status = "TRUSTED"
+            pattern.can_auto_execute = True
+        
+        # Log status change
+        if status != pattern.trust_status_history[-1]["status"]:
+            pattern.trust_status_history.append({
+                "timestamp": datetime.utcnow().isoformat(),
+                "status": status,
+                "reason": "; ".join(signals) if signals else "Normal operation",
+                "decay_factor": decay_factor,
+                "effective_rate": pattern.effective_success_rate
+            })
+        
+        pattern.degradation_signals = signals
+        pattern.last_trust_reevaluation = datetime.utcnow()
+    
+    @staticmethod
+    def _calculate_trend(values: List[float]) -> float:
+        """
+        Calculate trend using linear regression on recent values
+        Positive = increasing (degrading), Negative = decreasing (improving)
+        """
+        if len(values) < 2:
+            return 0.0
+        
+        x = list(range(len(values)))
+        y = values
+        
+        # Simple linear regression slope
+        n = len(x)
+        mean_x = sum(x) / n
+        mean_y = sum(y) / n
+        
+        numerator = sum((x[i] - mean_x) * (y[i] - mean_y) for i in range(n))
+        denominator = sum((x[i] - mean_x) ** 2 for i in range(n))
+        
+        if denominator == 0:
+            return 0.0
+        
+        slope = numerator / denominator
+        return slope
+```
+
+---
+
+## Pressure History Monitoring
+
+### Phase 6 Signals → Phase 7C Constraints
+
+The Phase 6 operational signals (variance, timeout, recovery) directly drive Phase 7C decision-making:
+
+```
+Phase 6: Discovered Signals
+  variance_score    (0.0 to 0.4+)
+  timeout_rate      (0% to 40%+)
+  recovery_latency  (seconds)
+  
+  ↓ Convert to ↓
+  
+Phase 7C: Operational Pressure
+  pressure_score = 0.4 * (var/0.34) + 0.4 * (timeout/0.30) + 0.2 * (latency/40)
+  
+  ↓ Which determines ↓
+  
+Phase 7C: Execution Route
+  if pressure < 0.40 and pattern trusted:
+    → AUTO_EXECUTE
+  elif pressure >= 0.40 or pattern watch:
+    → REQUIRE_APPROVAL
+  elif pressure >= 0.65 or critical region:
+    → ESCALATE
+```
+
+### Pressure Monitoring Timeline
+
+```python
+class PressureHistoryMonitor:
+    """Monitor pressure trends to detect early degradation"""
+    
+    def __init__(self, pattern_id: str):
+        self.pattern_id = pattern_id
+        self.pressure_readings: List[{
+            "timestamp": datetime,
+            "pressure_score": float,
+            "variance": float,
+            "timeout_rate": float,
+            "recovery_latency": float,
+            "region": str  # "A-C", "C-D", "D-E"
+        }] = []
+    
+    def add_reading(self, execution_record: ExecutionRecord) -> None:
+        """Record operational metrics from execution"""
+        pressure = calculate_pressure_score(
+            variance=execution_record.variance,
+            timeout_rate=execution_record.timeout_rate,
+            recovery_latency=execution_record.recovery_latency
+        )
+        
+        self.pressure_readings.append({
+            "timestamp": datetime.utcnow().isoformat(),
+            "pressure_score": pressure,
+            "variance": execution_record.variance,
+            "timeout_rate": execution_record.timeout_rate,
+            "recovery_latency": execution_record.recovery_latency,
+            "region": classify_region(pressure)
+        })
+    
+    def detect_trajectory(self) -> Dict[str, any]:
+        """
+        Detect pressure trajectory patterns
+        Returns early warning if degradation path detected
+        """
+        if len(self.pressure_readings) < 5:
+            return {"warning": None}
+        
+        recent = self.pressure_readings[-5:]
+        pressures = [r["pressure_score"] for r in recent]
+        
+        # Calculate acceleration (second derivative)
+        diffs = [pressures[i+1] - pressures[i] for i in range(len(pressures)-1)]
+        acceleration = sum(diffs) / len(diffs)
+        
+        warnings = []
+        
+        # Ascending pressure = concerning
+        if acceleration > 0.02:
+            warnings.append({
+                "type": "pressure_accelerating",
+                "current": pressures[-1],
+                "trend": "increasing",
+                "rate": acceleration,
+                "urgency": "medium"
+            })
+        
+        # Region crossing imminent?
+        if pressures[-1] > 0.35 and pressures[-1] < 0.45:  # Approaching C-D
+            warnings.append({
+                "type": "boundary_approaching",
+                "boundary": "C-D",
+                "distance": 0.55 - pressures[-1],
+                "urgency": "high"
+            })
+        
+        # Recovery latency increasing?
+        recovery_latencies = [r["recovery_latency"] for r in recent]
+        recovery_trend = sum([recovery_latencies[i+1] - recovery_latencies[i] 
+                            for i in range(len(recovery_latencies)-1)]) / 3
+        
+        if recovery_trend > 2.0:  # Latency increasing
+            warnings.append({
+                "type": "recovery_latency_increasing",
+                "trend": recovery_trend,
+                "urgency": "medium"
+            })
+        
+        return {
+            "current_pressure": pressures[-1],
+            "current_region": classify_region(pressures[-1]),
+            "pressure_trend": acceleration,
+            "warnings": warnings,
+            "should_downgrade_trust": len(warnings) > 0
+        }
+```
+
+### Integration with Trust Decay
+
+```python
+def reevaluate_pattern_with_pressure_history(
+    pattern: PatternRecord,
+    pressure_monitor: PressureHistoryMonitor
+) -> None:
+    """
+    Combine trust decay with pressure trend analysis
+    """
+    # Standard trust decay evaluation
+    TrustDecayEvaluator.evaluate_pattern(pattern)
+    
+    # Add pressure trajectory warning
+    trajectory = pressure_monitor.detect_trajectory()
+    
+    # If trajectory shows degradation, downgrade trust more aggressively
+    if trajectory["warnings"]:
+        # Additional decay for early warning
+        pattern.trust_decay_factor *= 0.95
+        pattern.effective_success_rate = pattern.success_rate * pattern.trust_decay_factor
+        
+        # Log warnings
+        pattern.degradation_signals.extend([
+            w["type"] for w in trajectory["warnings"]
+        ])
+        
+        # If approaching critical transition, escalate to review
+        for warning in trajectory["warnings"]:
+            if warning["urgency"] == "high":
+                pattern.can_auto_execute = False
+                break
+```
+
+---
+
 ## Implementation Roadmap
 
-### Phase 7C Checkpoint 1: Pattern Registry
-- [ ] Design pattern registry schema
+### Phase 7C Checkpoint 1: Pattern Registry (Extended)
+- [ ] Design base pattern registry schema
+- [ ] Extend with dynamic trust fields (pressure baseline, trends, decay_factor)
+- [ ] Add degradation signal tracking
 - [ ] Implement pattern matching logic
-- [ ] Implement pattern trust scoring
 - [ ] Create registry initialization from Phase 7B history
 - [ ] Test pattern matching against Phase 7B execution records
 
-### Phase 7C Checkpoint 2: Execution Decision Logic
-- [ ] Implement decision tree
-- [ ] Add confidence threshold checking
-- [ ] Add region checking
+### Phase 7C Checkpoint 2: Trust Decay System
+- [ ] Implement TrustDecayEvaluator class
+- [ ] Add pressure trend calculation (linear regression)
+- [ ] Add variance trend calculation
+- [ ] Add rollback frequency tracking
+- [ ] Implement decay factor application logic
+- [ ] Test decay logic with synthetic degradation scenarios
+- [ ] Implement trust status history tracking
+
+### Phase 7C Checkpoint 3: Pressure History Monitoring
+- [ ] Implement PressureHistoryMonitor class
+- [ ] Add Phase 6 signal → Phase 7C pressure conversion
+- [ ] Implement trajectory detection
+- [ ] Add early warning detection (boundary approaching, acceleration)
+- [ ] Add recovery latency trend analysis
+- [ ] Integrate with trust decay system
+- [ ] Test with Phase 6 historical data
+
+### Phase 7C Checkpoint 4: Execution Decision Logic (Enhanced)
+- [ ] Update decision tree for effective_success_rate
+- [ ] Add trust status routing (TRUSTED → auto, WATCH → review, REVIEW/UNTRUST → escalate)
+- [ ] Add degradation signal consideration
+- [ ] Add confidence threshold checking (0.70 minimum)
+- [ ] Add region checking (safe A-C only for auto)
 - [ ] Add constraint validation
-- [ ] Test against simulated recommendations
+- [ ] Test against simulated recommendations with degradation
 
-### Phase 7C Checkpoint 3: Auto-Execution Implementation
-- [ ] Implement auto-execute path
-- [ ] Add real-time monitoring
-- [ ] Implement immediate rollback
-- [ ] Add execution logging
+### Phase 7C Checkpoint 5: Auto-Execution Implementation
+- [ ] Implement auto-execute path for TRUSTED patterns
+- [ ] Add real-time monitoring during execution
+- [ ] Implement anomaly detection
+- [ ] Add immediate rollback capability
+- [ ] Add execution logging with degradation signal detection
 - [ ] Test with Phase 7B patterns
+- [ ] Test with simulated pressure increases
 
-### Phase 7C Checkpoint 4: Feedback & Adaptation
+### Phase 7C Checkpoint 6: Feedback & Adaptation (Dynamic)
 - [ ] Implement pattern statistics updating
-- [ ] Implement trust score recalculation
-- [ ] Add anomaly detection
-- [ ] Add pattern downgrade logic
-- [ ] Test with simulated failures
+- [ ] Implement trust decay reevaluation (every 5-10 executions)
+- [ ] Add anomaly detection during execution
+- [ ] Implement pattern downgrade logic (when decay_factor drops)
+- [ ] Implement pattern upgrade logic (recovery from WATCH→TRUSTED)
+- [ ] Test with simulated failure scenarios
+- [ ] Test with recovery scenarios (pressure decreasing)
+- [ ] Track and log all trust transitions
 
-### Phase 7C Checkpoint 5: Validation & Rollout
-- [ ] Comprehensive testing
-- [ ] Safety property validation
+### Phase 7C Checkpoint 7: Validation & Rollout
+- [ ] Comprehensive testing with Phase 7B data
+- [ ] Safety property validation (constraints still enforced)
 - [ ] Performance benchmarking
+- [ ] Pressure trajectory validation against Phase 6 findings
+- [ ] Test trust decay accuracy
 - [ ] Documentation and user guide
 - [ ] Production readiness assessment
+- [ ] Monitoring dashboard (pressure trends, trust status)
+
+---
+
+## Phase 6 Findings → Phase 7C Implementation Mapping
+
+### Critical Discoveries from Phase 6 Direct the Control Strategy
+
+```
+PHASE 6 FINDING                          PHASE 7C IMPLEMENTATION
+──────────────────────────────────────────────────────────────────────────
+
+Class A-C: Controllable                  Auto-execute allowed ONLY in A-C
+Variance 0.0-0.147                       Use variance baseline to detect spikes
+Timeout 0-11%                            Baseline timeout for anomaly detection
+
+                                         ↓
+
+Class D-E: Beyond control                Decomposition escalation path
+Variance 0.33-0.34 (2.3x jump)          Monitor variance trend for D-E approach
+Timeout 29-37% (2.7x jump)              Immediate approval if approaching
+
+                                         ↓
+
+C-D Boundary: Phase transition           Pressure score 0.55-0.75 = review zone
+Sharp discontinuity (not gradual)        Can_auto_execute = false in boundary
+Variance jump: 2.3x                      Early warning: pressure > baseline + 2σ
+Timeout jump: 2.7x                       Trend detection: pressure_trend > 0.05
+
+                                         ↓
+
+Pressure Calibration:                    TrustDecayEvaluator uses these thresholds:
+P ≈ 0.10 (Class A)                      decay_factor *= 0.90 if P increasing
+P ≈ 0.25 (Class B)                      decay_factor *= 0.92 if variance increasing
+P ≈ 0.55 (Class C)                      decay_factor *= 0.85 if rollbacks rising
+P ≈ 0.75 (Class D) ← threshold           effective_rate = success_rate × decay
+P ≈ 0.85 (Class E)                      Min effective_rate 0.90 for auto_execute
+
+                                         ↓
+
+Variance is early warning                PressureHistoryMonitor tracks:
+Precedes timeout failures                - pressure_trend (slope)
+Correlates with recovery latency         - variance_trend (acceleration)
+                                         - Early warning at boundary approach
+```
+
+### Operational Pressure as the Unifying Signal
+
+Phase 7C treats pressure score as the single unified signal integrating Phase 6 findings:
+
+```python
+# Phase 6 data points
+variance_score: float        # 0.0 to 0.34+
+timeout_rate: float          # 0% to 37%
+recovery_latency: float      # 0s to 25s+
+
+# Phase 6 thresholds
+SAFE_VARIANCE_THRESHOLD = 0.15
+SAFE_TIMEOUT_THRESHOLD = 0.12
+CRITICAL_VARIANCE = 0.34
+CRITICAL_TIMEOUT = 0.30
+
+# Phase 7C unification
+pressure_score = (
+    0.4 * (variance_score / CRITICAL_VARIANCE) +
+    0.4 * (timeout_rate / CRITICAL_TIMEOUT) +
+    0.2 * (recovery_latency / 40)
+)
+
+# Maps directly to regions
+if pressure_score < 0.40:
+    region = "A-C"  # Safe: auto-execute allowed
+elif pressure_score < 0.65:
+    region = "C-D"  # Boundary: approval required
+else:
+    region = "D-E"  # Critical: escalation required
+```
 
 ---
 
@@ -601,19 +1156,38 @@ Phase 7C should proceed when:
 1. Phase 7B has accumulated:
    - Minimum 100 total executions
    - At least 5 successful pattern repetitions
-   - Success rate >90% in safe region
+   - Success rate >90% in safe region (A-C)
    - Zero critical safety issues
+   - Pressure history data for trend analysis
 
 2. Pattern registry shows:
    - At least 3 patterns with >5 successful executions
    - At least 2 patterns with >95% success rate
    - Clear pattern emergence (not random)
+   - Operational baselines established for pressure/variance/timeout
+   - Stable pressure readings (std < mean × 0.10)
 
-3. Operational readiness:
-   - Monitoring infrastructure ready
+3. Pressure Monitoring Readiness:
+   - Phase 6 calibration data applied to all patterns
+   - Baseline pressure values calculated for each pattern
+   - Variance/timeout/recovery baselines established
+   - Trend detection logic tested on historical data
+   - Early warning signals validated against Phase 6 findings
+
+4. Trust Decay System Ready:
+   - TrustDecayEvaluator implemented and tested
+   - Decay thresholds calibrated (recommend: 0.90/0.92/0.85 multipliers)
+   - Trust status transitions logged
+   - Pattern downgrade logic tested
+   - Pattern recovery logic ready
+
+5. Operational readiness:
+   - Monitoring infrastructure ready (real-time + historical)
    - Rollback mechanisms tested
    - Admin notification system ready
+   - Pressure trajectory alerts configured
    - Documentation complete
+   - Dashboard for trust status and pressure trends
 ```
 
 ---
