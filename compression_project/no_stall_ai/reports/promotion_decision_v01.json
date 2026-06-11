@@ -1,0 +1,36 @@
+{
+  "version": "promotion_decision_v01",
+  "num_decisions": 1,
+  "promotion_type_distribution": {
+    "SOFT": 1
+  },
+  "decisions": [
+    {
+      "decision_id": "promotion_cluster_00",
+      "cluster_id": "cluster_00",
+      "source_theme": "VALIDATION",
+      "promotion_type": "SOFT",
+      "confidence": 0.8769,
+      "frequency": 1.0,
+      "impact": 0.865,
+      "governance": 0.7,
+      "risk": 0.1,
+      "final_score": 0.7749,
+      "rationale": [
+        "cluster cluster_00 (RULE_CANDIDATE, theme=VALIDATION) -> SOFT",
+        "confidence=0.877 (cluster_strength)",
+        "frequency=1.000, impact=0.865 (pipeline+edges)",
+        "governance=0.700, risk=0.100, final=0.775",
+        "governance capped at 0.70: no post-promotion regression window observed yet (Stage 4 must collect outcomes before HARD).",
+        "strong candidate routed SOFT first to avoid behavior shock."
+      ],
+      "required_actions": [
+        "Route through soft_gate_v01 before hard enforcement",
+        "Collect post-promotion outcome records",
+        "Require regression-free observation window before HARD promotion",
+        "Monitor retry/backoff latency side effects"
+      ]
+    }
+  ],
+  "source_report": "reports/pattern_network_v01.json"
+}

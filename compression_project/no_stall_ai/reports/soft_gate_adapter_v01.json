@@ -1,0 +1,65 @@
+{
+  "version": "soft_gate_adapter_v01",
+  "source_report": "reports/promotion_decision_v01.json",
+  "num_outputs": 1,
+  "decision_distribution": {
+    "WATCH": 1
+  },
+  "soft_gate_validated": true,
+  "decision_outputs": [
+    {
+      "decision": "WATCH",
+      "timestamp": "2026-06-11T09:23:39.851089+00:00",
+      "active_profile": "knowledge_promotion_layer_v01",
+      "gate_results": {
+        "evidence_freshness": "PASS",
+        "trust_confidence": "WATCH",
+        "pressure_profile": "PASS",
+        "non_interference": "WATCH"
+      },
+      "reasons": [
+        {
+          "metric": "promotion_type",
+          "interpretation": "Promotion type is SOFT; route through warn-only soft gate"
+        },
+        {
+          "metric": "governance",
+          "interpretation": "Governance capped at 0.70 until post-promotion outcome observation"
+        },
+        {
+          "metric": "side_effects",
+          "interpretation": "Fault-tolerance role detected; monitor retry/backoff latency side effects"
+        }
+      ],
+      "next_actions": [
+        {
+          "description": "Route through soft_gate_v01 before hard enforcement"
+        },
+        {
+          "description": "Collect post-promotion outcome records"
+        },
+        {
+          "description": "Require regression-free observation window before HARD promotion"
+        },
+        {
+          "description": "Monitor retry/backoff latency side effects"
+        }
+      ],
+      "monitoring": {
+        "source_cluster": "cluster_00",
+        "source_theme": "VALIDATION",
+        "promotion_type": "SOFT",
+        "final_score": 0.7749,
+        "watch_metrics": [
+          "governance",
+          "risk",
+          "confidence",
+          "retry_backoff_latency"
+        ]
+      },
+      "reassessment_date": "2026-06-18T09:23:39.851089+00:00",
+      "reassessment_criteria": "Promote to HARD only when governance>=0.80, risk<=0.20, impact>=0.70, and a regression-free observation window has elapsed.",
+      "decision_rationale": "cluster cluster_00 (RULE_CANDIDATE, theme=VALIDATION) -> SOFT | confidence=0.877 (cluster_strength) | frequency=1.000, impact=0.865 (pipeline+edges) | governance=0.700, risk=0.100, final=0.775 | governance capped at 0.70: no post-promotion regression window observed yet (Stage 4 must collect outcomes before HARD). | strong candidate routed SOFT first to avoid behavior shock."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": "outcome_collector_v01",
+  "num_outcomes": 1,
+  "result_distribution": {
+    "success": 1
+  },
+  "outcomes": [
+    {
+      "outcome_id": "oc_0",
+      "decision_id": "promotion_cluster_00",
+      "cluster_id": "cluster_00",
+      "timestamp": "2026-06-11T09:23:39.851089+00:00",
+      "result": "success",
+      "latency_ms": null,
+      "environment": null,
+      "participant_id": null,
+      "signals": [
+        "soft_gate_warn_only",
+        "non_interference_preserved",
+        "watch_trust_confidence",
+        "watch_non_interference",
+        "monitor_retry_backoff_latency"
+      ]
+    }
+  ],
+  "audit_log": "(adapter decision_outputs demo)"
+}

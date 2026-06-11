@@ -1,0 +1,83 @@
+{
+  "version": "pattern_network_v01",
+  "nodes": [
+    {
+      "pattern_id": "JSON_Schema_Error_Handling",
+      "strength": 0.928,
+      "support_count": 150,
+      "independence_count": 10,
+      "status": "CONVERGED",
+      "theme": "VALIDATION"
+    },
+    {
+      "pattern_id": "Config_Recovery_Robustness",
+      "strength": 0.7017,
+      "support_count": 12,
+      "independence_count": 4,
+      "status": "CONVERGED",
+      "theme": "RECOVERY"
+    },
+    {
+      "pattern_id": "Retry_Backoff_Strategy",
+      "strength": 0.643,
+      "support_count": 42,
+      "independence_count": 2,
+      "status": "CONVERGED",
+      "theme": "FAULT_TOLERANCE"
+    }
+  ],
+  "edges": [
+    {
+      "source": "JSON_Schema_Error_Handling",
+      "target": "Config_Recovery_Robustness",
+      "relation": "precedes",
+      "weight": 0.7017,
+      "reason": "VALIDATION precedes RECOVERY in stabilization pipeline"
+    },
+    {
+      "source": "JSON_Schema_Error_Handling",
+      "target": "Retry_Backoff_Strategy",
+      "relation": "precedes",
+      "weight": 0.643,
+      "reason": "VALIDATION precedes FAULT_TOLERANCE in stabilization pipeline"
+    },
+    {
+      "source": "Config_Recovery_Robustness",
+      "target": "Retry_Backoff_Strategy",
+      "relation": "precedes",
+      "weight": 0.643,
+      "reason": "RECOVERY precedes FAULT_TOLERANCE in stabilization pipeline"
+    }
+  ],
+  "clusters": [
+    {
+      "cluster_id": "cluster_00",
+      "node_ids": [
+        "Config_Recovery_Robustness",
+        "JSON_Schema_Error_Handling",
+        "Retry_Backoff_Strategy"
+      ],
+      "dominant_theme": "VALIDATION",
+      "cluster_strength": 0.8769,
+      "promotion_class": "RULE_CANDIDATE",
+      "has_single_strong": true
+    }
+  ],
+  "summary": {
+    "total_patterns": 5,
+    "participating_nodes": 3,
+    "excluded_patterns": [
+      "Encoding_Robustness",
+      "Outcome_Join_Stability"
+    ],
+    "num_edges": 3,
+    "num_clusters": 1,
+    "promotion_class_distribution": {
+      "RULE_CANDIDATE": 1
+    },
+    "rule_candidate_clusters": [
+      "cluster_00"
+    ]
+  },
+  "source_report": "reports/evidence_convergence_v01.json"
+}
