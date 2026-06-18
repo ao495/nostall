@@ -1,8 +1,12 @@
 # Phase 5.1 / Stage 8 — Trust Signal Integration (DESIGN MEMO)
 
-**Status:** DESIGN (not implemented)
+**Status:** IMPLEMENTED (2026-06-18) — `no_stall/promotion/trust_signal_integration_v01.py`
++ `tests/test_trust_signal_integration_v01.py` (16 tests pass; full promotion suite
+88 pass, freeze intact). Verb realized as OVERLAY; no frozen-code edit. The decisive
+test (degradation blocks `governance_unlocked` on otherwise clean/diverse/sufficient
+outcomes) passes. Module is decoupled from phase7c (duck-typed degradation signals).
 **Depends on:** Phase 5 Core (FROZEN, tag `knowledge-promotion-phase5-core`)
-**Author note:** This is a forward design memo for the next session. No code here.
+**Author note:** Design memo retained as-is below; implementation followed it faithfully.
 
 ---
 
