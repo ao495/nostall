@@ -11,7 +11,7 @@ holds one factory test pattern that matches no theme). Every record written
 here carries ``"synthetic": true``.
 
 Output (deterministic; re-running overwrites with identical content):
-    data/synthetic/promotion_e2e_v01/
+    tests/data/promotion_e2e_v01/
         experience_db.jsonl          Stage 1 input (themes converge)
         phase7c_run_01.json ...      phase7c snapshots, one per observation run
         soft_gate_audit_run_01.jsonl soft-gate audit rows per run (Stage 7)
@@ -41,7 +41,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List
 
-DEFAULT_OUT_DIR = Path("data/synthetic/promotion_e2e_v01")
+DEFAULT_OUT_DIR = Path("tests/data/promotion_e2e_v01")
 
 # --------------------------------------------------------------------------
 # Stage 1 evidence: distinct phrasings per theme (independence drives strength)

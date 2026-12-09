@@ -19,13 +19,13 @@ documented order. Two small glue rules live here, stated explicitly:
     to no cluster, so their warnings are attached to every Stage 9 event of
     that run, prefixed with the pattern_hash, so nothing is silently dropped.
 
-Data: data/synthetic/promotion_e2e_v01/ (see
+Data: tests/data/promotion_e2e_v01/ (see
 scripts/generate_promotion_e2e_synthetic_v01.py). Outputs go to --out-dir:
 cluster_map_v01.json, lifecycle_history_v01.jsonl, e2e_report_v01.json.
 
 Run (from compression_project/no_stall_ai):
     python scripts/run_promotion_e2e_synthetic_v01.py \
-        [--data-dir data/synthetic/promotion_e2e_v01] \
+        [--data-dir tests/data/promotion_e2e_v01] \
         [--out-dir reports/promotion/e2e_synthetic_v01]
 """
 
@@ -64,7 +64,7 @@ from no_stall.promotion.stage9_lifecycle_persistence_v01 import (
     build_event,
 )
 
-DEFAULT_DATA_DIR = Path("data/synthetic/promotion_e2e_v01")
+DEFAULT_DATA_DIR = Path("tests/data/promotion_e2e_v01")
 DEFAULT_OUT_DIR = Path("reports/promotion/e2e_synthetic_v01")
 PROMOTED_TYPES = ("HARD", "SOFT")
 

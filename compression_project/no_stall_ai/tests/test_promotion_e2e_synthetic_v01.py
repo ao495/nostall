@@ -1,7 +1,7 @@
 """E2E smoke on synthetic data: theme link -> cluster map -> adapter -> Stage 7-10.
 
 The fixture is regenerated into tmp_path from the generator (so the committed
-data/synthetic/promotion_e2e_v01/ copy and the generator cannot drift apart
+tests/data/promotion_e2e_v01/ copy and the generator cannot drift apart
 silently), then the whole pipeline runs and the scenario is asserted.
 """
 
