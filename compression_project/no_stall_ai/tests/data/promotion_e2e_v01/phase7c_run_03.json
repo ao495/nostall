@@ -1,0 +1,125 @@
+{
+  "timestamp": "2026-12-03T00:00:00+00:00",
+  "pattern_count": 7,
+  "patterns": {
+    "syn_h_json_validate": {
+      "pattern_hash": "syn_h_json_validate",
+      "operation_name": "code_fix",
+      "step_sequence": [
+        "factory:json_validate",
+        "check schema"
+      ],
+      "decay_factor": 0.97,
+      "degradation_signals": {
+        "recovery_latency_increasing": false,
+        "timeout_rate_increasing": false,
+        "rollback_frequency_increasing": false,
+        "pressure_increasing": false,
+        "variance_increasing": false
+      },
+      "synthetic": true
+    },
+    "syn_h_json_fallback": {
+      "pattern_hash": "syn_h_json_fallback",
+      "operation_name": "code_fix",
+      "step_sequence": [
+        "parse json",
+        "fallback validator"
+      ],
+      "decay_factor": 0.97,
+      "degradation_signals": {
+        "recovery_latency_increasing": false,
+        "timeout_rate_increasing": false,
+        "rollback_frequency_increasing": false,
+        "pressure_increasing": false,
+        "variance_increasing": false
+      },
+      "synthetic": true
+    },
+    "syn_h_config_repair": {
+      "pattern_hash": "syn_h_config_repair",
+      "operation_name": "repair",
+      "step_sequence": [
+        "detect config drift",
+        "repair config"
+      ],
+      "decay_factor": 0.97,
+      "degradation_signals": {
+        "recovery_latency_increasing": false,
+        "timeout_rate_increasing": false,
+        "rollback_frequency_increasing": false,
+        "pressure_increasing": false,
+        "variance_increasing": false
+      },
+      "synthetic": true
+    },
+    "syn_h_retry_backoff": {
+      "pattern_hash": "syn_h_retry_backoff",
+      "operation_name": "code_fix",
+      "step_sequence": [
+        "retry network call",
+        "exponential backoff"
+      ],
+      "decay_factor": 0.8,
+      "degradation_signals": {
+        "recovery_latency_increasing": false,
+        "timeout_rate_increasing": false,
+        "rollback_frequency_increasing": false,
+        "pressure_increasing": false,
+        "variance_increasing": false
+      },
+      "synthetic": true
+    },
+    "syn_h_encoding": {
+      "pattern_hash": "syn_h_encoding",
+      "operation_name": "code_fix",
+      "metadata": {
+        "factory_operation": "fix utf-8 console encoding"
+      },
+      "decay_factor": 0.97,
+      "degradation_signals": {
+        "recovery_latency_increasing": false,
+        "timeout_rate_increasing": false,
+        "rollback_frequency_increasing": false,
+        "pressure_increasing": false,
+        "variance_increasing": false
+      },
+      "synthetic": true
+    },
+    "syn_h_ambiguous": {
+      "pattern_hash": "syn_h_ambiguous",
+      "operation_name": "code_fix",
+      "step_sequence": [
+        "config recovery",
+        "json schema parse"
+      ],
+      "decay_factor": 0.97,
+      "degradation_signals": {
+        "recovery_latency_increasing": false,
+        "timeout_rate_increasing": false,
+        "rollback_frequency_increasing": false,
+        "pressure_increasing": false,
+        "variance_increasing": false
+      },
+      "synthetic": true
+    },
+    "syn_h_unmatched": {
+      "pattern_hash": "syn_h_unmatched",
+      "operation_name": "package_check",
+      "step_sequence": [
+        "factory:package_check"
+      ],
+      "decay_factor": 0.97,
+      "degradation_signals": {
+        "recovery_latency_increasing": false,
+        "timeout_rate_increasing": false,
+        "rollback_frequency_increasing": false,
+        "pressure_increasing": false,
+        "variance_increasing": false
+      },
+      "synthetic": true
+    }
+  },
+  "source": "synthetic",
+  "synthetic": true
+}
