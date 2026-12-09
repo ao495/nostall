@@ -28,14 +28,18 @@ Guarantees:
       build is a conflict and is left OUT of the map (the adapter then reports
       UNKNOWN_CLUSTER + a warning, which flows into Stage 9 as before).
     - Non-promoted decisions (OBSERVE / REJECT by default) write nothing.
-    - Writes are atomic (temp file + replace). Existing entries for other
-      hashes are kept; an entry re-promoted into a different cluster is
-      reassigned with a warning.
+    - SNAPSHOT, NOT MERGE: Stage 2 renumbers cluster_ids by size on every
+      rebuild, so each write replaces the whole map with the current network's
+      promoted clusters and records that network (fingerprint + cluster ->
+      node_ids). Entries dropped or reassigned versus the previous file are
+      reported as warnings. Writes are atomic (temp file + replace).
 
 Map file (JSON):
     {
       "schema_version": "cluster_map_v01",
       "updated_at_utc": "...",
+      "network_fingerprint": "<sha256[:16] of cluster -> node_ids>",
+      "network_clusters": {"cluster_00": ["node_a", "node_b"]},
       "entries": {
         "<pattern_hash>": {
           "cluster_id": "cluster_00",
@@ -60,6 +64,7 @@ Run as a script:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -108,6 +113,8 @@ class ClusterMapBuildResult:
     entries: Tuple[ClusterMapEntry, ...]
     conflicts: Tuple[str, ...] = field(default_factory=tuple)   # dropped hashes
     warnings: Tuple[str, ...] = field(default_factory=tuple)
+    network_fingerprint: str = ""
+    network_clusters: Mapping[str, Tuple[str, ...]] = field(default_factory=dict)
 
     def as_map(self) -> Dict[str, str]:
         return {e.pattern_hash: e.cluster_id for e in self.entries}
@@ -172,12 +179,31 @@ def build_cluster_map(
         entries.append(claims[0])
 
     return ClusterMapBuildResult(
-        entries=tuple(entries), conflicts=tuple(conflicts), warnings=tuple(warnings)
+        entries=tuple(entries),
+        conflicts=tuple(conflicts),
+        warnings=tuple(warnings),
+        network_fingerprint=network_fingerprint(nodes_by_cluster),
+        network_clusters={
+            cid: tuple(sorted(n)) for cid, n in sorted(nodes_by_cluster.items())
+        },
     )
 
 
+def network_fingerprint(nodes_by_cluster: Mapping[str, Iterable[str]]) -> str:
+    """Stable short hash of the cluster -> node_ids layout the map was built on.
+
+    cluster_ids are positional (renumbered by size on every Stage 2 rebuild), so
+    the map is only meaningful together with the network that produced it.
+    """
+    canon = json.dumps(
+        {cid: sorted(nodes) for cid, nodes in sorted(nodes_by_cluster.items())},
+        sort_keys=True, ensure_ascii=False,
+    )
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
+
+
 # ============================================================================
-# 3. STORE (JSON file; atomic write, merge with existing entries)
+# 3. STORE (JSON file; atomic snapshot write)
 # ============================================================================
 
 
@@ -206,39 +232,53 @@ class ClusterMapStoreV01:
     def write(
         self, result: ClusterMapBuildResult, *, timestamp_utc: Optional[str] = None
     ) -> Tuple[str, ...]:
-        """Merge ``result`` into the file. Returns merge warnings (reassignments).
+        """Replace the file with ``result`` (a snapshot of the current network).
 
-        Conflicting hashes from this build are also removed from the file, so a
-        stale mapping cannot keep routing a now-ambiguous pattern.
+        cluster_ids are renumbered on every network rebuild, so entries from an
+        earlier build are NOT carried over: a hash not promoted in this build
+        drops out (the adapter then reports UNKNOWN_CLUSTER + a warning).
+        Returns warnings describing what changed versus the previous file.
         """
         ts = timestamp_utc or _now()
-        doc = self.load_document()
-        entries: Dict[str, Any] = dict(doc["entries"])
+        try:
+            prev_doc = self.load_document()
+        except (ValueError, json.JSONDecodeError):
+            prev_doc = {"entries": {}}
+        prev_entries = prev_doc.get("entries", {})
         warnings: List[str] = []
-        for h in result.conflicts:
-            if h in entries:
-                warnings.append(f"pattern_hash {h!r} removed from map (conflict)")
-                entries.pop(h)
-        for e in result.entries:
-            prev = entries.get(e.pattern_hash)
-            if isinstance(prev, Mapping) and prev.get("cluster_id") not in (
-                None, e.cluster_id
-            ):
+        prev_fp = prev_doc.get("network_fingerprint")
+        if prev_fp and prev_fp != result.network_fingerprint:
+            warnings.append(
+                f"network changed ({prev_fp} -> {result.network_fingerprint}); "
+                "map rebuilt from the current network only"
+            )
+        new_map = result.as_map()
+        for h, e in sorted(prev_entries.items()):
+            old_cid = e.get("cluster_id") if isinstance(e, Mapping) else None
+            if h not in new_map:
+                warnings.append(f"pattern_hash {h!r} dropped (was {old_cid!r})")
+            elif old_cid != new_map[h]:
                 warnings.append(
-                    f"pattern_hash {e.pattern_hash!r} reassigned "
-                    f"{prev.get('cluster_id')!r} -> {e.cluster_id!r}"
+                    f"pattern_hash {h!r} reassigned {old_cid!r} -> {new_map[h]!r}"
                 )
-            entries[e.pattern_hash] = {
-                "cluster_id": e.cluster_id,
-                "decision_id": e.decision_id,
-                "promotion_type": e.promotion_type,
-                "node_id": e.node_id,
-                "updated_at_utc": ts,
-            }
+
         out = {
             "schema_version": SCHEMA_VERSION,
             "updated_at_utc": ts,
-            "entries": dict(sorted(entries.items())),
+            "network_fingerprint": result.network_fingerprint,
+            "network_clusters": {
+                cid: list(nodes) for cid, nodes in result.network_clusters.items()
+            },
+            "entries": {
+                e.pattern_hash: {
+                    "cluster_id": e.cluster_id,
+                    "decision_id": e.decision_id,
+                    "promotion_type": e.promotion_type,
+                    "node_id": e.node_id,
+                    "updated_at_utc": ts,
+                }
+                for e in sorted(result.entries, key=lambda x: x.pattern_hash)
+            },
         }
         self.path.parent.mkdir(parents=True, exist_ok=True)
         fd, tmp = tempfile.mkstemp(dir=self.path.parent, suffix=".tmp")

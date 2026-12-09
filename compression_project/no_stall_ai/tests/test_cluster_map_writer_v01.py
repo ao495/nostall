@@ -5,7 +5,8 @@ Covers:
   2. OBSERVE / REJECT decisions write nothing
   3. a hash claimed by two clusters is a conflict and stays unmapped
   4. nodes without pattern_hashes / clusters missing from the network warn
-  5. store: create, merge, reassign warning, conflict removal, missing file
+  5. store: snapshot replace (no stale ids after renumbering), source network
+     recorded, reassign/drop warnings, conflict removal, missing file
   6. adapter: pattern_hash beats operation_name (multi-cluster operation)
   7. adapter: from_cluster_map_file reads the written map; missing file is empty
   8. unmapped record -> UNKNOWN_CLUSTER + warning, carried into Stage 9 event
@@ -142,7 +143,7 @@ def test_store_write_and_load(tmp_path):
     assert not list(path.parent.glob("*.tmp"))
 
 
-def test_store_merges_and_warns_on_reassign(tmp_path):
+def test_store_replaces_map_and_warns_on_reassign(tmp_path):
     path = tmp_path / "map.json"
     record_promotions([_decision("cluster_01", "SOFT")], CLUSTERS, MEMBERS, path=path)
     moved = [{"cluster_id": "cluster_05", "node_ids": ["Encoding"]}]
@@ -151,12 +152,59 @@ def test_store_merges_and_warns_on_reassign(tmp_path):
     )
     assert load_cluster_map(path) == {"h_enc": "cluster_05"}
     assert any("reassigned" in w for w in warnings)
-
-    record_promotions([_decision("cluster_02", "SOFT")], CLUSTERS, MEMBERS, path=path)
-    assert load_cluster_map(path) == {"h_enc": "cluster_05", "h_join": "cluster_02"}
+    assert any("network changed" in w for w in warnings)
 
 
-def test_store_removes_hash_that_becomes_conflict(tmp_path):
+def test_rebuild_renumbering_does_not_leave_stale_ids(tmp_path):
+    """Stage 2 renumbers clusters by size: A was cluster_00, after a rebuild B is
+    cluster_00 (SOFT) and A is cluster_01 (OBSERVE). A must NOT stay mapped to
+    cluster_00, or the adapter would route A's signals to B's cluster."""
+    path = tmp_path / "map.json"
+    members = {"A": ["h_a"], "B": ["h_b"]}
+    first = [{"cluster_id": "cluster_00", "node_ids": ["A"]}]
+    record_promotions([_decision("cluster_00", "SOFT")], first, members, path=path)
+    assert load_cluster_map(path) == {"h_a": "cluster_00"}
+
+    rebuilt = [
+        {"cluster_id": "cluster_00", "node_ids": ["B"]},
+        {"cluster_id": "cluster_01", "node_ids": ["A"]},
+    ]
+    _, warnings = record_promotions(
+        [_decision("cluster_00", "SOFT"), _decision("cluster_01", "OBSERVE")],
+        rebuilt, members, path=path,
+    )
+    assert load_cluster_map(path) == {"h_b": "cluster_00"}
+    assert any("'h_a' dropped" in w for w in warnings)
+
+    adapter = Phase7CTrustAdapterV01.from_cluster_map_file(path)
+    res = adapter.adapt(_Record("op", "h_a"))
+    assert res.cluster_id == UNKNOWN_CLUSTER
+    assert any("unresolved" in w for w in res.warnings)
+
+
+def test_file_records_source_network(tmp_path):
+    path = tmp_path / "map.json"
+    res, _ = record_promotions(
+        [_decision("cluster_00", "SOFT")], CLUSTERS, MEMBERS, path=path
+    )
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    assert doc["network_fingerprint"] == res.network_fingerprint
+    assert len(doc["network_fingerprint"]) == 16
+    assert doc["network_clusters"]["cluster_00"] == ["JSON", "Retry"]
+    # same layout -> same fingerprint regardless of input order
+    again = build_cluster_map([], list(reversed(CLUSTERS)), MEMBERS)
+    assert again.network_fingerprint == res.network_fingerprint
+
+
+def test_same_network_rewrite_has_no_change_warnings(tmp_path):
+    path = tmp_path / "map.json"
+    args = ([_decision("cluster_00", "SOFT")], CLUSTERS, MEMBERS)
+    record_promotions(*args, path=path)
+    _, warnings = record_promotions(*args, path=path)
+    assert warnings == ()
+
+
+def test_store_drops_hash_that_becomes_conflict(tmp_path):
     path = tmp_path / "map.json"
     record_promotions([_decision("cluster_00", "SOFT")], CLUSTERS, MEMBERS, path=path)
     members = dict(MEMBERS, Encoding=["h_retry"])
@@ -165,7 +213,7 @@ def test_store_removes_hash_that_becomes_conflict(tmp_path):
         CLUSTERS, members, path=path,
     )
     assert "h_retry" not in load_cluster_map(path)
-    assert any("removed" in w for w in warnings)
+    assert any("'h_retry' dropped" in w for w in warnings)
 
 
 def test_missing_file_loads_empty(tmp_path):
