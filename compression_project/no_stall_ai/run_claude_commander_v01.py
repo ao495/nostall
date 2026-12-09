@@ -181,6 +181,33 @@ def run_claude(prompt: str, timeout_sec: int = 30) -> ClaudeResult:
     )
 
 
+# stderr に含まれていれば一時障害（再試行対象）とみなすキーワード
+RATE_LIMIT_MARKERS = (
+    "rate limit",
+    "rate_limit",
+    "ratelimit",
+    "rate-limit",
+    "too many requests",
+    "429",
+    "overloaded",
+)
+NETWORK_ERROR_MARKERS = (
+    "connection",
+    "network",
+    "econnreset",
+    "econnrefused",
+    "etimedout",
+    "temporarily unavailable",
+    "service unavailable",
+    "bad gateway",
+    "502",
+    "503",
+    "504",
+    "name resolution",
+    "getaddrinfo",
+)
+
+
 def judge(result: ClaudeResult) -> JudgeResult:
     """Judge with error_taxonomy_v01 classification"""
     success = result.exit_code == 0
@@ -191,21 +218,25 @@ def judge(result: ClaudeResult) -> JudgeResult:
     if not success:
         stderr_lower = result.stderr.lower()
 
-        if result.latency_ms <= 5000 and result.exit_code != 0 and stderr_lower:
-            error_category = "input_error"
-            reason_code = "assertion_error"
-        elif "timeout" in stderr_lower or result.exit_code == 124:
+        # 既知の一時障害（タイムアウト・レート制限・通信エラー）を先に判定する。
+        # 応答時間だけで input_error と断定すると、即座に返る一時障害が
+        # 再試行されずに打ち切られるため（PR #4 Codex レビュー指摘）。
+        if "timeout" in stderr_lower or "timed out" in stderr_lower or result.exit_code == 124:
             error_category = "runtime_error"
             reason_code = "timeout"
+        elif result.exit_code == 429 or any(k in stderr_lower for k in RATE_LIMIT_MARKERS):
+            error_category = "runtime_error"
+            reason_code = "rate_limit"
+        elif any(k in stderr_lower for k in NETWORK_ERROR_MARKERS):
+            error_category = "tool_error"
+            reason_code = "import_error"
         elif "permission" in stderr_lower or "auth" in stderr_lower:
             error_category = "integration_error"
             reason_code = "policy_conflict"
-        elif "connection" in stderr_lower or "network" in stderr_lower:
-            error_category = "tool_error"
-            reason_code = "import_error"
-        elif result.exit_code == 429 or "rate" in stderr_lower:
-            error_category = "runtime_error"
-            reason_code = "rate_limit"
+        elif result.latency_ms <= 5000 and stderr_lower:
+            # 既知の一時障害に当たらない即時失敗だけを入力エラーとみなす
+            error_category = "input_error"
+            reason_code = "assertion_error"
         else:
             error_category = "unknown_error"
             reason_code = "unknown_error"
