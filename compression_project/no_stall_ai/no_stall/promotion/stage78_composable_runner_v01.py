@@ -54,6 +54,7 @@ from no_stall.promotion.stability_monitor_v01 import (
 )
 from no_stall.promotion.outcome_collector_v01 import (
     OutcomeCollectorV01,
+    _resolve_cluster,
     load_audit_log,
 )
 from no_stall.promotion.trust_signal_integration_v01 import (
@@ -83,6 +84,11 @@ class Stage78RunResult:
 # ============================================================================
 # 2. RUNNER
 # ============================================================================
+
+
+def filter_labeled_records(records: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Keep only audit rows that name their own source cluster."""
+    return [r for r in records if _resolve_cluster(r, None)]
 
 
 class Stage78ComposableRunnerV01:
@@ -154,8 +160,18 @@ class Stage78ComposableRunnerV01:
         cluster_id: Optional[str] = None,
         enable_trust_overlay: bool = True,
         decay_factor: Optional[float] = None,
+        include_unlabeled: bool = False,
     ) -> Stage78RunResult:
-        """Full chain: COLLECT raw soft_gate audit rows, then run() the rest."""
+        """Full chain: COLLECT raw soft_gate audit rows, then run() the rest.
+
+        Aggregation is per cluster: one audit log is shared by every candidate, so
+        rows that carry no cluster id are dropped by default. Otherwise Stage 7
+        would fill in this candidate's id and count other clusters' runs as its
+        own. ``include_unlabeled=True`` restores the old (mixing) behaviour for
+        legacy logs written before soft_gate recorded cluster_id.
+        """
+        if not include_unlabeled:
+            records = filter_labeled_records(records)
         outcomes = self.collector.collect_from_soft_gate_audit(
             records,
             decision_id=decision_id or decision.decision_id,
@@ -242,6 +258,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         "--no-overlay", action="store_true",
         help="Disable Stage 8 overlay (passthrough A/B baseline)",
     )
+    parser.add_argument(
+        "--include-unlabeled", action="store_true",
+        help="Also count audit rows without cluster_id (legacy logs; mixes clusters)",
+    )
     parser.add_argument("--out", default=None)
     args = parser.parse_args(argv)
 
@@ -257,6 +277,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             d, records, trust_signals,
             enable_trust_overlay=not args.no_overlay,
             decay_factor=args.decay_factor,
+            include_unlabeled=args.include_unlabeled,
         )
         for d in decisions
     ]

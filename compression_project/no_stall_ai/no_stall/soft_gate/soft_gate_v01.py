@@ -324,6 +324,29 @@ class ActionExecutor:
 # 5. AUDIT LOGGER
 # ============================================================================
 
+def _monitoring_of(decision_output: Dict[str, Any]) -> Dict[str, Any]:
+    mon = decision_output.get("monitoring")
+    return mon if isinstance(mon, dict) else {}
+
+
+def _source_cluster_id(decision_output: Dict[str, Any]) -> Optional[str]:
+    """昇格元クラスタID（明示の cluster_id → monitoring.source_cluster の順）。"""
+    return (
+        decision_output.get("cluster_id")
+        or _monitoring_of(decision_output).get("source_cluster")
+        or None
+    )
+
+
+def _source_decision_id(decision_output: Dict[str, Any]) -> Optional[str]:
+    """昇格元の決定ID（明示の decision_id → monitoring.decision_id の順）。"""
+    return (
+        decision_output.get("decision_id")
+        or _monitoring_of(decision_output).get("decision_id")
+        or None
+    )
+
+
 class AuditLogger:
     """
     Logs decision_output and execution to JSONL files.
@@ -368,6 +391,10 @@ class AuditLogger:
             "message": execution_result["log_entry"]["message"],
             "mode": execution_result["mode"],
             "decision_rationale": decision_output.get("decision_rationale"),
+            # 昇格元の識別情報。落とすと後段（Stage 7 集計）が呼び出し側の
+            # 対象IDで補完し、別クラスタの結果が混ざる（PR #4 Codex レビュー指摘）。
+            "cluster_id": _source_cluster_id(decision_output),
+            "decision_id": _source_decision_id(decision_output),
         }
 
         with open(self.audit_file, "a") as f:
