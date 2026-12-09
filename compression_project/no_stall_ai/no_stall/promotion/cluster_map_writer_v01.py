@@ -55,10 +55,14 @@ Run as a script:
     python no_stall/promotion/cluster_map_writer_v01.py \
         --decisions reports/promotion_decision_v01.json \
         --network reports/pattern_network_v01.json \
-        --members reports/promotion/pattern_hash_members_v01.json \
+        --records pattern_registry.json [--records phase7c_snapshot.json] \
+        [--members reports/promotion/pattern_hash_members_v01.json] \
         [--out reports/promotion/cluster_map_v01.json]
 
-    --members is a JSON object {node_id: [pattern_hash, ...]}.
+    --records: phase7c snapshot / pattern_registry.json; each pattern_hash is
+               linked to a theme node automatically (pattern_theme_linker_v01).
+    --members: manual {node_id: [pattern_hash, ...]}; wins over automatic links.
+    At least one of the two is required.
 """
 
 from __future__ import annotations
@@ -73,6 +77,9 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 SCHEMA_VERSION = "cluster_map_v01"
 DEFAULT_MAP_PATH = Path("reports/promotion/cluster_map_v01.json")
@@ -325,24 +332,59 @@ def main(argv: Optional[List[str]] = None) -> int:
     p = argparse.ArgumentParser(description="Write pattern_hash -> cluster_id map")
     p.add_argument("--decisions", required=True, help="Stage 3 report JSON")
     p.add_argument("--network", required=True, help="Stage 2 report JSON")
-    p.add_argument("--members", required=True, help="{node_id: [pattern_hash]} JSON")
+    p.add_argument(
+        "--records", action="append", default=[],
+        help="phase7c snapshot / pattern_registry.json (auto theme link; repeatable)",
+    )
+    p.add_argument("--members", help="manual {node_id: [pattern_hash]} JSON (wins)")
     p.add_argument("--out", default=str(DEFAULT_MAP_PATH))
     args = p.parse_args(argv)
+    if not args.records and not args.members:
+        p.error("give --records and/or --members")
 
     with open(args.decisions, encoding="utf-8") as fh:
         decisions = json.load(fh).get("decisions", [])
     with open(args.network, encoding="utf-8") as fh:
-        clusters = json.load(fh).get("clusters", [])
-    with open(args.members, encoding="utf-8") as fh:
-        members = json.load(fh)
+        network = json.load(fh)
+    clusters = network.get("clusters", [])
+    manual: Dict[str, List[str]] = {}
+    if args.members:
+        with open(args.members, encoding="utf-8") as fh:
+            manual = json.load(fh)
+
+    link_summary: Dict[str, Any] = {}
+    link_warnings: Tuple[str, ...] = ()
+    if args.records:
+        from no_stall.promotion.pattern_theme_linker_v01 import (
+            link_patterns_to_themes,
+            load_records,
+        )
+
+        records: List[Dict[str, Any]] = []
+        for path in args.records:
+            records.extend(load_records(path))
+        node_ids = [n for c in clusters for n in (c.get("node_ids") or [])]
+        link = link_patterns_to_themes(records, node_ids=node_ids, overrides=manual)
+        members: Mapping[str, Iterable[str]] = link.as_members()
+        link_warnings = link.warnings
+        link_summary = {
+            "records": len(records),
+            "auto_linked": len(link.auto_linked),
+            "manual_linked": len(link.manual_linked),
+            "ambiguous": len(link.ambiguous),
+            "unmatched": len(link.unmatched),
+        }
+    else:
+        members = manual
 
     result, warnings = record_promotions(decisions, clusters, members, path=args.out)
     print(json.dumps(
         {
             "out": args.out,
+            "link": link_summary,
             "mapped": len(result.entries),
             "conflicts": list(result.conflicts),
-            "warnings": list(warnings),
+            "warnings": list(link_warnings) + list(warnings),
         },
         ensure_ascii=False, indent=2,
     ))
