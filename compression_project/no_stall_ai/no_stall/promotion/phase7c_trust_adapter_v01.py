@@ -26,7 +26,11 @@ Strict non-responsibilities (kept OUT, on purpose):
 cluster_id note: a phase7c ``PatternRecord`` has NO cluster_id (only
 ``pattern_hash`` / ``operation_name``). The promotion cluster association is
 therefore supplied by the caller - an explicit ``cluster_id`` or a
-``cluster_map`` keyed by operation_name/pattern_hash. If neither resolves and the
+``cluster_map``. The map is keyed by pattern_hash first, operation_name second:
+one operation can be realized by patterns in several clusters, so pattern_hash
+is the only unambiguous key and must win. The map is normally produced at
+promotion time by ``cluster_map_writer_v01`` and loaded via
+``Phase7CTrustAdapterV01.from_cluster_map_file``. If nothing resolves and the
 record carries no cluster_id of its own, the result is UNKNOWN_CLUSTER plus a
 warning; the final "does this belong to my decision" call stays with the caller.
 """
@@ -125,7 +129,29 @@ class Phase7CTrustAdapterV01:
     """Projects a phase7c-shaped trust record into the Stage 8 contract.
 
     One-way ADAPT only - no evaluation, no judgment, no persistence.
+
+    ``default_cluster_map`` (e.g. loaded from the promotion-time map file) is
+    used when ``adapt`` is called without its own ``cluster_map``.
     """
+
+    def __init__(
+        self, default_cluster_map: Optional[Mapping[str, str]] = None
+    ) -> None:
+        self._default_cluster_map: Dict[str, str] = dict(default_cluster_map or {})
+
+    @classmethod
+    def from_cluster_map_file(cls, path: Any = None) -> "Phase7CTrustAdapterV01":
+        """Build an adapter that reads the promotion-time cluster map file.
+
+        A missing file yields an empty map (records then fall through to
+        their own cluster_id or UNKNOWN_CLUSTER, as before).
+        """
+        from no_stall.promotion.cluster_map_writer_v01 import (
+            DEFAULT_MAP_PATH,
+            load_cluster_map,
+        )
+
+        return cls(load_cluster_map(path if path is not None else DEFAULT_MAP_PATH))
 
     def adapt(
         self,
@@ -152,8 +178,11 @@ class Phase7CTrustAdapterV01:
         decay_factor = self._read_decay_factor(record, missing, warnings)
 
         # --- cluster association (caller-supplied resolution) ---------------
+        effective_map = cluster_map if cluster_map is not None else (
+            self._default_cluster_map or None
+        )
         resolved_cluster = self._resolve_cluster(
-            record, cluster_id, cluster_map, warnings
+            record, cluster_id, effective_map, warnings
         )
 
         # --- provenance label ----------------------------------------------
@@ -213,9 +242,10 @@ class Phase7CTrustAdapterV01:
         # 1. explicit caller override
         if cluster_id:
             return cluster_id
-        # 2. caller-supplied map keyed by operation_name then pattern_hash
+        # 2. caller-supplied map keyed by pattern_hash then operation_name
+        #    (pattern_hash first: an operation may span several clusters)
         if cluster_map:
-            for key in ("operation_name", "pattern_hash"):
+            for key in ("pattern_hash", "operation_name"):
                 k = _get(record, key, None)
                 if k and k in cluster_map:
                     return cluster_map[k]
