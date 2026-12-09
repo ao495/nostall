@@ -1,0 +1,176 @@
+{
+  "schema_version": "promotion_e2e_synthetic_v01",
+  "synthetic": true,
+  "decisions": [
+    {
+      "decision_id": "promotion_cluster_00",
+      "cluster_id": "cluster_00",
+      "promotion_type": "SOFT",
+      "final_score": 0.8001
+    },
+    {
+      "decision_id": "promotion_cluster_01",
+      "cluster_id": "cluster_01",
+      "promotion_type": "REJECT",
+      "final_score": 0.2644
+    }
+  ],
+  "network_clusters": {
+    "cluster_00": [
+      "Config_Recovery_Robustness",
+      "JSON_Schema_Error_Handling",
+      "Retry_Backoff_Strategy"
+    ],
+    "cluster_01": [
+      "Encoding_Robustness"
+    ]
+  },
+  "theme_link": {
+    "auto_linked": {
+      "syn_h_config_repair": "Config_Recovery_Robustness",
+      "syn_h_encoding": "Encoding_Robustness",
+      "syn_h_json_fallback": "JSON_Schema_Error_Handling",
+      "syn_h_json_validate": "JSON_Schema_Error_Handling",
+      "syn_h_retry_backoff": "Retry_Backoff_Strategy"
+    },
+    "ambiguous": {
+      "syn_h_ambiguous": [
+        "Config_Recovery_Robustness",
+        "JSON_Schema_Error_Handling"
+      ]
+    },
+    "unmatched": [
+      "syn_h_unmatched"
+    ]
+  },
+  "cluster_map": {
+    "syn_h_config_repair": "cluster_00",
+    "syn_h_json_fallback": "cluster_00",
+    "syn_h_json_validate": "cluster_00",
+    "syn_h_retry_backoff": "cluster_00"
+  },
+  "cluster_map_warnings": [],
+  "runs": [
+    {
+      "run": "phase7c_run_01.json",
+      "unknown_patterns": [
+        "syn_h_ambiguous",
+        "syn_h_encoding",
+        "syn_h_unmatched"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster_00",
+          "patterns": [
+            "syn_h_config_repair",
+            "syn_h_json_fallback",
+            "syn_h_json_validate",
+            "syn_h_retry_backoff"
+          ],
+          "decay_factor": 0.95,
+          "injected_signals": [],
+          "outcomes": 12,
+          "stability_status": "STABLE",
+          "governance_unlocked": true,
+          "stage6_lifecycle": "HARD_ELIGIBLE",
+          "stage10_effective": "HARD_ELIGIBLE",
+          "stage10_cap_applied": false,
+          "stage10_cap_reason": null
+        }
+      ]
+    },
+    {
+      "run": "phase7c_run_02.json",
+      "unknown_patterns": [
+        "syn_h_ambiguous",
+        "syn_h_encoding",
+        "syn_h_unmatched"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster_00",
+          "patterns": [
+            "syn_h_config_repair",
+            "syn_h_json_fallback",
+            "syn_h_json_validate",
+            "syn_h_retry_backoff"
+          ],
+          "decay_factor": 0.82,
+          "injected_signals": [],
+          "outcomes": 12,
+          "stability_status": "STABLE",
+          "governance_unlocked": true,
+          "stage6_lifecycle": "HARD_ELIGIBLE",
+          "stage10_effective": "HARD_ELIGIBLE",
+          "stage10_cap_applied": false,
+          "stage10_cap_reason": null
+        }
+      ]
+    },
+    {
+      "run": "phase7c_run_03.json",
+      "unknown_patterns": [
+        "syn_h_ambiguous",
+        "syn_h_encoding",
+        "syn_h_unmatched"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster_00",
+          "patterns": [
+            "syn_h_config_repair",
+            "syn_h_json_fallback",
+            "syn_h_json_validate",
+            "syn_h_retry_backoff"
+          ],
+          "decay_factor": 0.8,
+          "injected_signals": [],
+          "outcomes": 12,
+          "stability_status": "STABLE",
+          "governance_unlocked": true,
+          "stage6_lifecycle": "HARD_ELIGIBLE",
+          "stage10_effective": "WATCHING",
+          "stage10_cap_applied": true,
+          "stage10_cap_reason": "low_decay_streak: last 2 decay_factor [0.820, 0.800] < 0.85; capped HARD_ELIGIBLE -> WATCHING"
+        }
+      ]
+    },
+    {
+      "run": "phase7c_run_04.json",
+      "unknown_patterns": [
+        "syn_h_ambiguous",
+        "syn_h_encoding",
+        "syn_h_unmatched"
+      ],
+      "clusters": [
+        {
+          "cluster_id": "cluster_00",
+          "patterns": [
+            "syn_h_config_repair",
+            "syn_h_json_fallback",
+            "syn_h_json_validate",
+            "syn_h_retry_backoff"
+          ],
+          "decay_factor": 0.78,
+          "injected_signals": [
+            "latency_regression",
+            "retry_excess"
+          ],
+          "outcomes": 12,
+          "stability_status": "DEGRADED",
+          "governance_unlocked": false,
+          "stage6_lifecycle": "DEGRADED",
+          "stage10_effective": "DEGRADED",
+          "stage10_cap_applied": false,
+          "stage10_cap_reason": null
+        }
+      ]
+    }
+  ],
+  "stage9_events": 4,
+  "stage9_warnings_last_event": [
+    "syn_h_encoding: cluster_id unresolved (no override/map/own field); defaulted to 'unknown'",
+    "syn_h_ambiguous: cluster_id unresolved (no override/map/own field); defaulted to 'unknown'",
+    "syn_h_unmatched: cluster_id unresolved (no override/map/own field); defaulted to 'unknown'"
+  ]
+}

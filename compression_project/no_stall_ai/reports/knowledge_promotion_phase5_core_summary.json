@@ -1,0 +1,103 @@
+{
+  "artifact": "knowledge_promotion_phase5_core_summary",
+  "status": "FROZEN",
+  "phase": "Phase 5 Core (Knowledge Promotion Layer implementation)",
+  "frozen_at": "2026-06-11",
+  "thesis": "Phase 4's Knowledge Promotion Layer theory is bridged to runnable code in NoStall: Evidence -> Convergence -> Pattern Network -> Promotion Decision -> SoftGate -> Stability Monitoring -> Lifecycle -> Real Outcome Collector, forming a self-feeding learning loop.",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Evidence Convergence Detection",
+      "module": "no_stall/promotion/evidence_convergence_v01.py",
+      "responsibility": "raw evidence -> ConvergenceResult",
+      "key_principle": "independence>=2 guard separates History (repetition/caching) from Learning (independent corroboration)",
+      "real_data_result": "experience_db 761 records -> 3 converged: JSON_Schema=0.928, Config_Recovery=0.702, Retry_Backoff=0.643; indep=1 patterns (Encoding, Outcome_Join) correctly excluded"
+    },
+    {
+      "stage": 2,
+      "name": "Pattern Network",
+      "module": "no_stall/promotion/pattern_network_v01.py",
+      "responsibility": "ConvergenceResult -> PatternNetwork",
+      "key_principle": "deterministic role-based relations (reinforces/specializes/precedes); pipeline VALIDATION->RECOVERY->FAULT_TOLERANCE",
+      "real_data_result": "single RULE_CANDIDATE cluster_00 (strength 0.877): JSON --precedes--> Config --precedes--> Retry"
+    },
+    {
+      "stage": 3,
+      "name": "Promotion Decision",
+      "module": "no_stall/promotion/promotion_decision_v01.py",
+      "responsibility": "PatternNetwork -> PromotionDecision (HARD/SOFT/OBSERVE/REJECT)",
+      "key_principle": "two structural safeguards: governance capped at 0.70 until observed; impact is network-structure-driven (lone pattern cannot reach HARD)",
+      "real_data_result": "cluster_00 = SOFT (final=0.775, governance=0.70 capped, impact=0.865)"
+    },
+    {
+      "stage": 4,
+      "name": "Soft-Gate Adapter",
+      "module": "no_stall/promotion/soft_gate_adapter_v01.py",
+      "responsibility": "PromotionDecision -> soft_gate decision_output (9 required fields)",
+      "key_principle": "pure translation (no new judgment); fail-safe mapping HARD->GO, SOFT->WATCH, OBSERVE/REJECT/unknown->HOLD",
+      "real_data_result": "cluster_00 SOFT->WATCH; passes existing InputValidator + SoftGateV01Builder (action=warn, enforcement=False)"
+    },
+    {
+      "stage": 5,
+      "name": "Stability Monitoring",
+      "module": "no_stall/promotion/stability_monitor_v01.py",
+      "responsibility": "PromotionDecision + post-promotion outcomes -> StabilityAssessment",
+      "key_principle": "3 instability factors (environment_dependency, participant_concentration, self_destruction_risk); governance unlock is the ONLY path lifting the 0.70 ceiling",
+      "real_data_result": "no outcomes -> INSUFFICIENT, locked; 12 clean diverse outcomes -> STABLE, unlocked, gov 0.70->0.85"
+    },
+    {
+      "stage": 6,
+      "name": "Promotion Loop Runner & Lifecycle",
+      "module": "no_stall/promotion/promotion_loop_runner_v01.py",
+      "responsibility": "PromotionDecision + StabilityAssessment -> LifecycleResult",
+      "key_principle": "no Stage 3 threshold/weight change; lifecycle_status layer; HARD split into HARD_ELIGIBLE (auto) vs HARD_APPROVED (explicit policy + manual review)",
+      "real_data_result": "cluster_00: t0 CANDIDATE -> t1 STABLE_SOFT; policy flags cannot force HARD (final 0.797 < HARD_ELIGIBLE floor 0.80)"
+    },
+    {
+      "stage": 7,
+      "name": "Real Outcome Collector",
+      "module": "no_stall/promotion/outcome_collector_v01.py",
+      "responsibility": "soft_gate audit / decision_output / experience_db -> PostPromotionOutcome",
+      "key_principle": "COLLECT/NORMALIZE only; deterministic result classification; distinguishes monitoring-intent signals from observed-degradation signals",
+      "real_data_result": "self-feeding loop verified: decision -> soft_gate -> real audit jsonl -> collect -> Stage5 (3 entries -> INSUFFICIENT, correctly locked)"
+    }
+  ],
+  "lifecycle_model": {
+    "states": ["CANDIDATE", "WATCHING", "STABLE_SOFT", "HARD_ELIGIBLE", "HARD_APPROVED", "DEGRADED"],
+    "three_tier_principle": "strong -> SOFT; doesn't break -> SOFT-STABLE; authority-change justified -> HARD"
+  },
+  "hard_double_lock": {
+    "promotion_HARD": "governance >= 0.80 AND final_score >= 0.85",
+    "lifecycle_HARD_ELIGIBLE": "governance_unlocked AND final >= 0.80 AND risk <= 0.15 AND regression == 0",
+    "lifecycle_HARD_APPROVED": "HARD_ELIGIBLE AND explicit_hard_policy_allowed AND manual_review_passed",
+    "cluster_00_finding": "final_score structural ceiling ~0.805 < 0.85, so cluster_00 stays SOFT permanently under v0.1 weights; treated as correct conservative behavior, not a bug"
+  },
+  "integration_bug_fixed": {
+    "name": "benign signal misread as degradation",
+    "symptom": "Stage 7 'monitor_retry_backoff_latency' (a watch signal) was read by Stage 5 keyword scan (retry/latency/backoff) as a self-destruction signal, flipping clean outcomes to DEGRADED",
+    "fix": "Stage 5 BENIGN_SIGNAL_PREFIXES (monitor_/watch_/soft_gate_/non_interference) excluded from _latency_flag and _self_destruct_signal_fraction; only observed-degradation signals count",
+    "lesson": "crossing layers requires distinguishing monitoring-intent signals from observed-degradation signals"
+  },
+  "tests": {
+    "total_passed": 113,
+    "breakdown": {
+      "stage1_evidence_convergence": 8,
+      "stage2_pattern_network": 11,
+      "stage3_promotion_decision": 13,
+      "stage4_soft_gate_adapter": 17,
+      "stage5_stability_monitor": 15,
+      "stage6_promotion_loop_runner": 13,
+      "stage7_outcome_collector": 15,
+      "existing_soft_gate_v01": 21
+    }
+  },
+  "code_size": {
+    "promotion_package_lines": 3171,
+    "promotion_test_lines": 1486
+  },
+  "not_frozen_next_phase": {
+    "phase_5_1_or_6": "Stage 8 phase7c_trust_evaluator_v01 integration (Decay Factor / 5 Degradation Signals -> Stage5 self_destruction_risk)",
+    "stage_9": "lifecycle_status history persistence",
+    "research": "HARD_ELIGIBLE reach path (additional evidence to push cluster_00 final >= 0.80)"
+  }
+}

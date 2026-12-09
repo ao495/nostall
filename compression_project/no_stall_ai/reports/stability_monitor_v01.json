@@ -1,0 +1,39 @@
+{
+  "version": "stability_monitor_v01",
+  "num_assessments": 1,
+  "status_distribution": {
+    "INSUFFICIENT": 1
+  },
+  "any_governance_unlocked": false,
+  "assessments": [
+    {
+      "decision_id": "promotion_cluster_00",
+      "cluster_id": "cluster_00",
+      "stability_status": "INSUFFICIENT",
+      "governance_delta": 0.0,
+      "governance_unlocked": false,
+      "projected_governance": 0.7,
+      "stability_score": 1.0,
+      "environment_dependency": 0.0,
+      "participant_concentration": 0.0,
+      "self_destruction_risk": 0.0,
+      "regression_rate": 0.0,
+      "latency_risk": 0.0,
+      "outcome_count": 0,
+      "rationale": [
+        "cluster_00: 0 post-promotion outcomes -> INSUFFICIENT",
+        "regression_rate=0.000, latency_risk=0.000, self_destruction_risk=0.000",
+        "environment_dependency=0.000, participant_concentration=0.000",
+        "insufficient observation (need >= 5); governance ceiling stays locked.",
+        "governance stays capped at 0.70; HARD not permitted."
+      ],
+      "required_actions": [
+        "Collect post-promotion outcome records",
+        "Monitor retry/backoff latency side effects",
+        "Reassess after minimum observation window (>= 5 outcomes)"
+      ]
+    }
+  ],
+  "source_report": "reports/promotion_decision_v01.json",
+  "outcomes_path": null
+}

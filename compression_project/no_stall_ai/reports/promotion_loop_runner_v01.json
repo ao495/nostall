@@ -1,0 +1,36 @@
+{
+  "version": "promotion_loop_runner_v01",
+  "num_results": 1,
+  "lifecycle_distribution": {
+    "CANDIDATE": 1
+  },
+  "any_hard_approved": false,
+  "results": [
+    {
+      "decision_id": "promotion_cluster_00",
+      "cluster_id": "cluster_00",
+      "promotion_type": "SOFT",
+      "lifecycle_status": "CANDIDATE",
+      "initial_governance": 0.7,
+      "projected_governance": 0.7,
+      "final_score_initial": 0.7749,
+      "final_score_reevaluated": 0.7749,
+      "governance_unlocked": false,
+      "hard_eligible": false,
+      "hard_approved": false,
+      "stability_status": "INSUFFICIENT",
+      "rationale": [
+        "cluster_00: promotion_type=SOFT, stability=INSUFFICIENT -> lifecycle=CANDIDATE",
+        "governance 0.70 -> 0.70 (unlocked=False)",
+        "final_score 0.775 -> 0.775 (re-evaluated with projected governance)",
+        "not yet observed enough; governance ceiling stays locked."
+      ],
+      "next_actions": [
+        "Continue SOFT routing via soft_gate",
+        "Collect post-promotion outcome records"
+      ]
+    }
+  ],
+  "decisions_report": "reports/promotion_decision_v01.json",
+  "stability_report": "reports/stability_monitor_v01.json"
+}

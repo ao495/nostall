@@ -1,0 +1,124 @@
+{
+  "version": "evidence_convergence_v01",
+  "db_path": "memory/experience_db.jsonl",
+  "total_evidence": 761,
+  "themes_evaluated": 5,
+  "converged_patterns": [
+    "JSON_Schema_Error_Handling",
+    "Config_Recovery_Robustness",
+    "Retry_Backoff_Strategy"
+  ],
+  "results": [
+    {
+      "pattern_name": "JSON_Schema_Error_Handling",
+      "support": 150,
+      "independence": 10,
+      "consistency": 1.0,
+      "coverage": 1.0,
+      "convergence_strength": 0.928,
+      "matched_keywords": [
+        "fallback",
+        "json",
+        "mismatch",
+        "parse",
+        "parser",
+        "parsing",
+        "schema",
+        "validate",
+        "validation",
+        "validator"
+      ],
+      "sample_texts": [
+        "fix json parsing for malformed trailing comma in config loader and keep existing behavior for valid input.",
+        "fix parser fallback so invalid numeric values do not cascade into duplicate retry scheduling.",
+        "normalize validation report formatting when json payload includes unexpected null entries.",
+        "repair parse error fallback behavior in validator",
+        "repair retry logic for schema mismatch handling"
+      ],
+      "converged": true
+    },
+    {
+      "pattern_name": "Config_Recovery_Robustness",
+      "support": 12,
+      "independence": 4,
+      "consistency": 1.0,
+      "coverage": 0.75,
+      "convergence_strength": 0.7017,
+      "matched_keywords": [
+        "config",
+        "drift",
+        "non-fatal",
+        "repair",
+        "schema",
+        "warnings"
+      ],
+      "sample_texts": [
+        "correct config repair path so schema drift warnings remain non-fatal during recovery.",
+        "repair retry logic for schema mismatch handling",
+        "repair schema validation so missing optional fields do not raise type mismatch errors.",
+        "repair validation-first flow for schema issues"
+      ],
+      "converged": true
+    },
+    {
+      "pattern_name": "Retry_Backoff_Strategy",
+      "support": 42,
+      "independence": 2,
+      "consistency": 1.0,
+      "coverage": 1.0,
+      "convergence_strength": 0.643,
+      "matched_keywords": [
+        "backoff",
+        "exponential",
+        "loop",
+        "network",
+        "retry",
+        "timeout"
+      ],
+      "sample_texts": [
+        "resolve retry loop bug where timeout errors are retried without backoff and create duplicate writes.",
+        "retry network call with exponential backoff"
+      ],
+      "converged": true
+    },
+    {
+      "pattern_name": "Outcome_Join_Stability",
+      "support": 13,
+      "independence": 1,
+      "consistency": 1.0,
+      "coverage": 1.0,
+      "convergence_strength": 0.2786,
+      "matched_keywords": [
+        "join",
+        "legacy",
+        "outcome",
+        "rows",
+        "stabilize",
+        "task_id",
+        "timestamp"
+      ],
+      "sample_texts": [
+        "stabilize task outcome join when legacy rows have no task_id but timestamp exists."
+      ],
+      "converged": false
+    },
+    {
+      "pattern_name": "Encoding_Robustness",
+      "support": 10,
+      "independence": 1,
+      "consistency": 1.0,
+      "coverage": 0.6667,
+      "convergence_strength": 0.2273,
+      "matched_keywords": [
+        "console",
+        "cp932",
+        "logging",
+        "utf-8"
+      ],
+      "sample_texts": [
+        "correct utf-8 logging path so cp932 console environments do not crash startup hooks."
+      ],
+      "converged": false
+    }
+  ]
+}
