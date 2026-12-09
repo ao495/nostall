@@ -1,0 +1,45 @@
+{
+  "schema_version": "cluster_map_v01",
+  "updated_at_utc": "2026-12-09T08:22:21.875227+00:00",
+  "network_fingerprint": "bc765f92afafcd92",
+  "network_clusters": {
+    "cluster_00": [
+      "Config_Recovery_Robustness",
+      "JSON_Schema_Error_Handling",
+      "Retry_Backoff_Strategy"
+    ],
+    "cluster_01": [
+      "Encoding_Robustness"
+    ]
+  },
+  "entries": {
+    "syn_h_config_repair": {
+      "cluster_id": "cluster_00",
+      "decision_id": "promotion_cluster_00",
+      "promotion_type": "SOFT",
+      "node_id": "Config_Recovery_Robustness",
+      "updated_at_utc": "2026-12-09T08:22:21.875227+00:00"
+    },
+    "syn_h_json_fallback": {
+      "cluster_id": "cluster_00",
+      "decision_id": "promotion_cluster_00",
+      "promotion_type": "SOFT",
+      "node_id": "JSON_Schema_Error_Handling",
+      "updated_at_utc": "2026-12-09T08:22:21.875227+00:00"
+    },
+    "syn_h_json_validate": {
+      "cluster_id": "cluster_00",
+      "decision_id": "promotion_cluster_00",
+      "promotion_type": "SOFT",
+      "node_id": "JSON_Schema_Error_Handling",
+      "updated_at_utc": "2026-12-09T08:22:21.875227+00:00"
+    },
+    "syn_h_retry_backoff": {
+      "cluster_id": "cluster_00",
+      "decision_id": "promotion_cluster_00",
+      "promotion_type": "SOFT",
+      "node_id": "Retry_Backoff_Strategy",
+      "updated_at_utc": "2026-12-09T08:22:21.875227+00:00"
+    }
+  }
+}
